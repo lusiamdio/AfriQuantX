@@ -321,7 +321,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">NXG Wallet</h1>
+          
           <p className="text-zinc-400 mt-1">The Intelligent Multi-Asset Financial Operating System.</p>
         </div>
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-sm font-medium">
@@ -343,9 +343,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
             <p className="text-zinc-400 font-medium mb-2 flex items-center gap-2">
               Total Net Worth
             </p>
-            <h2 className="text-5xl font-bold text-white tracking-tight mb-2">
-              ${totalNetWorth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </h2>
+            <p className="text-base font-bold text-white tracking-tight">${totalNetWorth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-sm font-medium flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5"/> +5.2% All Time
@@ -431,7 +429,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                           {card.type}
                           {isActive && <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">Tap to manage</span>}
                         </p>
-                        <h3 className="text-3xl font-bold text-white mt-1">{card.balance}</h3>
+                        <h3 className="text-sm font-bold text-white mt-1">{card.balance}</h3>
                       </div>
                       {card.id === 'fiat' ? (
                         <div className="w-12 h-8 bg-white/20 rounded-md flex items-center justify-center backdrop-blur-sm">
@@ -493,7 +491,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
         className="bg-white/[0.02] rounded-xl p-3.5 md:p-4 backdrop-blur-xl"
       >
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-3">
-          <h2 className="text-xl font-semibold text-white">Wallet Accounts</h2>
+          
           <div className="flex bg-black/20 p-1 rounded-xl overflow-x-auto max-w-full scrollbar-hide">
             {assetTabs.map((tab) => (
               <button 
@@ -546,7 +544,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               <BrainCircuit className="w-6 h-6"/>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white tracking-tight">NXG AI Brain</h2>
+              
               <p className="text-sm text-blue-400">Real-time smart decisions</p>
             </div>
           </div>
@@ -640,7 +638,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
-              <span className="text-2xl font-bold text-white">4</span>
+              <span className="text-sm font-bold text-white">4</span>
               <span className="text-xs text-zinc-500">Asset Types</span>
             </div>
           </div>
@@ -671,7 +669,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
         className="bg-white/[0.02] rounded-xl p-3.5 md:p-4 backdrop-blur-xl"
       >
         <div className="flex justify-between items-center mb-3">
-          <h2 className="text-xl font-semibold text-white">Recent Activity</h2>
+          
           <button onClick={() => setActiveTab('portfolio')} className="text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center gap-1 transition-colors">
             View All <ChevronRight className="w-4 h-4"/>
           </button>
@@ -749,7 +747,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
             >
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500"/>
               <div className="flex justify-between items-center mb-3">
-                <h2 className="text-2xl font-bold text-white capitalize">{showActionModal}</h2>
+                <p className="text-sm font-bold text-white capitalize">{showActionModal}</p>
                 <button onClick={() => setShowActionModal(null)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
                   <Plus className="w-5 h-5 rotate-45"/>
                 </button>
@@ -790,7 +788,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         value={sendAmount}
                         onChange={(e) => setSendAmount(e.target.value)}
                         placeholder="0.00"
-                        className="w-full bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors text-xl font-medium"
+                        className="w-full bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                       />
                       <button
                         type="button"
@@ -869,7 +867,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         placeholder="0.00" 
                         value={depositAmount}
                         onChange={(e) => setDepositAmount(e.target.value)}
-                        className="w-full bg-black/40 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xl font-medium"
+                        className="w-full bg-black/40 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                       />
                     </div>
                   </div>
@@ -936,7 +934,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         placeholder="0.00" 
                         value={withdrawAmount}
                         onChange={(e) => setWithdrawAmount(e.target.value)}
-                        className="w-full bg-black/40 rounded-xl pl-8 pr-16 py-3.5 text-white outline-none transition-colors text-xl font-medium"
+                        className="w-full bg-black/40 rounded-xl pl-8 pr-16 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                       />
                       <button
                         type="button"
@@ -978,7 +976,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                     <div className="w-16 h-16 rounded-full bg-amber-500/20 flex items-center justify-center mb-4">
                       <ShieldCheck className="w-8 h-8 text-amber-400"/>
                     </div>
-                    <h3 className="text-xl font-bold text-white mb-2">High Value Transfer</h3>
+                    <h3 className="text-xs font-bold text-white mb-2">High Value Transfer</h3>
                     <p className="text-sm text-zinc-400">
                       You are about to withdraw <span className="text-white font-bold">${parseFloat(withdrawAmount).toLocaleString()}</span>. 
                       This exceeds the standard threshold and requires confirmation.
@@ -1017,7 +1015,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                       <select
                         value={convertFrom}
                         onChange={(e) => setConvertFrom(e.target.value)}
-                        className="bg-transparent text-white font-bold text-xl outline-none appearance-none cursor-pointer"
+                        className="bg-transparent text-white font-bold text-xs outline-none appearance-none cursor-pointer"
                       >
                         <option className="bg-[#0a0a0f]" value="BTC (Bitcoin)">BTC (Bitcoin)</option>
                         <option className="bg-[#0a0a0f]" value="USD Cash">USD Cash</option>
@@ -1028,7 +1026,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         value={convertFromAmt}
                         onChange={(e) => setConvertFromAmt(e.target.value)}
                         placeholder="0.00"
-                        className="bg-transparent text-right text-2xl font-medium text-white outline-none w-1/2"
+                        className="bg-transparent text-right text-sm font-medium text-white outline-none w-1/2"
                       />
                     </div>
                     <p className="text-xs text-zinc-500 mt-2">Source: {convertFrom}</p>
@@ -1055,7 +1053,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                       <select
                         value={convertTo}
                         onChange={(e) => setConvertTo(e.target.value)}
-                        className="bg-transparent text-white font-bold text-xl outline-none appearance-none cursor-pointer"
+                        className="bg-transparent text-white font-bold text-xs outline-none appearance-none cursor-pointer"
                       >
                         <option className="bg-[#0a0a0f]" value="AQX Equity">AQX Equity</option>
                         <option className="bg-[#0a0a0f]" value="ETH">ETH</option>
@@ -1066,7 +1064,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         readOnly
                         value={convertFromAmt ? (parseFloat(convertFromAmt) * (convertFrom.includes('BTC') ? 350 : 1)).toFixed(2) : ''}
                         placeholder="0.00"
-                        className="bg-transparent text-right text-2xl font-medium text-white outline-none w-1/2"
+                        className="bg-transparent text-right text-sm font-medium text-white outline-none w-1/2"
                       />
                     </div>
                   </div>

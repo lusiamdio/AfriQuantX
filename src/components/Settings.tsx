@@ -36,11 +36,11 @@ export function Settings({
   const [biometricStatusMsg, setBiometricStatusMsg] = useState<string | null>(null);
 
   return (
-    <div className="max-w-6xl mx-auto space-y-3.5 relative pb-20 text-slate-100">
+    <div className="w-full space-y-3.5 relative pb-20 text-slate-100">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">Settings</h1>
+          
           <p className="text-sm text-slate-400 mt-1">
             Manage your workspace classification, compliance readiness, and security controls.
           </p>
@@ -68,7 +68,7 @@ export function Settings({
       <div className="rounded-lg bg-[#0D111A] p-3.5 space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
           <div>
-            <h2 className="text-base font-semibold text-white">Active Workspace & Classification</h2>
+            
             <p className="text-xs text-slate-400 mt-0.5">
               Investors and Companies see strictly separated modules tailored to their role.
             </p>

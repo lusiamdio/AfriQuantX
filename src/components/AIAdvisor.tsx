@@ -168,7 +168,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
           <div className="flex-1 bg-white/[0.02] rounded-xl p-3.5 overflow-y-auto backdrop-blur-xl shadow-2xl space-y-3">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-2xl font-bold text-white tracking-tight">Research Dashboard</h2>
+                
                 <p className="text-zinc-400 text-sm mt-1">Overview of market signals and company intelligence.</p>
               </div>
               <div className="flex gap-2">
@@ -310,7 +310,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
               <Terminal className="w-5 h-5 text-blue-400"/>
             </div>
             <div>
-              <h2 className="text-white font-bold tracking-tight">NXG Terminal</h2>
+              
               <p className="text-[10px] text-emerald-400 font-medium tracking-wide uppercase flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/>
                 System Online
@@ -410,12 +410,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
               </div>
             </div>
             <div>
-              <h2 className="text-white font-bold tracking-tight text-md flex items-center gap-2">
-                Copilot
-                <span className="px-1.5 py-0.5 rounded-md bg-blue-500/20 text-[9px] text-blue-400 uppercase tracking-wider font-bold">
-                  Active
-                </span>
-              </h2>
+              
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-[10px] text-zinc-400">Context:</span>
                 <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded text-zinc-300 capitalize">

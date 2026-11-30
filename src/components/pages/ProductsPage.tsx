@@ -101,31 +101,17 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
       <section className="relative pt-32 pb-24 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
         <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} />
 
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-semibold tracking-tight leading-[1.04]">
-          <KineticWordReveal text="Everything You Need to" delay={0.1} /> <br />
-          <TextMorph 
-            words={[
-              "Build Generational Wealth.",
-              "Trade Dual-Listed Stocks.",
-              "Access Sovereign Eurobonds.",
-              "Invest in Pre-IPO Unicorns.",
-              "Automate Yield via AI."
-            ]} 
-            interval={3000}
-          />
-        </h1>
+        
 
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed"
-        >
-          From fractional African blue chips to private unicorn equity and autonomous AI yield engines—all managed under a single unified login.
-        </motion.p>
+          className="text-xs text-gray-500 w-full leading-relaxed"
+        >African blue chips, private equity, and yield engines in one terminal.</motion.p>
 
         {/* 3D Floating Investment Cards Hero Mockup */}
-        <div className="pt-4 grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl mx-auto">
+        <div className="pt-4 grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
           <motion.div 
             whileHover={{ y: -6 }}
             className="p-3.5 rounded-lg bg-white shadow-[0_12px_40px_rgba(0,0,0,0.06)] space-y-3 text-left"
@@ -164,9 +150,9 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
       {/* 2. PRODUCT CATEGORIES GRID */}
       <section className="py-7 bg-[#F5F5F7] px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center w-full space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">SIX ASSET CLASSES</span>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-black">Structured for every investor tier.</h2>
+            
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -187,7 +173,7 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
                       </span>
                     </div>
 
-                    <h3 className="text-2xl font-semibold text-black">{prod.title}</h3>
+                    <h3 className="text-sm font-semibold text-black">{prod.title}</h3>
                     <p className="text-xs font-mono text-[#00C805] font-bold">{prod.tagline}</p>
                     <p className="text-sm text-gray-500 leading-relaxed">{prod.desc}</p>
                   </div>
@@ -208,10 +194,10 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
       </section>
 
       {/* 3. INTERACTIVE PORTFOLIO BUILDER SLIDER */}
-      <section className="py-28 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+      <section className="py-6 sm:py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
+        <div className="text-center w-full space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">INTERACTIVE SIMULATOR</span>
-          <h2 className="text-3xl lg:text-4xl font-semibold text-black">Customize your portfolio strategy.</h2>
+          
         </div>
 
         <div className="bg-black text-white rounded-xl p-4 lg:p-14 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
@@ -281,7 +267,7 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
           {/* Results Display Right */}
           <div className="lg:col-span-5 bg-zinc-900 rounded-lg p-4 text-center space-y-3">
             <span className="text-xs font-mono text-gray-400 uppercase tracking-widest block">ESTIMATED PROJECTED VALUE</span>
-            <div className="text-4xl lg:text-5xl font-extrabold text-[#D5FF2F] tracking-tight font-mono">
+            <div className="text-base font-extrabold text-[#D5FF2F] tracking-tight font-mono">
               ${estimatedReturn.toLocaleString()}
             </div>
             <div className="text-xs font-mono text-[#00C805] bg-[#00C805]/10 py-2 px-4 rounded-full inline-block">
@@ -311,9 +297,9 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
       {/* 4. TRANSPARENT PRICING COMPARISON TABLE */}
       <section className="py-7 bg-white px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center w-full space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">TRANSPARENT PRICING</span>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-black">Zero hidden management fees.</h2>
+            
           </div>
 
           <div className="overflow-x-auto">

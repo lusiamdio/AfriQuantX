@@ -134,7 +134,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
   };
 
   return (
-    <div className="p-3.5 md:p-4 max-w-6xl mx-auto space-y-4">
+    <div className="p-3.5 md:p-4 w-full space-y-4">
       {/* Header & Sticky Time Filters */}
       <div className="sticky top-0 z-40 bg-[#050505]/80 backdrop-blur-xl pt-4 pb-6 -mx-6 px-3.5 md:-mx-8 md:px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
@@ -146,7 +146,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-3xl font-bold text-white tracking-tight mb-1">Portfolio Performance</h1>
+              
               <p className="text-zinc-400 text-sm">Total Value vs Net Investment across time and market conditions</p>
             </div>
           </div>
@@ -169,16 +169,16 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-[#0A0A0A] rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
           <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-2">Total Value</p>
-          <h3 className="text-2xl font-bold text-white">${metrics.currentValue.toLocaleString()}</h3>
+          <h3 className="text-sm font-bold text-white">${metrics.currentValue.toLocaleString()}</h3>
         </div>
         <div className="bg-[#0A0A0A] rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
           <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-2">Net Investment</p>
-          <h3 className="text-2xl font-bold text-zinc-300">${metrics.netInvestment.toLocaleString()}</h3>
+          <h3 className="text-sm font-bold text-zinc-300">${metrics.netInvestment.toLocaleString()}</h3>
         </div>
         <div className={`bg-gradient-to-br ${metrics.isPositive ? 'from-[#00C896]/10 to-[#0A0A0A]' : 'from-[#FF3B3B]/10 to-[#0A0A0A]'} ${metrics.isPositive ? 'border-[#00C896]/20' : 'border-[#FF3B3B]/20'} rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]`}>
           <p className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${metrics.isPositive ? 'text-[#00C896]/70' : 'text-[#FF3B3B]/70'}`}>Profit / Loss</p>
           <div className="flex items-end gap-3">
-            <h3 className={`text-2xl font-bold ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
+            <h3 className={`text-sm font-bold ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
               {metrics.isPositive ? '+' : '-'}${Math.abs(metrics.profitLoss).toLocaleString()}
             </h3>
             <span className={`text-sm font-bold mb-1 ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
@@ -190,7 +190,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
           <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-2">Volatility Index</p>
           <div className="flex items-center gap-2">
             <Activity className="w-5 h-5 text-[#FFFFFF]" />
-            <h3 className="text-2xl font-bold text-white">{metrics.volatility}</h3>
+            <h3 className="text-sm font-bold text-white">{metrics.volatility}</h3>
           </div>
         </div>
       </div>
@@ -401,7 +401,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
                     <div>
                       <h4 className="text-sm font-bold text-white mb-2">Capital Efficiency Improved</h4>
                       <p className="text-sm text-zinc-400 leading-relaxed">
-                        Your capital efficiency improved by 22% around this date, driven by Technology exposure and strategic exits in FLW shares. The market index remained relatively flat during this period.
+                        Capital efficiency rose 22% via Tech allocation and FLW exits.
                       </p>
                     </div>
                   </div>

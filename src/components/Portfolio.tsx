@@ -105,42 +105,36 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
   };
 
   return (
-    <div className="space-y-4 relative bg-black text-white">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white uppercase">Multi-Asset Portfolio</h1>
-          <p className="text-zinc-400 mt-1 font-medium">Manage your equity across the African private market network.</p>
-        </div>
+    <div className="space-y-3 relative bg-black text-white w-full">
+      <div className="flex justify-end">
         <button
           onClick={() => setActiveTab('reports')}
-          className="bg-[#FFFFFF] text-black font-bold uppercase tracking-wider text-xs px-3.5 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2 hover:bg-white shadow-lg cursor-pointer"
+          className="bg-[#FFFFFF] text-black font-semibold text-xs px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 hover:bg-white cursor-pointer"
         >
-          <Download className="w-4 h-4" />
+          <Download className="w-3.5 h-3.5" />
           Export Report
         </button>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-black rounded-xl p-3.5 shadow-2xl relative overflow-hidden group transition-colors"
+          className="bg-black rounded-lg p-3 relative overflow-hidden group transition-colors"
         >
-          <div className="flex items-center gap-3 mb-3 relative z-10">
-            <div className="p-2.5 bg-[#FFFFFF]/10 rounded-xl">
-               <Briefcase className="w-5 h-5 text-[#FFFFFF]" />
-            </div>
-            <h3 className="text-zinc-400 font-bold tracking-wider text-xs uppercase">Total Portfolio Value</h3>
+          <div className="flex items-center gap-2 mb-1.5 relative z-10">
+            <Briefcase className="w-4 h-4 text-[#FFFFFF]" />
+            <span className="text-zinc-400 font-semibold text-xs">Portfolio Value</span>
           </div>
-          <p className="text-4xl font-bold font-mono text-white mb-3 tracking-tight relative z-10">$124,500.00</p>
-          <div className="flex items-center gap-2 text-sm font-medium relative z-10">
-            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-1 rounded-lg text-xs font-bold font-mono">
-              <ArrowUpRight className="w-4 h-4 text-[#FFFFFF]" />
+          <p className="text-lg font-bold font-mono text-white mb-1.5 tracking-tight relative z-10">$124,500.00</p>
+          <div className="flex items-center gap-2 text-xs font-medium relative z-10">
+            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[11px] font-bold font-mono">
+              <ArrowUpRight className="w-3 h-3 text-[#FFFFFF]" />
               +12.5%
             </span>
-            <span className="text-zinc-500 text-xs uppercase tracking-wider font-bold">All Time</span>
+            <span className="text-zinc-500 text-[11px]">All Time</span>
           </div>
         </motion.div>
 
@@ -148,21 +142,19 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-black rounded-xl p-3.5 shadow-2xl relative overflow-hidden group transition-colors"
+          className="bg-black rounded-lg p-3 relative overflow-hidden group transition-colors"
         >
-          <div className="flex items-center gap-3 mb-3 relative z-10">
-            <div className="p-2.5 bg-[#FFFFFF]/10 rounded-xl">
-              <Activity className="w-5 h-5 text-[#FFFFFF]" />
-            </div>
-            <h3 className="text-zinc-400 font-bold tracking-wider text-xs uppercase">Active Investments</h3>
+          <div className="flex items-center gap-2 mb-1.5 relative z-10">
+            <Activity className="w-4 h-4 text-[#FFFFFF]" />
+            <span className="text-zinc-400 font-semibold text-xs">Active Positions</span>
           </div>
-          <p className="text-4xl font-bold font-mono text-white mb-3 tracking-tight relative z-10">3 Companies</p>
-          <div className="flex items-center gap-2 text-sm font-medium relative z-10">
-            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-1 rounded-lg text-xs font-bold">
-              <TrendingUp className="w-4 h-4" />
+          <p className="text-lg font-bold font-mono text-white mb-1.5 tracking-tight relative z-10">3 Companies</p>
+          <div className="flex items-center gap-2 text-xs font-medium relative z-10">
+            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[11px] font-bold">
+              <TrendingUp className="w-3 h-3" />
               Diversified
             </span>
-            <span className="text-zinc-500 text-xs uppercase tracking-wider font-bold">Across 3 Sectors</span>
+            <span className="text-zinc-500 text-[11px]">3 Sectors</span>
           </div>
         </motion.div>
 
@@ -170,21 +162,19 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-black rounded-xl p-3.5 shadow-2xl relative overflow-hidden group transition-colors"
+          className="bg-black rounded-lg p-3 relative overflow-hidden group transition-colors"
         >
-          <div className="flex items-center gap-3 mb-3 relative z-10">
-            <div className="p-2.5 bg-[#FFFFFF]/10 rounded-xl">
-              <ShieldCheck className="w-5 h-5 text-[#FFFFFF]" />
-            </div>
-            <h3 className="text-zinc-400 font-bold tracking-wider text-xs uppercase">Overall Risk Profile</h3>
+          <div className="flex items-center gap-2 mb-1.5 relative z-10">
+            <ShieldCheck className="w-4 h-4 text-[#FFFFFF]" />
+            <span className="text-zinc-400 font-semibold text-xs">Risk Profile</span>
           </div>
-          <p className="text-2xl font-bold text-white mb-3 tracking-tight relative z-10 uppercase">Low-to-Medium</p>
-          <div className="flex items-center gap-2 text-sm font-medium relative z-10">
-            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-1 rounded-lg text-xs font-bold">
-              <Lock className="w-3.5 h-3.5" />
+          <p className="text-lg font-bold text-white mb-1.5 tracking-tight relative z-10">Low-to-Medium</p>
+          <div className="flex items-center gap-2 text-xs font-medium relative z-10">
+            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[11px] font-bold">
+              <Lock className="w-3 h-3" />
               Optimized
             </span>
-            <span className="text-zinc-500 text-xs uppercase tracking-wider font-bold">AI Rebalanced</span>
+            <span className="text-zinc-500 text-[11px]">Rebalanced</span>
           </div>
         </motion.div>
       </div>
@@ -219,7 +209,7 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
-              <span className="text-2xl font-bold font-mono text-white">3</span>
+              <span className="text-sm font-bold font-mono text-white">3</span>
               <span className="text-[10px] uppercase font-bold text-zinc-500">Assets</span>
             </div>
           </div>
@@ -264,7 +254,7 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
-              <span className="text-2xl font-bold font-mono text-white">3</span>
+              <span className="text-sm font-bold font-mono text-white">3</span>
               <span className="text-[10px] uppercase font-bold text-zinc-500">Sectors</span>
             </div>
           </div>
@@ -335,9 +325,7 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           transition={{ delay: 0.5 }}
           className="lg:col-span-2 bg-black rounded-xl overflow-hidden flex flex-col shadow-2xl"
         >
-          <div className="p-3.5 flex justify-between items-center bg-white/[0.01]">
-            <h2 className="text-xl font-bold text-white uppercase tracking-wider">Asset Breakdown</h2>
-          </div>
+          
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
@@ -391,7 +379,7 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           <div className="absolute top-0 inset-x-0 h-1 bg-[#FFFFFF]" />
           
           <div className="flex justify-between items-center mb-3">
-            <h2 className="text-xl font-bold text-white uppercase tracking-wider">Legal Documents</h2>
+            
             <button onClick={() => setActiveTab('company-profile')} className="text-[#FFFFFF] hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1 transition-colors">
               View All <ChevronRight className="w-4 h-4" />
             </button>

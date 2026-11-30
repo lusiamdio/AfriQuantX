@@ -34,7 +34,7 @@ export function InvestmentCopilot() {
             <Target className="w-6 h-6 text-indigo-400"/>
           </div>
           <div>
-            <h2 className="text-white font-bold tracking-tight text-xl">AI Investment Copilot</h2>
+            
             <p className="text-sm text-zinc-400 mt-1">Personalized recommendations and portfolio optimization.</p>
           </div>
         </div>

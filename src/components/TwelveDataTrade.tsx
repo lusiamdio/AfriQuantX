@@ -298,7 +298,7 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-bold text-white tracking-tight">Twelve Data Terminal</h1>
+            
             <span className="bg-[#0057FF]/15 text-[#0057FF] px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider">LIVE WEBSOCKETS</span>
           </div>
           <p className="text-zinc-400 mt-1">Institutional real-time global stock, crypto, and forex streaming network.</p>
@@ -352,12 +352,9 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
                   {selectedAsset.symbol[0]}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    {selectedAsset.name}
-                    <span className="bg-white/5 px-2 py-0.5 rounded text-[10px] text-zinc-400 font-mono font-medium uppercase">{selectedAsset.type}</span>
-                  </h2>
+                  
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-2xl font-bold font-mono tracking-tight text-white">${selectedAsset.price.toFixed(selectedAsset.type === 'Crypto' ? 2 : 4)}</span>
+                    <span className="text-sm font-bold font-mono tracking-tight text-white">${selectedAsset.price.toFixed(selectedAsset.type === 'Crypto' ? 2 : 4)}</span>
                     <span className={`flex items-center text-xs font-bold font-mono ${isPositiveTrend ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
                       {isPositiveTrend ? <ArrowUpRight className="w-4 h-4 mr-1" /> : <ArrowDownRight className="w-4 h-4 mr-1" />}
                       {selectedAsset.change.toFixed(2)}%
@@ -551,9 +548,7 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
               <ShieldCheck className="w-5 h-5 text-[#00C853]" />
               <h4 className="font-bold text-xs uppercase tracking-widest text-white font-mono">Securitized & Cleared</h4>
             </div>
-            <p className="text-xs text-zinc-400 font-mono leading-relaxed">
-              All transactions executed on the Twelve Data Real-time Network are fully cleared and subject to instant digital certificate issuance under AQX clearing framework rules.
-            </p>
+            <p className="text-xs text-zinc-400 font-mono leading-relaxed">Twelve Data trades settle via automated clearing and digital verification.</p>
           </div>
 
         </div>

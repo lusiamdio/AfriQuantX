@@ -113,10 +113,10 @@ export function PanAfricanHeatmap() {
         </div>
 
         <div className="absolute top-4 right-4 z-10 flex items-center gap-2 text-xs">
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-[#FF3B3B]"></div> Bearish</div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-[#0A0A0A]"></div> Neutral</div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-[#00FFB2]"></div> Bullish</div>
-          <div className="flex items-center gap-1 ml-2"><div className="w-3 h-3 rounded-full bg-[#111]"></div> Inactive</div>
+          <div className="flex items-center gap-1"> Bearish</div>
+          <div className="flex items-center gap-1"> Neutral</div>
+          <div className="flex items-center gap-1"> Bullish</div>
+          <div className="flex items-center gap-1 ml-2"> Inactive</div>
         </div>
 
         <ComposableMap
@@ -234,7 +234,7 @@ export function PanAfricanHeatmap() {
               <div className="bg-white/[0.03] rounded-xl p-4 shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]">
                 <div className="text-sm text-zinc-400 mb-1 uppercase tracking-wider">{selectedData.index}</div>
                 <div className="flex items-end justify-between mb-4">
-                  <div className="text-2xl font-bold text-white">
+                  <div className="text-sm font-bold text-white">
                     {selectedData.value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                   <div className={`flex items-center gap-1 text-sm font-medium ${selectedData.change >= 0 ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
@@ -282,7 +282,7 @@ export function PanAfricanHeatmap() {
                     <span className="text-xs font-medium uppercase tracking-wider">Status</span>
                   </div>
                   <div className="text-sm font-semibold text-[#00FFB2] flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-[#00FFB2] animate-pulse shadow-[0_0_10px_rgba(0,255,178,0.8)]"></div>
+                    
                     Market Open
                   </div>
                 </div>
@@ -335,7 +335,7 @@ export function PanAfricanHeatmap() {
               <Globe className="w-8 h-8 text-[#FFFFFF]" />
             </div>
             <h3 className="text-lg font-bold text-white mb-2 uppercase tracking-wider">Select a Market</h3>
-            <p className="text-sm text-zinc-400">Click on any highlighted country on the map to view detailed exchange performance and AI insights.</p>
+            <p className="text-sm text-zinc-400">Select a highlighted market for exchange metrics and signals.</p>
           </motion.div>
         )}
       </AnimatePresence>

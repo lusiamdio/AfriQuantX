@@ -330,7 +330,7 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">Finnhub Real-time Workspace</h1>
+            
             <span className="bg-[#FFFFFF]/15 text-[#FFFFFF] px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider">SECURE FINNHUB STREAM</span>
           </div>
           <p className="text-zinc-400 mt-1">Multi-asset streaming ticks backed by Finnhub APIs & high-frequency socket pipelines.</p>
@@ -384,12 +384,9 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
                   {selectedAsset.symbol[0]}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    {selectedAsset.name}
-                    <span className="bg-white/5 px-2 py-0.5 rounded text-[10px] text-zinc-400 font-mono uppercase">{selectedAsset.type}</span>
-                  </h2>
+                  
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-2xl font-black font-mono tracking-tight text-white">${selectedAsset.price.toFixed(2)}</span>
+                    <span className="text-sm font-black font-mono tracking-tight text-white">${selectedAsset.price.toFixed(2)}</span>
                     <span className={`flex items-center text-xs font-bold font-mono ${isPositiveTrend ?'text-[#00FFB2]':'text-[#FF3B3B]'}`}>
                       {isPositiveTrend ? <ArrowUpRight className="w-4 h-4 mr-1"/> : <ArrowDownRight className="w-4 h-4 mr-1"/>}
                       {selectedAsset.change.toFixed(2)}%
@@ -604,7 +601,7 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
               <h4 className="font-bold text-xs uppercase tracking-widest text-white font-mono">Finnhub Secure Clearing</h4>
             </div>
             <p className="text-xs text-zinc-400 font-mono leading-relaxed">
-              Order settlement occurs through automated STP broker-dealer clearing. Ownership certificates are cryptographically verified and fully transferable.
+              Automated STP clearing with verified transferable ownership certificates.
             </p>
           </div>
 

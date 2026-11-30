@@ -2,6 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import { rwaPlatformService, type RequestActor } from '../services/rwaPlatform.service.js';
 import { redisService } from '../services/redis.service.js';
 import { blockchainRpcService } from '../services/blockchainRpc.service.js';
+import { visaService } from '../services/visa.service.js';
 import type { PlatformRole } from '../../src/types/rwa.js';
 
 const router = Router();
@@ -331,4 +332,422 @@ router.get('/blockchain/holders/:chain/:contract', async (req, res) => {
   }
 });
 
+const VISA_ALLOWED_ROLES: PlatformRole[] = [
+  'INVESTOR',
+  'INSTITUTIONAL_INVESTOR',
+  'ISSUER',
+  'ASSET_OWNER',
+  'ASSET_ADMINISTRATOR',
+  'CUSTODIAN',
+  'SUPER_ADMIN',
+];
+
+const VISA_CLIENT_ERRORS = new Set([
+  'INVALID_CARD_PAN',
+  'INVALID_EXPIRATION_DATE',
+  'INVALID_CVV2',
+  'INVALID_PAYOUT_AMOUNT',
+  'INVALID_ADJUSTMENT_AMOUNT',
+  'INVALID_QUOTE_AMOUNT',
+  'INVALID_SPEND_LIMIT',
+  'UNSUPPORTED_PAYOUT_CURRENCY',
+  'UNSUPPORTED_CARD_CURRENCY',
+  'INVALID_SOURCE_CURRENCY',
+  'INVALID_DESTINATION_CURRENCY',
+  'INVALID_COUNTRY_CODE',
+  'INVALID_SENDER_NAME',
+  'INVALID_RECIPIENT_NAME',
+  'INVALID_CARDHOLDER_NAME',
+  'INVALID_ACCOUNT_OR_WALLET_ID',
+  'INVALID_PAYOUT_ID',
+  'INVALID_QUOTE_ID',
+  'INVALID_REFERENCE_ID',
+  'INVALID_TRANSACTION_IDENTIFIER',
+  'INVALID_STATUS_IDENTIFIER',
+  'INVALID_STAN',
+  'INVALID_RRN',
+  'INVALID_REASON_CODE',
+  'INVALID_BIN',
+  'INVALID_ALIAS',
+  'INVALID_FROM_DATE',
+  'INVALID_TO_DATE',
+  'MISSING_QUERY_IDENTIFIER',
+  'INVALID_ACCOUNT_NUMBER',
+  'INVALID_ACCOUNT_STATUS_ACTION',
+  'INVALID_BUYER_ID',
+  'INVALID_BUYER_NAME',
+  'INVALID_CLIENT_ID',
+  'INVALID_PAYMENT_REFERENCE_ID',
+  'INVALID_PROXY_NUMBER',
+  'INVALID_PROXY_POOL_ID',
+  'INVALID_PROXY_POOL_NAME',
+  'INVALID_SUPPLIER_ID',
+  'INVALID_SUPPLIER_NAME',
+  'INVALID_PROGRAM_ID',
+]);
+
+function handleVisaError(res: Response, err: unknown, fallbackCode: string) {
+  const e = err as Error & { statusCode?: number };
+  const status = e.statusCode || (VISA_CLIENT_ERRORS.has(e.message) ? 400 : 502);
+  res.status(status).json({ error: e.message || fallbackCode });
+}
+
+router.get('/visa/status', async (_req, res) => {
+  const status = await visaService.getHealthStatus();
+  res.json(status);
+});
+
+// Visa Direct Account & Wallet (/visapayouts/*)
+router.post('/visa/payouts/fx-quotes', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.getManagedLiquidityFxQuote({
+      sourceCurrencyCode: String(req.body?.sourceCurrencyCode || 'USD'),
+      destinationCurrencyCode: String(req.body?.destinationCurrencyCode || 'ZAR'),
+      sourceAmountMinorUnits:
+        req.body?.sourceAmountMinorUnits !== undefined ? Number(req.body.sourceAmountMinorUnits) : undefined,
+      destinationAmountMinorUnits:
+        req.body?.destinationAmountMinorUnits !== undefined
+          ? Number(req.body.destinationAmountMinorUnits)
+          : undefined,
+      originatingCountryCode:
+        typeof req.body?.originatingCountryCode === 'string' ? req.body.originatingCountryCode : 'USA',
+      destinationCountryCode:
+        typeof req.body?.destinationCountryCode === 'string' ? req.body.destinationCountryCode : 'ZAF',
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_FX_QUOTE_FAILED');
+  }
+});
+
+router.post('/visa/payouts/metadata', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.getPayoutsMetadata({
+      destinationCountryCode: String(req.body?.destinationCountryCode || 'ZAF'),
+      payoutMethod: req.body?.payoutMethod === 'W' ? 'W' : 'B',
+      destinationCurrencyCode:
+        typeof req.body?.destinationCurrencyCode === 'string' ? req.body.destinationCurrencyCode : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_PAYOUT_METADATA_FAILED');
+  }
+});
+
+router.post('/visa/payouts/account-wallet', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.createAccountWalletPayout({
+      payoutMethod: req.body?.payoutMethod === 'W' ? 'W' : 'B',
+      senderName: String(req.body?.senderName || actor.userName || 'AfriQuantX'),
+      senderCountryCode: String(req.body?.senderCountryCode || 'ZAF'),
+      recipientName: String(req.body?.recipientName || ''),
+      recipientCountryCode: String(req.body?.recipientCountryCode || 'ZAF'),
+      accountOrWalletId: String(req.body?.accountOrWalletId || ''),
+      currency: String(req.body?.currency || 'USD'),
+      amountMinorUnits: Number(req.body?.amountMinorUnits),
+      quoteId: typeof req.body?.quoteId === 'string' ? req.body.quoteId : undefined,
+      clientReferenceId: typeof req.body?.clientReferenceId === 'string' ? req.body.clientReferenceId : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_ACCOUNT_WALLET_PAYOUT_FAILED');
+  }
+});
+
+router.get('/visa/payouts/:payoutId', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.getAccountWalletPayoutStatus(req.params.payoutId);
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_PAYOUT_STATUS_FAILED');
+  }
+});
+
+// Visa Direct Push, Adjustments, Cancels, Reversals, mVisa, Query, Reports & Alias
+router.post('/visa/payouts/push', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.pushFundsPayout({
+      recipientCardNumber: String(req.body?.recipientCardNumber || ''),
+      amountMinorUnits: Number(req.body?.amountMinorUnits),
+      currency: String(req.body?.currency || 'USD'),
+      senderName: String(req.body?.senderName || actor.userName || 'AfriQuantX'),
+      senderCountryCode: typeof req.body?.senderCountryCode === 'string' ? req.body.senderCountryCode : 'ZAF',
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_PAYOUT_FAILED');
+  }
+});
+
+router.post('/visa/direct/adjustment', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.createAdjustment({
+      originalTransactionIdentifier: String(req.body?.originalTransactionIdentifier || ''),
+      amountMinorUnits: Number(req.body?.amountMinorUnits),
+      currency: String(req.body?.currency || 'USD'),
+      reasonCode: typeof req.body?.reasonCode === 'string' ? req.body.reasonCode : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_ADJUSTMENT_FAILED');
+  }
+});
+
+router.post('/visa/direct/cancel', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.cancelFundsTransfer({
+      originalTransactionIdentifier:
+        typeof req.body?.originalTransactionIdentifier === 'string'
+          ? req.body.originalTransactionIdentifier
+          : undefined,
+      systemsTraceAuditNumber: String(req.body?.systemsTraceAuditNumber || ''),
+      amountMinorUnits: Number(req.body?.amountMinorUnits),
+      currency: String(req.body?.currency || 'USD'),
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_CANCEL_FAILED');
+  }
+});
+
+router.post('/visa/direct/reverse', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.reverseFundsTransaction({
+      originalTransactionIdentifier:
+        typeof req.body?.originalTransactionIdentifier === 'string'
+          ? req.body.originalTransactionIdentifier
+          : undefined,
+      systemsTraceAuditNumber: String(req.body?.systemsTraceAuditNumber || ''),
+      retrievalReferenceNumber:
+        typeof req.body?.retrievalReferenceNumber === 'string' ? req.body.retrievalReferenceNumber : undefined,
+      amountMinorUnits: Number(req.body?.amountMinorUnits),
+      currency: String(req.body?.currency || 'USD'),
+      cardNumber: typeof req.body?.cardNumber === 'string' ? req.body.cardNumber : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_REVERSE_FAILED');
+  }
+});
+
+router.get('/visa/direct/mvisa/mr/:statusIdentifier', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.getMerchantPushPaymentStatus(req.params.statusIdentifier);
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_MVISA_MR_STATUS_FAILED');
+  }
+});
+
+router.get('/visa/direct/mvisa/cashin/:statusIdentifier', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.getCashInPushPaymentStatus(req.params.statusIdentifier);
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_MVISA_CASHIN_STATUS_FAILED');
+  }
+});
+
+router.post('/visa/direct/transaction-query', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.queryTransaction({
+      transactionIdentifier:
+        typeof req.body?.transactionIdentifier === 'string' ? req.body.transactionIdentifier : undefined,
+      systemsTraceAuditNumber:
+        typeof req.body?.systemsTraceAuditNumber === 'string' ? req.body.systemsTraceAuditNumber : undefined,
+      acquiringBin: typeof req.body?.acquiringBin === 'string' ? req.body.acquiringBin : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_TX_QUERY_FAILED');
+  }
+});
+
+router.get('/visa/direct/reports/transactions', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.getTransactionReportData({
+      fromDate: typeof req.query.fromDate === 'string' ? req.query.fromDate : undefined,
+      toDate: typeof req.query.toDate === 'string' ? req.query.toDate : undefined,
+      startIndex: typeof req.query.startIndex === 'string' ? req.query.startIndex : undefined,
+      endIndex: typeof req.query.endIndex === 'string' ? req.query.endIndex : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_TX_REPORT_FAILED');
+  }
+});
+
+router.post('/visa/alias/inquiry', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.inquireAlias({
+      alias: String(req.body?.alias || ''),
+      aliasType: req.body?.aliasType === '02' || req.body?.aliasType === '03' ? req.body.aliasType : '01',
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_ALIAS_INQUIRY_FAILED');
+  }
+});
+
+// Card Validation (/pav/v1/cardvalidation) & Virtual Issuing
+router.post('/visa/cards/verify', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.verifyCard({
+      cardNumber: String(req.body?.cardNumber || ''),
+      expirationDate: String(req.body?.expirationDate || ''),
+      cvv2: typeof req.body?.cvv2 === 'string' ? req.body.cvv2 : undefined,
+      postalCode: typeof req.body?.postalCode === 'string' ? req.body.postalCode : undefined,
+      streetAddress: typeof req.body?.streetAddress === 'string' ? req.body.streetAddress : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_CARD_VERIFY_FAILED');
+  }
+});
+
+router.post('/visa/cards/issue', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.issueVirtualCard({
+      cardholderName: String(req.body?.cardholderName || actor.userName || ''),
+      currency: String(req.body?.currency || 'USD'),
+      spendLimitMinorUnits: Number(req.body?.spendLimitMinorUnits),
+      purpose: typeof req.body?.purpose === 'string' ? req.body.purpose : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_CARD_ISSUE_FAILED');
+  }
+});
+
+// VPA Lifecycle & POP Card Eligibility
+router.post('/visa/vpa/account-status', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.updateVirtualAccountStatus({
+      accountNumber: String(req.body?.accountNumber || ''),
+      buyerId: typeof req.body?.buyerId === 'string' ? req.body.buyerId : undefined,
+      clientId: typeof req.body?.clientId === 'string' ? req.body.clientId : undefined,
+      actionType: String(req.body?.actionType || '').toUpperCase() as 'CLOSE' | 'REOPEN' | 'SUSPEND' | 'UNSUSPEND',
+      reason: typeof req.body?.reason === 'string' ? req.body.reason : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_VPA_ACCOUNT_STATUS_FAILED');
+  }
+});
+
+router.post('/visa/vpa/buyers', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.createVpaBuyer({
+      buyerId: String(req.body?.buyerId || ''),
+      buyerName: String(req.body?.buyerName || ''),
+      countryCode: typeof req.body?.countryCode === 'string' ? req.body.countryCode : undefined,
+      currencyCode: typeof req.body?.currencyCode === 'string' ? req.body.currencyCode : undefined,
+      clientId: typeof req.body?.clientId === 'string' ? req.body.clientId : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_VPA_CREATE_BUYER_FAILED');
+  }
+});
+
+router.post('/visa/vpa/payments/cancel', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.cancelVpaPayment({
+      buyerId: typeof req.body?.buyerId === 'string' ? req.body.buyerId : undefined,
+      clientId: typeof req.body?.clientId === 'string' ? req.body.clientId : undefined,
+      paymentReferenceId: String(req.body?.paymentReferenceId || ''),
+      proxyNumber: typeof req.body?.proxyNumber === 'string' ? req.body.proxyNumber : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_VPA_CANCEL_PAYMENT_FAILED');
+  }
+});
+
+router.post('/visa/vpa/proxy-pools', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.createVpaProxyPool({
+      buyerId: typeof req.body?.buyerId === 'string' ? req.body.buyerId : undefined,
+      clientId: typeof req.body?.clientId === 'string' ? req.body.clientId : undefined,
+      proxyPoolId: String(req.body?.proxyPoolId || ''),
+      poolName: String(req.body?.poolName || ''),
+      currencyCode: typeof req.body?.currencyCode === 'string' ? req.body.currencyCode : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_VPA_CREATE_PROXY_POOL_FAILED');
+  }
+});
+
+router.post('/visa/vpa/suppliers', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.createVpaSupplier({
+      buyerId: typeof req.body?.buyerId === 'string' ? req.body.buyerId : undefined,
+      supplierId: String(req.body?.supplierId || ''),
+      supplierName: String(req.body?.supplierName || ''),
+      countryCode: typeof req.body?.countryCode === 'string' ? req.body.countryCode : undefined,
+      currencyCode: typeof req.body?.currencyCode === 'string' ? req.body.currencyCode : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_VPA_CREATE_SUPPLIER_FAILED');
+  }
+});
+
+router.post('/visa/pop/eligibility/card', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VISA_ALLOWED_ROLES, res)) return;
+  try {
+    const result = await visaService.checkCardEligibility({
+      cardNumber: String(req.body?.cardNumber || ''),
+      programId: typeof req.body?.programId === 'string' ? req.body.programId : undefined,
+      currency: typeof req.body?.currency === 'string' ? req.body.currency : undefined,
+    });
+    res.json(result);
+  } catch (err) {
+    handleVisaError(res, err, 'VISA_POP_CARD_ELIGIBILITY_FAILED');
+  }
+});
+
 export default router;
+

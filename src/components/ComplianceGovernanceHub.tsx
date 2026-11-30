@@ -165,9 +165,7 @@ export function ComplianceGovernanceHub() {
           <p className="text-xs font-medium text-zinc-400">
             Compliance, Dual-Control Multi-Sig Governance & Immutable Audit Trail
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">
-            AQX Compliance, Governance & System Health Command
-          </h1>
+          
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -192,33 +190,33 @@ export function ComplianceGovernanceHub() {
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
         <div className="p-4 rounded-xl bg-neutral-950">
           <span className="text-xs text-zinc-400 block">Registered RWA Assets</span>
-          <span className="text-xl font-bold font-mono tabular-nums text-white">{assets.length} (DEMO)</span>
+          <span className="text-xs font-bold font-mono tabular-nums text-white">{assets.length} (DEMO)</span>
         </div>
         <div className="p-4 rounded-xl bg-neutral-950">
           <span className="text-xs text-zinc-400 block">Active Offerings</span>
-          <span className="text-xl font-bold font-mono tabular-nums text-emerald-400">
+          <span className="text-xs font-bold font-mono tabular-nums text-emerald-400">
             {assets.filter((a) => a.passport.offeringStatus ==='ACTIVE'|| a.passport.offeringStatus ==='PRIMARY_OFFERING').length}
           </span>
         </div>
         <div className="p-4 rounded-xl bg-neutral-950">
           <span className="text-xs text-zinc-400 block">Open Compliance Cases</span>
-          <span className="text-xl font-bold font-mono tabular-nums text-amber-300">
+          <span className="text-xs font-bold font-mono tabular-nums text-amber-300">
             {cases.filter((c) => c.status ==='OPEN'|| c.status ==='ENHANCED_REVIEW').length}
           </span>
         </div>
         <div className="p-4 rounded-xl bg-neutral-950">
           <span className="text-xs text-zinc-400 block">Pending Checker Votes</span>
-          <span className="text-xl font-bold font-mono tabular-nums text-white">
+          <span className="text-xs font-bold font-mono tabular-nums text-white">
             {proposals.filter((p) => p.status ==='PENDING_CHECKER').length}
           </span>
         </div>
         <div className="p-4 rounded-xl bg-neutral-950">
           <span className="text-xs text-zinc-400 block">Immutable Audit Events</span>
-          <span className="text-xl font-bold font-mono tabular-nums text-white">{auditLogs.length}</span>
+          <span className="text-xs font-bold font-mono tabular-nums text-white">{auditLogs.length}</span>
         </div>
         <div className="p-4 rounded-xl bg-neutral-950">
           <span className="text-xs text-zinc-400 block">RPO / RTO Target</span>
-          <span className="text-xl font-bold font-mono tabular-nums text-white">
+          <span className="text-xs font-bold font-mono tabular-nums text-white">
             {health?.rpoMinutes ?? 15}m / {health?.rtoMinutes ?? 60}m
           </span>
         </div>
@@ -237,10 +235,7 @@ export function ComplianceGovernanceHub() {
       {/* COMPLIANCE CASES */}
       {subTab === 'compliance' && (
         <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-amber-300"/>
-            Compliance Case Management (KYC / KYB / AML / Sanctions / PEP)
-          </h2>
+          
 
           <div className="space-y-3">
             {cases.map((c) => (
@@ -304,12 +299,9 @@ export function ComplianceGovernanceHub() {
       {subTab === 'governance' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
           <form onSubmit={handleCreateProposal} className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-4 text-xs">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Lock className="w-4 h-4"/>
-              Initiate Maker Governance Proposal
-            </h2>
+            
             <p className="text-zinc-400">
-              Enforces separation of duties: no administrator can self-approve critical minting, upgrade, fee, or policy changes.
+              Maker-checker enforcement: administrators cannot self-approve critical actions.
             </p>
             <div>
               <label className="text-zinc-400 block mb-1">Proposal Category</label>
@@ -352,10 +344,7 @@ export function ComplianceGovernanceHub() {
           </form>
 
           <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400"/>
-              Multi-Admin Approval Queue
-            </h2>
+            
             <div className="space-y-3">
               {proposals.map((prop) => (
                 <div key={prop.id} className="p-4 rounded-xl bg-neutral-900/60 space-y-2 text-xs">
@@ -392,10 +381,7 @@ export function ComplianceGovernanceHub() {
       {/* CONFIGURABLE FEE ENGINE */}
       {subTab === 'fees' && (
         <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Sliders className="w-4 h-4"/>
-            Configurable Fee Engine (Zero Hard-Coded Schedules)
-          </h2>
+          
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
@@ -443,10 +429,7 @@ export function ComplianceGovernanceHub() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
           <div className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                <Activity className="w-4 h-4 text-emerald-400"/>
-                AQX System Health & Disaster Recovery
-              </h2>
+              
               <button
                 type="button"
                 onClick={async () => {
@@ -463,7 +446,7 @@ export function ComplianceGovernanceHub() {
               </button>
             </div>
             {health?.infra && (
-              <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
                 <div className="p-2.5 rounded-lg bg-neutral-900/70">
                   <div className="text-zinc-400">Redis Store</div>
                   <div className="font-mono font-semibold text-white mt-0.5">
@@ -480,6 +463,19 @@ export function ComplianceGovernanceHub() {
                   </div>
                   <div className="text-zinc-500 font-mono truncate">
                     {health.infra.multichainRpc?.host || 'Set BLOCKCHAIN_RPC_URL'}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-neutral-900/70">
+                  <div className="text-zinc-400">Visa Two-Way SSL</div>
+                  <div className="font-mono font-semibold text-white mt-0.5">
+                    {health.infra.visa?.connected
+                      ? 'Connected'
+                      : health.infra.visa?.configured
+                        ? 'Cert Pending'
+                        : 'Unconfigured'}
+                  </div>
+                  <div className="text-zinc-500 font-mono truncate">
+                    {health.infra.visa?.host || 'sandbox.api.visa.com'}
                   </div>
                 </div>
               </div>
@@ -499,10 +495,7 @@ export function ComplianceGovernanceHub() {
 
           <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <FileText className="w-4 h-4"/>
-                Immutable Append-Only Audit Trail
-              </h2>
+              
               <span className="text-xs text-zinc-400">Delete prohibited by architecture</span>
             </div>
             <div className="space-y-2.5 max-h-[460px] overflow-y-auto text-xs font-mono">

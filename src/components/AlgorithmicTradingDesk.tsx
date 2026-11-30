@@ -397,12 +397,8 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
             <Cpu className="w-3.5 h-3.5"/>
             <span>Smart Order Routing & Real-Time Telemetry Radar</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase">
-            Institutional Algorithmic Desk
-          </h1>
-          <p className="text-sm text-zinc-400 max-w-2xl">
-            Execute large parent blocks with low slippage using TWAP, VWAP, and synthetic Iceberg routers. Monitor real-time streaming price thresholds with desktop browser notifications.
-          </p>
+          
+          <p className="text-sm text-zinc-400 w-full">Execute block orders via TWAP, VWAP, and Iceberg routers.</p>
         </div>
 
         {/* Action Controls & KPIs */}
@@ -676,9 +672,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                   <h4 className="text-sm font-bold text-white">
                     Real-Time Threshold Triggers & ActivityCenter Dispatch
                   </h4>
-                  <p className="text-xs text-zinc-400 max-w-xl">
-                    When streaming prices breach your set resistance or support collars, the system instantly triggers browser web notifications, sounds an institutional chime, updates the ActivityCenter, and routes algorithmic child slices.
-                  </p>
+                  <p className="text-xs text-zinc-400 w-full">Breaching resistance or support collars triggers alerts and child-slice routing.</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -941,7 +935,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#0B0F19] rounded-xl p-3.5 max-w-lg w-full space-y-2.5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]"
+              className="bg-[#0B0F19] rounded-xl p-3.5 w-full space-y-2.5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]"
               style={{ backgroundColor:'#0B0F19'}}
             >
               <div className="flex items-center justify-between pb-4">

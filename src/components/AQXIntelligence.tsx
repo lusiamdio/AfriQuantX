@@ -52,9 +52,9 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             <div className="w-10 h-10 rounded-xl bg-[#0066FF]/20 flex items-center justify-center">
               <BrainCircuit className="w-5 h-5 text-[#0066FF]"/>
             </div>
-            <h1 className="text-3xl font-bold text-white tracking-tight">AQX Intelligence</h1>
+            
           </div>
-          <p className="text-zinc-400 mt-2 max-w-2xl">
+          <p className="text-zinc-400 mt-2 w-full">
             AI-driven insights based on your portfolio, market signals, and predictive analytics.
           </p>
         </div>
@@ -86,11 +86,8 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             <div className="absolute inset-0 bg-gradient-to-br from-[#0066FF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"/>
             <div className="relative z-10 flex justify-between items-start mb-3">
               <div>
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-[#0066FF]"/>
-                  Portfolio Projection
-                </h2>
-                <p className="text-2xl font-bold text-[#00C896] mt-2">Projected Growth: +18% this quarter</p>
+                
+                <p className="text-sm font-bold text-[#00C896] mt-2">Projected Growth: +18% this quarter</p>
               </div>
               <div className="bg-[#0066FF]/10 px-3 py-1.5 rounded-full flex items-center gap-2">
                 <Target className="w-4 h-4 text-[#0066FF]"/>
@@ -171,10 +168,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             className="bg-[#0A0A0A] rounded-xl p-3.5"
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#00C896]"/>
-                Risk Profile
-              </h2>
+              
               <span className="px-3 py-1 bg-[#00C896]/10 text-[#00C896] rounded-full text-xs font-bold uppercase tracking-wider">
                 Low Risk
               </span>
@@ -205,10 +199,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <BrainCircuit className="w-24 h-24 text-[#0066FF]"/>
             </div>
-            <h2 className="text-lg font-bold text-white mb-4 relative z-10 flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#FFFFFF]"/>
-              AI Decision Engine
-            </h2>
+            
             
             <div className="space-y-4 relative z-10">
               <div className="p-4 bg-black/40 rounded-lg transition-colors cursor-pointer group">
@@ -262,7 +253,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
       >
         <div className="flex items-center gap-2 mb-3">
           <BarChart3 className="w-5 h-5 text-[#FFFFFF]"/>
-          <h2 className="text-xl font-bold text-white">Deep Dive Analytics</h2>
+          
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -90,7 +90,7 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
       {/* ========================================================================= */}
       {/* 1. HERO SECTION: FULL-BLEED BLACK #0D0F13 WITH IPO LAUNCH VIDEO BACKGROUND */}
       {/* ========================================================================= */}
-      <section className="relative min-h-[92vh] flex items-center justify-center bg-[#0D0F13] text-[#F4F1E8] px-3.5 sm:px-5 lg:px-16 xl:px-24 overflow-hidden">
+      <section className="relative min-h-[92vh] flex items-center justify-center bg-[#0D0F13] text-[#F4F1E8] px-6 sm:px-8 overflow-hidden">
         
         {/* IPO Launch YouTube Background Video */}
         <HeroVideoBackground 
@@ -102,19 +102,17 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         {/* Ambient Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[500px] bg-gradient-to-r from-[#D9A94E]/12 via-[#34A87E]/10 to-[#0666EB]/12 rounded-full blur-[160px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-4 py-28 sm:py-36">
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 py-28 sm:py-36">
           
           {/* Kinetic Headline */}
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-6xl lg:text-[76px] font-extrabold tracking-tight text-[#F4F1E8] leading-[1.06]"
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#F4F1E8]"
           >
-            Institutional Capital Pipelines <br className="hidden sm:inline" />
-            <span className="text-[#34A87E] drop-shadow-[0_0_35px_rgba(52,168,126,0.25)]">
-              for African Enterprise.
-            </span>
+            Institutional Capital &amp;{' '}
+            <span className="text-[#D9A94E]">Sovereign Infrastructure.</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -122,10 +120,8 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg sm:text-xl text-[#F4F1E8]/70 max-w-3xl mx-auto leading-relaxed"
-          >
-            Underwrite corporate IPOs, access 300+ institutional syndicates, sweep balance sheet cash into 12.5% yield vaults, and clear cross-border securities at sub-millisecond latency.
-          </motion.p>
+            className="text-base sm:text-lg text-[#F4F1E8]/75 max-w-2xl mx-auto leading-relaxed"
+          >Underwrite IPOs, access 300+ syndicates, and clear multi-currency FX.</motion.p>
 
           {/* Action CTAs */}
           <motion.div 
@@ -162,9 +158,9 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="py-8 bg-[#000000] text-[#F4F1E8] px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full relative overflow-hidden"
+        className="py-16 sm:py-20 bg-[#000000] text-[#F4F1E8] px-6 sm:px-8 w-full relative overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <InstitutionalMetricsDashboard />
         </div>
       </motion.section>
@@ -177,20 +173,18 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="py-28 lg:py-36 bg-white text-[#0D0F13] px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full relative overflow-hidden"
+        className="py-20 sm:py-28 bg-white text-[#0D0F13] px-6 sm:px-8 w-full relative overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto space-y-5">
+        <div className="max-w-7xl mx-auto space-y-12">
           
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#34A87E]">
               CAPITAL ACCESS PIPELINE
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D0F13] leading-tight">
-              From Initial Diagnostic to Multi-Exchange Liquidity.
+              From Initial Diagnostic to Multi-Exchange Settlement.
             </h2>
-            <p className="text-base sm:text-lg text-[#6E737B] leading-relaxed">
-              Step through our structured underwriting pipeline. Every milestone is algorithmically verified, regulatory-cleared, and directly syndicated into sovereign capital markets.
-            </p>
+            <p className="text-base sm:text-lg text-[#6E737B] leading-relaxed">Verified underwriting milestones cleared via institutional ledgers.</p>
           </div>
 
           <CapitalAccessPipeline onNavigateToAuth={handleAuth} />
@@ -206,24 +200,24 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="py-28 lg:py-36 bg-[#F5F5F7] text-[#0D0F13] px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full"
+        className="py-20 sm:py-28 bg-[#F5F5F7] text-[#0D0F13] px-6 sm:px-8 w-full"
       >
-        <div className="max-w-6xl mx-auto space-y-20">
+        <div className="max-w-7xl mx-auto space-y-16">
           
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">
               INVESTMENT BANKING SUITE
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D0F13] leading-tight">
-              Purpose-built infrastructure for African corporate treasuries.
+              Purpose-built infrastructure for Pan-African treasuries.
             </h2>
             <p className="text-base sm:text-lg text-[#6E737B] leading-relaxed">
-              Eliminate currency friction and scale treasury reserves with institutional grade execution rails.
+              Scale treasury reserves on multi-currency institutional rails.
             </p>
           </div>
 
           {/* Fluid Solutions Grid - Non-boxed Minimalist List */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
             {INSTITUTIONAL_SOLUTIONS.map((sol, idx) => (
               <motion.div 
                 key={idx}
@@ -231,10 +225,10 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="space-y-2.5 pt-6"
+                className="space-y-3 pt-6"
               >
                 <div className="flex items-baseline justify-between">
-                  <span className="text-3xl font-extrabold font-mono text-[#D9A94E]">
+                  <span className="text-sm font-extrabold font-mono text-[#D9A94E]">
                     {sol.num}
                   </span>
                   <span className="font-mono text-xs font-bold text-[#34A87E] px-3 py-1 bg-[#34A87E]/10 rounded-full">
@@ -242,11 +236,11 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
                   </span>
                 </div>
 
-                <h3 className="text-2xl lg:text-3xl font-bold text-[#0D0F13] tracking-tight">
+                <h3 className="text-xl font-bold text-[#0D0F13] tracking-tight">
                   {sol.title}
                 </h3>
 
-                <p className="text-base text-[#6E737B] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#6E737B] leading-relaxed">
                   {sol.desc}
                 </p>
 
@@ -273,7 +267,7 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="py-6 sm:py-8 px-4 sm:px-4 lg:px-5 xl:px-16 max-w-[1540px] mx-auto w-full"
+        className="py-16 sm:py-20 px-6 sm:px-8 max-w-7xl mx-auto w-full"
       >
         <GlobalPaymentMesh />
       </motion.section>
@@ -286,27 +280,25 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="py-28 lg:py-36 bg-[#0D0F13] text-[#F4F1E8] px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full relative overflow-hidden"
+        className="py-20 sm:py-28 bg-[#0D0F13] text-[#F4F1E8] px-6 sm:px-8 w-full relative overflow-hidden"
       >
         {/* Glow */}
         <div className="absolute top-1/2 left-1/4 w-[700px] h-[350px] bg-gradient-to-r from-[#34A87E]/10 to-[#0666EB]/10 rounded-full blur-[140px] pointer-events-none" />
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-16 items-center relative z-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
           
-          <div className="lg:col-span-7 space-y-3">
+          <div className="lg:col-span-7 space-y-5">
             <div className="flex items-center gap-3">
               <span className="px-3 py-1 rounded-full bg-[#34A87E]/10 text-[#34A87E] text-xs font-mono font-bold uppercase tracking-wider">
                 TRANSACTION BRIEF • PRE-IPO EXPANSION
               </span>
             </div>
 
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F4F1E8] tracking-tight leading-tight">
-              "AfriQuantX preserved $1.4M in treasury yield while syndicating our Series C secondary tranche."
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F4F1E8] tracking-tight leading-tight">
+              &ldquo;AfriQuantX preserved $1.4M in treasury yield while syndicating our Series C secondary tranche.&rdquo;
             </h3>
 
-            <p className="text-base sm:text-lg text-[#F4F1E8]/70 leading-relaxed">
-              By routing our balance sheet into dual-currency sovereign Eurobonds and automating our multi-exchange order book on the JSE &amp; NGX, AfriQuantX eliminated currency slippage and unlocked liquidity across 42 institutional allocators.
-            </p>
+            <p className="text-base sm:text-lg text-[#F4F1E8]/70 leading-relaxed">Automated Eurobond routing and order clearing yielded $1.4M+ in treasury gains.</p>
 
             <div className="pt-4 flex items-center gap-4 text-xs font-mono text-[#F4F1E8]/50">
               <span className="text-[#F4F1E8] font-bold">CFO &amp; Head of Treasury</span>
@@ -321,7 +313,7 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#F4F1E8]/40">
                   TREASURY YIELD REALIZED
                 </div>
-                <div className="text-4xl sm:text-5xl font-extrabold text-[#34A87E] font-mono tracking-tight">
+                <div className="text-base font-extrabold text-[#34A87E] font-mono tracking-tight">
                   +$1,420,000
                 </div>
                 <div className="text-xs font-mono text-[#F4F1E8]/60">
@@ -333,7 +325,7 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#F4F1E8]/40">
                   SECONDARY TRANCHE OVERSUBSCRIPTION
                 </div>
-                <div className="text-3xl font-extrabold text-[#D9A94E] font-mono tracking-tight">
+                <div className="text-sm font-extrabold text-[#D9A94E] font-mono tracking-tight">
                   3.2x Book Depth
                 </div>
                 <div className="text-xs font-mono text-[#F4F1E8]/60">
@@ -355,9 +347,9 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="py-28 lg:py-36 bg-white text-[#0D0F13] px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full"
+        className="py-20 sm:py-28 bg-white text-[#0D0F13] px-6 sm:px-8 w-full"
       >
-        <div className="max-w-4xl mx-auto space-y-5">
+        <div className="max-w-4xl mx-auto space-y-8">
           
           <div className="text-center space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">
@@ -366,9 +358,7 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D0F13]">
               Speak with Investment Banking &amp; Treasury.
             </h2>
-            <p className="text-base text-[#6E737B] max-w-xl mx-auto">
-              Request confidential underwriting, automated balance sheet audit, or dedicated FIX 4.4 clearing pipeline setup.
-            </p>
+            <p className="text-base text-[#6E737B]">Request underwriting, balance sheet audits, or FIX 4.4 clearing setup.</p>
           </div>
 
           {formSubmitted ? (
@@ -380,12 +370,10 @@ export function BusinessPage({ onNavigatePage, onNavigateToAuth }: BusinessPageP
               <div className="w-14 h-14 rounded-full bg-[#34A87E]/10 text-[#34A87E] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h4 className="text-2xl font-extrabold text-[#0D0F13]">
+              <h4 className="text-sm font-extrabold text-[#0D0F13]">
                 Deal Room Request Registered
               </h4>
-              <p className="text-sm text-[#6E737B] max-w-md mx-auto">
-                Your company profile has been dispatched to our Quantitative Advisory team. A Senior Relationship Partner will contact you within 2 business hours.
-              </p>
+              <p className="text-sm text-[#6E737B] max-w-md mx-auto">Company profile sent to Quantitative Advisory; response within 2 hours.</p>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3 pt-4">

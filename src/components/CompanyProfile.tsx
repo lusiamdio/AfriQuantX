@@ -143,32 +143,32 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
         <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-[#00C896]/20 via-[#0066FF]/20 to-[#FFFFFF]/20"/>
         <div className="p-4 pt-16 relative z-10 flex flex-col md:flex-row gap-4 items-start md:items-end">
           <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#00C896] to-[#0066FF] flex items-center justify-center shrink-0 shadow-lg shadow-[#00C896]/20">
-            <span className="text-3xl font-bold text-white">NA</span>
+            <span className="text-sm font-bold text-white">NA</span>
           </div>
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold text-white tracking-tight">Naspers</h1>
+              
               <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00C896]/10 text-[#00C896] text-xs font-medium">
                 <ShieldCheck className="w-3.5 h-3.5"/>
                 Verified Company
               </span>
             </div>
-            <p className="text-zinc-400 text-lg max-w-2xl">
+            <p className="text-zinc-400 text-lg w-full">
               Global consumer internet group and one of the largest technology investors in the world.
             </p>
           </div>
           <div className="flex gap-4 w-full md:w-auto">
             <div className="bg-white/5 rounded-lg p-4 flex-1 md:w-32">
               <p className="text-zinc-500 text-xs mb-1">AI Growth Score</p>
-              <p className="text-2xl font-mono text-[#00C896]">94/100</p>
+              <p className="text-sm font-mono text-[#00C896]">94/100</p>
             </div>
             <div className="bg-white/5 rounded-lg p-4 flex-1 md:w-32">
               <p className="text-zinc-500 text-xs mb-1">Risk Level</p>
-              <p className="text-2xl font-mono text-[#0066FF]">Low</p>
+              <p className="text-sm font-mono text-[#0066FF]">Low</p>
             </div>
             <div className="bg-white/5 rounded-lg p-4 flex-1 md:w-32">
               <p className="text-zinc-500 text-xs mb-1">Investor Sentiment</p>
-              <p className="text-2xl font-mono text-[#00C896]">Bullish</p>
+              <p className="text-sm font-mono text-[#00C896]">Bullish</p>
             </div>
           </div>
         </div>
@@ -209,7 +209,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
                       </div>
                     </div>
                     <div className="absolute bottom-6 left-6">
-                      <h3 className="text-xl font-bold text-white">Naspers - Vision 2026</h3>
+                      <h3 className="text-xs font-bold text-white">Naspers - Vision 2026</h3>
                       <p className="text-sm text-zinc-300">2:45 • Company Overview</p>
                     </div>
                   </>
@@ -226,13 +226,13 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
 
               {/* Business Overview */}
               <section className="space-y-4">
-                <h2 className="text-xl font-semibold text-white">Business Overview</h2>
+                
                 <div className="prose prose-invert max-w-none text-zinc-400 leading-relaxed">
                   <p>
-                    Naspers is revolutionizing the agricultural supply chain by providing embedded finance solutions directly to smallholder farmers and cooperatives. By digitizing payments and crop receipts, Naspers creates verifiable financial histories that unlock credit, insurance, and global market access.
+                    Naspers digitizes agricultural supply chains, payments, and crop receipts for cooperatives.
                   </p>
                   <p>
-                    Currently operating in Nigeria, Kenya, and Ghana, the platform processes over $2M in monthly transaction volume with a 15% MoM growth rate.
+                    Operating in Nigeria, Kenya, and Ghana with $2M+ monthly volume (+15% MoM).
                   </p>
                 </div>
               </section>
@@ -241,30 +241,30 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
               <section className="space-y-4">
                 <div className="flex items-center gap-2">
                   <BrainCircuit className="w-5 h-5 text-[#FFFFFF]"/>
-                  <h2 className="text-xl font-semibold text-white">AI-Generated Insights</h2>
+                  
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-3 rounded-lg bg-gradient-to-br from-[#00C896]/10 to-transparent">
                     <TrendingUp className="w-6 h-6 text-[#00C896] mb-3"/>
                     <h3 className="text-white font-medium mb-2">Growth Potential</h3>
-                    <p className="text-sm text-zinc-400">High potential in East African markets. Projected 3x user base growth over the next 18 months based on current MoM acquisition rates.</p>
+                    <p className="text-sm text-zinc-400">Strong East Africa growth; projected 3x expansion over 18 months.</p>
                   </div>
                   <div className="p-3 rounded-lg bg-gradient-to-br from-[#FF3B3B]/10 to-transparent">
                     <AlertTriangle className="w-6 h-6 text-[#FF3B3B] mb-3"/>
                     <h3 className="text-white font-medium mb-2">Risk Assessment</h3>
-                    <p className="text-sm text-zinc-400">Moderate regulatory risk in new jurisdictions. Dependency on local telecom infrastructure for mobile money integrations.</p>
+                    <p className="text-sm text-zinc-400">Moderate licensing risk and telecom dependency in new markets.</p>
                   </div>
                   <div className="p-3 rounded-lg bg-gradient-to-br from-[#0066FF]/10 to-transparent">
                     <Target className="w-6 h-6 text-[#0066FF] mb-3"/>
                     <h3 className="text-white font-medium mb-2">Market Opportunities</h3>
-                    <p className="text-sm text-zinc-400">Expansion into micro-insurance products creates a strong cross-selling opportunity to the existing farmer network.</p>
+                    <p className="text-sm text-zinc-400">Micro-insurance expansion opens cross-sell upside across farmer networks.</p>
                   </div>
                 </div>
               </section>
 
               {/* Product Ecosystem */}
               <section className="space-y-4">
-                <h2 className="text-xl font-semibold text-white">Product Ecosystem</h2>
+                
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-3 rounded-lg bg-white/5">
                     <div className="w-10 h-10 rounded-xl bg-[#00C896]/20 flex items-center justify-center mb-4">
@@ -285,7 +285,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
 
               {/* Funding Round Details */}
               <section className="space-y-4">
-                <h2 className="text-xl font-semibold text-white">Funding Round Details</h2>
+                
                 <div className="overflow-x-auto bg-white/5 rounded-lg">
                   <table className="w-full text-left whitespace-nowrap">
                     <thead>
@@ -314,7 +314,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
 
               {/* Leadership */}
               <section className="space-y-4">
-                <h2 className="text-xl font-semibold text-white">Leadership Team</h2>
+                
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {leadership.map((leader, i) => (
                     <div key={i} className="p-4 rounded-lg bg-white/5 flex flex-col items-center text-center">
@@ -334,7 +334,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
               {/* Historical Prices (Stockdio) */}
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-semibold text-white">Historical Prices</h2>
+                  
                   <span className="flex items-center gap-1 text-xs text-[#0066FF] bg-[#0066FF]/10 px-2 py-1 rounded-lg">
                     <Activity className="w-3 h-3"/> Market Data
                   </span>
@@ -397,7 +397,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
               {/* Live Dashboards */}
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-semibold text-white">Revenue Growth</h2>
+                  
                   <span className="flex items-center gap-1 text-xs text-[#00C896] bg-[#00C896]/10 px-2 py-1 rounded-lg">
                     <Activity className="w-3 h-3"/> Live Data
                   </span>
@@ -425,7 +425,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
               </section>
 
               <section className="space-y-4">
-                <h2 className="text-xl font-semibold text-white">Funding History</h2>
+                
                 <div className="space-y-3">
                   {fundingHistory.map((round, i) => (
                     <div key={i} className="flex items-center justify-between p-4 rounded-lg bg-white/5">
@@ -450,7 +450,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
           {localActiveTab === 'dataroom' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-xl font-semibold text-white">Premium Data Room</h2>
+                
                 <button
                   type="button"
                   onClick={() =>
@@ -513,19 +513,19 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
               <h3 className="text-white font-medium">AI Generated Insights</h3>
             </div>
             <div className="space-y-4 relative z-10">
-              <div className="p-4 rounded-lg bg-black/20">
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  <strong className="text-[#00C896]">Strong Growth Signal:</strong> Naspers has demonstrated exceptional retention (94%) among farming cooperatives, indicating high product-market fit.
+              <div className="p-3 rounded-lg bg-black/20">
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  <strong className="text-[#00C896]">Growth:</strong> 94% cooperative retention signals strong product-market fit.
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-black/20">
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  <strong className="text-[#FF3B3B]">Risk Factor:</strong> High dependency on mobile network operator APIs in Kenya. Diversification of payment rails recommended.
+              <div className="p-3 rounded-lg bg-black/20">
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  <strong className="text-[#FF3B3B]">Risk:</strong> High Kenya telecom dependency; diversify payment rails.
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-black/20">
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  <strong className="text-[#0066FF]">Market Opportunity:</strong> Expansion into Francophone West Africa could increase TAM by 40% within 18 months.
+              <div className="p-3 rounded-lg bg-black/20">
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  <strong className="text-[#0066FF]">Upside:</strong> West Africa expansion adds +40% TAM over 18 months.
                 </p>
               </div>
             </div>
@@ -578,7 +578,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
             >
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#00C896] to-[#0066FF]"/>
               <div className="flex justify-between items-center mb-3">
-                <h2 className="text-2xl font-bold text-white">Confirm Investment</h2>
+                
                 <button onClick={() => setShowInvestModal(false)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
                   <X className="w-5 h-5"/>
                 </button>
@@ -603,7 +603,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
                       type="number" 
                       value={investmentAmount} 
                       onChange={(e) => setInvestmentAmount(Number(e.target.value))}
-                      className="w-full bg-black/40 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xl font-medium"
+                      className="w-full bg-black/40 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                     />
                   </div>
                 </div>
@@ -668,7 +668,7 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-4xl h-[80vh] bg-[#0A0F1C] rounded-xl shadow-2xl flex flex-col overflow-hidden"
+              className="relative w-full h-[80vh] bg-[#0A0F1C] rounded-xl shadow-2xl flex flex-col overflow-hidden"
             >
               <div className="flex justify-between items-center p-4 bg-white/5">
                 <div className="flex items-center gap-3">
@@ -759,43 +759,43 @@ export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfi
                   </div>
                 ) : (
                   <div className="flex-1 bg-zinc-800 rounded-xl overflow-hidden flex flex-col items-center py-3.5 px-4 overflow-y-auto">
-                    <div className="w-full max-w-2xl bg-white shadow-2xl min-h-[800px] p-5 flex flex-col">
+                    <div className="w-full bg-white shadow-2xl min-h-[800px] p-5 flex flex-col">
                       <div className="pb-6 mb-4 flex justify-between items-end">
-                        <div className="text-3xl font-bold text-zinc-900 tracking-tight">Naspers</div>
+                        <div className="text-sm font-bold text-zinc-900 tracking-tight">Naspers</div>
                         <div className="text-sm text-zinc-500 uppercase tracking-widest">{previewDoc.type}</div>
                       </div>
                       
                       <div className="flex-1 space-y-3 text-zinc-800">
-                        <h1 className="text-4xl font-bold text-center mb-5 mt-8">{previewDoc.name.replace('.pdf','')}</h1>
+                        
                         
                         <div className="space-y-4">
-                          <h2 className="text-xl font-bold text-zinc-900 pb-2">1. Executive Summary</h2>
+                          
                           <p className="leading-relaxed">
-                            Naspers is revolutionizing the agricultural supply chain by providing embedded finance solutions directly to smallholder farmers and cooperatives. By digitizing payments and crop receipts, Naspers creates verifiable financial histories that unlock credit, insurance, and global market access.
+                            Naspers digitizes agricultural supply chains, payments, and crop receipts for cooperatives.
                           </p>
                           <p className="leading-relaxed">
-                            Currently operating in Nigeria, Kenya, and Ghana, the platform processes over $2M in monthly transaction volume with a 15% MoM growth rate.
+                            Operating in Nigeria, Kenya, and Ghana with $2M+ monthly volume (+15% MoM).
                           </p>
                         </div>
 
                         <div className="space-y-4 mt-8">
-                          <h2 className="text-xl font-bold text-zinc-900 pb-2">2. Financial Highlights</h2>
+                          
                           <div className="grid grid-cols-2 gap-3 mt-4">
                             <div className="bg-zinc-50 p-4 rounded-lg">
                               <div className="text-sm text-zinc-500 mb-1">Q2 2025 Revenue</div>
-                              <div className="text-2xl font-bold text-zinc-900">$850,000</div>
+                              <div className="text-sm font-bold text-zinc-900">$850,000</div>
                             </div>
                             <div className="bg-zinc-50 p-4 rounded-lg">
                               <div className="text-sm text-zinc-500 mb-1">Gross Margin</div>
-                              <div className="text-2xl font-bold text-zinc-900">68%</div>
+                              <div className="text-sm font-bold text-zinc-900">68%</div>
                             </div>
                             <div className="bg-zinc-50 p-4 rounded-lg">
                               <div className="text-sm text-zinc-500 mb-1">Active Users</div>
-                              <div className="text-2xl font-bold text-zinc-900">11,500+</div>
+                              <div className="text-sm font-bold text-zinc-900">11,500+</div>
                             </div>
                             <div className="bg-zinc-50 p-4 rounded-lg">
                               <div className="text-sm text-zinc-500 mb-1">CAC</div>
-                              <div className="text-2xl font-bold text-zinc-900">$12.50</div>
+                              <div className="text-sm font-bold text-zinc-900">$12.50</div>
                             </div>
                           </div>
                         </div>

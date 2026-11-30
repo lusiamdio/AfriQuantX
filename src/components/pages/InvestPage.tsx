@@ -83,22 +83,10 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
       <section className="relative pt-32 pb-20 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
         <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} />
 
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-semibold tracking-tight leading-[1.04]">
-          <KineticWordReveal text="Smart Investing" delay={0.1} /> <br />
-          <TextMorph 
-            words={[
-              "Starts Right Here.",
-              "Delivers 14.8% Yield.",
-              "Protects Dollar Wealth.",
-              "Automates Compounding.",
-              "Captures Alpha Trends."
-            ]} 
-            interval={3000}
-          />
-        </h1>
+        
 
-        <p className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          Build a resilient wealth creation plan powered by African economic growth and automated algorithmic risk management.
+        <p className="text-xs text-gray-500 w-full leading-relaxed">
+          Build long-term wealth across African markets with automated risk controls.
         </p>
 
         <div className="pt-4 flex justify-center gap-4">
@@ -112,7 +100,7 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
         </div>
 
         {/* Platform Video Showcase */}
-        <div className="pt-6 max-w-4xl mx-auto">
+        <div className="pt-6 w-full">
           <PlatformVideoPlayerSection title="Investment Platform Video Tour" />
         </div>
       </section>
@@ -120,9 +108,9 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
       {/* 2. INVESTMENT JOURNEY TIMELINE */}
       <section className="py-8 bg-[#F5F5F7] px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center w-full space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">FIVE SIMPLE STEPS</span>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-black">Your journey from registration to yield.</h2>
+            
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -149,10 +137,10 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
       </section>
 
       {/* 3. INVESTMENT TYPES CARDS */}
-      <section className="py-28 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-14">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+      <section className="py-6 sm:py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-14">
+        <div className="text-center w-full space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">DIVERSIFIED STRATEGIES</span>
-          <h2 className="text-3xl lg:text-4xl font-semibold text-black">Choose your wealth creation model.</h2>
+          
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -167,7 +155,7 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
                 </span>
                 <span className="text-sm font-mono font-bold text-[#00C805]">{inv.target}</span>
               </div>
-              <h3 className="text-2xl font-bold text-black">{inv.title}</h3>
+              <h3 className="text-sm font-bold text-black">{inv.title}</h3>
               <p className="text-sm text-gray-500 leading-relaxed">{inv.desc}</p>
               <div className="pt-2">
                 <button 
@@ -188,11 +176,9 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
           
           <div className="lg:col-span-6 space-y-3">
             <span className="text-xs font-mono font-bold text-[#D5FF2F] uppercase tracking-widest">COMPOUND CALCULATOR</span>
-            <h2 className="text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-tight">
-              See how regular deposits multiply over time.
-            </h2>
+            
             <p className="text-gray-400 text-base leading-relaxed">
-              Consistently investing small amounts into high-yielding African markets accelerates wealth building through exponential compounding.
+              Consistent deposits into African assets compound long-term returns.
             </p>
 
             <div className="space-y-3 pt-4 font-mono text-sm">
@@ -239,7 +225,7 @@ export function InvestPage({ onNavigatePage, onNavigateToAuth }: InvestPageProps
 
           <div className="lg:col-span-6 bg-zinc-900 rounded-xl p-4 text-center space-y-3 shadow-2xl">
             <span className="text-xs font-mono text-gray-400 uppercase tracking-widest">PROJECTED FUTURE PORTFOLIO</span>
-            <div className="text-5xl lg:text-6xl font-extrabold text-[#D5FF2F] font-mono tracking-tight">
+            <div className="text-base font-extrabold text-[#D5FF2F] font-mono tracking-tight">
               ${calculateTotal().toLocaleString()}
             </div>
             <p className="text-xs text-gray-400 font-mono">

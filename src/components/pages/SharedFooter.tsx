@@ -21,17 +21,17 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
   };
 
   return (
-    <footer className="bg-[#0A0A0A] text-white pt-20 pb-5 px-3.5 lg:px-5 text-xs font-sans relative overflow-hidden">
-      <div className="max-w-[1240px] mx-auto space-y-5 relative z-10">
+    <footer className="bg-[#0A0A0A] text-white pt-20 pb-12 px-6 sm:px-8 text-xs font-sans relative overflow-hidden">
+      <div className="max-w-[1240px] mx-auto space-y-8 relative z-10">
 
         {/* Top Newsletter & Institutional Briefing Bar */}
-        <div className="bg-zinc-900/80 rounded-xl p-4 lg:p-4 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-xl">
-          <div className="space-y-2 max-w-xl text-center lg:text-left">
-            <h3 className="text-2xl font-extrabold text-white tracking-tight">
+        <div className="bg-zinc-900/80 rounded-2xl p-6 lg:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 w-full text-center lg:text-left">
+            <h3 className="text-lg font-extrabold text-white tracking-tight">
               Get weekly institutional market insights.
             </h3>
             <p className="text-zinc-400 text-sm font-normal">
-              Receive quantitative RWA research and Pan-African fixed-income / equity briefings every Monday morning.
+              Weekly quantitative RWA and Pan-African market briefings.
             </p>
           </div>
 
@@ -111,9 +111,7 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
 
         {/* Legal & Regulatory Footnote */}
         <div className="pt-4 space-y-2.5 font-mono text-[11px] text-zinc-500 leading-relaxed">
-          <p>
-            AfriQuantX Technologies Inc. (AQX) provides real-world asset structuring workflows and liquidity analytics across African markets. Live regulated issuance requires jurisdiction-specific SPV documentation, custodian appointments, and regulatory authorisation.
-          </p>
+          <p>AQX delivers RWA structuring and liquidity across Africa under KYC/KYB rules.</p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-400 pt-2">
             <div className="flex items-center gap-3">
               <div className="w-7 h-7 rounded-lg bg-zinc-900 flex items-center justify-center text-[#10B981]">
@@ -147,9 +145,7 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-zinc-300 leading-relaxed">
-              AfriQuantX isolates investor PII off-chain and enforces role-based compliance gating across all RWA asset workflows. Regulated financial transactions depend on completed SPV legal opinions and licensed regional partners.
-            </p>
+            <p className="text-xs text-zinc-300 leading-relaxed">Investor PII stays off-chain with role-gated workflows and local compliance.</p>
             <button
               type="button"
               onClick={() => setLegalDoc(null)}

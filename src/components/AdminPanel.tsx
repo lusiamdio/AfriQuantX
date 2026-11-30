@@ -112,7 +112,7 @@ const KpiCard = ({ title, value, delta, sparklineData }: any) => (
         {Math.abs(delta)}%
       </div>
     </div>
-    <div className="text-3xl font-bold text-white tracking-tight">{value}</div>
+    <div className="text-sm font-bold text-white tracking-tight">{value}</div>
     
     <div className="absolute bottom-0 left-0 right-0 h-12 opacity-30 group-hover:opacity-60 transition-opacity">
       <ResponsiveContainer width="100%" height="100%">
@@ -459,7 +459,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                       <Activity className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"/>
                       <div>
                         <h4 className="text-sm font-medium text-emerald-400">Trading Anomaly</h4>
-                        <p className="text-xs text-emerald-300/70 mt-1">Unusual spike in secondary market trades for Naspers. No malicious patterns detected. Likely driven by recent PR.</p>
+                        <p className="text-xs text-emerald-300/70 mt-1">Volume spike on Naspers driven by institutional allocation inflows.</p>
                       </div>
                     </div>
                   </div>
@@ -492,7 +492,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 </div>
                 <div className="p-3.5 flex-1 flex flex-col justify-center">
                   <div className="grid grid-cols-8 gap-1">
-                    <div className="col-span-1"></div>
+                    
                     {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => (
                       <div key={d} className="text-center text-[10px] text-zinc-500 font-medium">{d}</div>
                     ))}
@@ -596,7 +596,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">User Management</h2>
+              
               <div className="flex gap-3">
                 <button type="button" onClick={handleExportLogs} className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer">
                   <Download className="w-4 h-4"/> Export CSV
@@ -748,7 +748,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">Wallets & Transactions</h2>
+              
               <div className="flex gap-3">
                 <button
                   type="button"
@@ -764,15 +764,15 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Platform Liquidity</div>
-                <div className="text-2xl font-semibold text-white">$145,240,500.00</div>
+                <div className="text-sm font-semibold text-white">$145,240,500.00</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">24h Deposit Volume</div>
-                <div className="text-2xl font-semibold text-emerald-400">+$2,450,000.00</div>
+                <div className="text-sm font-semibold text-emerald-400">+$2,450,000.00</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">24h Withdrawal Volume</div>
-                <div className="text-2xl font-semibold text-rose-400">-$845,200.00</div>
+                <div className="text-sm font-semibold text-rose-400">-$845,200.00</div>
               </div>
             </div>
 
@@ -924,7 +924,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">KYC/AML Compliance</h2>
+              
               <div className="flex gap-3">
                 <button
                   type="button"
@@ -939,19 +939,19 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Pending KYC</div>
-                <div className="text-2xl font-semibold text-amber-400">{complianceList.filter(c => c.status ==='Pending').length}</div>
+                <div className="text-sm font-semibold text-amber-400">{complianceList.filter(c => c.status ==='Pending').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Flagged for AML</div>
-                <div className="text-2xl font-semibold text-rose-400">{complianceList.filter(c => c.status ==='Rejected'|| c.status ==='Flagged').length}</div>
+                <div className="text-sm font-semibold text-rose-400">{complianceList.filter(c => c.status ==='Rejected'|| c.status ==='Flagged').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Approved (24h)</div>
-                <div className="text-2xl font-semibold text-emerald-400">{complianceList.filter(c => c.status ==='Approved').length}</div>
+                <div className="text-sm font-semibold text-emerald-400">{complianceList.filter(c => c.status ==='Approved').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Auto-Approval Rate</div>
-                <div className="text-2xl font-semibold text-white">84.2%</div>
+                <div className="text-sm font-semibold text-white">84.2%</div>
               </div>
             </div>
 
@@ -1089,7 +1089,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">Investments & Trading</h2>
+              
               <div className="flex gap-3">
                 <button type="button" onClick={() => setShowNewOfferingModal(true)} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer">
                   <Plus className="w-4 h-4"/> New Offering
@@ -1100,15 +1100,15 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Trading Volume (24h)</div>
-                <div className="text-2xl font-semibold text-white">$12,450,000.00</div>
+                <div className="text-sm font-semibold text-white">$12,450,000.00</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Active Offerings</div>
-                <div className="text-2xl font-semibold text-white">{investmentsList.filter(i => i.status ==='Active').length}</div>
+                <div className="text-sm font-semibold text-white">{investmentsList.filter(i => i.status ==='Active').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Pending Approvals</div>
-                <div className="text-2xl font-semibold text-amber-400">{investmentsList.filter(i => i.status ==='Pending').length}</div>
+                <div className="text-sm font-semibold text-amber-400">{investmentsList.filter(i => i.status ==='Pending').length}</div>
               </div>
             </div>
 
@@ -1238,7 +1238,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">NFT & Crypto Management</h2>
+              
               <div className="flex gap-3">
                 <button
                   type="button"
@@ -1256,15 +1256,15 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Tokenized Assets</div>
-                <div className="text-2xl font-semibold text-white">{nftList.length}</div>
+                <div className="text-sm font-semibold text-white">{nftList.length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Crypto Liquidity</div>
-                <div className="text-2xl font-semibold text-white">$45,200,000.00</div>
+                <div className="text-sm font-semibold text-white">$45,200,000.00</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">24h NFT Volume</div>
-                <div className="text-2xl font-semibold text-emerald-400">+$124,500.00</div>
+                <div className="text-sm font-semibold text-emerald-400">+$124,500.00</div>
               </div>
             </div>
 
@@ -1379,7 +1379,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">Content & Notifications</h2>
+              
               <div className="flex gap-3">
                 <button
                   type="button"
@@ -1397,15 +1397,15 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Published Content</div>
-                <div className="text-2xl font-semibold text-white">{contentList.filter(c => c.status ==='Published').length}</div>
+                <div className="text-sm font-semibold text-white">{contentList.filter(c => c.status ==='Published').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Active Announcements</div>
-                <div className="text-2xl font-semibold text-white">{contentList.filter(c => c.type ==='Announcement').length}</div>
+                <div className="text-sm font-semibold text-white">{contentList.filter(c => c.type ==='Announcement').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Push Notifications Sent (30d)</div>
-                <div className="text-2xl font-semibold text-white">14</div>
+                <div className="text-sm font-semibold text-white">14</div>
               </div>
             </div>
 
@@ -1522,9 +1522,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
       case 'settings':
         return (
           <div className="flex flex-col h-full space-y-3">
-            <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">Settings & Security</h2>
-            </div>
+            
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
               {/* Platform Configuration */}
@@ -1544,7 +1542,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         checked={settingsState.tradingEngine}
                         onChange={(e) => setSettingsState(s => ({ ...s, tradingEngine: e.target.checked }))}
                       />
-                      <div className="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                      
                     </label>
                   </div>
                   
@@ -1560,7 +1558,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         checked={settingsState.newUserRegistration}
                         onChange={(e) => setSettingsState(s => ({ ...s, newUserRegistration: e.target.checked }))}
                       />
-                      <div className="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                      
                     </label>
                   </div>
 
@@ -1576,7 +1574,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         checked={settingsState.maintenanceMode}
                         onChange={(e) => setSettingsState(s => ({ ...s, maintenanceMode: e.target.checked }))}
                       />
-                      <div className="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                      
                     </label>
                   </div>
                 </div>
@@ -1665,7 +1663,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         return (
           <div className="flex flex-col h-full space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-white">AI Insights & Alerts</h2>
+              
               <button
                 type="button"
                 onClick={() => {
@@ -1687,21 +1685,21 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   <AlertTriangle className="w-4 h-4 text-rose-400"/>
                   <div className="text-sm text-zinc-400 font-medium">Critical Alerts</div>
                 </div>
-                <div className="text-2xl font-semibold text-white">{aiInsightsList.filter(i => i.impact ==='Critical').length}</div>
+                <div className="text-sm font-semibold text-white">{aiInsightsList.filter(i => i.impact ==='Critical').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="flex items-center gap-2 mb-1">
                   <AlertCircle className="w-4 h-4 text-amber-400"/>
                   <div className="text-sm text-zinc-400 font-medium">Active Warnings</div>
                 </div>
-                <div className="text-2xl font-semibold text-white">{aiInsightsList.filter(i => i.type ==='Warning').length}</div>
+                <div className="text-sm font-semibold text-white">{aiInsightsList.filter(i => i.type ==='Warning').length}</div>
               </div>
               <div className="bg-[#121826] rounded-lg p-3">
                 <div className="flex items-center gap-2 mb-1">
                   <BrainCircuit className="w-4 h-4 text-blue-400"/>
                   <div className="text-sm text-zinc-400 font-medium">New Insights</div>
                 </div>
-                <div className="text-2xl font-semibold text-white">{aiInsightsList.filter(i => i.type ==='Insight').length}</div>
+                <div className="text-sm font-semibold text-white">{aiInsightsList.filter(i => i.type ==='Insight').length}</div>
               </div>
             </div>
 
@@ -1949,7 +1947,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               </div>
             )}
             <div className="mb-3">
-              <h1 className="text-2xl font-bold text-white tracking-tight capitalize">{activeTab.replace('-','')}</h1>
+              
               <p className="text-sm text-zinc-400 mt-1">Manage and monitor platform activity</p>
             </div>
             

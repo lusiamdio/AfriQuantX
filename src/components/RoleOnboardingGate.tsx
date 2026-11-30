@@ -39,24 +39,19 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#07090E] text-slate-100 flex items-center justify-center p-3.5 md:p-4">
-      <div className="w-full max-w-4xl bg-[#0D111A] rounded-lg p-3.5 md:p-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
-          <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="AfriQuantX Logo" className="w-9 h-9 object-contain" />
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-white">Complete Workspace Onboarding</h1>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Select your institutional workspace and classification to unlock role-specific capabilities.
-              </p>
-            </div>
+    <div className="min-h-screen w-full bg-[#07090E] text-slate-100 p-2 sm:p-3">
+      <div className="w-full bg-[#0D111A] rounded-lg p-3">
+        <div className="flex items-center justify-between gap-2 pb-3">
+          <div className="flex items-center gap-2">
+            <img src="/logo.svg" alt="AfriQuantX Logo" className="w-7 h-7 object-contain" />
+            <span className="text-xs text-slate-300 font-medium">Role & Classification Setup</span>
           </div>
-          <span className="text-xs font-mono text-emerald-400 whitespace-nowrap shrink-0">
-            Compliance-Gated Access
+          <span className="text-[11px] font-mono text-emerald-400 whitespace-nowrap shrink-0">
+            Compliance-Gated
           </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-2 space-y-3">
           {/* Primary Role Toggle */}
           <div className="space-y-3">
             <p className="text-xs font-semibold text-slate-300">01. Select Account Role</p>
@@ -87,7 +82,7 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
                       selectedRole === 'investor' ? 'text-slate-700' : 'text-slate-400'
                     )}
                   >
-                    Access RWA marketplace offerings, secondary execution desks, portfolio analytics, and yield payouts.
+                    RWA marketplace, secondary execution, portfolio analytics, and yield payouts.
                   </p>
                 </div>
               </button>
@@ -118,7 +113,7 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
                       selectedRole === 'company' ? 'text-slate-700' : 'text-slate-400'
                     )}
                   >
-                    Structure asset tokenisations, manage KYB & data-room verification, run bookbuilding, and issue payouts.
+                    Asset tokenisation, KYB verification, IPO bookbuilding, and payouts.
                   </p>
                 </div>
               </button>
@@ -210,7 +205,7 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
 
           <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs text-slate-400">
-              Your workspace tools and navigation adapt strictly to your chosen role. You can update your classification later in Settings.
+              Workspace navigation adapts strictly to your role. Update anytime in Settings.
             </p>
             <button
               type="submit"

@@ -67,8 +67,8 @@ export function LandingPage({
     <div className="min-h-screen bg-white text-[#191C1F] font-sans selection:bg-[#0666EB] selection:text-white relative">
       
       {/* GLOBAL TRANSPARENT HEADER NAVBAR */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-[76px] transition-all duration-300 flex items-center bg-transparent">
-        <div className="w-full px-3.5 sm:px-5 lg:px-16 xl:px-24 flex items-center justify-between">
+      <header className={`fixed top-0 left-0 right-0 z-50 h-[76px] transition-all duration-300 flex items-center ${isScrolled ? 'bg-[#0D0F13]/85 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 flex items-center justify-between">
           
           {/* Brand Logo Left */}
           <div 
@@ -81,12 +81,12 @@ export function LandingPage({
           </div>
 
           {/* Desktop Navigation Tabs */}
-          <nav className="hidden lg:flex items-center gap-4 text-[15px] font-semibold text-white/90">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/90">
             {navItems.map((item) => (
               <span
                 key={item.id}
                 onClick={() => handleNavigatePage(item.id)}
-                className={`cursor-pointer transition-all duration-200 relative py-1 px-1 ${ currentPage === item.id ?'text-white font-bold':'text-white/70 hover:text-white'}`}
+                className={`cursor-pointer transition-all duration-200 relative py-1 px-1 ${ currentPage === item.id ?'text-white font-bold':'text-white/75 hover:text-white'}`}
               >
                 {item.label}
                 {currentPage === item.id && (
@@ -110,7 +110,7 @@ export function LandingPage({
 
             <button 
               onClick={onNavigateToAuth}
-              className="h-[46px] px-7 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 shadow-[0_4px_16px_rgba(217,169,78,0.25)] hover:scale-[1.02] flex items-center gap-2 group"
+              className="h-10 px-5 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md"
             >
               <span>Get the app</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"/>
@@ -120,9 +120,9 @@ export function LandingPage({
           {/* Mobile Menu Button */}
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2.5 text-white hover:bg-white/10 rounded-full transition-colors"
+            className="lg:hidden p-2 text-white hover:bg-white/10 rounded-full transition-colors"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+            {mobileMenuOpen ? <X className="w-5 h-5"/> : <Menu className="w-5 h-5"/>}
           </button>
 
         </div>

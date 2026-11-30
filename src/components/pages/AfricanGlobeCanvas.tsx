@@ -20,7 +20,7 @@ export function AfricanGlobeCanvas() {
   }, []);
 
   return (
-    <div className="relative w-full aspect-square max-w-[500px] mx-auto flex items-center justify-center p-4">
+    <div className="relative w-full aspect-square max-w-[500px] flex items-center justify-center p-4">
       
       {/* Outer Orbit Rings */}
       <div className="absolute inset-0 rounded-full animate-spin-slow pointer-events-none bg-white/[0.03]" />

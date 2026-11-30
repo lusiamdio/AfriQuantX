@@ -71,12 +71,8 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
             <Briefcase className="w-3.5 h-3.5" />
             <span>Investment Banking & Corporate Finance Advisory</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase">
-            Deal Structuring & Valuation Workbench
-          </h1>
-          <p className="text-sm text-zinc-400 max-w-2xl">
-            Interactive DCF valuation, LBO returns sensitivity heatmap, African trading comparables, and underwriting syndicate waterfall economics.
-          </p>
+          
+          <p className="text-sm text-zinc-400 w-full">DCF models, LBO returns, African comps, and syndicate fee waterfalls.</p>
         </div>
 
         {/* Global Implied Target KPI */}
@@ -404,7 +400,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
                 Leveraged Buyout (LBO) Returns Engine
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
-                Institutional sponsor returns simulator calculating MoIC (Multiple on Invested Capital) and 5-year IRR.
+                Sponsor simulator for MoIC and 5-year IRR scenarios.
               </p>
             </div>
           </div>
@@ -446,7 +442,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
             Pan-African Peer Trading Multiples (Comps)
           </h3>
           <p className="text-xs text-zinc-400">
-            Real-time market valuation multiples across JSE, NGX, and international emerging market comps.
+            Live valuation multiples across JSE, NGX, and emerging market comps.
           </p>
 
           <div className="rounded-xl overflow-hidden bg-white/[0.03]">
@@ -494,9 +490,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
               <Landmark className="w-5 h-5 text-[#FFFFFF]" />
               Syndicate Underwriting Fee Waterfall
             </h3>
-            <p className="text-xs text-zinc-400 mt-1">
-              Automated allocation of gross underwriting spread between Lead Left, Joint Global Coordinators, and Praecipium selling concessions.
-            </p>
+            <p className="text-xs text-zinc-400 mt-1">Allocates gross underwriting fees across Lead Left and syndicate tiers.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

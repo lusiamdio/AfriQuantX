@@ -103,7 +103,7 @@ export function AutonomousAgents() {
             <Cpu className="w-6 h-6 text-purple-400"/>
           </div>
           <div>
-            <h2 className="text-white font-bold tracking-tight text-xl">Autonomous Agents</h2>
+            
             <p className="text-sm text-zinc-400 mt-1">Manage AI agents executing background financial workflows.</p>
           </div>
         </div>
@@ -223,7 +223,7 @@ export function AutonomousAgents() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-[#0a0a0f] rounded-xl shadow-2xl p-3.5 overflow-hidden flex flex-col max-h-[80vh]"
+              className="relative w-full bg-[#0a0a0f] rounded-xl shadow-2xl p-3.5 overflow-hidden flex flex-col max-h-[80vh]"
             >
               <div className="absolute top-0 inset-x-0 h-1 bg-purple-500"/>
               
@@ -233,7 +233,7 @@ export function AutonomousAgents() {
                     {React.createElement(selectedAgent.icon as any, { className:`w-6 h-6 ${selectedAgent.color}`})}
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">{selectedAgent.name}</h2>
+                    
                     <p className="text-sm text-zinc-400">Task Management</p>
                   </div>
                 </div>

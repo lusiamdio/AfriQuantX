@@ -276,7 +276,7 @@ export function TradingEngine() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-white font-extrabold tracking-tight text-xl">Nautilus Algorithmic Engine</span>
+              <span className="text-white font-extrabold tracking-tight text-xs">Nautilus Algorithmic Engine</span>
               <span className="bg-[#00C853]/10 px-2 py-0.5 rounded text-[10px] text-[#00C853] font-mono font-bold uppercase">RUST CORE</span>
             </div>
             <p className="text-sm text-zinc-400 mt-1">Institutional-grade multi-venue high-frequency algorithmic engine.</p>
@@ -380,7 +380,7 @@ export function TradingEngine() {
                                 {strat.status}
                               </span>
                             </div>
-                            <p className="text-xs text-zinc-400 max-w-lg">{strat.description}</p>
+                            <p className="text-xs text-zinc-400 w-full">{strat.description}</p>
                           </div>
 
                           {/* Quick Performance Metrics */}
@@ -435,7 +435,7 @@ export function TradingEngine() {
                     </div>
                     
                     <p className="text-xs text-zinc-400 mb-3 font-mono leading-relaxed">
-                      Configuring parameters for <strong className="text-[#F9B233]">{selectedStrategy.name}</strong> core strategy. These affect trade sizing, trigger threshold and slippage tolerance.
+                      Parameters for <strong className="text-[#F9B233]">{selectedStrategy.name}</strong> sizing, triggers, and slippage.
                     </p>
 
                     <div className="space-y-3">
@@ -613,19 +613,19 @@ export function TradingEngine() {
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Backtest Net Profit</span>
-                          <p className="text-xl font-bold text-[#00C853]">{backtestResults.profit}</p>
+                          <p className="text-xs font-bold text-[#00C853]">{backtestResults.profit}</p>
                         </div>
                         <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Sharpe Ratio</span>
-                          <p className="text-xl font-bold text-white">{backtestResults.sharpe}</p>
+                          <p className="text-xs font-bold text-white">{backtestResults.sharpe}</p>
                         </div>
                         <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Max Drawdown</span>
-                          <p className="text-xl font-bold text-[#FF3B3B]">{backtestResults.drawdown}</p>
+                          <p className="text-xs font-bold text-[#FF3B3B]">{backtestResults.drawdown}</p>
                         </div>
                         <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Win Rate</span>
-                          <p className="text-xl font-bold text-white">{backtestResults.winRate}</p>
+                          <p className="text-xs font-bold text-white">{backtestResults.winRate}</p>
                         </div>
                       </div>
 
@@ -662,7 +662,7 @@ export function TradingEngine() {
                       <BarChart3 className="w-12 h-12 text-zinc-600 animate-pulse"/>
                       <div>
                         <h4 className="text-base font-bold text-zinc-400">Backtesting Not Executed Yet</h4>
-                        <p className="text-xs text-zinc-500 max-w-sm mx-auto mt-1">Configure parameters and run the Nautilus simulation engine to review performance analytics.</p>
+                        <p className="text-xs text-zinc-500 max-w-sm mx-auto mt-1">Set parameters and run Nautilus simulations to inspect performance.</p>
                       </div>
                     </div>
                   )}

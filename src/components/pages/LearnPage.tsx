@@ -77,13 +77,10 @@ export function LearnPage({ onNavigatePage, onNavigateToAuth }: LearnPageProps) 
       <section className="relative pt-32 pb-20 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
         <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} />
 
-        <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-semibold tracking-tight leading-[1.04]">
-          Become a <br />
-          <span>Smarter Investor.</span>
-        </h1>
+        
 
-        <p className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          Free masterclasses, institutional market research, and step-by-step guides for investing in African assets.
+        <p className="text-xs text-gray-500 w-full leading-relaxed">
+          Masterclasses, market research, and guides for African assets.
         </p>
       </section>
 
@@ -105,7 +102,7 @@ export function LearnPage({ onNavigatePage, onNavigateToAuth }: LearnPageProps) 
       {/* 3. FEATURED COURSES */}
       <section className="py-7 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-semibold text-black">Interactive Courses</h2>
+          
           <span className="text-xs font-mono text-[#00C805] font-bold">100% FREE ACADEMY</span>
         </div>
 
@@ -117,7 +114,7 @@ export function LearnPage({ onNavigatePage, onNavigateToAuth }: LearnPageProps) 
                   <span className="px-2.5 py-1 rounded-full bg-[#F5F5F7] text-black font-bold">{course.category}</span>
                   <span className="text-gray-400 flex items-center gap-1"><Clock className="w-3 h-3" /> {course.duration}</span>
                 </div>
-                <h3 className="text-xl font-bold text-black">{course.title}</h3>
+                <h3 className="text-xs font-bold text-black">{course.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{course.desc}</p>
               </div>
 
@@ -141,13 +138,13 @@ export function LearnPage({ onNavigatePage, onNavigateToAuth }: LearnPageProps) 
       {/* 4. EDITORIAL RESEARCH ARTICLES GRID */}
       <section className="py-7 bg-[#F5F5F7] px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
-          <h2 className="text-3xl font-semibold text-black">Latest Market Intelligence</h2>
+          
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {ARTICLES.map((art, idx) => (
               <div key={idx} className="bg-white rounded-lg p-4 shadow-sm space-y-4 hover:-translate-y-1 transition-transform">
                 <span className="text-xs font-mono font-bold text-[#00C805] uppercase tracking-wider">{art.category}</span>
-                <h3 className="text-xl font-bold text-black leading-snug">{art.title}</h3>
+                <h3 className="text-xs font-bold text-black leading-snug">{art.title}</h3>
                 <div className="pt-4 flex items-center justify-between text-xs font-mono text-gray-400">
                   <span>{art.author}</span>
                   <span>{art.readTime}</span>

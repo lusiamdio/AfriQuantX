@@ -202,11 +202,9 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             <Rocket className="w-3.5 h-3.5"/>
             <span>Primary Capital Markets & IPO Bookbuilding</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase">
-            Pan-African IPO Launch Engine
-          </h1>
-          <p className="text-sm text-zinc-400 max-w-2xl">
-            Real-time institutional syndication, price discovery curves, tranche allotment algorithms, and atomic DvP settlement across JSE, NGX, NSE Kenya & BRVM.
+          
+          <p className="text-sm text-zinc-400 w-full">
+            Syndication, price discovery, tranche allotment, and DvP clearing across African exchanges.
           </p>
         </div>
 
@@ -639,7 +637,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 Algorithmic Share Allotment Engine & DvP Settlement
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
-                Simulates pro-rata, anchor-guaranteed, and retail clawback allotment allocations with atomic CSD clearing.
+                Simulates pro-rata, anchor, and clawback allocations with CSD clearing.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -740,7 +738,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
               Regulatory Prospectus & Financial VDR
             </h3>
             <p className="text-xs text-zinc-400">
-              SEC Form S-1 / JSE SENS pre-listing statement and audited 3-year historical IFRS financials.
+              Form S-1 / JSE SENS filing and 3-year IFRS financials.
             </p>
 
             <div className="space-y-3">

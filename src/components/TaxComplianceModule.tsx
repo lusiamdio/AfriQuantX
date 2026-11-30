@@ -190,11 +190,9 @@ export function TaxComplianceModule({
                   SOC-1 / SOC-2 Type II Certified
                 </Badge>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Tax & Compliance Hub
-              </h2>
-              <p className="text-xs text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-                Automated institutional tax-readiness reports, capital gains optimization & audit-proof summaries integrated with TaxBit Enterprise and national revenue authorities.
+              
+              <p className="text-xs text-zinc-400 mt-1 w-full leading-relaxed">
+                Automated tax reports, gains optimization, and TaxBit compliance summaries.
               </p>
             </div>
           </div>
@@ -326,7 +324,7 @@ export function TaxComplianceModule({
               <span>Net Capital Gain</span>
               <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
             </CardDescription>
-            <CardTitle className="text-2xl font-mono font-extrabold text-white mt-1">
+            <CardTitle className="text-sm font-mono font-extrabold text-white mt-1">
               ${metrics.netCapitalGainUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </CardTitle>
           </CardHeader>
@@ -345,7 +343,7 @@ export function TaxComplianceModule({
               <span>Gross Proceeds</span>
               <FileSpreadsheet className="w-3.5 h-3.5 text-sky-400" />
             </CardDescription>
-            <CardTitle className="text-2xl font-mono font-extrabold text-white mt-1">
+            <CardTitle className="text-sm font-mono font-extrabold text-white mt-1">
               ${metrics.totalProceedsUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </CardTitle>
           </CardHeader>
@@ -364,7 +362,7 @@ export function TaxComplianceModule({
               <span>Est. Tax Liability</span>
               <Calculator className="w-3.5 h-3.5 text-amber-400" />
             </CardDescription>
-            <CardTitle className="text-2xl font-mono font-extrabold text-amber-400 mt-1">
+            <CardTitle className="text-sm font-mono font-extrabold text-amber-400 mt-1">
               ${metrics.estimatedTaxLiabilityUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </CardTitle>
           </CardHeader>
@@ -383,7 +381,7 @@ export function TaxComplianceModule({
               <span>TLH Potential Savings</span>
               <TrendingDown className="w-3.5 h-3.5 text-purple-400" />
             </CardDescription>
-            <CardTitle className="text-2xl font-mono font-extrabold text-purple-400 mt-1">
+            <CardTitle className="text-sm font-mono font-extrabold text-purple-400 mt-1">
               ${metrics.potentialHarvestingSavingsUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </CardTitle>
           </CardHeader>
@@ -402,7 +400,7 @@ export function TaxComplianceModule({
               <span>TaxBit Audit Proof</span>
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             </CardDescription>
-            <CardTitle className="text-2xl font-mono font-extrabold text-emerald-400 mt-1">
+            <CardTitle className="text-sm font-mono font-extrabold text-emerald-400 mt-1">
               {syncStatus.readinessScore}% READY
             </CardTitle>
           </CardHeader>
@@ -643,7 +641,7 @@ export function TaxComplianceModule({
                   <div>
                     <h4 className="text-sm font-bold text-white">Big-4 & Revenue Authority Audit Compliant</h4>
                     <p className="text-xs text-zinc-300 mt-1 leading-relaxed">
-                      This cryptographic dossier satisfies IRS Notice 2014-21, IRC Section 1091 (Wash Sales), SARS Comprehensive Guide to Capital Gains Tax, and OECD Crypto-Asset Reporting Framework (CARF).
+                      Complies with IRS 2014-21, IRC 1091, SARS CGT, and OECD CARF.
                     </p>
                   </div>
                 </div>

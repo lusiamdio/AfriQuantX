@@ -82,7 +82,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
           </p>
           <div className="flex items-center gap-3 mt-1">
             <Globe className="w-6 h-6 text-emerald-400"/>
-            <h1 className="text-3xl font-bold text-white tracking-tight">AQX RWA100</h1>
+            
           </div>
           <p className="text-sm text-zinc-400 mt-1">
             Tracking verified real-world asset and digital capital-market instruments across Africa.
@@ -109,7 +109,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
           <div className="text-right font-mono tabular-nums">
             <span className="text-xs text-zinc-400 block font-sans">Indicative Index Level (DEMO)</span>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold text-white">{indexData?.value?.toFixed(2) ??'1485.20'}</span>
+              <span className="text-sm font-bold text-white">{indexData?.value?.toFixed(2) ??'1485.20'}</span>
               <span className="text-xs text-emerald-400 font-semibold flex items-center">
                 <ArrowUpRight className="w-3.5 h-3.5"/>
                 {indexData?.annualChangePct ?? '+14.20%'} YoY
@@ -132,7 +132,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div className="lg:col-span-2 bg-neutral-950 rounded-lg p-3.5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-white">Indicative Performance Trajectory (DEMO)</h2>
+            
             <div className="flex gap-4 text-xs font-mono tabular-nums text-zinc-300">
               <span>1D: {indexData?.dailyChangePct ?? '+0.42%'}</span>
               <span>1W: {indexData?.weeklyChangePct ?? '+1.85%'}</span>
@@ -165,7 +165,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
         </div>
 
         <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
-          <h2 className="text-base font-bold text-white">9-Sector Asset Weighting</h2>
+          
           <div className="h-44 relative">
             <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
               <PieChart>
@@ -201,10 +201,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
       {/* Constituents Table */}
       <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400"/>
-            Indexed DEMO Constituents & Country Weights
-          </h2>
+          
           <button
             onClick={() => setActiveTab('marketplace')}
             className="px-4 py-1.5 rounded-lg bg-white text-black text-xs font-bold hover:bg-zinc-200 cursor-pointer"

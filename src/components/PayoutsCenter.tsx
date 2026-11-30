@@ -26,6 +26,7 @@ import {
   Bar,
   Cell
 } from 'recharts';
+import { rwaFetch } from '../lib/rwaApi';
 
 interface PayoutsCenterProps {
   setActiveTab: (tab: string) => void;
@@ -54,6 +55,132 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [showAllHistory, setShowAllHistory] = useState(false);
   const [payoutNotice, setPayoutNotice] = useState<string | null>(null);
+  const [visaStatus, setVisaStatus] = useState<{ configured?: boolean; mtlsConfigured?: boolean; connected?: boolean; host?: string; mode?: string } | null>(null);
+  const [visaPan, setVisaPan] = useState('');
+  const [visaAmountUsd, setVisaAmountUsd] = useState('125.00');
+  const [visaCurrency, setVisaCurrency] = useState('USD');
+  const [visaSubmitting, setVisaSubmitting] = useState(false);
+  const [visaRailMode, setVisaRailMode] = useState<'push' | 'account_wallet' | 'fx' | 'tools'>('push');
+  const [awRecipientName, setAwRecipientName] = useState('');
+  const [awAccountOrWallet, setAwAccountOrWallet] = useState('');
+  const [awMethod, setAwMethod] = useState<'B' | 'W'>('W');
+  const [fxDestCurrency, setFxDestCurrency] = useState('ZAR');
+  const [lookupTxOrPayoutId, setLookupTxOrPayoutId] = useState('');
+  const [aliasInput, setAliasInput] = useState('');
+
+  useEffect(() => {
+    void rwaFetch<any>('/visa/status')
+      .then((res) => setVisaStatus(res))
+      .catch(() => null);
+  }, []);
+
+  const handleVisaPushPayout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const amountNum = Number(visaAmountUsd);
+    if (!visaPan.trim() || !Number.isFinite(amountNum) || amountNum <= 0) {
+      setPayoutNotice('Enter a valid destination Visa card number and positive amount.');
+      return;
+    }
+    setVisaSubmitting(true);
+    try {
+      const res = await rwaFetch<any>('/visa/payouts/push', {
+        method: 'POST',
+        body: JSON.stringify({
+          recipientCardNumber: visaPan.trim(),
+          amountMinorUnits: Math.round(amountNum * 100),
+          currency: visaCurrency,
+          senderName: 'AfriQuantX Payouts',
+        }),
+      });
+      setPayoutNotice(`Visa Direct payout sent to ${res.recipientMasked} (${res.amount} ${res.currency}).`);
+      setVisaPan('');
+    } catch (err) {
+      setPayoutNotice(`Visa Direct error: ${(err as Error).message}`);
+    } finally {
+      setVisaSubmitting(false);
+    }
+  };
+
+  const handleAccountWalletPayout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const amountNum = Number(visaAmountUsd);
+    if (!awRecipientName.trim() || !awAccountOrWallet.trim() || !Number.isFinite(amountNum) || amountNum <= 0) {
+      setPayoutNotice('Enter recipient name, account/wallet ID, and positive amount.');
+      return;
+    }
+    setVisaSubmitting(true);
+    try {
+      const res = await rwaFetch<any>('/visa/payouts/account-wallet', {
+        method: 'POST',
+        body: JSON.stringify({
+          payoutMethod: awMethod,
+          senderName: 'AfriQuantX Payouts',
+          senderCountryCode: 'ZAF',
+          recipientName: awRecipientName.trim(),
+          recipientCountryCode: 'ZAF',
+          accountOrWalletId: awAccountOrWallet.trim(),
+          currency: visaCurrency,
+          amountMinorUnits: Math.round(amountNum * 100),
+        }),
+      });
+      setPayoutNotice(`Account/Wallet v3 payout queued (${res.payoutId}) to ${res.destinationMasked}.`);
+    } catch (err) {
+      setPayoutNotice(`Visa Account & Wallet error: ${(err as Error).message}`);
+    } finally {
+      setVisaSubmitting(false);
+    }
+  };
+
+  const handleManagedFxQuote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const amountNum = Number(visaAmountUsd);
+    if (!Number.isFinite(amountNum) || amountNum <= 0) {
+      setPayoutNotice('Enter a valid quote amount.');
+      return;
+    }
+    setVisaSubmitting(true);
+    try {
+      const res = await rwaFetch<any>('/visa/payouts/fx-quotes', {
+        method: 'POST',
+        body: JSON.stringify({
+          sourceCurrencyCode: visaCurrency,
+          destinationCurrencyCode: fxDestCurrency,
+          sourceAmountMinorUnits: Math.round(amountNum * 100),
+        }),
+      });
+      setPayoutNotice(`FX Quote ${res.quoteId || 'Ready'}: ${res.sourceCurrencyCode} -> ${res.destinationCurrencyCode} @ ${res.conversionRate || 'quoted'}.`);
+    } catch (err) {
+      setPayoutNotice(`Visa FX Quote error: ${(err as Error).message}`);
+    } finally {
+      setVisaSubmitting(false);
+    }
+  };
+
+  const handleQueryOrAlias = async (action: 'payout_status' | 'tx_query' | 'alias') => {
+    setVisaSubmitting(true);
+    try {
+      if (action === 'alias') {
+        const res = await rwaFetch<any>('/visa/alias/inquiry', {
+          method: 'POST',
+          body: JSON.stringify({ alias: aliasInput.trim(), aliasType: aliasInput.includes('@') ? '02' : '01' }),
+        });
+        setPayoutNotice(`Alias resolved: ${res.recipientName || 'Found'} (${res.recipientPrimaryAccountNumberMasked || 'masked'}).`);
+      } else if (action === 'payout_status') {
+        const res = await rwaFetch<any>(`/visa/payouts/${encodeURIComponent(lookupTxOrPayoutId.trim())}`);
+        setPayoutNotice(`Payout ${res.payoutId}: ${res.status}`);
+      } else {
+        const res = await rwaFetch<any>('/visa/direct/transaction-query', {
+          method: 'POST',
+          body: JSON.stringify({ transactionIdentifier: lookupTxOrPayoutId.trim() }),
+        });
+        setPayoutNotice(`Transaction query complete (${res.provider}).`);
+      }
+    } catch (err) {
+      setPayoutNotice(`Visa query error: ${(err as Error).message}`);
+    } finally {
+      setVisaSubmitting(false);
+    }
+  };
 
   const downloadBlob = (content: string, filename: string, mime: string) => {
     const blob = new Blob([content], { type: mime });
@@ -82,7 +209,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
 
   if (view === 'q4-dividend') {
     return (
-      <div className="p-3.5 md:p-4 max-w-6xl mx-auto space-y-4">
+      <div className="p-3.5 md:p-4 w-full space-y-4">
         <button 
           onClick={() => setView('overview')}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -92,7 +219,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
         </button>
 
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Q4 Dividend Details</h1>
+          
           <p className="text-zinc-400">Estimated breakdown and contributing assets for your upcoming payout.</p>
         </div>
 
@@ -102,7 +229,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Total Estimated Payout</p>
-                  <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/70 tracking-tight">$450.00</h2>
+                  <p className="text-base font-bold text-white tracking-tight">$450.00</p>
                 </div>
                 <div className="text-right">
                   <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Expected Date</p>
@@ -143,7 +270,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider">AI Forecast Adjustments</h3>
               </div>
               <p className="text-sm text-zinc-300 leading-relaxed relative z-10">
-                Based on recent earnings reports, Naspers's contribution was adjusted up by 1.2%. Tax implications remain standard at 10% withholding for non-registered accounts.
+                Naspers payout adjusted +1.2%; standard 10% withholding applies.
               </p>
             </div>
 
@@ -172,7 +299,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
 
   if (view === 'q3-history') {
     return (
-      <div className="p-3.5 md:p-4 max-w-6xl mx-auto space-y-4">
+      <div className="p-3.5 md:p-4 w-full space-y-4">
         <button 
           onClick={() => setView('overview')}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -181,13 +308,13 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           Back to Payouts
         </button>
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Q3 Payout Details</h1>
+          
           <p className="text-zinc-400">Historical breakdown of your Q3 2026 dividend payout.</p>
         </div>
         {/* Similar detailed view for Q3 can be added here */}
         <div className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4 text-center">
           <CheckCircle2 className="w-16 h-16 text-[#00FFB2] mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-white mb-2">Successfully Paid</h2>
+          
           <p className="text-zinc-400 mb-3">Your Q3 dividend of $320.00 was deposited on Jul 31, 2026.</p>
           <button
             onClick={() => {
@@ -209,11 +336,11 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
   }
 
   return (
-    <div className="p-3.5 md:p-4 max-w-6xl mx-auto space-y-4">
+    <div className="p-3.5 md:p-4 w-full space-y-4">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Payouts Center</h1>
+          
           <p className="text-zinc-400">Track your upcoming earnings, dividend schedules, and payout history.</p>
         </div>
         <div className="flex items-center gap-3 relative">
@@ -286,7 +413,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                   <span className="w-2 h-2 rounded-full bg-[#00FFB2] animate-pulse" />
                   <p className="text-zinc-400 text-xs font-bold uppercase tracking-wider">Estimated Q4 Dividend</p>
                 </div>
-                <h2 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/80 tracking-tight">$450.00</h2>
+                <p className="text-base font-bold text-white tracking-tight">$450.00</p>
               </div>
               <div className="text-right">
                 <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Date</p>
@@ -303,9 +430,9 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                 <div>
                   <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-2">Countdown</p>
                   <div className="flex items-baseline gap-2 font-mono">
-                    <span className="text-2xl font-bold text-white">{timeLeft.days}</span><span className="text-zinc-500 text-sm">d</span>
-                    <span className="text-2xl font-bold text-white">{timeLeft.hours}</span><span className="text-zinc-500 text-sm">h</span>
-                    <span className="text-2xl font-bold text-white">{timeLeft.minutes}</span><span className="text-zinc-500 text-sm">m</span>
+                    <span className="text-sm font-bold text-white">{timeLeft.days}</span><span className="text-zinc-500 text-sm">d</span>
+                    <span className="text-sm font-bold text-white">{timeLeft.hours}</span><span className="text-zinc-500 text-sm">h</span>
+                    <span className="text-sm font-bold text-white">{timeLeft.minutes}</span><span className="text-zinc-500 text-sm">m</span>
                   </div>
                 </div>
                 <p className="text-[#00FFB2] text-sm font-medium">82% complete</p>
@@ -328,6 +455,213 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
               </p>
             </div>
           </motion.div>
+
+          <div className="mt-3 bg-[#0A0A0A] rounded-xl p-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-1.5">
+                <span className="font-semibold text-white mr-1">Visa Direct</span>
+                {(
+                  [
+                    { id: 'push', label: 'Card Push' },
+                    { id: 'account_wallet', label: 'Account / Wallet v3' },
+                    { id: 'fx', label: 'FX Quote' },
+                    { id: 'tools', label: 'Query & Alias' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setVisaRailMode(tab.id)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${
+                      visaRailMode === tab.id ? 'bg-white text-black' : 'bg-white/5 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+              <span className={`font-mono text-[11px] ${visaStatus?.connected ? 'text-emerald-400' : 'text-amber-300'}`}>
+                {visaStatus?.connected
+                  ? 'VISA MTLS CONNECTED'
+                  : visaStatus?.configured
+                    ? 'KEYS LOADED · MTLS PEM REQUIRED'
+                    : 'UNCONFIGURED'}
+              </span>
+            </div>
+
+            {visaRailMode === 'push' && (
+              <form onSubmit={handleVisaPushPayout} className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={visaPan}
+                  onChange={(e) => setVisaPan(e.target.value)}
+                  placeholder="Destination Visa PAN"
+                  className="bg-white/5 rounded-lg px-3 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  value={visaAmountUsd}
+                  onChange={(e) => setVisaAmountUsd(e.target.value)}
+                  placeholder="Amount"
+                  className="bg-white/5 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
+                />
+                <div className="flex gap-2">
+                  <select
+                    value={visaCurrency}
+                    onChange={(e) => setVisaCurrency(e.target.value)}
+                    className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+                  >
+                    <option value="USD">USD</option>
+                    <option value="ZAR">ZAR</option>
+                    <option value="NGN">NGN</option>
+                    <option value="KES">KES</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                  </select>
+                  <button
+                    type="submit"
+                    disabled={visaSubmitting}
+                    className="flex-1 px-3 py-2 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {visaSubmitting ? 'Sending...' : 'Push Payout'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {visaRailMode === 'account_wallet' && (
+              <form onSubmit={handleAccountWalletPayout} className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                <input
+                  type="text"
+                  value={awRecipientName}
+                  onChange={(e) => setAwRecipientName(e.target.value)}
+                  placeholder="Recipient Name"
+                  className="bg-white/5 rounded-lg px-3 py-2 text-white placeholder:text-zinc-500 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={awAccountOrWallet}
+                  onChange={(e) => setAwAccountOrWallet(e.target.value)}
+                  placeholder="Bank Acct / Wallet ID"
+                  className="bg-white/5 rounded-lg px-3 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+                />
+                <div className="flex gap-2">
+                  <select
+                    value={awMethod}
+                    onChange={(e) => setAwMethod(e.target.value === 'B' ? 'B' : 'W')}
+                    className="bg-white/5 rounded-lg px-2 py-2 text-white font-mono focus:outline-none"
+                  >
+                    <option value="W">Wallet</option>
+                    <option value="B">Bank</option>
+                  </select>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="1"
+                    value={visaAmountUsd}
+                    onChange={(e) => setVisaAmountUsd(e.target.value)}
+                    className="w-full bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={visaSubmitting}
+                  className="px-3 py-2 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 cursor-pointer disabled:opacity-50"
+                >
+                  Send v3 Payout
+                </button>
+              </form>
+            )}
+
+            {visaRailMode === 'fx' && (
+              <form onSubmit={handleManagedFxQuote} className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                <select
+                  value={visaCurrency}
+                  onChange={(e) => setVisaCurrency(e.target.value)}
+                  className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+                >
+                  <option value="USD">From USD</option>
+                  <option value="EUR">From EUR</option>
+                  <option value="GBP">From GBP</option>
+                </select>
+                <select
+                  value={fxDestCurrency}
+                  onChange={(e) => setFxDestCurrency(e.target.value)}
+                  className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+                >
+                  <option value="ZAR">To ZAR</option>
+                  <option value="NGN">To NGN</option>
+                  <option value="KES">To KES</option>
+                  <option value="USD">To USD</option>
+                </select>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  value={visaAmountUsd}
+                  onChange={(e) => setVisaAmountUsd(e.target.value)}
+                  className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={visaSubmitting}
+                  className="px-3 py-2 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 cursor-pointer disabled:opacity-50"
+                >
+                  Get FX Quote
+                </button>
+              </form>
+            )}
+
+            {visaRailMode === 'tools' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={lookupTxOrPayoutId}
+                    onChange={(e) => setLookupTxOrPayoutId(e.target.value)}
+                    placeholder="Payout ID / Tx ID"
+                    className="flex-1 bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    disabled={visaSubmitting || !lookupTxOrPayoutId.trim()}
+                    onClick={() => void handleQueryOrAlias('payout_status')}
+                    className="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer disabled:opacity-50"
+                  >
+                    v2 Status
+                  </button>
+                  <button
+                    type="button"
+                    disabled={visaSubmitting || !lookupTxOrPayoutId.trim()}
+                    onClick={() => void handleQueryOrAlias('tx_query')}
+                    className="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer disabled:opacity-50"
+                  >
+                    Tx Query
+                  </button>
+                </div>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={aliasInput}
+                    onChange={(e) => setAliasInput(e.target.value)}
+                    placeholder="Phone or email alias"
+                    className="flex-1 bg-white/5 rounded-lg px-2.5 py-2 text-white placeholder:text-zinc-500 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    disabled={visaSubmitting || !aliasInput.trim()}
+                    onClick={() => void handleQueryOrAlias('alias')}
+                    className="px-3 py-2 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 cursor-pointer disabled:opacity-50"
+                  >
+                    Alias Lookup
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Settings & Elite Upgrade */}
@@ -410,7 +744,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4"
         >
           <div className="flex justify-between items-center mb-3">
-            <h2 className="text-lg font-bold text-white uppercase tracking-wider">Payout History</h2>
+            
             <button
               type="button"
               onClick={() => setShowAllHistory((prev) => !prev)}
@@ -500,16 +834,16 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           transition={{ delay: 0.4 }}
           className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4"
         >
-          <h2 className="text-lg font-bold text-white uppercase tracking-wider mb-3">Earnings Analytics</h2>
+          
           
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div className="p-4 rounded-lg bg-white/5">
               <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">Total YTD</p>
-              <p className="text-2xl font-bold text-white">$860.00</p>
+              <p className="text-sm font-bold text-white">$860.00</p>
             </div>
             <div className="p-4 rounded-lg bg-white/5">
               <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">Avg Yield</p>
-              <p className="text-2xl font-bold text-[#00FFB2]">4.6%</p>
+              <p className="text-sm font-bold text-[#00FFB2]">4.6%</p>
             </div>
           </div>
 

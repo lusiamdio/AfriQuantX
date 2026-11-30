@@ -51,7 +51,7 @@ export function GlobalWallet() {
             <Wallet className="w-6 h-6 text-[#0066FF]"/>
           </div>
           <div>
-            <h2 className="text-white font-bold tracking-tight text-xl">Global Wallet & Yield</h2>
+            
             <p className="text-sm text-zinc-400 mt-1">Multi-currency balances and automated yield generation.</p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export function GlobalWallet() {
                     )}
                   </div>
                   <div className="flex items-end gap-4 relative z-10 mt-4">
-                    <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight">{data.totalBalance}</span>
+                    <span className="text-base font-bold text-white tracking-tight">{data.totalBalance}</span>
                     <span className={`font-bold flex items-center gap-1 mb-2 ${data.totalChange?.startsWith('-') ?'text-[#FF3B3B]':'text-[#00C896]'}`}>
                       {data.totalChange?.startsWith('-') ? <ArrowDownRight className="w-4 h-4"/> : <ArrowUpRight className="w-4 h-4"/>} {data.totalChange} (24h)
                     </span>
@@ -238,7 +238,7 @@ export function GlobalWallet() {
                         </div>
                       </div>
                       <div className="pl-3">
-                        <div className="text-2xl font-bold text-white mb-1">{bal.balance}</div>
+                        <div className="text-sm font-bold text-white mb-1">{bal.balance}</div>
                         <div className="text-xs font-bold text-[#00C896] flex items-center gap-1">
                           <TrendingUp className="w-3 h-3"/> Earning {bal.yield}
                         </div>

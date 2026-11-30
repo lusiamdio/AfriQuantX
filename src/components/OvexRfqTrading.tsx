@@ -116,13 +116,13 @@ export function OvexRfqTrading() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-white tracking-tight">OVEX Prime & AltcoinTrader Institutional Mesh</h2>
+              
               <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF]/10 text-[#FFFFFF] text-[10px] font-mono uppercase tracking-wider">
                 Deep OTC & RFQ
               </span>
             </div>
             <p className="text-xs text-zinc-400 mt-0.5">
-              Guaranteed institutional liquidity, zero-slippage RFQ execution, and CARF-compliant clearing.
+              Zero-slippage RFQ liquidity with CARF-compliant clearing.
             </p>
           </div>
         </div>
@@ -291,7 +291,7 @@ export function OvexRfqTrading() {
                     <div className="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">
                       Guaranteed Rate Lock
                     </div>
-                    <div className="text-xl font-mono font-bold text-[#FFFFFF]">
+                    <div className="text-xs font-mono font-bold text-[#FFFFFF]">
                       {quote.rate_display}
                     </div>
                     <div className="text-xs text-zinc-300 flex justify-between pt-2">

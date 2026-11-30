@@ -101,23 +101,20 @@ export function MaterializeCardSection({
   const particleCount = 32;
 
   return (
-    <section id="cards-experience" className="py-8 sm:py-28 px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full space-y-5 relative overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
+    <section id="cards-experience" className="py-20 sm:py-28 px-6 sm:px-8 max-w-7xl mx-auto space-y-12 relative overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
       
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-r from-[#D9A94E]/10 via-[#0666EB]/10 to-[#34A87E]/10 rounded-full blur-[160px] pointer-events-none" />
 
       {/* 1. Header Section */}
       <div className="text-center max-w-3xl mx-auto space-y-4 relative z-10">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0D0F13] leading-[1.06]">
-          Physical, Virtual, or Crypto. <br className="hidden sm:block" />
-          <span className="bg-gradient-to-r from-[#D9A94E] via-[#0666EB] to-[#34A87E] bg-clip-text text-transparent">
-            Minted, Holographic, or On-Chain.
-          </span>
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">
+          SPEND &amp; TREASURY CARDS
+        </span>
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0D0F13] leading-[1.06]">
+          Physical, Virtual, or Crypto.
         </h2>
-        
-        <p className="text-[#6E737B] text-base lg:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-          Toggle between an 18g solid aerospace steel physical card assembled from precision lattice squares, an instant holographic virtual card, and the all-new AfriQuantX Crypto Card.
-        </p>
+        <p className="text-[#6E737B] text-base lg:text-lg leading-relaxed font-normal">Switch between physical steel card, virtual card, and Web3 liquidity.</p>
 
         {/* Master 3-Way Mode Switcher */}
         <div className="pt-4 flex justify-center">
@@ -319,7 +316,7 @@ export function MaterializeCardSection({
 
                   {/* Card Number Preview */}
                   <div className="my-auto py-2 relative z-10">
-                    <div className={`font-mono text-lg sm:text-xl font-bold tracking-[0.22em] ${finish === 'platinum' ? 'text-zinc-900' : 'text-zinc-100'}`}>
+                    <div className={`font-mono text-lg text-xs font-bold tracking-[0.22em] ${finish === 'platinum' ? 'text-zinc-900' : 'text-zinc-100'}`}>
                       5412 •••• •••• 8842
                     </div>
                   </div>
@@ -434,7 +431,7 @@ export function MaterializeCardSection({
 
                   {/* Virtual Card Middle Number & Dynamic Security */}
                   <div className="my-auto py-2 relative z-10 space-y-1.5">
-                    <div className="font-mono text-xl sm:text-2xl font-bold tracking-[0.24em] text-cyan-100 text-shadow">
+                    <div className="font-mono text-sm font-bold tracking-[0.24em] text-cyan-100 text-shadow">
                       {showSensitive ? '4916 8820 4410 9931' : '4916 •••• •••• 9931'}
                     </div>
 
@@ -555,7 +552,7 @@ export function MaterializeCardSection({
                     <div className="flex items-baseline justify-between">
                       <div>
                         <span className="text-[9px] font-mono text-emerald-300/70 uppercase tracking-widest block">LINKED VAULT BALANCE</span>
-                        <div className="font-mono text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+                        <div className="font-mono text-sm font-bold text-white tracking-tight flex items-center gap-2">
                           <span>$42,850.00</span>
                           <span className="text-xs text-[#D9A94E] font-normal">({selectedCryptoToken})</span>
                         </div>
@@ -673,7 +670,7 @@ export function MaterializeCardSection({
               )}
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0D0F13] tracking-tight">
+            <h3 className="text-sm font-extrabold text-[#0D0F13] tracking-tight">
               {cardMode === 'physical' 
                 ? 'Precision 18g Solid Stainless Steel' 
                 : cardMode === 'virtual'

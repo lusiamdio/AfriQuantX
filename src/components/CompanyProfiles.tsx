@@ -50,7 +50,7 @@ export function CompanyProfiles() {
             <Building2 className="w-6 h-6 text-[#0066FF]"/>
           </div>
           <div>
-            <h2 className="text-white font-bold tracking-tight text-xl">{companyName}</h2>
+            
             <div className="flex items-center gap-2 mt-1">
               <span className="text-xs text-zinc-400 font-medium tracking-wide uppercase">Company Profile</span>
             </div>

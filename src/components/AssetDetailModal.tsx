@@ -74,7 +74,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-5xl bg-neutral-950 rounded-lg shadow-2xl overflow-hidden my-8">
+      <div className="relative w-full bg-neutral-950 rounded-lg shadow-2xl overflow-hidden my-8">
         {/* Header */}
         <div className="p-3.5 flex flex-wrap items-start justify-between gap-4 bg-white/[0.03]">
           <div>
@@ -82,8 +82,8 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
               {asset.passport.passportId} · {asset.passport.assetClass} · {asset.passport.country}
               {asset.isDemo ? ' · DEMO ASSET' : ''}
             </p>
-            <h2 className="text-2xl font-bold text-white mt-1">{asset.name}</h2>
-            <p className="text-xs text-zinc-300 mt-1 max-w-2xl">{asset.shortSummary}</p>
+            
+            <p className="text-xs text-zinc-300 mt-1 w-full">{asset.shortSummary}</p>
           </div>
           <button
             onClick={onClose}

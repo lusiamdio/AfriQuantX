@@ -226,7 +226,7 @@ export function AnimatedQuoteCarousel({
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C805]/5 rounded-full blur-3xl pointer-events-none" />
 
       {/* Quote Icon */}
-      <div className="text-4xl font-serif text-[#00C805] mb-4 select-none opacity-80">“</div>
+      <div className="text-sm font-serif text-[#00C805] mb-4 select-none opacity-80">“</div>
 
       {/* Quote Text with Crossfade + Blur Effect */}
       <div className="min-h-[140px] flex items-center">
@@ -239,7 +239,7 @@ export function AnimatedQuoteCarousel({
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="space-y-3 w-full"
           >
-            <p className="text-xl lg:text-2xl font-medium leading-relaxed tracking-tight">
+            <p className="text-sm font-medium leading-relaxed tracking-tight">
               {current.quote}
             </p>
 

@@ -153,29 +153,32 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 4. RHYTHMIC FULL-BLEED SECTION 1: STATS & CLEARING METRICS (SOFT LIGHT GREY #F5F5F7) */}
-      <section className="py-8 bg-[#F5F5F7] px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full">
-        <div className="w-full space-y-5">
+      <section className="py-16 sm:py-24 bg-[#F5F5F7] px-6 sm:px-8 w-full">
+        <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0666EB]">
+              INSTITUTIONAL CLEARING SCALE
+            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
-              Built for speed, security, and institutional volume.
+              Built for speed, security, and institutional scale.
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
-            <div className="p-4 rounded-lg bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-3">
-              <span className="text-4xl lg:text-6xl font-black text-[#0A0A0A] tracking-tight">$42.8B+</span>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
+              <span className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">$42.8B+</span>
               <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">ASSETS UNDER MANAGEMENT</span>
             </div>
-            <div className="p-4 rounded-lg bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-3">
-              <span className="text-4xl lg:text-6xl font-black text-[#10B981] tracking-tight">300k+</span>
+            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
+              <span className="text-3xl sm:text-4xl font-black text-[#10B981] tracking-tight">300k+</span>
               <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">ACTIVE INVESTORS</span>
             </div>
-            <div className="p-4 rounded-lg bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-3">
-              <span className="text-4xl lg:text-6xl font-black text-[#0666EB] tracking-tight">14</span>
+            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
+              <span className="text-3xl sm:text-4xl font-black text-[#0666EB] tracking-tight">14</span>
               <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">AFRICAN EXCHANGES</span>
             </div>
-            <div className="p-4 rounded-lg bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-3">
-              <span className="text-4xl lg:text-6xl font-black text-[#0A0A0A] tracking-tight">99.99%</span>
+            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
+              <span className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">99.99%</span>
               <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">CLEARING UPTIME</span>
             </div>
           </div>
@@ -183,27 +186,27 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 5. WHY AFRIQUANTX — 3 EQUAL-WIDTH FEATURE CARDS (WHITE SECTION) */}
-      <section className="py-28 px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full space-y-5">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+      <section className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
             Every tool you need to build serious wealth.
           </h2>
-          <p className="text-base sm:text-lg text-[#6E737B] max-w-2xl mx-auto">
-            Engineered with the polish of Apple and the high-frequency execution of London & Johannesburg trading floors.
+          <p className="text-base sm:text-lg text-[#6E737B]">
+            Built for institutional execution across global and African markets.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          <div className="bg-[#F5F5F7] rounded-xl p-4 sm:p-4 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-3 group flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-14 h-14 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-5 group flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Cpu className="w-7 h-7 text-[#0666EB]"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-2xl font-bold text-[#0A0A0A] tracking-tight">Quantitative Intelligence</h3>
+                <h3 className="text-xl font-bold text-[#0A0A0A] tracking-tight">Quantitative Intelligence</h3>
                 <p className="text-sm text-[#6E737B] leading-relaxed">
-                  Algorithmic models process 1.4B daily signals across NGX, JSE, NSE and LSE to dynamically hedge FX risk and maximize yields.
+                  Models process 1.4B daily signals across NGX, JSE, NSE, and LSE.
                 </p>
               </div>
             </div>
@@ -215,15 +218,15 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             </button>
           </div>
 
-          <div className="bg-[#F5F5F7] rounded-xl p-4 sm:p-4 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-3 group flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-14 h-14 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-5 group flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
                 <PieChart className="w-7 h-7 text-[#10B981]"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-2xl font-bold text-[#0A0A0A] tracking-tight">Fractional Pre-IPOs</h3>
+                <h3 className="text-xl font-bold text-[#0A0A0A] tracking-tight">Fractional Pre-IPOs</h3>
                 <p className="text-sm text-[#6E737B] leading-relaxed">
-                  Own private equity in Africa's billion-dollar tech unicorns (Paystack, Flutterwave, Moniepoint) starting from just $10.
+                  Fractional private equity in top African tech companies from $10.
                 </p>
               </div>
             </div>
@@ -235,15 +238,15 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             </button>
           </div>
 
-          <div className="bg-[#F5F5F7] rounded-xl p-4 sm:p-4 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-3 group flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-14 h-14 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-5 group flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Globe className="w-7 h-7 text-[#7C4DFF]"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-2xl font-bold text-[#0A0A0A] tracking-tight">Multi-Currency Wallet</h3>
+                <h3 className="text-xl font-bold text-[#0A0A0A] tracking-tight">Multi-Currency Wallet</h3>
                 <p className="text-sm text-[#6E737B] leading-relaxed">
-                  Hold, convert, and spend NGN, ZAR, KES, EUR, GBP, and USD with zero spread markups and instant bank wire settlement.
+                  Hold, convert, and settle NGN, ZAR, KES, EUR, GBP, and USD instantly.
                 </p>
               </div>
             </div>
@@ -262,26 +265,26 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       <RealTimePortfolioCommand onNavigateToAuth={onNavigateToAuth} />
 
       {/* 7. PLAN TIERS GRID (STANDARD, PLUS, PREMIUM, METAL, ULTRA — REVOLUT ARCHETYPE) */}
-      <section className="py-28 px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full space-y-5">
+      <section id="account-plans" className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
             Choose your level of execution.
           </h2>
-          <p className="text-base sm:text-lg text-[#6E737B] max-w-xl mx-auto">
-            From zero-commission retail accounts to platinum metal cards and direct institutional syndicates.
+          <p className="text-base sm:text-lg text-[#6E737B]">
+            Accounts ranging from retail access to institutional syndicates.
           </p>
         </div>
 
         {/* 5-Column Grid on Desktop, Clean Stack on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {plans.map((plan) => {
             const isSelected = selectedPlan === plan.id;
             return (
               <div
                 key={plan.id}
                 onClick={() => setSelectedPlan(plan.id as any)}
-                className={`rounded-xl p-3.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative ${plan.popular ?'bg-black text-white shadow-2xl scale-100 lg:scale-[1.03] z-20' : 'bg-[#F5F5F7] text-[#191C1F] hover:bg-[#EBEBEF] '}`}
+                className={`rounded-2xl p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative ${plan.popular ?'bg-black text-white shadow-2xl scale-100 lg:scale-[1.03] z-20' : 'bg-[#F5F5F7] text-[#191C1F] hover:bg-[#EBEBEF] '}`}
               >
                 {/* Tier Top Header */}
                 <div className="space-y-4">
@@ -295,7 +298,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                   </div>
 
                   <div>
-                    <h3 className={`text-2xl font-extrabold tracking-tight ${plan.popular ?'text-white' : 'text-[#0A0A0A]'}`}>
+                    <h3 className={`text-lg font-extrabold tracking-tight ${plan.popular ?'text-white' : 'text-[#0A0A0A]'}`}>
                       {plan.name}
                     </h3>
                     <p className={`text-xs mt-1 leading-relaxed ${plan.popular ?'text-zinc-400' : 'text-[#6E737B]'}`}>
@@ -304,7 +307,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                   </div>
 
                   <div className="pt-2">
-                    <span className={`text-3xl font-black tracking-tight ${plan.popular ?'text-white' : 'text-[#0A0A0A]'}`}>
+                    <span className={`text-2xl font-black tracking-tight ${plan.popular ?'text-white' : 'text-[#0A0A0A]'}`}>
                       {plan.price}
                     </span>
                     <span className={`text-xs ${plan.popular ?'text-zinc-400' : 'text-[#6E737B]'}`}>
@@ -326,7 +329,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 </div>
 
                 {/* Bottom CTA Button */}
-                <div className="pt-4">
+                <div className="pt-6">
                   <button
                     onClick={onNavigateToAuth}
                     className={`w-full py-3.5 px-4 rounded-full font-bold text-xs tracking-tight transition-all duration-200 hover:scale-[1.02] ${plan.popular ?'bg-white text-black hover:bg-zinc-100 shadow-md' : 'bg-[#0A0A0A] text-white hover:bg-black shadow-sm'}`}
@@ -345,7 +348,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       <AfriQuantXInvestmentBankSection onNavigateToAuth={onNavigateToAuth} />
 
       {/* 9. INTERACTIVE FINTECH GRAPHICS (SECURITY VAULT & CUSTOMER JOURNEY) */}
-      <section className="py-7 px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full space-y-5">
+      <section className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         <CustomerJourneyFlow />
         <SecurityVaultCard />
       </section>
@@ -354,10 +357,10 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       <MaterializeCardSection onNavigateToAuth={onNavigateToAuth} />
 
       {/* 11. INVESTOR TESTIMONIALS */}
-      <section className="py-8 px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full space-y-5">
+      <section className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
-            Trusted by 300,000+ investors & funds.
+            Trusted by 300,000+ investors &amp; funds.
           </h2>
         </div>
 
@@ -397,59 +400,51 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 12. REAL-WORLD ASSET TOKENISATION & COMPLIANCE ARCHITECTURE */}
-      <section className="py-7 bg-[#080A0F] text-white px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full">
-        <div className="max-w-6xl mx-auto space-y-4">
+      <section className="py-16 sm:py-24 bg-[#080A0F] text-white px-6 sm:px-8 w-full">
+        <div className="max-w-7xl mx-auto space-y-10">
           <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-semibold text-emerald-400">
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">
               Africa&apos;s AI-Powered Real-World Asset Investment Infrastructure
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-              Compliance-First Asset Tokenisation & Digital Capital Markets.
+              Compliance-First Asset Tokenisation &amp; Digital Capital Markets
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400">
-              AfriQuantX separates technical unit registries from legal ownership SPVs and regulatory authorisations—supporting verified real estate, energy, infrastructure, agriculture, and healthcare offerings across 8 priority African markets and 11 currencies.
-            </p>
+            <p className="text-sm sm:text-base text-zinc-400">Separates on-chain registries from legal SPVs across ERC-3643 and L2 rails.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-left">
-            <div className="p-3.5 rounded-lg bg-neutral-950 space-y-2">
-              <h3 className="text-base font-bold text-white">01. AQX Digital Asset Passports</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Every eligible asset advances through a 13-stage verification workflow—capturing Legal Structure, Regulatory Status, 14 document categories, and SHA-256 verification before offering units.
-              </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div className="p-6 rounded-2xl bg-neutral-950 space-y-3">
+              <h3 className="text-lg font-bold text-white">01. AQX Digital Asset Passports</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">13-stage asset verification covering legal structure, valuation, and data rooms.</p>
             </div>
-            <div className="p-3.5 rounded-lg bg-neutral-950 space-y-2">
-              <h3 className="text-base font-bold text-white">02. Deterministic & Auditable Math</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Fixed-point integer unit accounting, Idempotency-Key protected subscriptions, automated pro-rata distributions, and Maker/Checker multi-admin governance with immutable audit logs.
-              </p>
+            <div className="p-6 rounded-2xl bg-neutral-950 space-y-3">
+              <h3 className="text-lg font-bold text-white">02. Deterministic &amp; Auditable Math</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">Fixed-point accounting, idempotent subscriptions, payouts, and maker-checker governance.</p>
             </div>
-            <div className="p-3.5 rounded-lg bg-neutral-950 space-y-2">
-              <h3 className="text-base font-bold text-white">03. Controlled Secondary Transfers</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Configurable Order Book, Institutional RFQ, Allowlisted P2P, and Administrator-Approved transfer models enforce KYC/KYB eligibility and jurisdictional rules on every transfer.
-              </p>
+            <div className="p-6 rounded-2xl bg-neutral-950 space-y-3">
+              <h3 className="text-lg font-bold text-white">03. Controlled Secondary Transfers</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">Order Book, RFQ, Allowlisted P2P, and admin-approved transfer controls.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 13. FINAL CONTRAST BLACK CTA SECTION */}
-      <section className="py-28 bg-[#000000] text-white px-3.5 sm:px-5 lg:px-16 xl:px-24 w-full text-center relative overflow-hidden">
+      <section className="py-20 sm:py-28 bg-[#000000] text-white px-6 sm:px-8 w-full text-center relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-[#0666EB]/20 to-[#7C4DFF]/20 rounded-full blur-[160px] pointer-events-none"/>
 
-        <div className="max-w-4xl mx-auto space-y-4 relative z-10">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Tokenise Real-World Value. Invest in Africa&apos;s Future.
+        <div className="max-w-4xl mx-auto space-y-6 relative z-10">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Tokenise Real-World Value. Invest in Africa&apos;s Real Economy.
           </h2>
-          <p className="text-zinc-400 text-lg sm:text-xl max-w-2xl mx-auto font-normal">
+          <p className="text-zinc-400 text-sm sm:text-base font-normal">
             AI Intelligence · Digital Assets · Private Markets · Real-World Assets · African Capital.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
             <button 
               onClick={onNavigateToAuth}
-              className="w-full sm:w-auto h-[56px] px-4 rounded-full bg-white text-black hover:bg-zinc-100 font-extrabold text-base tracking-tight transition-all duration-200 shadow-[0_4px_30px_rgba(255,255,255,0.2)] hover:scale-[1.02] flex items-center justify-center gap-3"
+              className="w-full sm:w-auto h-[56px] px-8 rounded-full bg-white text-black hover:bg-zinc-100 font-extrabold text-base tracking-tight transition-all duration-200 shadow-[0_4px_30px_rgba(255,255,255,0.2)] hover:scale-[1.02] flex items-center justify-center gap-3"
             >
               <span>Open your account in 3 minutes</span>
               <ArrowRight className="w-5 h-5"/>

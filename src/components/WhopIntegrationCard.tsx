@@ -335,7 +335,7 @@ export function WhopIntegrationCard() {
         <div className="bg-neutral-950 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h5 className="text-xs font-bold text-white uppercase tracking-wider">How to get a Whop API Key</h5>
-            <p className="text-xs text-zinc-400 max-w-xl">
+            <p className="text-xs text-zinc-400 w-full">
               Log into your <strong className="text-white">Whop Developer Dashboard</strong> under Company Settings &gt; Developer &gt; API Keys to generate a Bot or User access token.
             </p>
           </div>

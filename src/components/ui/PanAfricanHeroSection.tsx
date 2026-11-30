@@ -97,48 +97,48 @@ export function PanAfricanHeroSection({
       />
 
       {/* 3. Hero Main Grid Content */}
-      <div className="relative z-10 w-full px-3.5 sm:px-5 lg:px-16 xl:px-24 pt-16 sm:pt-20 pb-16 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-5 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 pt-32 pb-16 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         
-        {/* Left Column: Copy, Headline & CTAs */}
-        <div className="lg:col-span-6 space-y-4 text-left">
-          
-          {/* Headline with Staggered Slide-Up */}
-          <div className="space-y-1">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-              className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.04] text-[#F4F1E8]"
-            >
-              Unlock Africa's <br />
-              <span className="text-[#D9A94E] drop-shadow-[0_0_35px_rgba(217,169,78,0.25)]">
-                Private Capital.
-              </span>
-            </motion.h1>
+        {/* Left Column: Copy & CTAs */}
+        <div className="lg:col-span-6 space-y-6 text-left">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9A94E]/15 text-[#D9A94E] text-xs font-mono font-bold tracking-wider uppercase">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Pan-African Capital Infrastructure</span>
           </div>
 
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-            className="text-base sm:text-lg text-[#F4F1E8]/70 max-w-xl font-normal leading-relaxed"
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-[#F4F1E8]"
           >
-            AfriQuantX connects SMEs, investors, and capital across African markets — building faster, more transparent infrastructure for private markets, pre-IPOs, and sovereign yield on the continent.
+            Unlock Africa&apos;s{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D9A94E] via-[#F4E2B6] to-[#34A87E]">
+              Private Capital.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+            className="text-base sm:text-lg text-[#F4F1E8]/80 font-normal leading-relaxed max-w-xl"
+          >
+            Pan-African private markets, pre-IPOs, and sovereign yield infrastructure.
           </motion.p>
 
           {/* CTA Row */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
           >
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSeSJRTsgzwwqIbZzpIT1_xvqu8_K-gsjqwFuhGNHYPlH2rAGA/viewform?usp=mail_form_link&urp=gmail_link"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-4 rounded-full bg-[#D9A94E] hover:bg-[#e4b55c] text-[#0D0F13] font-bold text-sm sm:text-base tracking-tight transition-all duration-200 shadow-[0_10px_28px_rgba(217,169,78,0.32)] hover:scale-105 flex items-center justify-center gap-2 group cursor-pointer text-decoration-none"
+              className="px-7 py-4 rounded-full bg-[#D9A94E] hover:bg-[#e4b55c] text-[#0D0F13] font-bold text-sm sm:text-base tracking-tight transition-all duration-200 shadow-[0_10px_28px_rgba(217,169,78,0.32)] hover:scale-105 flex items-center justify-center gap-2 group cursor-pointer text-decoration-none"
             >
               <span>Request Early Access</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -146,7 +146,7 @@ export function PanAfricanHeroSection({
 
             <button
               onClick={handleScrollToContent}
-              className="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-[#F4F1E8] hover:text-[#D9A94E] transition-colors py-3 group cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-[#F4F1E8] hover:text-[#D9A94E] transition-colors py-3 px-4 group cursor-pointer"
             >
               <span>See how it works</span>
               <ChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform text-[#D9A94E]" />
@@ -157,14 +157,14 @@ export function PanAfricanHeroSection({
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
-            className="pt-6 flex flex-wrap items-center gap-4 sm:gap-5"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
+            className="pt-8 flex flex-wrap items-center gap-8 sm:gap-10"
           >
             <div className="font-mono">
               <div className="text-2xl sm:text-3xl font-bold text-[#F4F1E8] tracking-tight">
                 {stats.markets}
               </div>
-              <div className="text-[11px] tracking-wider uppercase text-[#F4F1E8]/50 mt-1 font-sans">
+              <div className="text-xs tracking-wider uppercase text-[#F4F1E8]/55 mt-1 font-sans">
                 African Markets
               </div>
             </div>
@@ -173,7 +173,7 @@ export function PanAfricanHeroSection({
               <div className="text-2xl sm:text-3xl font-bold text-[#D9A94E] tracking-tight">
                 ${stats.capital}M+
               </div>
-              <div className="text-[11px] tracking-wider uppercase text-[#F4F1E8]/50 mt-1 font-sans">
+              <div className="text-xs tracking-wider uppercase text-[#F4F1E8]/55 mt-1 font-sans">
                 Capital Pathways
               </div>
             </div>
@@ -182,7 +182,7 @@ export function PanAfricanHeroSection({
               <div className="text-2xl sm:text-3xl font-bold text-[#34A87E] tracking-tight">
                 {stats.smes}+
               </div>
-              <div className="text-[11px] tracking-wider uppercase text-[#F4F1E8]/50 mt-1 font-sans">
+              <div className="text-xs tracking-wider uppercase text-[#F4F1E8]/55 mt-1 font-sans">
                 SMEs Onboarded
               </div>
             </div>

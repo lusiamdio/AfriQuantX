@@ -126,7 +126,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
 
   if (view === 'confirmation') {
     return (
-      <div className="p-3.5 md:p-4 max-w-3xl mx-auto space-y-4 text-center pt-20">
+      <div className="p-3.5 md:p-4 w-full space-y-4 text-center pt-20">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -135,7 +135,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
           <CheckCircle2 className="w-12 h-12 text-[#00C896]" />
         </motion.div>
         
-        <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Trade Executed Successfully</h1>
+        
         <p className="text-zinc-400 mb-4">
           Your {currentTradeType.toUpperCase()} order for {tradeAmount} shares of {selectedAsset.ticker} has been filled.
         </p>
@@ -183,7 +183,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
 
   if (view === 'trade') {
     return (
-      <div className="p-3.5 md:p-4 max-w-4xl mx-auto space-y-4">
+      <div className="p-3.5 md:p-4 w-full space-y-4">
         <button 
           onClick={() => setView('asset')}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -195,9 +195,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Order Form */}
           <div className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4">
-            <h2 className="text-2xl font-bold text-white mb-3">
-              {currentTradeType === 'buy' ? 'Buy' : 'Sell'} {selectedAsset.ticker}
-            </h2>
+            
 
             <div className="flex p-1 bg-white/5 rounded-xl mb-4">
               <button
@@ -230,7 +228,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
                   value={tradeAmount}
                   onChange={(e) => setTradeAmount(e.target.value)}
                   placeholder="0"
-                  className="w-full bg-black/40 rounded-xl px-4 py-3 text-white outline-none transition-colors text-xl font-mono"
+                  className="w-full bg-black/40 rounded-xl px-4 py-3 text-white outline-none transition-colors text-xs font-mono"
                 />
               </div>
 
@@ -299,7 +297,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider">Execution Note</h3>
               </div>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Secondary market trades are executed via our proprietary matching engine. Settlement occurs T+1. Ensure you have reviewed the latest company disclosures before trading.
+                Secondary trades clear T+1 on the matching engine. Review disclosures first.
               </p>
             </div>
           </div>
@@ -310,7 +308,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
 
   if (view === 'asset') {
     return (
-      <div className="p-3.5 md:p-4 max-w-6xl mx-auto space-y-4">
+      <div className="p-3.5 md:p-4 w-full space-y-4">
         <button 
           onClick={() => setView('hub')}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -322,12 +320,12 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
         {/* Asset Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-3">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-lg bg-white text-black flex items-center justify-center text-2xl font-bold shadow-lg">
+            <div className="w-16 h-16 rounded-lg bg-white text-black flex items-center justify-center text-sm font-bold shadow-lg">
               {selectedAsset.logo}
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h1 className="text-3xl font-bold text-white tracking-tight">{selectedAsset.name}</h1>
+                
                 <span className="px-2 py-1 rounded-md bg-white/10 text-zinc-300 text-xs font-mono">{selectedAsset.ticker}</span>
               </div>
               <p className="text-zinc-400">{selectedAsset.sector} • Private Equity</p>
@@ -355,7 +353,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
           <div className="bg-[#0A0A0A] rounded-lg p-3">
             <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Price</p>
             <div className="flex items-end gap-2">
-              <p className="text-2xl font-mono text-white">${selectedAsset.price.toFixed(2)}</p>
+              <p className="text-sm font-mono text-white">${selectedAsset.price.toFixed(2)}</p>
               <p className={`text-sm font-medium mb-1 flex items-center ${selectedAsset.trend === 'up' ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
                 {selectedAsset.trend === 'up' ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
                 {selectedAsset.change}
@@ -364,16 +362,16 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
           </div>
           <div className="bg-[#0A0A0A] rounded-lg p-3">
             <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Implied Market Cap</p>
-            <p className="text-2xl font-mono text-white">{selectedAsset.marketCap}</p>
+            <p className="text-sm font-mono text-white">{selectedAsset.marketCap}</p>
           </div>
           <div className="bg-[#0A0A0A] rounded-lg p-3">
             <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">24h Volume</p>
-            <p className="text-2xl font-mono text-white">{selectedAsset.volume24h}</p>
+            <p className="text-sm font-mono text-white">{selectedAsset.volume24h}</p>
           </div>
           <div className="bg-[#0A0A0A] rounded-lg p-3">
             <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Liquidity Score</p>
             <div className="flex items-center gap-2">
-              <p className="text-2xl font-mono text-[#0066FF]">{selectedAsset.liquidityScore}</p>
+              <p className="text-sm font-mono text-[#0066FF]">{selectedAsset.liquidityScore}</p>
               <span className="text-xs text-zinc-500">/100</span>
             </div>
           </div>
@@ -474,11 +472,11 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
 
   // Default Hub View
   return (
-    <div className="p-3.5 md:p-4 max-w-6xl mx-auto space-y-4">
+    <div className="p-3.5 md:p-4 w-full space-y-4">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Secondary Market</h1>
+          
           <p className="text-zinc-400">Trade private equity with instant liquidity.</p>
         </div>
         <div className="flex items-center gap-4">
@@ -498,18 +496,18 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
         <div className="bg-gradient-to-br from-[#0A0A0A] to-[#111] rounded-xl p-3.5 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 opacity-10"><Activity className="w-16 h-16 text-white" /></div>
           <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-2">24h Volume</p>
-          <p className="text-3xl font-mono text-white mb-2">$12.4M</p>
+          <p className="text-sm font-mono text-white mb-2">$12.4M</p>
           <p className="text-sm text-[#00FFB2] flex items-center gap-1"><TrendingUp className="w-3 h-3" /> +15.2% vs yesterday</p>
         </div>
         <div className="bg-gradient-to-br from-[#0A0A0A] to-[#111] rounded-xl p-3.5 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 opacity-10"><ArrowRightLeft className="w-16 h-16 text-[#0066FF]" /></div>
           <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-2">Active Orders</p>
-          <p className="text-3xl font-mono text-white mb-2">1,432</p>
+          <p className="text-sm font-mono text-white mb-2">1,432</p>
           <p className="text-sm text-zinc-400">Across 45 assets</p>
         </div>
         <div className="bg-gradient-to-br from-[#0066FF]/10 to-transparent rounded-xl p-3.5 relative overflow-hidden">
           <p className="text-[#0066FF] text-xs font-bold uppercase tracking-wider mb-2">Market Sentiment</p>
-          <p className="text-3xl font-bold text-white mb-2">Bullish</p>
+          <p className="text-sm font-bold text-white mb-2">Bullish</p>
           <div className="w-full bg-black/40 h-2 rounded-full mt-4 overflow-hidden flex">
             <div className="bg-[#00C896] h-full w-[65%]" />
             <div className="bg-[#FF3B3B] h-full w-[35%]" />
@@ -525,13 +523,8 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
       <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              Controlled Digital Asset Secondary Transfers (Eligibility-Gated)
-            </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
-              Transfers execute strictly within each asset&apos;s legal model: Order Book, Institutional RFQ, Allowlisted P2P, or Administrator-Approved.
-            </p>
+            
+            <p className="text-xs text-zinc-400 mt-0.5">Transfers follow each asset legal model: Order Book, RFQ, P2P, or Admin.</p>
           </div>
           <div className="flex gap-1.5 text-xs">
             {(['ORDER_BOOK', 'RFQ', 'PEER_TO_PEER', 'ADMINISTRATOR_APPROVED'] as const).map((model) => (
@@ -566,7 +559,7 @@ export function SecondaryMarket({ setActiveTab, initialView = 'hub', assetSlug, 
       {/* Asset List */}
       <div className="bg-[#0A0A0A] rounded-xl overflow-hidden">
         <div className="p-3.5 flex justify-between items-center bg-white/[0.03]">
-          <h2 className="text-lg font-bold text-white uppercase tracking-wider">Available Assets</h2>
+          
           <div className="flex gap-2">
             {(['All', 'FinTech', 'Manufacturing'] as const).map((sector) => (
               <button

@@ -66,7 +66,7 @@ export function InitialLoader({ onLoaded, minDurationMs = 1800 }: InitialLoaderP
             alt="AfriQuantX Logo" 
             className="w-12 h-12 object-contain filter drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
           />
-          <span className="font-extrabold text-2xl tracking-tight text-white font-sans">
+          <span className="font-extrabold text-sm tracking-tight text-white font-sans">
             AfriQuantX
           </span>
         </motion.div>

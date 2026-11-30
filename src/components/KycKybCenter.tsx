@@ -73,9 +73,7 @@ export function KycKybCenter() {
           <p className="text-xs font-medium text-zinc-400">
             Off-Chain Privacy-Protected Registry · POPIA-Aligned Due Diligence
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">
-            KYC / KYB Onboarding & Compliance Screening
-          </h1>
+          
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -112,10 +110,7 @@ export function KycKybCenter() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <form onSubmit={handleSubmit} className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-4 text-xs">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            {profileType ==='INDIVIDUAL_KYC'? <UserCheck className="w-4 h-4"/> : <Building2 className="w-4 h-4"/>}
-            <span>{profileType === 'INDIVIDUAL_KYC' ? 'Individual Investor KYC Dossier' : 'Corporate / Issuer KYB Dossier'}</span>
-          </h2>
+          
 
           <div>
             <label className="text-zinc-400 block mb-1">
@@ -228,10 +223,7 @@ export function KycKybCenter() {
         {/* Verification Registry */}
         <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400"/>
-              Active KYC / KYB Verification Registry
-            </h2>
+            
             <span className="text-xs font-mono text-zinc-400">{submissions.length} record(s)</span>
           </div>
 

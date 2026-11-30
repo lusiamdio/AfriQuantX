@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { WhopCardFundModal } from './WhopCardFundModal';
+import { rwaFetch } from '../lib/rwaApi';
 
 interface CardSystemProps {
   onBack: () => void;
@@ -191,6 +192,103 @@ export function CardSystem({ onBack }: CardSystemProps) {
   const [cardNotice, setCardNotice] = useState<string | null>(null);
   const [hidePhysicalName, setHidePhysicalName] = useState(false);
   const [physicalCardName, setPhysicalCardName] = useState('Alex Thompson');
+  const [visaRailStatus, setVisaRailStatus] = useState<{ configured?: boolean; connected?: boolean; mode?: string } | null>(null);
+  const [verifyPan, setVerifyPan] = useState('');
+  const [verifyExpiry, setVerifyExpiry] = useState('');
+  const [issueHolderName, setIssueHolderName] = useState('Alex Thompson');
+  const [issueLimitUsd, setIssueLimitUsd] = useState('2500');
+  const [visaActionBusy, setVisaActionBusy] = useState(false);
+
+  useEffect(() => {
+    void rwaFetch<any>('/visa/status')
+      .then((res) => setVisaRailStatus(res))
+      .catch(() => null);
+  }, []);
+
+  const handleVisaVerifyCard = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setVisaActionBusy(true);
+    try {
+      const res = await rwaFetch<any>('/visa/cards/verify', {
+        method: 'POST',
+        body: JSON.stringify({
+          cardNumber: verifyPan.trim(),
+          expirationDate: verifyExpiry.trim(),
+        }),
+      });
+      setCardNotice(`Visa verified ${res.cardMasked} (Action ${res.actionCode ?? 'OK'}).`);
+      setVerifyPan('');
+    } catch (err) {
+      setCardNotice(`Visa verification error: ${(err as Error).message}`);
+    } finally {
+      setVisaActionBusy(false);
+    }
+  };
+
+  const handleVisaIssueVirtualCard = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const limitNum = Number(issueLimitUsd);
+    if (!issueHolderName.trim() || !Number.isFinite(limitNum) || limitNum <= 0) {
+      setCardNotice('Enter cardholder name and positive spend limit.');
+      return;
+    }
+    setVisaActionBusy(true);
+    try {
+      const res = await rwaFetch<any>('/visa/cards/issue', {
+        method: 'POST',
+        body: JSON.stringify({
+          cardholderName: issueHolderName.trim(),
+          currency: 'USD',
+          spendLimitMinorUnits: Math.round(limitNum * 100),
+          purpose: 'Treasury Virtual Card',
+        }),
+      });
+      setCardNotice(`Issued Visa virtual account ${res.accountNumberMasked} ($${res.spendLimit} limit).`);
+    } catch (err) {
+      setCardNotice(`Visa card issuing error: ${(err as Error).message}`);
+    } finally {
+      setVisaActionBusy(false);
+    }
+  };
+
+  const handleVisaCardEligibility = async () => {
+    if (!verifyPan.trim()) {
+      setCardNotice('Enter a Visa PAN above to check POP eligibility.');
+      return;
+    }
+    setVisaActionBusy(true);
+    try {
+      const res = await rwaFetch<any>('/visa/pop/eligibility/card', {
+        method: 'POST',
+        body: JSON.stringify({ cardNumber: verifyPan.trim(), currency: 'USD' }),
+      });
+      setCardNotice(`Card ${res.cardMasked}: ${res.eligible ? 'Eligible' : 'Ineligible'} for Visa POP program.`);
+      setVerifyPan('');
+    } catch (err) {
+      setCardNotice(`Visa eligibility error: ${(err as Error).message}`);
+    } finally {
+      setVisaActionBusy(false);
+    }
+  };
+
+  const handleVpaAccountStatus = async (actionType: 'SUSPEND' | 'REOPEN' | 'CLOSE') => {
+    setVisaActionBusy(true);
+    try {
+      const res = await rwaFetch<any>('/visa/vpa/account-status', {
+        method: 'POST',
+        body: JSON.stringify({
+          accountNumber: 'AQX-VPA-ACCT-001',
+          actionType,
+          reason: 'Cardholder control action',
+        }),
+      });
+      setCardNotice(`VPA account ${res.accountNumberMasked}: ${res.actionType} (${res.status}).`);
+    } catch (err) {
+      setCardNotice(`VPA status error: ${(err as Error).message}`);
+    } finally {
+      setVisaActionBusy(false);
+    }
+  };
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -246,7 +344,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
           {/* Left: 3D Preview */}
           <div className="flex-1 flex items-center justify-center">
             <div 
-              className="relative perspective-1000 w-full max-w-md mx-auto aspect-[1.586/1]"
+              className="relative perspective-1000 w-full max-w-md aspect-[1.586/1]"
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
             >
@@ -290,7 +388,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                         <div className="w-10 h-7 bg-gradient-to-br from-yellow-200 to-yellow-500 rounded-md opacity-90 shadow-sm"/>
                       </div>
                       <div className={cn("h-8 flex items-center", newCardAlign)}>
-                        <p className={cn("text-2xl drop-shadow-md w-full", newCardFont, newCardSpacing, newCardTextColor)}>
+                        <p className={cn("text-sm drop-shadow-md w-full", newCardFont, newCardSpacing, newCardTextColor)}>
                           •••• •••• •••• 1234
                         </p>
                       </div>
@@ -616,7 +714,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 transition={{ delay: 1.2, duration: 0.5 }}
                 className="relative z-10 text-center"
               >
-                <span className="text-zinc-700 font-bold tracking-widest text-xl">NXG Wallet</span>
+                <span className="text-zinc-700 font-bold tracking-widest text-xs">NXG Wallet</span>
               </motion.div>
             </div>
 
@@ -649,7 +747,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
           transition={{ delay: 2.5 }}
           className="text-center"
         >
-          <h2 className="text-2xl font-bold text-white mb-2">Card Created Successfully</h2>
+          
           <p className="text-zinc-400 mb-4">Your new virtual card is ready to use.</p>
           <button 
             onClick={() => {
@@ -670,7 +768,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
       {/* Left Column: Card Display & Quick Actions */}
       <div className="flex-1 space-y-4">
         <div 
-          className="relative perspective-1000 w-full max-w-md mx-auto aspect-[1.586/1]"
+          className="relative perspective-1000 w-full max-w-md aspect-[1.586/1]"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
@@ -794,7 +892,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                               animate={{ opacity: 1, filter: 'blur(0px)' }}
                               exit={{ opacity: 0, filter: 'blur(4px)' }}
                               transition={{ duration: 0.3 }}
-                              className="text-white/90 font-mono text-2xl tracking-[0.15em] drop-shadow-md"
+                              className="text-white/90 font-mono text-sm tracking-[0.15em] drop-shadow-md"
                             >
                               4821 9021 4532 {card.last4}
                             </motion.p>
@@ -805,7 +903,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                               animate={{ opacity: 1, filter: 'blur(0px)' }}
                               exit={{ opacity: 0, filter: 'blur(4px)' }}
                               transition={{ duration: 0.3 }}
-                              className="text-white/90 font-mono text-2xl tracking-[0.15em] drop-shadow-md"
+                              className="text-white/90 font-mono text-sm tracking-[0.15em] drop-shadow-md"
                             >
                               •••• •••• •••• {card.last4}
                             </motion.p>
@@ -906,7 +1004,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
           </div>
           <div>
             <p className="text-zinc-400 text-sm mb-1">{activeCard.type} Balance</p>
-            <h2 className="text-3xl font-bold text-white">{activeCard.balance}</h2>
+            <p className="text-base font-bold text-white">{activeCard.balance}</p>
           </div>
         </div>
 
@@ -1199,9 +1297,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
               <Sparkles className="w-4 h-4"/>
               AI Spending Insights
             </h3>
-            <p className="text-sm text-zinc-300 mb-3">
-              "You spent 12% more this week. Optimize your spending by converting 0.5 ETH to Fiat now to capture the current premium."
-            </p>
+            <p className="text-sm text-zinc-300 mb-3">Spending up 12% weekly. Convert 0.5 ETH to capture the current rate.</p>
             <button
               type="button"
               onClick={() => setShowDetailedAnalysis(prev => !prev)}
@@ -1269,6 +1365,90 @@ export function CardSystem({ onBack }: CardSystemProps) {
               </p>
             )}
           </div>
+
+          <div className="bg-white/[0.02] rounded-lg p-3.5 space-y-3">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-white">Visa Card Verification & Issuing</span>
+              <span className={`font-mono text-[11px] ${visaRailStatus?.connected ? 'text-emerald-400' : 'text-amber-300'}`}>
+                {visaRailStatus?.connected
+                  ? 'TWO-WAY SSL CONNECTED'
+                  : visaRailStatus?.configured
+                    ? 'KEYS LOADED · MTLS PEM REQUIRED'
+                    : 'UNCONFIGURED'}
+              </span>
+            </div>
+            <form onSubmit={handleVisaVerifyCard} className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+              <input
+                type="password"
+                autoComplete="off"
+                value={verifyPan}
+                onChange={(e) => setVerifyPan(e.target.value)}
+                placeholder="Visa PAN"
+                className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+              />
+              <input
+                type="text"
+                value={verifyExpiry}
+                onChange={(e) => setVerifyExpiry(e.target.value)}
+                placeholder="MM/YY"
+                className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={visaActionBusy}
+                className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer disabled:opacity-50"
+              >
+                Verify Card
+              </button>
+              <button
+                type="button"
+                disabled={visaActionBusy}
+                onClick={() => void handleVisaCardEligibility()}
+                className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer disabled:opacity-50"
+              >
+                POP Eligibility
+              </button>
+            </form>
+            <form onSubmit={handleVisaIssueVirtualCard} className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <input
+                type="text"
+                value={issueHolderName}
+                onChange={(e) => setIssueHolderName(e.target.value)}
+                placeholder="Cardholder Name"
+                className="bg-white/5 rounded-lg px-2.5 py-2 text-white placeholder:text-zinc-500 focus:outline-none"
+              />
+              <input
+                type="number"
+                min="10"
+                step="10"
+                value={issueLimitUsd}
+                onChange={(e) => setIssueLimitUsd(e.target.value)}
+                placeholder="Spend Limit USD"
+                className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={visaActionBusy}
+                className="px-3 py-2 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 cursor-pointer disabled:opacity-50"
+              >
+                Issue Virtual Visa
+              </button>
+            </form>
+            <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+              <span className="text-zinc-400 mr-1">VPA Lifecycle:</span>
+              {(['SUSPEND', 'REOPEN', 'CLOSE'] as const).map((action) => (
+                <button
+                  key={action}
+                  type="button"
+                  disabled={visaActionBusy}
+                  onClick={() => void handleVpaAccountStatus(action)}
+                  className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-zinc-200 font-mono cursor-pointer disabled:opacity-50"
+                >
+                  {action}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1277,7 +1457,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
   const renderPhysicalCardOrder = () => {
     if (orderStep === 0) {
       return (
-        <div className="flex flex-col items-center justify-center py-4 text-center max-w-2xl mx-auto">
+        <div className="flex flex-col items-center justify-center py-4 text-center w-full">
           <div className="w-64 h-40 perspective-1000 mx-auto mb-4">
             <motion.div 
               className="w-full h-full relative preserve-3d"
@@ -1294,9 +1474,9 @@ export function CardSystem({ onBack }: CardSystemProps) {
               </div>
             </motion.div>
           </div>
-          <h2 className="text-3xl font-bold text-white mb-4">Get the NXG Physical Card</h2>
+          
           <p className="text-zinc-400 mb-4 text-lg">
-            A premium, minimalist matte black card. NFC-enabled, no visible numbers on the front. Connects directly to your multi-asset wallet.
+            Minimalist NFC matte card linked directly to your multi-asset wallet.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full mb-5">
@@ -1329,8 +1509,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
 
     if (orderStep === 1) {
       return (
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-white mb-3">Select Card Design</h2>
+        <div className="w-full">
+          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-3">
               <div className="bg-white/5 rounded-lg p-3.5 cursor-pointer transition-colors relative overflow-hidden">
@@ -1341,7 +1521,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 <p className="text-zinc-400 text-sm mb-4">Premium PVC with a sleek matte finish. Included in the $2.00 order fee.</p>
                 <div className="w-full h-32 bg-zinc-900 rounded-xl flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 opacity-50"/>
-                  <span className="text-zinc-600 font-bold tracking-widest text-xl relative z-10">NXG</span>
+                  <span className="text-zinc-600 font-bold tracking-widest text-xs relative z-10">NXG</span>
                 </div>
               </div>
 
@@ -1352,7 +1532,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 <h3 className="text-lg font-bold text-white mb-2">Brushed Titanium</h3>
                 <p className="text-zinc-400 text-sm mb-4">Heavyweight metal card with laser-engraved details. +$49.00</p>
                 <div className="w-full h-32 bg-gradient-to-br from-zinc-400 to-zinc-600 rounded-xl flex items-center justify-center relative overflow-hidden">
-                  <span className="text-zinc-800 font-bold tracking-widest text-xl relative z-10">NXG</span>
+                  <span className="text-zinc-800 font-bold tracking-widest text-xs relative z-10">NXG</span>
                 </div>
               </div>
             </div>
@@ -1407,8 +1587,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
 
     if (orderStep === 2) {
       return (
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-white mb-3">Confirm Shipping Details</h2>
+        <div className="w-full">
+          
           <div className="space-y-3 bg-white/5 rounded-lg p-3.5">
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -1504,9 +1684,9 @@ export function CardSystem({ onBack }: CardSystemProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <h2 className="text-3xl font-bold text-white mb-2">Order Confirmed!</h2>
+            
             <p className="text-zinc-400 mb-4 max-w-md mx-auto">
-              Your premium NXG Physical Card is being prepared. You will receive it within 3-5 business days.
+              NXG Physical Card dispatched; delivery in 3-5 business days.
             </p>
             <button onClick={() => setOrderStep(0)} className="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-colors">
               Back to Card Settings
@@ -1550,7 +1730,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
           <ChevronLeft className="w-5 h-5"/>
         </button>
         <div>
-          <h1 className="text-2xl font-bold text-white">Card Management</h1>
+          
           <p className="text-sm text-zinc-400">Manage your virtual and physical cards</p>
         </div>
       </div>
@@ -1597,7 +1777,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
               exit={{ scale: 0.95, opacity: 0 }}
               className="bg-zinc-900 rounded-lg p-3.5 max-w-sm w-full shadow-2xl"
             >
-              <h3 className="text-xl font-bold text-white mb-2">Cancel Customization?</h3>
+              <h3 className="text-xs font-bold text-white mb-2">Cancel Customization?</h3>
               <p className="text-zinc-400 mb-3">Are you sure you want to cancel? Your current design will be lost.</p>
               <div className="flex gap-3">
                 <button
@@ -1634,7 +1814,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
               exit={{ scale: 0.95, opacity: 0 }}
               className="bg-zinc-900 rounded-lg p-3.5 max-w-sm w-full shadow-2xl"
             >
-              <h3 className="text-xl font-bold text-white mb-2">Reset Design?</h3>
+              <h3 className="text-xs font-bold text-white mb-2">Reset Design?</h3>
               <p className="text-zinc-400 mb-3">This will reset all your customizations back to the default style.</p>
               <div className="flex gap-3">
                 <button

@@ -84,7 +84,7 @@ export function DueDiligence() {
             <FolderKanban className="w-6 h-6 text-[#00C896]"/>
           </div>
           <div>
-            <h2 className="text-white font-bold tracking-tight text-xl">Due Diligence Data Room</h2>
+            
             <p className="text-sm text-zinc-400 mt-1">Upload and analyze startup documents against market signals.</p>
           </div>
         </div>

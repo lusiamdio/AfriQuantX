@@ -248,7 +248,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
             <ArrowLeft className="w-4 h-4"/>
             <span>Back to Dashboard</span>
           </button>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Activity Center</h1>
+          
           <p className="text-zinc-400 mt-1">Track all your transactions, investments, and financial events in real-time.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -479,9 +479,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                                         <BellRing className="w-3.5 h-3.5 text-amber-400"/>
                                         <span>Automated Alert Action Ready</span>
                                       </div>
-                                      <p className="text-xs text-zinc-300">
-                                        Real-time asset price threshold matched. You can route an algorithmic parent order (TWAP/VWAP/Iceberg) immediately to capitalize on this price movement.
-                                      </p>
+                                      <p className="text-xs text-zinc-300">Price collar triggered. Route TWAP, VWAP, or Iceberg execution.</p>
                                     </div>
                                     <button
                                       onClick={(e) => {

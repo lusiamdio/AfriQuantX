@@ -119,10 +119,7 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
     <div className="space-y-3 mt-12 bg-white/[0.02] rounded-xl p-3.5 relative overflow-hidden">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <BrainCircuit className="w-8 h-8 text-blue-500"/>
-            AI Trading Bot
-          </h2>
+          
           <p className="text-zinc-400 mt-1">Automate your trades using OpenRouter AI and real-time market signals.</p>
           {errorMsg && (
             <div className="mt-4 bg-red-500/10 text-red-400 px-4 py-2 rounded-xl text-sm flex items-center gap-2">
@@ -149,7 +146,7 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div className="lg:col-span-2 space-y-3">
-          <h2 className="text-xl font-bold text-white">Available Strategies</h2>
+          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {strategies.map(strategy => (
               <div key={strategy.id} className={`p-3.5 rounded-lg transition-all bg-white/[0.03] ${status.isRunning && status.strategy?.id === strategy.id ?'bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.15)]' : 'bg-white/5'}`}>
@@ -217,9 +214,7 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
               <AlertTriangle className="w-5 h-5"/>
               Risk Warning
             </h3>
-            <p className="text-sm text-amber-200/70">
-              Automated trading involves significant risk. The AI bot executes trades automatically based on market conditions. Ensure you have sufficient funds in your USD wallet before starting a strategy.
-            </p>
+            <p className="text-sm text-amber-200/70">Algorithmic trading carries capital risk. Monitor executions continuously.</p>
           </div>
         </div>
       </div>

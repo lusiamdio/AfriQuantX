@@ -357,10 +357,223 @@ test('API v1: infrastructure health, Redis status, and Multichain RPC fail-close
   assert.equal(badAddrJson.error, 'INVALID_EVM_ADDRESS');
 
   // When RPC env vars are unset in test runtime, stats endpoint fails closed with 503
-  if (!process.env.ANKR_MULTICHAIN_RPC_URL && !process.env.BLOCKCHAIN_RPC_URL) {
+  if (!process.env.ANKR_MULTICHAIN_RPC_URL && !process.env.BLOCKCHAIN_RPC_URL && !process.env.ALCHEMY_API_KEY) {
     const statsRes = await fetch(`${base}/blockchain/stats`);
     assert.equal(statsRes.status, 503);
     assert.equal((await statsRes.json()).error, 'BLOCKCHAIN_RPC_NOT_CONFIGURED');
   }
 });
+
+test('API v1: Visa status, Account & Wallet, Visa Direct, Alias, and Card Validation security', async () => {
+  const statusRes = await fetch(`${base}/visa/status`);
+  assert.equal(statusRes.status, 200);
+  const statusJson = await statusRes.json();
+  assert.equal(typeof statusJson.configured, 'boolean');
+  assert.equal(typeof statusJson.mtlsConfigured, 'boolean');
+  assert.equal(statusJson.host, 'sandbox.api.visa.com');
+  assert.equal('apiToken' in statusJson, false);
+  assert.equal(statusJson.endpoints?.accountWalletFxQuote, '/visapayouts/managedLiquidityFX/v1/quotes');
+  assert.equal(statusJson.endpoints?.accountWalletPayout, '/visapayouts/v3/payouts');
+  assert.equal(statusJson.endpoints?.cardValidation, '/pav/v1/cardvalidation');
+  assert.equal(statusJson.endpoints?.visaAliasInquiry, '/visaaliasdirectory/v1/aliasinquiry');
+  assert.equal(statusJson.endpoints?.vpaAccountStatusManagement, '/vpa/v1/accountStatusManagement');
+  assert.equal(statusJson.endpoints?.vpaCreateBuyer, '/vpa/v1/buyerManagement/buyer/create');
+  assert.equal(statusJson.endpoints?.vpaCancelPayment, '/vpa/v1/payment/CancelPayment');
+  assert.equal(statusJson.endpoints?.vpaCreateProxyPool, '/vpa/v1/proxy/CreateProxyPool');
+  assert.equal(statusJson.endpoints?.vpaCreateSupplier, '/vpa/v1/supplier/CreateSupplier');
+  assert.equal(statusJson.endpoints?.popCardEligibility, '/pop/v1/eligibility/card');
+
+  // Card validation & POP eligibility reject invalid PAN
+  const [badVerify, badEligibility] = await Promise.all([
+    fetch(`${base}/visa/cards/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cardNumber: '1234', expirationDate: '12/28' }),
+    }),
+    fetch(`${base}/visa/pop/eligibility/card`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cardNumber: '999' }),
+    }),
+  ]);
+  assert.equal(badVerify.status, 400);
+  assert.equal((await badVerify.json()).error, 'INVALID_CARD_PAN');
+  assert.equal(badEligibility.status, 400);
+  assert.equal((await badEligibility.json()).error, 'INVALID_CARD_PAN');
+
+  // VPA account status rejects invalid actionType
+  const badVpaStatus = await fetch(`${base}/visa/vpa/account-status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ accountNumber: 'VPA-1001', actionType: 'DESTROY' }),
+  });
+  assert.equal(badVpaStatus.status, 400);
+  assert.equal((await badVpaStatus.json()).error, 'INVALID_ACCOUNT_STATUS_ACTION');
+
+  // FX Quote rejects invalid amount
+  const badQuote = await fetch(`${base}/visa/payouts/fx-quotes`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sourceCurrencyCode: 'USD', destinationCurrencyCode: 'ZAR', sourceAmountMinorUnits: -10 }),
+  });
+  assert.equal(badQuote.status, 400);
+  assert.equal((await badQuote.json()).error, 'INVALID_QUOTE_AMOUNT');
+
+  // Payout status path rejects traversal/invalid characters
+  const badPayoutStatus = await fetch(`${base}/visa/payouts/bad$id!`);
+  assert.equal(badPayoutStatus.status, 400);
+  assert.equal((await badPayoutStatus.json()).error, 'INVALID_PAYOUT_ID');
+
+  // Alias inquiry rejects short/empty alias
+  const badAlias = await fetch(`${base}/visa/alias/inquiry`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ alias: 'x', aliasType: '01' }),
+  });
+  assert.equal(badAlias.status, 400);
+  assert.equal((await badAlias.json()).error, 'INVALID_ALIAS');
+
+  // Transaction query requires identifier
+  const badQuery = await fetch(`${base}/visa/direct/transaction-query`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({}),
+  });
+  assert.equal(badQuery.status, 400);
+  assert.equal((await badQuery.json()).error, 'MISSING_QUERY_IDENTIFIER');
+
+  // Push funds rejects negative amount
+  const badPayout = await fetch(`${base}/visa/payouts/push`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      recipientCardNumber: '4111111111111111',
+      amountMinorUnits: -50,
+      currency: 'USD',
+      senderName: 'Test Sender',
+    }),
+  });
+  assert.equal(badPayout.status, 400);
+  assert.equal((await badPayout.json()).error, 'INVALID_PAYOUT_AMOUNT');
+
+  // When mTLS PEM cert/key are unset, all Visa endpoints fail closed cleanly with 503
+  if (!process.env.VISA_MTLS_CERT_PEM || !process.env.VISA_MTLS_KEY_PEM) {
+    const [
+      issueRes,
+      metadataRes,
+      awPayoutRes,
+      adjustRes,
+      cancelRes,
+      reverseRes,
+      mrRes,
+      cashInRes,
+      reportRes,
+      vpaStatusRes,
+      vpaBuyerRes,
+      vpaCancelRes,
+      vpaPoolRes,
+      vpaSupplierRes,
+      popEligRes,
+    ] = await Promise.all([
+      fetch(`${base}/visa/cards/issue`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cardholderName: 'Alex Thompson', currency: 'USD', spendLimitMinorUnits: 250000 }),
+      }),
+      fetch(`${base}/visa/payouts/metadata`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ destinationCountryCode: 'ZAF', payoutMethod: 'W' }),
+      }),
+      fetch(`${base}/visa/payouts/account-wallet`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          payoutMethod: 'W',
+          senderName: 'Sender Corp',
+          senderCountryCode: 'ZAF',
+          recipientName: 'Recipient Co',
+          recipientCountryCode: 'ZAF',
+          accountOrWalletId: 'WALLET12345',
+          currency: 'USD',
+          amountMinorUnits: 12500,
+        }),
+      }),
+      fetch(`${base}/visa/direct/adjustment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          originalTransactionIdentifier: 'TX123456789',
+          amountMinorUnits: 5000,
+          currency: 'USD',
+        }),
+      }),
+      fetch(`${base}/visa/direct/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ systemsTraceAuditNumber: '123456', amountMinorUnits: 5000, currency: 'USD' }),
+      }),
+      fetch(`${base}/visa/direct/reverse`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ systemsTraceAuditNumber: '123456', amountMinorUnits: 5000, currency: 'USD' }),
+      }),
+      fetch(`${base}/visa/direct/mvisa/mr/STAT12345`),
+      fetch(`${base}/visa/direct/mvisa/cashin/STAT12345`),
+      fetch(`${base}/visa/direct/reports/transactions?fromDate=2026-11-01&toDate=2026-11-30`),
+      fetch(`${base}/visa/vpa/account-status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accountNumber: 'VPA10001', actionType: 'SUSPEND' }),
+      }),
+      fetch(`${base}/visa/vpa/buyers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ buyerId: 'BUYER-01', buyerName: 'AfriQuantX Capital' }),
+      }),
+      fetch(`${base}/visa/vpa/payments/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paymentReferenceId: 'PAYREF-1001' }),
+      }),
+      fetch(`${base}/visa/vpa/proxy-pools`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ proxyPoolId: 'POOL-01', poolName: 'Treasury Pool' }),
+      }),
+      fetch(`${base}/visa/vpa/suppliers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ supplierId: 'SUP-01', supplierName: 'Clearing Supplier' }),
+      }),
+      fetch(`${base}/visa/pop/eligibility/card`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cardNumber: '4111111111111111', currency: 'USD' }),
+      }),
+    ]);
+
+    for (const r of [
+      issueRes,
+      metadataRes,
+      awPayoutRes,
+      adjustRes,
+      cancelRes,
+      reverseRes,
+      mrRes,
+      cashInRes,
+      reportRes,
+      vpaStatusRes,
+      vpaBuyerRes,
+      vpaCancelRes,
+      vpaPoolRes,
+      vpaSupplierRes,
+      popEligRes,
+    ]) {
+      assert.equal(r.status, 503);
+    }
+  }
+});
+
+
 

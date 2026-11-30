@@ -86,7 +86,7 @@ export function CommandPalette({ isOpen, onClose, onNavigate, userRole = 'invest
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -12 }}
           transition={{ duration: 0.16 }}
-          className="relative w-full max-w-xl bg-[#0D111A] rounded-lg shadow-2xl overflow-hidden"
+          className="relative w-full bg-[#0D111A] rounded-lg shadow-2xl overflow-hidden"
         >
           <div className="flex items-center px-4 py-3.5 bg-white/[0.03]">
             <Search className="w-4 h-4 text-slate-400 mr-3 shrink-0"/>

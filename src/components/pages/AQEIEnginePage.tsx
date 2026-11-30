@@ -49,27 +49,12 @@ export function AQEIEnginePage({ onNavigatePage, onNavigateToAuth }: AQEIEngineP
       <section className="relative pt-36 pb-28 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
         <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} darkMode={true} />
 
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-semibold tracking-tight leading-[1.04] text-white">
-          The Intelligence Behind <br />
-          <TextMorph 
-            words={[
-              "Every Investment Signal.",
-              "Cross-Border FX Hedging.",
-              "Pre-IPO Valuation Models.",
-              "Sovereign Debt Risk Analysis.",
-              "Autonomous Portfolio Alpha."
-            ]} 
-            interval={3200}
-            className="text-emerald-400"
-          />
-        </h1>
+        
 
-        <p className="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          DeepMind-inspired neural network analyzing alternative satellite imagery, mobile money flows, and macroeconomic signals across 14 African capital markets.
-        </p>
+        <p className="text-xs text-zinc-400 w-full leading-relaxed">Neural telemetry over satellite imagery, mobile money, and macro data.</p>
 
         {/* Neural Network Node Animation Preview Box */}
-        <div className="pt-4 max-w-3xl mx-auto">
+        <div className="pt-4 w-full">
           <div className="bg-zinc-900/90 rounded-xl p-4 shadow-2xl space-y-3 relative overflow-hidden">
             <div className="flex items-center justify-between text-xs font-mono text-zinc-400 pb-4">
               <span className="flex items-center gap-2 text-[#00C805]">
@@ -109,10 +94,10 @@ export function AQEIEnginePage({ onNavigatePage, onNavigateToAuth }: AQEIEngineP
       </section>
 
       {/* 3. INTERACTIVE AI DEMO COMPONENT */}
-      <section className="py-28 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+      <section className="py-6 sm:py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
+        <div className="text-center w-full space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D5FF2F]">LIVE AI DEMO</span>
-          <h2 className="text-3xl lg:text-4xl font-semibold text-white">Test AQEI Engine in Real-Time.</h2>
+          
         </div>
 
         <div className="bg-zinc-900 rounded-xl p-4 lg:p-5 space-y-4 shadow-2xl">
@@ -142,13 +127,13 @@ export function AQEIEnginePage({ onNavigatePage, onNavigateToAuth }: AQEIEngineP
               <>
                 <div className="space-y-2 text-center md:text-left">
                   <span className="text-xs font-mono text-zinc-500 uppercase">RISK SCORE</span>
-                  <div className="text-4xl font-extrabold font-mono text-white">{selectedCo.riskScore}/100</div>
+                  <div className="text-sm font-extrabold font-mono text-white">{selectedCo.riskScore}/100</div>
                   <span className="text-[11px] font-mono text-[#00C805]">Low Systemic Volatility</span>
                 </div>
 
                 <div className="space-y-2 text-center md:text-left">
                   <span className="text-xs font-mono text-zinc-500 uppercase">12M GROWTH FORECAST</span>
-                  <div className="text-4xl font-extrabold font-mono text-[#D5FF2F]">{selectedCo.growth}</div>
+                  <div className="text-sm font-extrabold font-mono text-[#D5FF2F]">{selectedCo.growth}</div>
                   <span className="text-[11px] font-mono text-zinc-400">Confidence: {selectedCo.confidence}</span>
                 </div>
 
@@ -172,11 +157,9 @@ export function AQEIEnginePage({ onNavigatePage, onNavigateToAuth }: AQEIEngineP
 
       {/* 4. QUANTITATIVE RESEARCH & INSTITUTIONAL TESTIMONIAL QUOTES */}
       <section className="py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+        <div className="text-center w-full space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D5FF2F]">QUANTITATIVE TESTIMONIALS</span>
-          <h2 className="text-3xl lg:text-4xl font-semibold text-white">
-            Endorsed by chief risk officers & quant researchers.
-          </h2>
+          
         </div>
 
         <AnimatedQuoteCarousel 

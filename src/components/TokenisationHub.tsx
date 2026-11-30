@@ -276,9 +276,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
           <p className="text-xs font-medium text-zinc-400">
             Compliance-First Digital Securities · Investment Unit Infrastructure
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">
-            Asset Tokenisation Engine & Digital Asset Passports
-          </h1>
+          
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -354,9 +352,9 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
           <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-white">13-Stage Onboarding & Compliance Workflow</h2>
+                
                 <p className="text-xs text-zinc-400">
-                  Technical unit creation is gated by Legal Review, Valuation, Risk Review, and Compliance Authorisation.
+                  Unit minting requires Legal, Valuation, Risk, and Compliance sign-off.
                 </p>
               </div>
               {nextWorkflowStage && (
@@ -397,9 +395,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                     AQX Digital Asset Passport · {selectedAsset.passport.assetClass} · {selectedAsset.passport.country}
                     {selectedAsset.isDemo ? ' · DEMO' : ''}
                   </p>
-                  <h2 className="text-xl font-bold text-white mt-1">
-                    {selectedAsset.passport.passportId} — {selectedAsset.name}
-                  </h2>
+                  
                 </div>
                 <div className="text-right font-mono tabular-nums">
                   <div className="text-xs text-zinc-400">Valuation ({selectedAsset.passport.valuationDate})</div>
@@ -524,7 +520,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
             <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-white">AQX Asset Score</h3>
-                <span className="font-mono tabular-nums text-2xl font-bold text-white">
+                <span className="font-mono tabular-nums text-sm font-bold text-white">
                   {selectedAsset.aqxScore.overall}/100
                 </span>
               </div>
@@ -579,9 +575,9 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {subTab === 'onboarding' && (
         <form onSubmit={handleSubmitApplication} className="bg-neutral-950 rounded-lg p-3.5 space-y-3">
           <div>
-            <h2 className="text-lg font-bold text-white">Submit Real-World Asset Application</h2>
+            
             <p className="text-xs text-zinc-400 mt-1">
-              Submissions enter the 13-stage compliance review pipeline and receive a provisional AQX Digital Asset Passport.
+              Submissions enter 13-stage compliance review and receive a provisional Asset Passport.
             </p>
           </div>
 
@@ -789,14 +785,8 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {subTab === 'verification' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Upload className="w-4 h-4 text-zinc-300"/>
-              Register Verified Document
-            </h2>
-            <p className="text-xs text-zinc-400">
-              All 14 institutional document categories support cryptographic SHA-256 hashing, version increments, expiration
-              alerts, and mandatory human compliance sign-off.
-            </p>
+            
+            <p className="text-xs text-zinc-400">All 14 document categories use SHA-256 hashes, versioning, and audit trails.</p>
             <form onSubmit={handleUploadDoc} className="space-y-3 text-xs">
               <div>
                 <label className="text-zinc-400 block mb-1">Document Category (14 Categories)</label>
@@ -843,10 +833,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
 
           <div className="lg:col-span-2 bg-neutral-950 rounded-lg p-3.5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <FileCheck2 className="w-4 h-4 text-emerald-400"/>
-                Verification Vault — {selectedAsset.passport.passportId}
-              </h2>
+              
               <span className="text-xs text-zinc-400 font-mono">{selectedAsset.documents.length} document(s)</span>
             </div>
 
@@ -890,14 +877,8 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {subTab === 'design' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Layers className="w-4 h-4 text-zinc-300"/>
-              Investment Unit Design & Lifecycle Controls
-            </h2>
-            <p className="text-xs text-zinc-400">
-              Authorised administrators manage Create Investment Units rules, lock-ups, redemption covenants, and
-              secondary transfer models.
-            </p>
+            
+            <p className="text-xs text-zinc-400">Admins govern unit minting, lock-ups, covenants, and transfer rules.</p>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-neutral-900/60">
@@ -960,14 +941,8 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
           </div>
 
           <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-zinc-300"/>
-              Technical Details: Multi-Chain BlockchainAdapter Registry
-            </h2>
-            <p className="text-xs text-zinc-400">
-              AfriQuantX separates issuer/investor PII off-chain while delegating registry proofs to pluggable EVM, L2,
-              and permissioned ledger adapters. No signing keys reside in application runtime.
-            </p>
+            
+            <p className="text-xs text-zinc-400">PII stays off-chain; registry proofs settle across EVM and L2 rails.</p>
             <div className="space-y-2.5">
               {BLOCKCHAIN_ADAPTERS.map((adapter) => {
                 const isSelected = selectedAsset.token.blockchainNetworkId === adapter.id;

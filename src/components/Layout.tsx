@@ -566,7 +566,7 @@ export function Layout({
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-[#07090E]">
-        <div className="flex-1 overflow-y-auto p-3 md:p-4 lg:p-3 pb-16 md:pb-5 z-10 w-full">
+        <div className="flex-1 overflow-y-auto p-1.5 sm:p-2 pb-14 md:pb-2 z-10 w-full">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${userRole}-${activeTab}`}
@@ -574,7 +574,7 @@ export function Layout({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.16 }}
-              className="w-full max-w-[1220px] mx-auto"
+              className="w-full"
             >
               {children}
             </motion.div>

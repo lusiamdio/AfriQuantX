@@ -344,14 +344,12 @@ export function AQEI() {
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-2xl font-extrabold tracking-tight text-white">AQEI Quantitative Intelligence</h1>
+                
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400">
                   Live Engine v4.8
                 </span>
               </div>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Institutional algorithmic intelligence, NLP earnings synthesis & predictive alpha across 38+ African stock exchanges.
-              </p>
+              <p className="text-xs text-zinc-400 mt-0.5">Algorithmic intelligence and NLP earnings synthesis across 38+ African markets.</p>
             </div>
           </div>
         </div>
@@ -485,7 +483,7 @@ export function AQEI() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Globe className="w-4 h-4 text-white"/>
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-white">Pan-African Bourse Index Grid</h2>
+                  
                 </div>
                 <span className="text-xs text-zinc-400 font-mono">Direct API Feeds: JSE • NGX • NSE • EGX • CSE • BRVM</span>
               </div>
@@ -575,9 +573,7 @@ export function AQEI() {
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider">NLP Earnings Sentiment</h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                    Deep semantic parsing of central bank transcripts, SENS/NSE regulatory filings, and executive earnings calls.
-                  </p>
+                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">Semantic parsing of central bank releases, filings, and earnings transcripts.</p>
                 </div>
                 <div className="mt-4 pt-3 space-y-1.5 text-xs">
                   <div className="flex justify-between">
@@ -602,9 +598,7 @@ export function AQEI() {
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider">Macro FX & AfCFTA Corridor</h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                    Multivariate sovereign yield spreads, foreign currency reserves tracking, and regional intra-African trade models.
-                  </p>
+                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">Sovereign yield spreads, FX reserves, and African trade-corridor velocity.</p>
                 </div>
                 <div className="mt-4 pt-3 space-y-1.5 text-xs">
                   <div className="flex justify-between">
@@ -629,9 +623,7 @@ export function AQEI() {
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider">ESG & Governance Radar</h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                    Carbon transition intensity, executive board composition, and regulatory compliance scoring across bourses.
-                  </p>
+                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">ESG emissions, governance, and compliance scoring across regional blue chips.</p>
                 </div>
                 <div className="mt-4 pt-3 space-y-1.5 text-xs">
                   <div className="flex justify-between">

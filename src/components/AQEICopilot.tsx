@@ -614,7 +614,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-white tracking-wide">{activeDesk.name}</h2>
+              
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300">
                 DESK UNAVAILABLE
               </span>
@@ -686,9 +686,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                   <Calculator className="w-5 h-5 text-[#34A87E]"/>
                   Institutional Equity DCF & Multiples Valuation Engine
                 </h3>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Calculate intrinsic enterprise values, cost of capital (WACC), and fair trading bands for leading African bourses.
-                </p>
+                <p className="text-xs text-zinc-400 mt-0.5">Compute enterprise valuation, WACC, and fair value bands for African equities.</p>
               </div>
               <button
                 onClick={() => setActiveToolTab('chat')}
@@ -790,7 +788,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                   </div>
                   
                   <div className="my-4">
-                    <div className="text-3xl font-mono font-extrabold text-white">
+                    <div className="text-sm font-mono font-extrabold text-white">
                       {valSelectedStock.currency} {valSelectedStock.intrinsicValue.toLocaleString()}
                     </div>
                     <div className="text-xs text-zinc-400 mt-1">
@@ -937,7 +935,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       {comm.name} ({comm.symbol})
                     </h4>
 
-                    <div className="text-xl font-mono font-extrabold text-white mt-1">
+                    <div className="text-xs font-mono font-extrabold text-white mt-1">
                       {comm.price}
                     </div>
 

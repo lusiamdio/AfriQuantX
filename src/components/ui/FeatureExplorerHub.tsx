@@ -324,18 +324,14 @@ export function FeatureExplorerHub({
     <section className="py-7 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
       
       {/* Header Section */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
+      <div className="text-center w-full space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F5F5] text-xs font-mono font-bold uppercase tracking-wider text-black">
           <Sparkles className="w-3.5 h-3.5 text-[#00C805]"/>
           <span>INSTITUTIONAL PLATFORM MODULES</span>
         </div>
         
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-black">
-          Explore the 12 Core Engine Modules
-        </h2>
-        <p className="text-gray-600 text-base lg:text-lg leading-relaxed">
-          From multi-currency settlement vaults to satellite-driven neural signals, extract detailed specifications and performance capabilities for every feature.
-        </p>
+        
+        <p className="text-gray-600 text-base lg:text-lg leading-relaxed">Inspect live metrics across settlement vaults and quantitative modules.</p>
       </div>
 
       {/* Search & Category Filter Controls */}
@@ -455,7 +451,7 @@ export function FeatureExplorerHub({
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-2xl font-bold tracking-tight text-white">{selectedFeature.name}</h3>
+                        <h3 className="text-sm font-bold tracking-tight text-white">{selectedFeature.name}</h3>
                         <span className="px-3 py-1 rounded-full bg-[#00C805]/20 text-[#00C805] text-xs font-mono font-bold">
                           {selectedFeature.category}
                         </span>

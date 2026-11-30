@@ -191,9 +191,9 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
       return (
         <div className="flex flex-col items-center justify-center py-7 text-center">
           <Search className="w-12 h-12 text-zinc-600 mb-4"/>
-          <h3 className="text-xl font-bold text-white mb-2 uppercase">No exact matches found</h3>
+          <h3 className="text-xs font-bold text-white mb-2 uppercase">No exact matches found</h3>
           <p className="text-zinc-400 max-w-md text-sm font-medium">
-            Try adjusting your search terms, or ask our AI assistant a specific question about investments or companies.
+            Adjust your search or query AQX intelligence directly.
           </p>
           <button 
             onClick={() => setSearchQuery(`Analyze opportunities related to "${searchQuery}"`)}
@@ -253,7 +253,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
               <Sparkles className="w-5 h-5 text-black"/>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white uppercase tracking-wider">Financial Intelligence Engine</h2>
+              
               <p className="text-sm text-[#FFFFFF] font-medium">Analyzing your query:"{searchQuery}"</p>
             </div>
           </div>
@@ -328,8 +328,8 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
                 <ShieldAlert className="w-8 h-8 text-[#FFFFFF] shrink-0"/>
                 <div>
                   <h4 className="text-sm font-bold text-white mb-1 uppercase tracking-wider">Risk Analysis</h4>
-                  <p className="text-sm text-zinc-300 leading-relaxed font-medium">
-                    This allocation presents a <strong className="text-white">Moderate</strong> risk profile with an expected annualized return of <strong className="text-[#FFFFFF]">12.4%</strong>. The heavy weighting in Technology exposes the portfolio to seasonal fluctuations, hedged by the Standard Bank bonds.
+                  <p className="text-xs text-zinc-300 leading-relaxed font-medium">
+                    <strong className="text-white">Moderate</strong> risk profile targeting <strong className="text-[#FFFFFF]">12.4%</strong> annualized return, hedged by Standard Bank bonds.
                   </p>
                 </div>
               </div>
@@ -350,9 +350,9 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
   );
 
   return (
-    <div className="p-3.5 md:p-4 max-w-6xl mx-auto min-h-[80vh]">
+    <div className="p-3.5 md:p-4 w-full min-h-[80vh]">
       <div className="mb-4">
-        <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Universal Command Center</h1>
+        
         <p className="text-zinc-400 text-sm">Search assets, companies, insights, or ask AI for investment strategies.</p>
       </div>
 

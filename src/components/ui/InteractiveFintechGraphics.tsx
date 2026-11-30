@@ -25,7 +25,7 @@ export function GlassmorphismHeroDashboard() {
   ];
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto my-8 p-1">
+    <div className="relative w-full my-8 p-1">
       {/* Subtle Background Glow */}
       <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/20 via-cyan-500/20 to-emerald-500/20 rounded-xl blur-2xl opacity-60 pointer-events-none"/>
 
@@ -40,7 +40,7 @@ export function GlassmorphismHeroDashboard() {
             </div>
             <div>
               <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest">AFRIQUANTX TREASURY VAULT</div>
-              <div className="text-xl font-bold text-white flex items-center gap-2">
+              <div className="text-xs font-bold text-white flex items-center gap-2">
                 <span>$89,600.00 USD</span>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold flex items-center gap-1">
                   <TrendingUp className="w-3 h-3"/> +24.5% YTD
@@ -177,17 +177,15 @@ export function AIDecisionTreeFlow() {
 
   return (
     <div className="py-4 px-3.5 bg-zinc-950 text-white rounded-xl my-10 space-y-4">
-      <div className="text-center max-w-2xl mx-auto space-y-2">
+      <div className="text-center w-full space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-mono font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5"/>
           <span>AQEI NEURAL DECISION ARCHITECTURE</span>
         </div>
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+        <h3 className="text-sm font-bold tracking-tight text-white">
           Automated Algorithmic Execution Pipeline
         </h3>
-        <p className="text-zinc-400 text-sm">
-          Click through each node to inspect how the AI neural engine processes live market telemetry into instant trade finality.
-        </p>
+        <p className="text-zinc-400 text-sm">Click nodes to trace telemetry through execution.</p>
       </div>
 
       {/* Process Flow Interactive Step Cards */}
@@ -230,13 +228,13 @@ export function SecurityVaultCard() {
   const [unlocked, setUnlocked] = useState(false);
 
   return (
-    <div className="w-full p-4 sm:p-4 rounded-lg bg-zinc-950 text-white space-y-4 relative overflow-hidden">
+    <div className="w-full p-6 sm:p-8 rounded-2xl bg-zinc-950 text-white space-y-6 relative overflow-hidden">
       {/* Background Security Wave Pattern */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"/>
 
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-6">
-        <div className="space-y-2 max-w-2xl">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4">
+        <div className="space-y-2">
+          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Multi-Layer Cryptographic Vault Protection
           </h3>
           <p className="text-xs sm:text-sm text-zinc-400 font-mono">
@@ -246,24 +244,24 @@ export function SecurityVaultCard() {
 
         <button
           onClick={() => setUnlocked(!unlocked)}
-          className={`px-3.5 py-3 rounded-full text-xs font-mono font-bold transition-all flex items-center gap-2 shrink-0 bg-white/[0.03] ${ unlocked ?'bg-emerald-500/20 text-emerald-400 shadow-lg shadow-emerald-500/10' : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-600/20'}`}
+          className={`px-5 py-3 rounded-full text-xs font-mono font-bold transition-all flex items-center gap-2 shrink-0 ${ unlocked ?'bg-emerald-500/20 text-emerald-400 shadow-lg shadow-emerald-500/10' : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-600/20'}`}
         >
           {unlocked ? <Lock className="w-4 h-4 text-emerald-400"/> : <Key className="w-4 h-4"/>}
           <span>{unlocked ? 'VAULT ACTIVE & VERIFIED' : 'TEST BIOMETRIC AUTH'}</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-3.5 rounded-lg bg-zinc-900/80 space-y-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="p-5 rounded-xl bg-zinc-900/80 space-y-3">
           <div className="flex items-center justify-between">
             <Fingerprint className="w-6 h-6 text-blue-400"/>
             <span className="text-[11px] font-mono text-zinc-500">LAYER 1</span>
           </div>
           <div className="font-bold text-base text-white">Biometric Multi-Sig</div>
-          <div className="text-xs sm:text-sm text-zinc-400 leading-relaxed">WebAuthn, Hardware Passkeys & Corporate Threshold Signatures.</div>
+          <div className="text-xs sm:text-sm text-zinc-400 leading-relaxed">WebAuthn, Hardware Passkeys &amp; Corporate Threshold Signatures.</div>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-zinc-900/80 space-y-3">
+        <div className="p-5 rounded-xl bg-zinc-900/80 space-y-3">
           <div className="flex items-center justify-between">
             <Lock className="w-6 h-6 text-emerald-400"/>
             <span className="text-[11px] font-mono text-zinc-500">LAYER 2</span>
@@ -272,7 +270,7 @@ export function SecurityVaultCard() {
           <div className="text-xs sm:text-sm text-zinc-400 leading-relaxed">Data at rest and in transit encrypted with isolated keys.</div>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-zinc-900/80 space-y-3">
+        <div className="p-5 rounded-xl bg-zinc-900/80 space-y-3">
           <div className="flex items-center justify-between">
             <FileCheck className="w-6 h-6 text-cyan-400"/>
             <span className="text-[11px] font-mono text-zinc-500">LAYER 3</span>
@@ -296,15 +294,15 @@ export function CustomerJourneyFlow() {
   ];
 
   return (
-    <div className="w-full py-4 px-3.5 sm:px-4 bg-[#F5F5F7] rounded-lg space-y-4">
+    <div className="w-full py-8 px-6 sm:px-8 bg-[#F5F5F7] rounded-2xl space-y-6">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-black tracking-tight">Your Seamless Wealth Journey</h3>
+        <h3 className="text-xl sm:text-2xl font-extrabold text-black tracking-tight">Your Seamless Wealth Journey</h3>
         <p className="text-xs sm:text-sm font-mono text-gray-600">From setup to institutional execution in under 3 minutes.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
         {steps.map((s, idx) => (
-          <div key={idx} className="p-3 rounded-lg bg-white shadow-sm text-center space-y-2 relative hover:shadow-md transition-shadow">
+          <div key={idx} className="p-4 rounded-xl bg-white shadow-sm text-center space-y-2 relative hover:shadow-md transition-shadow">
             <div className="w-9 h-9 rounded-full bg-black text-white font-mono text-xs font-bold flex items-center justify-center mx-auto mb-2">
               {s.num}
             </div>
@@ -436,21 +434,19 @@ export function GlobalPaymentMesh() {
         }} 
       />
 
-      <div className="relative z-10 p-3.5 sm:p-4 lg:p-5 space-y-4">
+      <div className="relative z-10 p-6 sm:p-8 lg:p-10 space-y-6">
         
         {/* Top Header Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] text-xs font-mono font-semibold text-[#D9A94E]">
               <span className="w-2 h-2 rounded-full bg-[#34A87E] animate-ping"/>
               <span className="tracking-widest uppercase">REAL-TIME MULTI-ASSET SETTLEMENT MESH</span>
             </div>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-[#F4F1E8] tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F4F1E8] tracking-tight">
               Pan-African &amp; Global Liquidity Corridors
             </h3>
-            <p className="text-sm sm:text-base text-[#F4F1E8]/60 max-w-2xl">
-              Sub-millisecond FIX 4.4 routing clearing dual-listed shares, sovereign bonds, and institutional foreign exchange across 14 member bourses.
-            </p>
+            <p className="text-sm sm:text-base text-[#F4F1E8]/60">Low-latency FIX 4.4 routing across 14 African liquidity venues.</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
@@ -576,7 +572,7 @@ export function GlobalPaymentMesh() {
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#F4F1E8]/50">
                     SELECTED LIQUIDITY HUB
                   </span>
-                  <h4 className="text-2xl font-extrabold text-[#F4F1E8] tracking-tight">
+                  <h4 className="text-sm font-extrabold text-[#F4F1E8] tracking-tight">
                     {activeNode.city}
                   </h4>
                 </div>

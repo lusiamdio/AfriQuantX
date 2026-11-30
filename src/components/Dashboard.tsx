@@ -172,22 +172,9 @@ export function Dashboard({
     const isHedgeFund = posMeta.id === 'HEDGE_FUND';
 
     return (
-      <div className="space-y-4 text-slate-100">
-        {/* Clean Top Workspace Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-2">
-          <div>
-            <p className="text-[11px] text-sky-400 font-medium mb-0.5">
-              Company Workspace · {posMeta.label}
-            </p>
-            <h1 className="text-lg md:text-xl font-bold tracking-tight text-white">
-              {isHedgeFund ?'Fund Structuring & AUM Command':'Issuer Capital & Tokenisation Command'}
-            </h1>
-            <p className="text-xs text-slate-400 mt-0.5 max-w-2xl">
-              {isHedgeFund
-                ? 'Manage regulated fund unit issuances, LP subscriptions, institutional KYB verification, and NAV distribution schedules.'
-                : 'Manage equity/SPV fundraising rounds, asset tokenisation workflows, audited document rooms, and investor payouts.'}
-            </p>
-          </div>
+      <div className="space-y-3 text-slate-100 w-full">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] text-sky-400 font-medium">{posMeta.label}</span>
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setActiveTab('tokenisation-hub')}
@@ -268,14 +255,11 @@ export function Dashboard({
 
         {/* Capital Trajectory Chart + Recent Issuance Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-          <div className="lg:col-span-2 rounded-lg bg-[#0D111A] p-3.5">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <h2 className="text-sm font-semibold text-white">
-                  {isHedgeFund ? 'Cumulative Fund Commitment vs. Mandate Target' : 'Cumulative Capital Raised vs. Tranche Target'}
-                </h2>
-                <p className="text-[11px] text-slate-400 mt-0.5">Simulated primary commitment curve (USD equivalent)</p>
-              </div>
+          <div className="lg:col-span-2 rounded-lg bg-[#0D111A] p-3">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold text-white">
+                {isHedgeFund ? 'Fund Commitment Curve' : 'Capital Raised vs. Target'}
+              </span>
               <button
                 onClick={() => setActiveTab('issuer-dashboard')}
                 className="text-xs font-medium text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer whitespace-nowrap"
@@ -307,7 +291,7 @@ export function Dashboard({
 
           <div className="rounded-lg bg-[#0D111A] p-3.5 flex flex-col justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-white mb-2.5">Issuance Milestones</h2>
+              
               <div className="space-y-2.5">
                 <div className="flex items-start gap-2.5 p-2 rounded-md bg-[#121723]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"/>
@@ -351,18 +335,9 @@ export function Dashboard({
   const invMeta = getInvestorIdentityMeta(investorIdentity);
 
   return (
-    <div className="space-y-4 text-slate-100">
-      {/* Workspace Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-2">
-        <div>
-          <p className="text-[11px] text-emerald-400 font-medium mb-0.5">
-            Investor Workspace · {invMeta.label}
-          </p>
-          <h1 className="text-lg md:text-xl font-bold tracking-tight text-white">
-            Portfolio & Allocation Overview
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">{invMeta.focusSummary}</p>
-        </div>
+    <div className="space-y-3 text-slate-100 w-full">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] text-emerald-400 font-medium">{invMeta.label}</span>
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setActiveTab('marketplace')}
@@ -380,19 +355,19 @@ export function Dashboard({
       </div>
 
       {/* Top Row: Portfolio Summary & Intelligence */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-        <div className="lg:col-span-1 rounded-lg bg-[#0D111A] p-3.5 flex flex-col justify-between gap-3.5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div className="lg:col-span-1 rounded-lg bg-[#0D111A] p-3 flex flex-col justify-between gap-3">
           <div>
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span className="flex items-center gap-1.5 font-medium">
                 <Globe className="w-3.5 h-3.5 text-emerald-400"/>
-                Multi-Asset Portfolio
+                Portfolio Balance
               </span>
               <span className="font-mono text-emerald-400 tabular-nums">+12.5% YTD</span>
             </div>
-            <h2 className="text-xl md:text-2xl font-bold font-mono text-white tracking-tight tabular-nums">
+            <p className="text-lg font-bold font-mono text-white tracking-tight tabular-nums">
               ${totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </h2>
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 pt-2.5 bg-[#121723] rounded-md p-2.5">
@@ -432,20 +407,11 @@ export function Dashboard({
             </div>
           </div>
 
-          <div>
-            <h3 className="text-sm md:text-base font-bold text-white mb-1">
-              {invMeta.id === 'VENTURE_CAPITAL'
-                ? 'Series A & Infrastructure Tranches Showing Strong Institutional Demand'
-                : invMeta.id === 'EQUITY_FUNDER'
-                  ? 'Revenue-Backed SPV Allocations Within Target Yield Band'
-                  : 'Diversified Yield & Secondary Liquidity Windows Active'}
-            </h3>
-            <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-              {aiTone === 'formal'
-                ? 'Cross-corridor exposure across Commercial Real Estate, Renewable Energy, and Healthcare RWA notes remains balanced. Upcoming quarterly pro-rata distribution records close at month-end.'
-                : 'Your diversified RWA holdings across property, clean energy, and logistics are on schedule for their quarterly cash distributions.'}
-            </p>
-          </div>
+          <p className="text-xs text-slate-300 leading-snug">
+            {aiTone === 'formal'
+              ? 'Exposure balanced across Real Estate, Energy, and Healthcare RWA notes; Q4 record closes month-end.'
+              : 'Your RWA allocations are on track for quarterly distributions.'}
+          </p>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div className="relative flex-1 flex items-center">
@@ -534,7 +500,7 @@ export function Dashboard({
       {marketIndices.length > 0 && (
         <div className="rounded-lg bg-[#0D111A] p-3.5">
           <div className="flex justify-between items-center mb-2.5">
-            <h2 className="text-xs font-semibold text-white">Reference Indices</h2>
+            
             <span className="text-[11px] text-slate-400">Market Snapshot</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -554,12 +520,9 @@ export function Dashboard({
       )}
 
       {/* Performance Chart */}
-      <div className="rounded-lg bg-[#0D111A] p-3.5">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-3 gap-2.5">
-          <div>
-            <h2 className="text-sm font-semibold text-white">Net Portfolio Valuation vs. Capital Deployed</h2>
-            <p className="text-[11px] text-slate-400 mt-0.5">Time-weighted valuation trajectory (USD)</p>
-          </div>
+      <div className="rounded-lg bg-[#0D111A] p-3">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-2">
+          <span className="text-xs font-semibold text-white">Valuation vs. Capital Deployed (USD)</span>
           <div className="flex bg-[#121723] p-0.5 rounded-md">
             {(['1M', '3M', '6M', '1Y', 'ALL'] as const).map((period) => (
               <button
@@ -599,7 +562,7 @@ export function Dashboard({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <div className="rounded-lg bg-[#0D111A] p-3.5">
           <div className="flex justify-between items-center mb-2.5">
-            <h2 className="text-sm font-semibold text-white">Recent Allocations & Ledger Activity</h2>
+            
             <div className="flex items-center gap-2.5">
               <button
                 onClick={() => setShowCustomizeAlerts(true)}
@@ -647,7 +610,7 @@ export function Dashboard({
         <div className="rounded-lg bg-[#0D111A] p-3.5 flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center mb-2.5">
-              <h2 className="text-sm font-semibold text-white">Scheduled Distributions</h2>
+              
               <button
                 onClick={() => setActiveTab('payouts')}
                 className="text-[11px] font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5 cursor-pointer"
@@ -658,7 +621,7 @@ export function Dashboard({
 
             <div className="p-3 rounded-lg bg-[#121723] mb-2.5">
               <p className="text-[11px] text-slate-400">Estimated Q4 Cash Entitlement (Illustrative)</p>
-              <p className="text-xl font-bold font-mono text-white tabular-nums mt-1">$450.00</p>
+              <p className="text-xs font-bold font-mono text-white tabular-nums mt-1">$450.00</p>
               <div className="w-full bg-white/10 rounded-full h-1.5 my-2 overflow-hidden">
                 <div className="bg-emerald-400 h-full rounded-full w-[75%]"/>
               </div>

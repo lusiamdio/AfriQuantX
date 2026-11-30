@@ -7,10 +7,10 @@ interface CompanyOnboardingProps {
 
 export function CompanyOnboarding({ onBack }: CompanyOnboardingProps) {
   return (
-    <section className="max-w-3xl mx-auto p-3.5 text-white" aria-labelledby="company-onboarding-title">
-      <h1 id="company-onboarding-title" className="text-2xl font-bold">Company onboarding unavailable</h1>
-      <p className="mt-4 text-zinc-300">Company verification and document submission are not available yet.</p>
-      <button type="button" onClick={onBack} className="mt-6 rounded-lg bg-white px-4 py-2 font-semibold text-black">Go back</button>
+    <section className="w-full p-3.5 text-white" aria-labelledby="company-onboarding-title">
+      <span id="company-onboarding-title" className="text-xs font-semibold text-zinc-400">Company onboarding unavailable</span>
+      <p className="mt-3 text-xs text-zinc-300">Company verification and document submission are unavailable.</p>
+      <button type="button" onClick={onBack} className="mt-4 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black">Go back</button>
     </section>
   );
 }

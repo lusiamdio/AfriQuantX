@@ -378,7 +378,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
   const currentVenueData = venues.find(v => v.code === selectedVenue) || venues[0];
 
   return (
-    <div className="max-w-6xl mx-auto space-y-3 pb-20">
+    <div className="w-full space-y-3 pb-20">
       {/* Institutional Header & Status Strip */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-zinc-900/60 p-3.5 rounded-lg backdrop-blur-xl">
         <div className="space-y-1">
@@ -387,15 +387,8 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
               <Layers className="w-5 h-5 text-white"/>
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                Institutional Integrations Hub
-                <Badge variant="outline"className="bg-emerald-500/10 text-emerald-400 font-mono text-xs">
-                  6/6 PROTOCOLS ACTIVE
-                </Badge>
-              </h1>
-              <p className="text-xs text-zinc-400">
-                FIX 4.4 Engine • TradingView Telemetry • Telegram/Discord Webhooks • Fireblocks MPC • Pan-African Clearing
-              </p>
+              
+              <p className="text-xs text-zinc-400">FIX 4.4 • TradingView • Webhooks • Fireblocks MPC • Pan-African Clearing</p>
             </div>
           </div>
         </div>
@@ -1712,7 +1705,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="text-2xl font-bold text-white font-mono">
+                <div className="text-sm font-bold text-white font-mono">
                   $2,499 <span className="text-xs text-zinc-500 font-normal">/ month</span>
                 </div>
                 <div className="space-y-2 text-xs text-zinc-300">

@@ -37,6 +37,7 @@ import {
 } from '../../src/services/rwaPlatformService.js';
 import { redisService } from './redis.service.js';
 import { blockchainRpcService } from './blockchainRpc.service.js';
+import { visaService } from './visa.service.js';
 
 export interface RequestActor {
   userId: string;
@@ -1014,9 +1015,10 @@ class RwaPlatformStore {
   }
 
   async getSystemHealthLive() {
-    const [redisHealth, rpcHealth] = await Promise.all([
+    const [redisHealth, rpcHealth, visaHealth] = await Promise.all([
       redisService.ping(),
       blockchainRpcService.getHealthStatus(),
+      visaService.getHealthStatus(),
     ]);
 
     const overallStatus =
@@ -1034,6 +1036,7 @@ class RwaPlatformStore {
       infra: {
         redis: redisHealth,
         multichainRpc: rpcHealth,
+        visa: visaHealth,
       },
       services: [
         { name: 'API Gateway (/api/v1)', status: 'HEALTHY', latencyMs: 12, mode: 'LIVE_SERVER' },
@@ -1052,6 +1055,12 @@ class RwaPlatformStore {
           mode: rpcHealth.host
             ? `${rpcHealth.provider} (${rpcHealth.host}${typeof rpcHealth.chainsReported === 'number' ? ` · ${rpcHealth.chainsReported} chains` : ''})`
             : 'REQUIRES_BLOCKCHAIN_RPC_URL',
+        },
+        {
+          name: 'Visa Direct & Card Issuing Rail',
+          status: visaHealth.mode,
+          latencyMs: visaHealth.latencyMs,
+          mode: `${visaHealth.host} (Two-Way SSL${visaHealth.mtlsConfigured ? ' Active' : ' Cert Pending'})`,
         },
         { name: 'Payment Providers (11 Currencies)', status: 'ADAPTER_READY', latencyMs: 18, mode: 'REQUIRES_PSP_CREDENTIALS' },
         { name: 'KYC / KYB Screening Adapter', status: 'INTERNAL_WORKFLOW_ACTIVE', latencyMs: 9, mode: 'REQUIRES_EXTERNAL_SANCTIONS_FEED' },

@@ -46,7 +46,7 @@ function MarketDepthPreview() {
   const lastClose = candles.length ? candles[candles.length - 1].close : 292.4;
 
   return (
-    <div className="w-full max-w-lg space-y-2.5 select-none">
+    <div className="w-full space-y-2.5 select-none">
       <div className="bg-[#0D111A] rounded-lg p-3.5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2 text-xs text-slate-300 font-medium">
@@ -271,7 +271,7 @@ export function AuthPanel({ onComplete, authError, onAuthAttempt }: AuthPanelPro
             Africa&apos;s AI-Powered Real-World Asset Investment Infrastructure
           </p>
           <p className="text-xs text-slate-400 leading-relaxed">
-            Strict separation between Investor allocation desks and Company asset tokenisation consoles, governed by SPV legal structures and off-chain compliance controls.
+            Role-gated Investor desks and Company tokenisation consoles with SPV compliance.
           </p>
         </div>
       </div>
@@ -285,19 +285,17 @@ export function AuthPanel({ onComplete, authError, onAuthAttempt }: AuthPanelPro
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="w-full max-w-lg"
+            className="w-full"
           >
             <div className="lg:hidden flex items-center gap-2.5 justify-center mb-3">
               <img src="/logo.svg" alt="AfriQuantX Logo" className="w-9 h-9 object-contain"/>
-              <span className="text-xl font-bold text-white">AfriQuantX</span>
+              <span className="text-xs font-bold text-white">AfriQuantX</span>
             </div>
 
             <div className="bg-[#0D111A] rounded-lg p-3.5 md:p-4 shadow-xl">
               <div className="flex items-center justify-between pb-4 mb-3">
                 <div>
-                  <h2 className="text-lg font-bold text-white">
-                    {mode === 'signin' ? 'Sign In & Select Workspace' : 'Create Institutional Account'}
-                  </h2>
+                  
                   <p className="text-xs text-slate-400 mt-0.5">
                     Choose your role and participant classification to tailor platform access.
                   </p>

@@ -162,7 +162,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white mb-2">Pan-African FX Liquidity Network</h1>
+          
           <p className="text-zinc-400">Institutional-grade currency exchange and macro intelligence.</p>
         </div>
         <div className="flex items-center gap-2">
@@ -286,12 +286,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
 
       {/* Live FX Board */}
       <div className="bg-white/5 rounded-lg overflow-hidden">
-        <div className="p-4 bg-white/5 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Activity className="w-5 h-5 text-emerald-400"/>
-            Live FX Board
-          </h2>
-        </div>
+        
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
@@ -372,18 +367,12 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            {activePair.name}
-            <span className={`text-lg px-3 py-1 rounded-xl flex items-center gap-1 ${ activePair.change >= 0 ?'bg-emerald-500/10 text-emerald-400':'bg-red-500/10 text-red-400'}`}>
-              {activePair.change >= 0 ? <TrendingUp className="w-5 h-5"/> : <TrendingDown className="w-5 h-5"/>}
-              {Math.abs(activePair.change)}%
-            </span>
-          </h1>
+          
           <p className="text-zinc-400 mt-1">{activePair.fullName}</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right mr-4">
-            <div className="text-2xl font-mono text-white">
+            <div className="text-sm font-mono text-white">
               {activePair.rate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}
             </div>
             <div className="text-sm text-zinc-500">Current Rate</div>
@@ -564,7 +553,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
   );
 
   const renderTrade = () => (
-    <div className="max-w-2xl mx-auto space-y-3">
+    <div className="w-full space-y-3">
       <button 
         onClick={() => setActiveTab(`market-forex-pair-${activePair.slug}`)}
         className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -575,8 +564,8 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
       <div className="bg-white/5 rounded-xl overflow-hidden">
         <div className="p-3.5 bg-black/20">
           <div className="flex items-center justify-between mb-2">
-            <h2 className="text-2xl font-bold text-white">Trade {activePair.name}</h2>
-            <div className="text-2xl font-mono text-white">
+            
+            <div className="text-sm font-mono text-white">
               {activePair.rate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}
             </div>
           </div>
@@ -722,7 +711,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
           <Globe className="w-10 h-10 text-emerald-400"/>
         </div>
         
-        <h2 className="text-2xl font-bold text-white mb-2">Order Submitted</h2>
+        
         <p className="text-zinc-400 mb-4">
           Your {tradeMode} order for {activePair.name} has been placed successfully.
         </p>
@@ -757,7 +746,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
   );
 
   const renderOrder = () => (
-    <div className="max-w-2xl mx-auto mt-8 space-y-3">
+    <div className="w-full mt-8 space-y-3">
       <button 
         onClick={() => setActiveTab('market-forex')}
         className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -775,7 +764,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
             <CheckCircle2 className="w-8 h-8 text-emerald-400"/>
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-white">Order Executed</h2>
+            
             <p className="text-zinc-400">ID: {orderId ||'FX-8492-A'}</p>
           </div>
         </div>
@@ -828,7 +817,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
   const renderPositions = () => (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Open Positions</h1>
+        
         <button 
           onClick={() => setActiveTab('market-forex')}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -840,15 +829,15 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Total Exposure</div>
-          <div className="text-3xl font-bold text-white font-mono">$124,500.00</div>
+          <div className="text-sm font-bold text-white font-mono">$124,500.00</div>
         </div>
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Margin Used</div>
-          <div className="text-3xl font-bold text-white font-mono">$12,450.00</div>
+          <div className="text-sm font-bold text-white font-mono">$12,450.00</div>
         </div>
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Live PnL</div>
-          <div className="text-3xl font-bold text-emerald-400 font-mono">+$1,240.50</div>
+          <div className="text-sm font-bold text-emerald-400 font-mono">+$1,240.50</div>
         </div>
       </div>
 
@@ -909,7 +898,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
   const renderHistory = () => (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Trade History</h1>
+        
         <button 
           onClick={() => setActiveTab('market-forex')}
           className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -965,7 +954,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Liquidity Provider Dashboard</h1>
+          
           <p className="text-zinc-400">Admin view: LP performance, latency, and fill rates.</p>
         </div>
         <button 
@@ -979,19 +968,19 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Aggregated Volume (24h)</div>
-          <div className="text-3xl font-bold text-white font-mono">$4.2B</div>
+          <div className="text-sm font-bold text-white font-mono">$4.2B</div>
         </div>
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Avg. Latency</div>
-          <div className="text-3xl font-bold text-white font-mono">12ms</div>
+          <div className="text-sm font-bold text-white font-mono">12ms</div>
         </div>
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Fill Rate</div>
-          <div className="text-3xl font-bold text-emerald-400 font-mono">99.8%</div>
+          <div className="text-sm font-bold text-emerald-400 font-mono">99.8%</div>
         </div>
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="text-sm text-zinc-400 mb-2">Active LPs</div>
-          <div className="text-3xl font-bold text-white font-mono">8</div>
+          <div className="text-sm font-bold text-white font-mono">8</div>
         </div>
       </div>
 
@@ -1042,7 +1031,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">AI & Performance Analytics</h1>
+          
           <p className="text-zinc-400">Predictive modeling and risk scoring.</p>
         </div>
         <button 
@@ -1057,7 +1046,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
         <div className="bg-blue-500/10 rounded-lg p-3.5">
           <div className="flex items-center gap-3 mb-3">
             <BrainCircuit className="w-6 h-6 text-blue-400"/>
-            <h3 className="text-xl font-semibold text-white">AI Trade Signals</h3>
+            <h3 className="text-xs font-semibold text-white">AI Trade Signals</h3>
           </div>
           <div className="space-y-4">
             <div className="bg-black/20 rounded-xl p-4">
@@ -1071,7 +1060,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
                   <div className="text-white font-mono">19.20</div>
                 </div>
               </div>
-              <p className="text-sm text-zinc-300 mt-2">Strong bullish divergence detected on 4H chart. Macro factors support USD strength against ZAR.</p>
+              <p className="text-sm text-zinc-300 mt-2">4H bullish divergence; macro flows favor USD/ZAR.</p>
             </div>
             <div className="bg-black/20 rounded-xl p-4">
               <div className="flex justify-between items-start mb-2">
@@ -1092,7 +1081,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
         <div className="bg-white/5 rounded-lg p-3.5">
           <div className="flex items-center gap-3 mb-3">
             <Shield className="w-6 h-6 text-emerald-400"/>
-            <h3 className="text-xl font-semibold text-white">Risk Scoring</h3>
+            <h3 className="text-xs font-semibold text-white">Risk Scoring</h3>
           </div>
           <div className="space-y-3">
             <div>
@@ -1129,7 +1118,7 @@ export function ForexMarket({ view = 'hub', pairSlug, orderId, setActiveTab }: F
   );
 
   return (
-    <div className="max-w-6xl mx-auto pb-24">
+    <div className="w-full pb-24">
       {view === 'hub' && renderHub()}
       {view === 'pair' && renderPairDetail()}
       {view === 'trade' && renderTrade()}

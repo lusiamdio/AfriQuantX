@@ -74,9 +74,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
           <p className="text-xs text-zinc-400">
             Issuer Command · Offering & Pro-Rata Distribution Management (DEMO)
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">
-            {selectedAsset.passport.issuer}
-          </h1>
+          
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <select
@@ -149,14 +147,8 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
       {/* Distribution Engine + History */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <form onSubmit={handleIssueDistribution} className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-4 text-xs">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Coins className="w-4 h-4 text-emerald-400"/>
-            Declare & Execute Pro-Rata Distribution
-          </h2>
-          <p className="text-zinc-400">
-            Calculates exact integer minor-unit entitlements across verified token holders with deterministic remainder
-            allocation and automatic withholding tax deduction.
-          </p>
+          
+          <p className="text-zinc-400">Computes exact holder entitlements and automated withholding tax.</p>
 
           <div>
             <label className="text-zinc-400 block mb-1">Distribution Type</label>
@@ -205,10 +197,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
         </form>
 
         <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-zinc-300"/>
-            Executed Distribution Batches & Investor Entitlements
-          </h2>
+          
           {distributions.length === 0 ? (
             <div className="p-4 text-center rounded-xl text-xs text-zinc-400 bg-white/[0.03]">
               No distribution batches executed in this session yet. Declare a distribution to compute and inspect pro-rata

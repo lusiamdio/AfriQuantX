@@ -69,7 +69,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-2xl font-bold text-white">78%</span>
+              <span className="text-sm font-bold text-white">78%</span>
               <Badge variant="outline" className="text-amber-400 bg-amber-400/10">Action Needed</Badge>
             </div>
             <Progress value={78} className="h-2 bg-amber-500/20 [&>div]:bg-amber-500"/>
@@ -97,7 +97,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-2xl font-bold text-white">60%</span>
+              <span className="text-sm font-bold text-white">60%</span>
               <Badge variant="outline" className="text-amber-400 bg-amber-400/10">Enable 2FA</Badge>
             </div>
             <Progress value={60} className="h-2 bg-amber-500/20 [&>div]:bg-amber-500"/>

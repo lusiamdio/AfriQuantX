@@ -166,13 +166,13 @@ export function OvexWalletHub() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-white tracking-tight">OVEX Prime Custody & CARF Compliance Mesh</h2>
+              
               <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF]/10 text-[#FFFFFF] text-[10px] font-mono uppercase">
                 Tier 3 Institutional
               </span>
             </div>
             <p className="text-xs text-zinc-400 mt-0.5">
-              Multi-chain custody addresses, OECD CARF tax declaration workflows, and SARB foreign allowance management.
+              Multi-chain custody, OECD CARF tax filing, and SARB allowances.
             </p>
           </div>
         </div>
@@ -306,7 +306,7 @@ export function OvexWalletHub() {
                     Guaranteed 1:1 Institutional Custody
                   </p>
                   <p className="text-[11px]">
-                    All incoming deposits are automatically checked against SARB and OECD CARF compliance filters for seamless reconciliation.
+                    Deposits clear automated SARB and OECD CARF compliance checks.
                   </p>
                 </div>
               </div>
@@ -478,8 +478,8 @@ export function OvexWalletHub() {
                 <ShieldCheck className="w-5 h-5 text-[#FFFFFF]"/>
                 <h3 className="text-base font-bold text-white">OECD & SARS Crypto-Asset Reporting Framework (CARF)</h3>
               </div>
-              <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
-                In compliance with South African Revenue Service (SARS) and international OECD standards, all incoming crypto deposits must be categorized by transfer type to maintain institutional tax clearance.
+              <p className="text-xs text-zinc-400 mt-1 w-full">
+                Categorize incoming crypto deposits to satisfy SARS and OECD tax rules.
               </p>
             </div>
             {pendingCarf.length > 0 && (
@@ -604,7 +604,7 @@ export function OvexWalletHub() {
               <div className="text-xs text-zinc-400 font-mono uppercase tracking-wider">
                 Single Discretionary Allowance (SDA)
               </div>
-              <div className="text-2xl font-bold font-mono text-[#FFFFFF]">
+              <div className="text-sm font-bold font-mono text-[#FFFFFF]">
                 {offshoreData.sarb_allowances?.sda_remaining} <span className="text-xs text-zinc-400 font-normal">Remaining</span>
               </div>
               <div className="text-xs text-zinc-400 flex justify-between pt-2 font-mono">
@@ -617,7 +617,7 @@ export function OvexWalletHub() {
               <div className="text-xs text-zinc-400 font-mono uppercase tracking-wider">
                 Foreign Investment Allowance (FIA)
               </div>
-              <div className="text-2xl font-bold font-mono text-[#FFFFFF]">
+              <div className="text-sm font-bold font-mono text-[#FFFFFF]">
                 {offshoreData.sarb_allowances?.fia_remaining} <span className="text-xs text-zinc-400 font-normal">Remaining</span>
               </div>
               <div className="text-xs text-zinc-400 flex justify-between pt-2 font-mono">

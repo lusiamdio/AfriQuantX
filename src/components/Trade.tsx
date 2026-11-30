@@ -266,7 +266,7 @@ export function Trade({ setActiveTab }: { setActiveTab: (tab: string) => void })
     <div className="space-y-3">
       <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Trading Desk</h1>
+          
           <p className="text-zinc-400 mt-1">Access private equity, start-up shares, and global financial networks.</p>
         </div>
       </div>
@@ -379,7 +379,7 @@ export function Trade({ setActiveTab }: { setActiveTab: (tab: string) => void })
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-3xl font-bold text-white tracking-tight">Secondary Market</h1>
+                  
                   <p className="text-zinc-400 mt-1">Trade private equity with instant liquidity</p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -397,18 +397,18 @@ export function Trade({ setActiveTab }: { setActiveTab: (tab: string) => void })
                   <div className="bg-white/5 rounded-lg p-3.5 backdrop-blur-xl shadow-lg">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-white text-black flex items-center justify-center font-bold text-xl shadow-lg">
+                <div className="w-12 h-12 rounded-lg bg-white text-black flex items-center justify-center font-bold text-xs shadow-lg">
                   {selectedAsset.symbol[0]}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">{selectedAsset.name} <span className="text-zinc-500 text-sm font-normal">{selectedAsset.symbol}</span></h2>
+                  
                   <div className="flex items-center gap-2 mt-1">
                     <motion.span 
                       key={selectedAsset.price}
                       initial={{ color: priceDirection === 'up' ? '#10b981' : priceDirection === 'down' ? '#f43f5e' : '#ffffff' }}
                       animate={{ color: '#ffffff' }}
                       transition={{ duration: 1 }}
-                      className="text-2xl font-semibold"
+                      className="text-sm font-semibold"
                     >
                       ${selectedAsset.price.toFixed(2)}
                     </motion.span>

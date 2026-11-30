@@ -200,7 +200,7 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
               </span>
             </div>
 
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0D0F13] tracking-tight leading-tight">
+            <h3 className="text-sm font-extrabold text-[#0D0F13] tracking-tight leading-tight">
               {activeStage.title}
             </h3>
 
@@ -215,7 +215,7 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
                   <div className="text-[11px] font-mono uppercase tracking-wider text-[#6E737B]">
                     {m.label}
                   </div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#0D0F13] font-mono tracking-tight">
+                  <div className="text-sm font-extrabold text-[#0D0F13] font-mono tracking-tight">
                     {m.value}
                   </div>
                 </div>

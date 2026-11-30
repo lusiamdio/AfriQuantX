@@ -31,7 +31,7 @@ export function MarketIntelligence() {
             <Globe className="w-6 h-6 text-[#FFFFFF]" />
           </div>
           <div>
-            <h2 className="text-white font-bold tracking-tight text-xl uppercase">Smart Market Intelligence</h2>
+            
             <p className="text-sm text-zinc-400 mt-1 font-medium">Live market data, AI summaries, and trend detection.</p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export function MarketIntelligence() {
               {data.overview?.map((stat: any, idx: number) => (
                 <div key={idx} className="p-3 rounded-lg bg-black flex flex-col gap-2 transition-colors">
                   <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{stat.label}</span>
-                  <div className="text-2xl font-bold font-mono text-white">{stat.value}</div>
+                  <div className="text-sm font-bold font-mono text-white">{stat.value}</div>
                   <div className="text-xs font-bold font-mono flex items-center gap-1 text-[#FFFFFF]">
                     {stat.up === true && <TrendingUp className="w-3 h-3 text-[#FFFFFF]" />}
                     {stat.up === false && <TrendingDown className="w-3 h-3 text-[#FFFFFF]" />}

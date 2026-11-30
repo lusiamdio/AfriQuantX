@@ -12,14 +12,24 @@ export const ALLOWED_MULTICHAIN_NETWORKS = [
   'gnosis',
   'linea',
   'scroll',
+  'worldchain',
 ] as const;
 
 export type MultichainNetwork = (typeof ALLOWED_MULTICHAIN_NETWORKS)[number];
 
+const ALCHEMY_HOSTS: Partial<Record<MultichainNetwork, { host: string; nativeSymbol: string }>> = {
+  eth: { host: 'eth-mainnet.g.alchemy.com', nativeSymbol: 'ETH' },
+  polygon: { host: 'polygon-mainnet.g.alchemy.com', nativeSymbol: 'POL' },
+  arbitrum: { host: 'arb-mainnet.g.alchemy.com', nativeSymbol: 'ETH' },
+  optimism: { host: 'opt-mainnet.g.alchemy.com', nativeSymbol: 'ETH' },
+  base: { host: 'base-mainnet.g.alchemy.com', nativeSymbol: 'ETH' },
+  worldchain: { host: 'worldchain-mainnet.g.alchemy.com', nativeSymbol: 'ETH' },
+};
+
 export interface BlockchainHealthStatus {
   configured: boolean;
   connected: boolean;
-  mode: 'ANKR_MULTICHAIN_CONNECTED' | 'ADAPTER_READY_UNCONFIGURED' | 'RPC_DEGRADED';
+  mode: 'ANKR_MULTICHAIN_CONNECTED' | 'ALCHEMY_MULTICHAIN_CONNECTED' | 'ADAPTER_READY_UNCONFIGURED' | 'RPC_DEGRADED';
   provider: string;
   host: string | null;
   latencyMs: number;
@@ -56,6 +66,12 @@ function resolveRpcUrl(): { rawUrl: string; host: string; isAnkrMultichain: bool
   }
 }
 
+function resolveAlchemyKey(): string | null {
+  const key = (process.env.ALCHEMY_API_KEY || '').trim();
+  if (!key || !/^[a-zA-Z0-9_-]{8,128}$/.test(key)) return null;
+  return key;
+}
+
 export function validateEvmAddress(address: string): string {
   const trimmed = String(address || '').trim();
   if (!EVM_ADDRESS_RE.test(trimmed)) {
@@ -84,27 +100,33 @@ export function sanitizeChains(chainsInput?: string | string[]): MultichainNetwo
 
 class BlockchainRpcService {
   isConfigured(): boolean {
-    return resolveRpcUrl() !== null;
+    return resolveRpcUrl() !== null || resolveAlchemyKey() !== null;
   }
 
   getSanitizedProviderInfo() {
     const resolved = resolveRpcUrl();
+    const hasAlchemy = resolveAlchemyKey() !== null;
     return {
-      configured: resolved !== null,
-      provider: resolved?.isAnkrMultichain ? 'Ankr Multichain RPC' : 'EVM JSON-RPC Adapter',
-      host: resolved?.host ?? null,
+      configured: resolved !== null || hasAlchemy,
+      provider: resolved
+        ? resolved.isAnkrMultichain
+          ? hasAlchemy
+            ? 'Ankr + Alchemy Multichain RPC'
+            : 'Ankr Multichain RPC'
+          : 'EVM JSON-RPC Adapter'
+        : hasAlchemy
+          ? 'Alchemy Multichain RPC'
+          : 'EVM JSON-RPC Adapter',
+      host: resolved?.host ?? (hasAlchemy ? 'g.alchemy.com' : null),
       supportedNetworks: ALLOWED_MULTICHAIN_NETWORKS,
     };
   }
 
-  private async callJsonRpc<T = unknown>(method: string, params: Record<string, unknown> | unknown[]): Promise<T> {
-    const resolved = resolveRpcUrl();
-    if (!resolved) {
-      const err = new Error('BLOCKCHAIN_RPC_NOT_CONFIGURED');
-      (err as Error & { statusCode?: number }).statusCode = 503;
-      throw err;
-    }
-
+  private async callJsonRpcUrl<T = unknown>(
+    targetUrl: string,
+    method: string,
+    params: Record<string, unknown> | unknown[]
+  ): Promise<T> {
     const rpcPayload = {
       jsonrpc: '2.0',
       id: crypto.randomInt(1, 999999),
@@ -112,7 +134,7 @@ class BlockchainRpcService {
       params,
     };
 
-    const response = await fetch(resolved.rawUrl, {
+    const response = await fetch(targetUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(rpcPayload),
@@ -135,9 +157,35 @@ class BlockchainRpcService {
     return body.result as T;
   }
 
-  async getHealthStatus(): Promise<BlockchainHealthStatus> {
+  private async callJsonRpc<T = unknown>(method: string, params: Record<string, unknown> | unknown[]): Promise<T> {
     const resolved = resolveRpcUrl();
     if (!resolved) {
+      const err = new Error('BLOCKCHAIN_RPC_NOT_CONFIGURED');
+      (err as Error & { statusCode?: number }).statusCode = 503;
+      throw err;
+    }
+    return this.callJsonRpcUrl<T>(resolved.rawUrl, method, params);
+  }
+
+  private async callAlchemyRpc<T = unknown>(
+    chain: MultichainNetwork,
+    method: string,
+    params: Record<string, unknown> | unknown[]
+  ): Promise<T> {
+    const apiKey = resolveAlchemyKey();
+    const net = ALCHEMY_HOSTS[chain];
+    if (!apiKey || !net) {
+      const err = new Error('BLOCKCHAIN_RPC_NOT_CONFIGURED');
+      (err as Error & { statusCode?: number }).statusCode = 503;
+      throw err;
+    }
+    return this.callJsonRpcUrl<T>(`https://${net.host}/v2/${apiKey}`, method, params);
+  }
+
+  async getHealthStatus(): Promise<BlockchainHealthStatus> {
+    const resolved = resolveRpcUrl();
+    const alchemyKey = resolveAlchemyKey();
+    if (!resolved && !alchemyKey) {
       return {
         configured: false,
         connected: false,
@@ -149,54 +197,120 @@ class BlockchainRpcService {
     }
 
     const start = Date.now();
-    try {
-      if (resolved.isAnkrMultichain) {
-        const result = await this.callJsonRpc<{ stats?: unknown[] }>('ankr_getBlockchainStats', {
-          blockchain: ['eth', 'polygon', 'base'],
-        });
-        const chainsReported = Array.isArray(result?.stats) ? result.stats.length : 0;
+    if (resolved) {
+      try {
+        if (resolved.isAnkrMultichain) {
+          const result = await this.callJsonRpc<{ stats?: unknown[] }>('ankr_getBlockchainStats', {
+            blockchain: ['eth', 'polygon', 'base'],
+          });
+          const chainsReported = Array.isArray(result?.stats) ? result.stats.length : 0;
+          return {
+            configured: true,
+            connected: true,
+            mode: 'ANKR_MULTICHAIN_CONNECTED',
+            provider: 'Ankr Multichain RPC',
+            host: resolved.host,
+            latencyMs: Math.max(1, Date.now() - start),
+            chainsReported,
+          };
+        }
+
+        await this.callJsonRpc<string>('eth_blockNumber', []);
         return {
           configured: true,
           connected: true,
           mode: 'ANKR_MULTICHAIN_CONNECTED',
-          provider: 'Ankr Multichain RPC',
+          provider: 'EVM JSON-RPC Adapter',
           host: resolved.host,
           latencyMs: Math.max(1, Date.now() - start),
-          chainsReported,
         };
+      } catch {
+        // Fall through to Alchemy if configured
       }
-
-      await this.callJsonRpc<string>('eth_blockNumber', []);
-      return {
-        configured: true,
-        connected: true,
-        mode: 'ANKR_MULTICHAIN_CONNECTED',
-        provider: 'EVM JSON-RPC Adapter',
-        host: resolved.host,
-        latencyMs: Math.max(1, Date.now() - start),
-      };
-    } catch {
-      return {
-        configured: true,
-        connected: false,
-        mode: 'RPC_DEGRADED',
-        provider: resolved.isAnkrMultichain ? 'Ankr Multichain RPC' : 'EVM JSON-RPC Adapter',
-        host: resolved.host,
-        latencyMs: Date.now() - start,
-        error: 'Upstream RPC endpoint did not respond cleanly.',
-      };
     }
+
+    if (alchemyKey) {
+      const alchemyStart = Date.now();
+      try {
+        const results = await Promise.allSettled([
+          this.callAlchemyRpc<string>('eth', 'eth_blockNumber', []),
+          this.callAlchemyRpc<string>('worldchain', 'eth_blockNumber', []),
+        ]);
+        const liveCount = results.filter((r) => r.status === 'fulfilled').length;
+        if (liveCount > 0) {
+          return {
+            configured: true,
+            connected: true,
+            mode: 'ALCHEMY_MULTICHAIN_CONNECTED',
+            provider: 'Alchemy Multichain RPC',
+            host: 'eth-mainnet.g.alchemy.com',
+            latencyMs: Math.max(1, Date.now() - alchemyStart),
+            chainsReported: Object.keys(ALCHEMY_HOSTS).length,
+          };
+        }
+      } catch {
+        // Fall through to degraded state
+      }
+    }
+
+    return {
+      configured: true,
+      connected: false,
+      mode: 'RPC_DEGRADED',
+      provider: resolved
+        ? resolved.isAnkrMultichain
+          ? 'Ankr Multichain RPC'
+          : 'EVM JSON-RPC Adapter'
+        : 'Alchemy Multichain RPC',
+      host: resolved?.host ?? 'g.alchemy.com',
+      latencyMs: Date.now() - start,
+      error: 'Upstream RPC endpoint did not respond cleanly.',
+    };
   }
 
   async getBlockchainStats(chainsInput?: string | string[]) {
     const blockchain = sanitizeChains(chainsInput);
-    const result = await this.callJsonRpc<{ stats?: Array<Record<string, unknown>> }>('ankr_getBlockchainStats', {
-      blockchain,
-    });
+    const resolved = resolveRpcUrl();
+    if (resolved) {
+      try {
+        const result = await this.callJsonRpc<{ stats?: Array<Record<string, unknown>> }>('ankr_getBlockchainStats', {
+          blockchain,
+        });
+        return {
+          provider: 'Ankr Multichain RPC',
+          networks: blockchain,
+          stats: result?.stats ?? [],
+          timestamp: new Date().toISOString(),
+        };
+      } catch (err) {
+        if (!resolveAlchemyKey()) throw err;
+      }
+    }
+
+    if (!resolveAlchemyKey()) {
+      const err = new Error('BLOCKCHAIN_RPC_NOT_CONFIGURED');
+      (err as Error & { statusCode?: number }).statusCode = 503;
+      throw err;
+    }
+
+    const supported = blockchain.filter((c) => Boolean(ALCHEMY_HOSTS[c]));
+    const targetChains = supported.length > 0 ? supported : (['eth', 'worldchain'] as MultichainNetwork[]);
+    const stats = await Promise.all(
+      targetChains.map(async (chain) => {
+        const hexBlock = await this.callAlchemyRpc<string>(chain, 'eth_blockNumber', []);
+        return {
+          blockchain: chain,
+          latestBlockNumber: Number.parseInt(hexBlock, 16),
+          latestBlockHex: hexBlock,
+          host: ALCHEMY_HOSTS[chain]?.host ?? null,
+        };
+      })
+    );
+
     return {
-      provider: 'Ankr Multichain RPC',
-      networks: blockchain,
-      stats: result?.stats ?? [],
+      provider: 'Alchemy Multichain RPC',
+      networks: targetChains,
+      stats,
       timestamp: new Date().toISOString(),
     };
   }
@@ -204,21 +318,60 @@ class BlockchainRpcService {
   async getAccountBalances(walletAddress: string, chainsInput?: string | string[]) {
     const validAddress = validateEvmAddress(walletAddress);
     const blockchain = sanitizeChains(chainsInput);
-    const result = await this.callJsonRpc<{
-      totalBalanceUsd?: string;
-      assets?: Array<Record<string, unknown>>;
-    }>('ankr_getAccountBalance', {
-      walletAddress: validAddress,
-      blockchain,
-      onlyWhitelisted: true,
-      pageSize: 20,
-    });
+    const resolved = resolveRpcUrl();
+    if (resolved) {
+      try {
+        const result = await this.callJsonRpc<{
+          totalBalanceUsd?: string;
+          assets?: Array<Record<string, unknown>>;
+        }>('ankr_getAccountBalance', {
+          walletAddress: validAddress,
+          blockchain,
+          onlyWhitelisted: true,
+          pageSize: 20,
+        });
+
+        return {
+          walletAddress: validAddress,
+          networks: blockchain,
+          totalBalanceUsd: result?.totalBalanceUsd ?? '0',
+          assets: result?.assets ?? [],
+          timestamp: new Date().toISOString(),
+        };
+      } catch (err) {
+        if (!resolveAlchemyKey()) throw err;
+      }
+    }
+
+    if (!resolveAlchemyKey()) {
+      const err = new Error('BLOCKCHAIN_RPC_NOT_CONFIGURED');
+      (err as Error & { statusCode?: number }).statusCode = 503;
+      throw err;
+    }
+
+    const supported = blockchain.filter((c) => Boolean(ALCHEMY_HOSTS[c]));
+    const targetChains = supported.length > 0 ? supported : (['eth', 'worldchain'] as MultichainNetwork[]);
+    const assets = await Promise.all(
+      targetChains.map(async (chain) => {
+        const hexWei = await this.callAlchemyRpc<string>(chain, 'eth_getBalance', [validAddress, 'latest']);
+        const wei = BigInt(hexWei);
+        const whole = wei / 10n ** 18n;
+        const frac = (wei % 10n ** 18n).toString().padStart(18, '0').replace(/0+$/, '');
+        return {
+          blockchain: chain,
+          tokenSymbol: ALCHEMY_HOSTS[chain]?.nativeSymbol ?? 'ETH',
+          balance: frac ? `${whole}.${frac}` : whole.toString(),
+          balanceRawWei: wei.toString(),
+          tokenType: 'NATIVE',
+        };
+      })
+    );
 
     return {
       walletAddress: validAddress,
-      networks: blockchain,
-      totalBalanceUsd: result?.totalBalanceUsd ?? '0',
-      assets: result?.assets ?? [],
+      networks: targetChains,
+      totalBalanceUsd: '0',
+      assets,
       timestamp: new Date().toISOString(),
     };
   }
@@ -226,19 +379,55 @@ class BlockchainRpcService {
   async getTransactionsByAddress(walletAddress: string, chainsInput?: string | string[]) {
     const validAddress = validateEvmAddress(walletAddress);
     const blockchain = sanitizeChains(chainsInput);
-    const result = await this.callJsonRpc<{
-      transactions?: Array<Record<string, unknown>>;
-    }>('ankr_getTransactionsByAddress', {
-      address: validAddress,
-      blockchain,
-      pageSize: 10,
-      descOrder: true,
-    });
+    const resolved = resolveRpcUrl();
+    if (resolved) {
+      try {
+        const result = await this.callJsonRpc<{
+          transactions?: Array<Record<string, unknown>>;
+        }>('ankr_getTransactionsByAddress', {
+          address: validAddress,
+          blockchain,
+          pageSize: 10,
+          descOrder: true,
+        });
+
+        return {
+          walletAddress: validAddress,
+          networks: blockchain,
+          transactions: result?.transactions ?? [],
+          timestamp: new Date().toISOString(),
+        };
+      } catch (err) {
+        if (!resolveAlchemyKey()) throw err;
+      }
+    }
+
+    if (!resolveAlchemyKey()) {
+      const err = new Error('BLOCKCHAIN_RPC_NOT_CONFIGURED');
+      (err as Error & { statusCode?: number }).statusCode = 503;
+      throw err;
+    }
+
+    const primaryChain = blockchain.find((c) => Boolean(ALCHEMY_HOSTS[c])) ?? 'eth';
+    const result = await this.callAlchemyRpc<{ transfers?: Array<Record<string, unknown>> }>(
+      primaryChain,
+      'alchemy_getAssetTransfers',
+      [
+        {
+          fromBlock: '0x0',
+          toBlock: 'latest',
+          fromAddress: validAddress,
+          category: ['external', 'erc20'],
+          order: 'desc',
+          maxCount: '0xa',
+        },
+      ]
+    );
 
     return {
       walletAddress: validAddress,
-      networks: blockchain,
-      transactions: result?.transactions ?? [],
+      networks: [primaryChain],
+      transactions: result?.transfers ?? [],
       timestamp: new Date().toISOString(),
     };
   }
@@ -268,3 +457,4 @@ class BlockchainRpcService {
 }
 
 export const blockchainRpcService = new BlockchainRpcService();
+

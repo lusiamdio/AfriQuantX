@@ -40,7 +40,7 @@ export function CinematicShowcase() {
           </div>
 
           <div className="absolute text-center space-y-2 pointer-events-none">
-            <span className="font-mono text-3xl font-extrabold text-[#D5FF2F] tracking-wider">$4.2B+</span>
+            <span className="font-mono text-sm font-extrabold text-[#D5FF2F] tracking-wider">$4.2B+</span>
             <p className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Sovereign Debt Tracked</p>
           </div>
         </div>
@@ -208,9 +208,7 @@ export function CinematicShowcase() {
                 transition={{ duration: 0.5 }}
                 className="space-y-4"
               >
-                <h2 className="text-3xl lg:text-5xl font-bold tracking-tight leading-tight text-white">
-                  {currentScene.title}
-                </h2>
+                
                 <p className="text-base lg:text-lg text-zinc-300 leading-relaxed font-sans">
                   {currentScene.subtitle}
                 </p>
@@ -219,7 +217,7 @@ export function CinematicShowcase() {
 
             <div className="pt-2 flex items-center gap-3">
               <div>
-                <div className="text-3xl lg:text-4xl font-extrabold font-mono text-[#D5FF2F]">
+                <div className="text-sm font-extrabold font-mono text-[#D5FF2F]">
                   {currentScene.stat}
                 </div>
                 <div className="text-xs font-mono text-zinc-400 uppercase tracking-wider">

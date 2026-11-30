@@ -116,23 +116,9 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       <section className="relative pt-32 pb-24 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
         <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} />
 
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-semibold tracking-tight leading-[1.04]">
-          <KineticWordReveal text="Own Tomorrow's" delay={0.1} /> <br />
-          <TextMorph 
-            words={[
-              "Fintech Unicorns Today.",
-              "Paystack Secondary Shares.",
-              "Flutterwave Growth Equity.",
-              "Moniepoint Series C Rights.",
-              "Pre-Listing High Yield."
-            ]} 
-            interval={3000}
-          />
-        </h1>
+        
 
-        <p className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          Access institutional secondary shares in Africa’s highest-valued tech unicorns before they ring the bell on global public stock exchanges.
-        </p>
+        <p className="text-xs text-gray-500 w-full leading-relaxed">Access secondary shares in leading African tech companies pre-IPO.</p>
 
         <div className="pt-4 flex justify-center gap-4">
           <button 
@@ -148,9 +134,9 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       {/* 2. WHY PRE-IPO TIMELINE */}
       <section className="py-7 bg-[#F5F5F7] px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="text-center w-full space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">THE VENTURE CYCLE</span>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-black">Capture the highest upside before the IPO.</h2>
+            
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 relative">
@@ -172,9 +158,9 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
 
       {/* 3. AVAILABLE OPPORTUNITIES GRID */}
       <section className="py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+        <div className="text-center w-full space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">VERIFIED SECONDARY OFFERINGS</span>
-          <h2 className="text-3xl lg:text-4xl font-semibold text-black">Live Pre-IPO Unicorn Equities.</h2>
+          
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -186,9 +172,9 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl">{company.logo}</span>
+                    <span className="text-sm">{company.logo}</span>
                     <div>
-                      <h3 className="text-xl font-bold text-black">{company.name}</h3>
+                      <h3 className="text-xs font-bold text-black">{company.name}</h3>
                       <span className="text-xs font-mono text-gray-400">{company.ticker} • {company.industry}</span>
                     </div>
                   </div>
@@ -234,10 +220,8 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
           
           <div className="lg:col-span-6 space-y-3">
             <span className="text-xs font-mono font-bold text-[#D5FF2F] uppercase tracking-widest">INSTITUTIONAL GRADE SECURITY</span>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-white">Interactive Due Diligence Checklist.</h2>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Every Pre-IPO asset listed on AfriQuantX passes through a rigorous 4-step compliance audit and cap table verification process.
-            </p>
+            
+            <p className="text-gray-400 text-sm leading-relaxed">All Pre-IPO listings clear 4-step compliance and cap-table verification.</p>
           </div>
 
           <div className="lg:col-span-6 bg-zinc-900 rounded-xl p-4 space-y-4">
@@ -268,11 +252,9 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
 
       {/* 4.5 VENTURE CAPITAL & FOUNDER ANIMATED QUOTES */}
       <section className="py-7 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-4">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+        <div className="text-center w-full space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">FOUNDER & INVESTOR INSIGHTS</span>
-          <h2 className="text-3xl lg:text-4xl font-semibold text-black">
-            What tech founders & venture funds say about secondary liquidity.
-          </h2>
+          
         </div>
 
         <AnimatedQuoteCarousel 
@@ -310,7 +292,7 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       <section className="py-8 px-3.5 lg:px-5 max-w-[960px] mx-auto space-y-4">
         <div className="text-center space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">FREQUENTLY ASKED QUESTIONS</span>
-          <h2 className="text-3xl font-semibold text-black">Everything you need to know about Pre-IPOs.</h2>
+          
         </div>
 
         <div className="space-y-4">

@@ -339,7 +339,7 @@ export function StockPurchaseConfirmation({
               </div>
             </div>
             <div className="space-y-2">
-              <h2 className="text-xl font-bold tracking-wider uppercase text-zinc-400">Order Executing</h2>
+              
               <p className="text-sm text-zinc-500 max-w-xs mx-auto">Routing smart order through AfriQuant Xchange liquidity nodes...</p>
             </div>
             
@@ -388,7 +388,7 @@ export function StockPurchaseConfirmation({
               </div>
             </div>
             <div>
-              <h1 className="text-2xl font-black uppercase tracking-widest text-[#F9B233]">AfriQuantX</h1>
+              
               <p className="text-zinc-500 uppercase tracking-wider text-xs mt-1">Intelligent Securities Clearinghouse</p>
             </div>
           </motion.div>
@@ -401,7 +401,7 @@ export function StockPurchaseConfirmation({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="w-full max-w-5xl relative z-10 flex flex-col items-center space-y-4 py-3.5"
+            className="w-full relative z-10 flex flex-col items-center space-y-4 py-3.5"
           >
             {/* Top Success Header */}
             <div className="text-center space-y-3">
@@ -414,7 +414,7 @@ export function StockPurchaseConfirmation({
                 <Check className="w-8 h-8 text-[#00C853] stroke-[3]" />
               </motion.div>
               <div className="space-y-1">
-                <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">Stock Purchase Successful</h1>
+                
                 <p className="text-zinc-400 text-sm sm:text-base">Congratulations! You are now an official shareholder.</p>
               </div>
             </div>
@@ -425,7 +425,7 @@ export function StockPurchaseConfirmation({
                 initial={{ y: 200, rotateX: 15, opacity: 0, scale: 0.9 }}
                 animate={{ y: 0, rotateX: 0, opacity: 1, scale: 1 }}
                 transition={{ type: 'spring', damping: 15, stiffness: 60 }}
-                className="w-full max-w-4xl"
+                className="w-full"
               >
                 {/* Certificate Container with premium light reflecting shimmer effect */}
                 <div 
@@ -458,27 +458,25 @@ export function StockPurchaseConfirmation({
 
                   {/* Main Decorative Header */}
                   <div className="text-center my-6 space-y-1">
-                    <h2 className="text-zinc-500 font-mono text-[10px] uppercase tracking-[0.25em]">SHAREHOLDING SECURITIES INSTRUMENT</h2>
-                    <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-zinc-400">
+                    
+                    <h3 className="text-sm font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-zinc-400">
                       DIGITAL SHARE OWNERSHIP CERTIFICATE
                     </h3>
                   </div>
 
                   {/* Body Text Area */}
-                  <div className="text-center max-w-2xl mx-auto space-y-3 py-4">
+                  <div className="text-center w-full space-y-3 py-4">
                     <p className="text-zinc-500 font-serif italic text-sm">This certifies that</p>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white tracking-wide uppercase font-sans">
+                    <h4 className="text-sm font-bold text-white tracking-wide uppercase font-sans">
                       {data.shareholderName}
                     </h4>
                     <p className="text-zinc-500 font-serif italic text-sm">
                       is the legally registered owner of <span className="text-[#00C853] font-sans font-bold not-italic">{data.shares}</span> ordinary shares issued by
                     </p>
-                    <h4 className="text-lg sm:text-xl font-extrabold text-[#F9B233] tracking-wide uppercase">
+                    <h4 className="text-xs font-extrabold text-[#F9B233] tracking-wide uppercase">
                       {data.companyName}
                     </h4>
-                    <p className="text-xs text-zinc-500 max-w-md mx-auto leading-relaxed">
-                      fully paid and non-assessable in the capital stock of the issuing corporation, registered and cleared via AfriQuant Xchange digital securities protocol.
-                    </p>
+                    <p className="text-xs text-zinc-500 max-w-md mx-auto leading-relaxed">fully paid and non-assessable under AfriQuantX digital securities protocol.</p>
                   </div>
 
                   {/* Dynamic Transaction & Metadata Section */}
@@ -619,7 +617,7 @@ export function StockPurchaseConfirmation({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 2.0, duration: 0.5 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-lg mt-6"
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full mt-6"
             >
               <button
                 onClick={handleDownload}

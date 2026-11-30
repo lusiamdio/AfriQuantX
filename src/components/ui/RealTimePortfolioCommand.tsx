@@ -159,7 +159,7 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
   const activeFeedList = activeTab === 'investors' ? investorFeed : companyFeed;
 
   return (
-    <section className="relative py-28 lg:py-36 bg-[#0D0F13] text-[#F4F1E8] overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
+    <section className="relative py-20 sm:py-28 bg-[#0D0F13] text-[#F4F1E8] overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
       
       {/* Background Dot Texture */}
       <div 
@@ -175,7 +175,7 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
       {/* Ambient Gradient Backlight */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[360px] bg-gradient-to-r from-[#D9A94E]/10 via-[#34A87E]/10 to-[#0666EB]/10 rounded-full blur-[150px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-4 space-y-4">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
         
         {/* Header Section */}
         <motion.div 
@@ -183,14 +183,15 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl mx-auto text-center space-y-4"
+          className="max-w-3xl mx-auto text-center space-y-4"
         >
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">
+            REAL-TIME PORTFOLIO COMMAND
+          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F4F1E8] leading-tight">
-            Real-time portfolio command, stripped of noise.
+            Real-time portfolio command, structured for clarity.
           </h2>
-          <p className="text-base sm:text-lg text-[#F4F1E8]/70 leading-relaxed max-w-xl mx-auto">
-            Track multi-asset allocations across dual-listed shares, sovereign bonds, and secondary markets with sub-millisecond price updates.
-          </p>
+          <p className="text-base sm:text-lg text-[#F4F1E8]/70 leading-relaxed">Track multi-asset allocations and secondary liquidity in real time.</p>
         </motion.div>
 
         {/* View Toggle Bar */}
@@ -204,13 +205,13 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
           <div className="inline-flex bg-[#191D27] p-1.5 rounded-full shadow-inner">
             <button
               onClick={() => setActiveTab('investors')}
-              className={`px-3.5 py-2 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${ activeTab === 'investors' ? 'bg-[#D9A94E] text-[#0D0F13] shadow-md' : 'text-[#F4F1E8]/60 hover:text-[#F4F1E8]' }`}
+              className={`px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${ activeTab === 'investors' ? 'bg-[#D9A94E] text-[#0D0F13] shadow-md' : 'text-[#F4F1E8]/60 hover:text-[#F4F1E8]' }`}
             >
               For Investors
             </button>
             <button
               onClick={() => setActiveTab('companies')}
-              className={`px-3.5 py-2 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${ activeTab === 'companies' ? 'bg-[#D9A94E] text-[#0D0F13] shadow-md' : 'text-[#F4F1E8]/60 hover:text-[#F4F1E8]' }`}
+              className={`px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${ activeTab === 'companies' ? 'bg-[#D9A94E] text-[#0D0F13] shadow-md' : 'text-[#F4F1E8]/60 hover:text-[#F4F1E8]' }`}
             >
               For Companies
             </button>
@@ -264,7 +265,7 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
                     <div className="font-mono text-[10px] uppercase tracking-wider text-[#F4F1E8]/50 mb-2">
                       {item.label}
                     </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#F4F1E8] tracking-tight font-mono">
+                    <div className="text-sm font-extrabold text-[#F4F1E8] tracking-tight font-mono">
                       {formatKPIValue(currentVal, item.format, item.prefix, item.suffix)}
                     </div>
                     {item.delta ? (

@@ -147,7 +147,7 @@ export function InstitutionalMetricsDashboard() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <div className={`text-4xl lg:text-5xl font-extrabold text-[#F4F1E8] font-mono tracking-tight transition-colors duration-300 ${ isFlashing ? 'text-[#D9A94E]' : '' }`}>
+                <div className={`text-sm text-base font-extrabold text-[#F4F1E8] font-mono tracking-tight transition-colors duration-300 ${ isFlashing ? 'text-[#D9A94E]' : '' }`}>
                   {displayValue}
                 </div>
               </div>

@@ -55,7 +55,7 @@ export function StockScreener() {
       
       <div className="p-3.5 bg-white/[0.01] flex flex-col gap-4 relative z-10">
         <div>
-          <h2 className="text-white font-bold tracking-tight text-xl">Natural Language Screener</h2>
+          
           <p className="text-sm text-zinc-400 mt-1">Query the market using plain English to find investment opportunities.</p>
         </div>
         

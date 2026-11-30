@@ -98,7 +98,7 @@ export function BiometricAuthModal({
             <Lock className="w-3 h-3 text-[#FFFFFF]"/>
             WebAuthn FIDO2 Level-3 Vault
           </div>
-          <h3 className="text-lg md:text-xl font-black tracking-tight text-white uppercase">{actionTitle}</h3>
+          <h3 className="text-lg md:text-xs font-black tracking-tight text-white uppercase">{actionTitle}</h3>
           <p className="text-xs text-zinc-400 mt-1.5 max-w-sm mx-auto leading-relaxed">{actionDescription}</p>
 
           {/* Amount Badge if provided */}

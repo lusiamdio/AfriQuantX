@@ -409,10 +409,10 @@ export function Marketplace({ onNavigateToCompany, onNavigateToOnboarding, setAc
     <div className="space-y-4 relative bg-black text-white">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white uppercase">AQX Marketplace</h1>
+          
           <p className="text-zinc-400 mt-1 font-medium">Real-World Asset Offerings, Digital Asset Passports & African Capital Markets</p>
           <div className="flex items-center gap-3 mt-3">
-            <span className="text-2xl font-mono tabular-nums text-white font-bold">1,485.20</span>
+            <span className="text-sm font-mono tabular-nums text-white font-bold">1,485.20</span>
             <span className="flex items-center px-2.5 py-1 rounded-md bg-[#FFFFFF]/10 text-[#FFFFFF] text-xs font-bold">
               <TrendingUp className="w-3 h-3 mr-1 text-[#FFFFFF]" />
               RWA100 (DEMO)
@@ -633,7 +633,7 @@ export function Marketplace({ onNavigateToCompany, onNavigateToOnboarding, setAc
           <div>
             <div className="flex items-center gap-2 mb-3">
               <TrendingUp className="w-5 h-5 text-[#FFFFFF]" />
-              <h2 className="text-xl font-bold text-white uppercase tracking-wider">Top African Equities</h2>
+              
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {getPaginatedData(displayEquities).map((company: any) => (
@@ -712,14 +712,14 @@ export function Marketplace({ onNavigateToCompany, onNavigateToOnboarding, setAc
         >
           <div className="flex items-center gap-2 mb-3">
             <Coins className="w-5 h-5 text-[#FFFFFF]" />
-            <h2 className="text-xl font-bold text-white uppercase tracking-wider">African Commodities Market</h2>
+            
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {getPaginatedData(allCommodities).map((cmd: any) => (
               <div key={cmd.id} className="bg-black rounded-lg p-3.5 transition-all group shadow-2xl">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-xl">
+                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-xs">
                       {cmd.icon}
                     </div>
                     <div>
@@ -828,7 +828,7 @@ export function Marketplace({ onNavigateToCompany, onNavigateToOnboarding, setAc
               
               <div className="p-3.5 flex flex-col flex-1 relative z-10">
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#FFFFFF] transition-colors leading-tight">{product.name}</h3>
+                  <h3 className="text-xs font-bold text-white group-hover:text-[#FFFFFF] transition-colors leading-tight">{product.name}</h3>
                   <div className="flex items-center gap-1 text-[#FFFFFF] text-sm bg-[#FFFFFF]/10 px-2 py-1 rounded-lg">
                     <Star className="w-3.5 h-3.5 fill-current text-[#FFFFFF]" />
                     <span className="font-bold text-[#FFFFFF] font-mono">{product.rating}</span>
@@ -839,7 +839,7 @@ export function Marketplace({ onNavigateToCompany, onNavigateToOnboarding, setAc
                 <div className="flex items-center justify-between mt-auto pt-6">
                   <div>
                     <p className="text-xs text-zinc-400 mb-1 uppercase tracking-wider font-bold">Price</p>
-                    <p className="text-2xl font-bold font-mono text-white tracking-tight">${product.price.toLocaleString()}</p>
+                    <p className="text-sm font-bold font-mono text-white tracking-tight">${product.price.toLocaleString()}</p>
                   </div>
                   <button 
                     onClick={() => {
@@ -895,7 +895,7 @@ export function Marketplace({ onNavigateToCompany, onNavigateToOnboarding, setAc
                   </button>
                 </div>
 
-                <h2 className="text-2xl font-bold text-white mb-2 tracking-tight uppercase">Investment Summary</h2>
+                
                 <p className="text-zinc-400 text-sm mb-4 font-medium">Review your product purchase and equity allocation.</p>
 
                 <div className="space-y-4 mb-4">

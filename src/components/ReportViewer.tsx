@@ -194,27 +194,17 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
               <FileText className="w-7 h-7"/>
             </div>
             <div>
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <Badge variant="outline" className="text-emerald-400 bg-emerald-500/10 font-mono text-[10px] uppercase">
-                  AQEI Quantitative Engine
-                </Badge>
-                <Badge variant="outline" className="text-sky-400 bg-sky-500/10 font-mono text-[10px] uppercase">
-                  Institutional PDF Export
-                </Badge>
-                {selectedTemplate.category === 'Tax & Regulatory' ? (
+              {selectedTemplate.category === 'Tax & Regulatory' && (
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
                   <Badge variant="outline" className="text-emerald-400 bg-emerald-500/15 font-mono text-[10px] uppercase flex items-center gap-1 font-bold">
                     <Scale className="w-3 h-3 text-emerald-400"/>
                     TaxBit Certified Audit Proof
                   </Badge>
-                ) : (
-                  <Badge variant="outline" className="text-amber-400 bg-amber-500/10 font-mono text-[10px] uppercase">
-                    Multi-Exchange Verified
-                  </Badge>
-                )}
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Financial Intelligence & Performance Reporting</h2>
-              <p className="text-xs text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-                Export institutional-grade financial intelligence summaries, trading performance metrics, and multi-exchange settlement ledgers as clean, formatted PDF reports.
+                </div>
+              )}
+
+              <p className="text-xs text-zinc-400 mt-1 w-full leading-relaxed">
+                Export performance summaries and multi-exchange ledgers as PDFs.
               </p>
             </div>
           </div>
@@ -676,7 +666,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
 
       {pdfPreviewUrl && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-neutral-950 rounded-lg w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+          <div className="bg-neutral-950 rounded-lg w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-5 py-3.5 bg-white/[0.03]">
               <div className="flex items-center gap-2 text-sm font-bold text-white">
                 <Eye className="w-4 h-4 text-sky-400"/>

@@ -68,7 +68,7 @@ export function InvestorSettings({ setActiveTab }: { setActiveTab: (tab: string)
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-2xl font-bold text-white">85%</span>
+              <span className="text-sm font-bold text-white">85%</span>
               <Badge variant="outline" className="text-emerald-400 bg-emerald-400/10">Strong</Badge>
             </div>
             <Progress value={85} className="h-2" />
@@ -96,7 +96,7 @@ export function InvestorSettings({ setActiveTab }: { setActiveTab: (tab: string)
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-2xl font-bold text-white">100%</span>
+              <span className="text-sm font-bold text-white">100%</span>
               <Badge variant="outline" className="text-emerald-400 bg-emerald-400/10">Secure</Badge>
             </div>
             <Progress value={100} className="h-2" />
@@ -496,9 +496,7 @@ export function InvestorSettings({ setActiveTab }: { setActiveTab: (tab: string)
                       WebAuthn FIDO2
                     </Badge>
                   </div>
-                  <p className="text-xs text-zinc-400 max-w-md">
-                    Authenticate high-value withdrawals and algorithmic trade execution using Face ID, Touch ID, or FIDO2 hardware keys.
-                  </p>
+                  <p className="text-xs text-zinc-400 max-w-md">Protect withdrawals and executions with Face ID, Touch ID, or FIDO2 keys.</p>
                   {bioSuccessMsg && (
                     <p className="text-xs text-emerald-400 font-mono font-bold mt-1">{bioSuccessMsg}</p>
                   )}
