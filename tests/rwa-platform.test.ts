@@ -362,6 +362,22 @@ test('API v1: infrastructure health, Redis status, and Multichain RPC fail-close
     assert.equal(statsRes.status, 503);
     assert.equal((await statsRes.json()).error, 'BLOCKCHAIN_RPC_NOT_CONFIGURED');
   }
+
+  // Redis snapshot sync enforces RBAC and fails closed when unconfigured
+  const forbiddenSync = await fetch(`${base}/infra/redis/sync`, {
+    method: 'POST',
+    headers: { 'x-aqx-role': 'INVESTOR' },
+  });
+  assert.equal(forbiddenSync.status, 403);
+
+  if (!process.env.REDIS_URL && !process.env.REDIS_HOST) {
+    const unconfiguredSync = await fetch(`${base}/infra/redis/sync`, {
+      method: 'POST',
+      headers: { 'x-aqx-role': 'SUPER_ADMIN' },
+    });
+    assert.equal(unconfiguredSync.status, 503);
+    assert.equal((await unconfiguredSync.json()).error, 'REDIS_NOT_CONFIGURED');
+  }
 });
 
 test('API v1: Visa status, Account & Wallet, Visa Direct, Alias, and Card Validation security', async () => {

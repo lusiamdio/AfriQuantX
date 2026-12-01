@@ -448,9 +448,34 @@ export function ComplianceGovernanceHub() {
             {health?.infra && (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-[11px]">
                 <div className="p-2.5 rounded-lg bg-neutral-900/70">
-                  <div className="text-zinc-400">Redis Store</div>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-zinc-400">Redis Store</span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const syncRes = await rwaFetch<any>('/infra/redis/sync', { method: 'POST' }, 'SUPER_ADMIN');
+                          const hRes = await rwaFetch<any>('/system/health');
+                          if (hRes) setHealth(hRes);
+                          setStatusMsg({
+                            type: 'ok',
+                            text: `Redis snapshot synced (${syncRes.dbSize ?? 0} keys · ${syncRes.latencyMs}ms).`,
+                          });
+                        } catch (err) {
+                          setStatusMsg({ type: 'err', text: (err as Error).message });
+                        }
+                      }}
+                      className="text-[10px] font-mono text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                    >
+                      Sync
+                    </button>
+                  </div>
                   <div className="font-mono font-semibold text-white mt-0.5">
-                    {health.infra.redis?.connected ? 'Connected' : health.infra.redis?.configured ? 'Degraded' : 'Fallback Mode'}
+                    {health.infra.redis?.connected
+                      ? `Connected${typeof health.infra.redis?.dbSize === 'number' ? ` (${health.infra.redis.dbSize} keys)` : ''}`
+                      : health.infra.redis?.configured
+                        ? 'Degraded'
+                        : 'Fallback Mode'}
                   </div>
                   <div className="text-zinc-500 font-mono truncate">
                     {health.infra.redis?.endpoint || 'Set REDIS_URL in secrets'}

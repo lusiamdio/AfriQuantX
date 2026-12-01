@@ -197,10 +197,10 @@ class RwaPlatformStore {
     }
   }
 
-  private async persistToRedis() {
-    if (!redisService.isConfigured()) return;
+  private async persistToRedis(): Promise<boolean> {
+    if (!redisService.isConfigured()) return false;
     try {
-      await redisService.setJson('rwa:snapshot:v1', {
+      return await redisService.setJson('rwa:snapshot:v1', {
         assets: this.assets,
         feeRules: this.feeRules,
         investments: this.investments,
@@ -215,8 +215,29 @@ class RwaPlatformStore {
         frozenAccounts: Array.from(this.frozenAccounts),
       });
     } catch {
-      // Fail gracefully without exposing credentials
+      return false;
     }
+  }
+
+  async syncSnapshotToRedis(actor: RequestActor) {
+    const synced = await this.persistToRedis();
+    const health = await redisService.ping();
+    if (synced) {
+      this.appendAudit(
+        actor,
+        'REDIS_SNAPSHOT_SYNCED',
+        'APPROVED',
+        `Synchronized platform state to ${health.endpoint || 'Redis'} (${health.dbSize ?? 1} keys)`
+      );
+    }
+    return {
+      synced,
+      endpoint: health.endpoint,
+      mode: health.mode,
+      dbSize: health.dbSize ?? null,
+      latencyMs: health.latencyMs,
+      timestamp: new Date().toISOString(),
+    };
   }
 
   private appendAudit(

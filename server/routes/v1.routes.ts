@@ -272,6 +272,17 @@ router.get('/infra/redis/status', async (_req, res) => {
   res.json(status);
 });
 
+router.post('/infra/redis/sync', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, ['ASSET_ADMINISTRATOR', 'SUPER_ADMIN'], res)) return;
+  const result = await rwaPlatformService.syncSnapshotToRedis(actor);
+  if (!result.synced && !redisService.isConfigured()) {
+    res.status(503).json({ error: 'REDIS_NOT_CONFIGURED', ...result });
+    return;
+  }
+  res.json(result);
+});
+
 router.get('/blockchain/status', async (_req, res) => {
   const [provider, health] = await Promise.all([
     Promise.resolve(blockchainRpcService.getSanitizedProviderInfo()),

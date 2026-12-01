@@ -1,9 +1,27 @@
-import 'dotenv/config';
+import fs from 'node:fs';
+import dotenv from 'dotenv';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import apiRoutes from './server/routes/index.js';
+
+dotenv.config();
+if (fs.existsSync('.env')) {
+  const parsedEnv = dotenv.parse(fs.readFileSync('.env'));
+  for (const [k, v] of Object.entries(parsedEnv)) {
+    const current = (process.env[k] || '').trim();
+    const isBrokenRedisUrl =
+      k === 'REDIS_URL' &&
+      current.length > 0 &&
+      !/^rediss?:\/\//i.test(current) &&
+      /^rediss?:\/\//i.test(v.trim());
+    if ((!current || isBrokenRedisUrl) && v.trim()) {
+      process.env[k] = v.trim();
+    }
+  }
+}
+
+const { default: apiRoutes } = await import('./server/routes/index.js');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

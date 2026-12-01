@@ -6,6 +6,7 @@ export interface RedisHealthStatus {
   mode: 'REDIS_CONNECTED' | 'IN_MEMORY_FALLBACK' | 'REDIS_DEGRADED';
   latencyMs: number;
   endpoint: string | null;
+  dbSize?: number;
   error?: string;
 }
 
@@ -18,22 +19,22 @@ interface RedisResolvedConfig {
 const PREFIX = 'aqx:';
 
 function resolveRedisConfig(): RedisResolvedConfig | null {
-  const rawUrl = (process.env.REDIS_URL || '').trim();
-  if (rawUrl) {
+  const rawEnvUrl = (process.env.REDIS_URL || '').trim();
+  const normalizedUrl = rawEnvUrl.replace(/^redis-cli\s+(?:-u\s+)?/i, '').trim();
+  if (normalizedUrl) {
     try {
-      const parsed = new URL(rawUrl);
-      if (parsed.protocol !== 'redis:' && parsed.protocol !== 'rediss:') {
-        return null;
+      const parsed = new URL(normalizedUrl);
+      if (parsed.protocol === 'redis:' || parsed.protocol === 'rediss:') {
+        const host = parsed.hostname;
+        const port = parsed.port || '6379';
+        return {
+          url: normalizedUrl,
+          sanitizedEndpoint: `${host}:${port}`,
+          useTls: parsed.protocol === 'rediss:' || process.env.REDIS_TLS === 'true',
+        };
       }
-      const host = parsed.hostname;
-      const port = parsed.port || '6379';
-      return {
-        url: rawUrl,
-        sanitizedEndpoint: `${host}:${port}`,
-        useTls: parsed.protocol === 'rediss:' || process.env.REDIS_TLS === 'true',
-      };
     } catch {
-      return null;
+      // Fall through to host/port config if REDIS_URL is malformed
     }
   }
 
@@ -155,13 +156,17 @@ class RedisService {
           error: 'Unable to establish Redis connection.',
         };
       }
-      const pong = await client.ping();
+      const [pong, dbSize] = await Promise.all([
+        client.ping(),
+        client.dbSize().catch(() => undefined),
+      ]);
       return {
         configured: true,
         connected: pong === 'PONG',
         mode: pong === 'PONG' ? 'REDIS_CONNECTED' : 'REDIS_DEGRADED',
         latencyMs: Math.max(1, Date.now() - start),
         endpoint: cfg.sanitizedEndpoint,
+        ...(typeof dbSize === 'number' ? { dbSize } : {}),
       };
     } catch {
       return {

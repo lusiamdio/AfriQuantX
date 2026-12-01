@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { redisService } from './redis.service.js';
 
 export interface ValrHealthStatus {
   configured: boolean;
@@ -301,12 +302,19 @@ class ValrService {
   }
 
   async getMarketSummaries(pairFilter?: string): Promise<ValrMarketSummary[]> {
+    const cacheKey = `valr:markets:${pairFilter ? pairFilter.toUpperCase() : 'featured'}`;
+    if (redisService.isConfigured()) {
+      const cached = await redisService.getJson<ValrMarketSummary[]>(cacheKey);
+      if (Array.isArray(cached) && cached.length > 0) return cached;
+    }
+
     const { data } = await this.requestValr<ValrMarketSummary[]>(
       'GET',
       '/v1/public/marketsummary',
       { authenticated: false }
     );
     const list = Array.isArray(data) ? data : [];
+    let result: ValrMarketSummary[];
     if (pairFilter) {
       const allowed = new Set(
         pairFilter
@@ -315,27 +323,44 @@ class ValrService {
           .filter((p) => /^[A-Z0-9]{4,14}$/.test(p))
       );
       if (allowed.size > 0) {
-        return list.filter((m) => allowed.has(m.currencyPair));
+        result = list.filter((m) => allowed.has(m.currencyPair));
+        if (redisService.isConfigured() && result.length > 0) {
+          void redisService.setJson(cacheKey, result, 10);
+        }
+        return result;
       }
     }
     const priority = new Set(['BTCZAR', 'ETHZAR', 'SOLZAR', 'USDTZAR', 'USDCZAR', 'XRPZAR', 'BTCUSDC', 'ETHUSDC']);
     const featured = list.filter((m) => priority.has(m.currencyPair));
-    return featured.length > 0 ? featured : list.slice(0, 12);
+    result = featured.length > 0 ? featured : list.slice(0, 12);
+    if (redisService.isConfigured() && result.length > 0) {
+      void redisService.setJson(cacheKey, result, 10);
+    }
+    return result;
   }
 
   async getOrderBook(pair: string) {
     const safePair = validatePair(pair);
+    const cacheKey = `valr:orderbook:${safePair}`;
+    if (redisService.isConfigured()) {
+      const cached = await redisService.getJson<{ pair: string; asks: unknown[]; bids: unknown[]; lastChange: string | null }>(cacheKey);
+      if (cached) return cached;
+    }
     const { data } = await this.requestValr<{ Asks?: unknown[]; Bids?: unknown[]; LastChange?: string }>(
       'GET',
       `/v1/marketdata/${encodeURIComponent(safePair)}/orderbook`,
       { authenticated: false }
     );
-    return {
+    const book = {
       pair: safePair,
       asks: Array.isArray(data?.Asks) ? data.Asks.slice(0, 12) : [],
       bids: Array.isArray(data?.Bids) ? data.Bids.slice(0, 12) : [],
       lastChange: data?.LastChange ?? null,
     };
+    if (redisService.isConfigured()) {
+      void redisService.setJson(cacheKey, book, 5);
+    }
+    return book;
   }
 
   async getBalances(includeZero = false): Promise<ValrBalanceEntry[]> {
