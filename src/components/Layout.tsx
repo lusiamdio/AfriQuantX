@@ -29,8 +29,11 @@ import {
   X,
   Scale,
   Building2,
+  Link2,
+  Check,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { getPathForTab, getRouteMeta } from '../lib/routeConfig';
 import { motion, AnimatePresence } from 'motion/react';
 import { CommandPalette } from './CommandPalette';
 import { ThemeToggleSwitch } from'./ThemeToggleSwitch';
@@ -55,6 +58,11 @@ interface LayoutProps {
   searchQuery?: string;
   setSearchQuery?: (query: string) => void;
   isAuthenticated?: boolean;
+  currentPath?: string;
+  canGoBack?: boolean;
+  canGoForward?: boolean;
+  onGoBack?: () => void;
+  onGoForward?: () => void;
 }
 
 const allNavItems = [
@@ -98,7 +106,27 @@ export function Layout({
   investorIdentity = null,
   companyPosition = null,
   isAuthenticated,
+  currentPath,
+  canGoBack = false,
+  canGoForward = false,
+  onGoBack,
+  onGoForward,
 }: LayoutProps) {
+  const [copiedLink, setCopiedLink] = useState(false);
+  const resolvedPath = currentPath || getPathForTab(activeTab);
+  const activeRouteMeta = getRouteMeta(activeTab);
+
+  const handleCopyCurrentLink = async () => {
+    if (typeof window === 'undefined') return;
+    const fullUrl = `${window.location.origin}${resolvedPath}`;
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    } catch {
+      setCopiedLink(false);
+    }
+  };
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
     return localStorage.getItem('sidebar_collapsed') === 'true';
   });
@@ -317,17 +345,23 @@ export function Layout({
         </button>
 
         {/* Brand */}
-        <div
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            setActiveTab('landing');
+          }}
+          title="AfriQuantX Home"
           className={cn(
-            'flex items-center gap-2 transition-all duration-200',
+            'flex items-center gap-2 transition-all duration-200 cursor-pointer hover:opacity-90',
             isSidebarCollapsed ? 'justify-center px-2 py-3' : 'px-3.5 py-3'
           )}
         >
-          <img src="/logo.svg"alt="AfriQuantX Logo"className="w-6 h-6 object-contain shrink-0"/>
+          <img src="/logo.svg" alt="AfriQuantX Logo" className="w-6 h-6 object-contain shrink-0" />
           {!isSidebarCollapsed && (
             <span className="font-bold text-sm tracking-tight text-white whitespace-nowrap">AfriQuantX</span>
           )}
-        </div>
+        </a>
 
         {/* Search Bar on top of Dashboard link */}
         <div className={cn('pb-2 shrink-0', isSidebarCollapsed ?'px-1.5 flex justify-center':'px-2.5')}>
@@ -352,29 +386,36 @@ export function Layout({
           )}
         </div>
 
-        {/* Extra-small clean navigation links */}
-        <nav className="flex-1 px-2 py-0.5 space-y-0.5 overflow-y-auto">
+        {/* Extra-small clean navigation links with real redirect hrefs */}
+        <nav aria-label="Workspace Navigation" className="flex-1 px-2 py-0.5 space-y-0.5 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
+            const href = getPathForTab(item.id);
             return (
-              <button
+              <a
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                href={href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  setActiveTab(item.id);
+                }}
+                aria-current={isActive ? 'page' : undefined}
                 className={cn(
-'w-full flex items-center rounded-md transition-colors relative group text-[11px] font-medium cursor-pointer',
+                  'w-full flex items-center rounded-md transition-colors relative group text-[11px] font-medium cursor-pointer',
                   isSidebarCollapsed ? 'justify-center p-2' : 'px-2.5 py-1.5 gap-2',
                   isActive
                     ? 'bg-white text-slate-950 font-semibold'
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 )}
-                title={isSidebarCollapsed ? item.label : undefined}
+                title={isSidebarCollapsed ? `${item.label} (${href})` : href}
               >
-                <Icon className={cn('w-3.5 h-3.5 shrink-0', isActive ?'text-slate-950':'text-slate-400 group-hover:text-white')} />
+                <Icon className={cn('w-3.5 h-3.5 shrink-0', isActive ? 'text-slate-950' : 'text-slate-400 group-hover:text-white')} />
                 {!isSidebarCollapsed && (
                   <span className="truncate text-[11px] whitespace-nowrap">{item.label}</span>
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -566,6 +607,69 @@ export function Layout({
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-[#07090E]">
+        {/* Compact Back/Forward & Redirect URL Bar */}
+        <div className="px-2 sm:px-3 py-1.5 bg-[#0A0D14] flex items-center justify-between gap-2 shrink-0 z-20">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <button
+              type="button"
+              onClick={onGoBack}
+              disabled={!canGoBack}
+              aria-label="Go back"
+              title="Back"
+              className="p-1 rounded-md bg-white/[0.04] hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none text-slate-300 hover:text-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onGoForward}
+              disabled={!canGoForward}
+              aria-label="Go forward"
+              title="Forward"
+              className="p-1 rounded-md bg-white/[0.04] hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none text-slate-300 hover:text-white transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+            <span className="text-[11px] font-semibold text-white truncate ml-1">
+              {activeRouteMeta.label}
+            </span>
+            <span className="hidden sm:inline text-[11px] font-mono text-slate-400 truncate">
+              · {resolvedPath}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopyCurrentLink}
+              title={`Copy redirect link (${resolvedPath})`}
+              className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/10 text-[10px] font-mono text-slate-300 hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="w-3 h-3 text-emerald-400" />
+                  <span className="text-emerald-400">Copied Link</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-3 h-3" />
+                  <span className="hidden sm:inline">Copy Link</span>
+                </>
+              )}
+            </button>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveTab('landing');
+              }}
+              className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/10 text-[10px] font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+            >
+              Site Home
+            </a>
+          </div>
+        </div>
+
         <div className="flex-1 overflow-y-auto p-1.5 sm:p-2 pb-14 md:pb-2 z-10 w-full">
           <AnimatePresence mode="wait">
             <motion.div
@@ -622,22 +726,29 @@ export function Layout({
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-12 bg-[#0A0D14] z-50 px-2 flex items-center justify-around">
+      <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-0 left-0 right-0 h-12 bg-[#0A0D14] z-50 px-2 flex items-center justify-around">
         {mobileNavItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
+          const href = getPathForTab(item.id);
           return (
-            <button
+            <a
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
+              href={href}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                setActiveTab(item.id);
+              }}
+              aria-current={isActive ? 'page' : undefined}
               className={cn(
-'flex flex-col items-center justify-center px-2.5 py-1 rounded-md transition-colors cursor-pointer',
+                'flex flex-col items-center justify-center px-2.5 py-1 rounded-md transition-colors cursor-pointer',
                 isActive ? 'bg-white text-slate-950' : 'text-slate-400 hover:text-white'
               )}
             >
-              <Icon className="w-3.5 h-3.5"/>
-              <span className="text-[9px] font-medium mt-0.5 whitespace-nowrap">{item.label.split('')[0]}</span>
-            </button>
+              <Icon className="w-3.5 h-3.5" />
+              <span className="text-[9px] font-medium mt-0.5 whitespace-nowrap">{item.label.split(' ')[0]}</span>
+            </a>
           );
         })}
         <button

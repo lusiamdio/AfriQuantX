@@ -305,6 +305,11 @@ export function MaterializeCardSection({
                     {/* Brand Watermark */}
                     <div className="text-right">
                       <div className="flex items-center gap-1.5 justify-end">
+                        <img
+                          src="/logo.svg"
+                          alt="AfriQuantX Logo"
+                          className={`w-4 h-4 object-contain shrink-0 ${finish === 'platinum' ? 'brightness-0 opacity-85' : ''}`}
+                        />
                         <span className="font-mono font-bold text-[11px] uppercase tracking-widest">AFRIQUANTX</span>
                         <div className="w-2.5 h-2.5 rounded-full bg-[#D9A94E]" />
                       </div>
@@ -405,12 +410,12 @@ export function MaterializeCardSection({
                   {/* Virtual Card Header */}
                   <div className="flex items-center justify-between relative z-10">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-cyan-400/20 flex items-center justify-center text-cyan-300 shadow-sm">
-                        <Zap className="w-4 h-4" />
+                      <div className="w-8 h-8 rounded-xl bg-cyan-400/20 flex items-center justify-center shadow-sm">
+                        <img src="/logo.svg" alt="AfriQuantX Logo" className="w-5 h-5 object-contain shrink-0" />
                       </div>
                       <div>
                         <span className="font-mono font-bold text-xs text-white block leading-tight">
-                          INSTANT VIRTUAL
+                          AFRIQUANTX VIRTUAL
                         </span>
                         <span className="text-[9px] font-mono text-cyan-300/90 block">
                           {isDisposable ? '● SINGLE-USE BURNER' : '● MULTI-USE CRYPTO-SHIELD'}
@@ -527,8 +532,8 @@ export function MaterializeCardSection({
                   {/* Crypto Card Header */}
                   <div className="flex items-center justify-between relative z-10">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#34A87E]/20 flex items-center justify-center text-[#34A87E] shadow-sm">
-                        <Coins className="w-4 h-4" />
+                      <div className="w-8 h-8 rounded-xl bg-[#34A87E]/20 flex items-center justify-center shadow-sm">
+                        <img src="/logo.svg" alt="AfriQuantX Logo" className="w-5 h-5 object-contain shrink-0" />
                       </div>
                       <div>
                         <span className="font-mono font-bold text-xs text-white block leading-tight">

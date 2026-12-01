@@ -102,6 +102,8 @@ const INVESTOR_ALLOWED_TABS = new Set<string>([
   'search',
   'settings',
   'landing',
+  'business',
+  'about',
 ]);
 
 const COMPANY_ALLOWED_TABS = new Set<string>([
@@ -121,6 +123,8 @@ const COMPANY_ALLOWED_TABS = new Set<string>([
   'search',
   'settings',
   'landing',
+  'business',
+  'about',
 ]);
 
 const ADMIN_ALLOWED_TABS = new Set<string>([

@@ -377,7 +377,17 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     />
 
                     <motion.div style={{ x: parallaxX, y: parallaxY }} className="relative z-10 flex justify-between items-start">
-                      <span className={cn("font-bold tracking-wider text-lg", newCardTextColor)}>NXG Wallet</span>
+                      <div className="flex items-center gap-2">
+                        <img
+                          src="/logo.svg"
+                          alt="AfriQuantX Logo"
+                          className={cn(
+                            "w-6 h-6 object-contain shrink-0 transition-all",
+                            newCardTextColor === 'text-zinc-900' && "brightness-0 opacity-90"
+                          )}
+                        />
+                        <span className={cn("font-bold tracking-wider text-base", newCardTextColor)}>AfriQuantX</span>
+                      </div>
                       <div className="w-12 h-8 bg-white/20 rounded-md flex items-center justify-center backdrop-blur-md shadow-inner">
                         <span className="text-white font-bold italic text-xs">VISA</span>
                       </div>
@@ -423,9 +433,12 @@ export function CardSystem({ onBack }: CardSystemProps) {
                           <span className={cn("text-white tracking-widest", newCardFont)}>***</span>
                         </div>
                       </div>
-                      <p className="text-white/30 text-[8px] text-center uppercase tracking-widest">
-                        Issued by NXG Financial Services.
-                      </p>
+                      <div className="flex items-center justify-center gap-1.5 opacity-60">
+                        <img src="/logo.svg" alt="AfriQuantX Logo" className="w-3.5 h-3.5 object-contain shrink-0" />
+                        <p className="text-white/60 text-[8px] text-center uppercase tracking-widest">
+                          Issued by AfriQuantX Financial Services.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -714,7 +727,10 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 transition={{ delay: 1.2, duration: 0.5 }}
                 className="relative z-10 text-center"
               >
-                <span className="text-zinc-700 font-bold tracking-widest text-xs">NXG Wallet</span>
+                <div className="flex items-center justify-center gap-2">
+                  <img src="/logo.svg" alt="AfriQuantX Logo" className="w-6 h-6 object-contain brightness-0 opacity-75 shrink-0" />
+                  <span className="text-zinc-800 font-bold tracking-widest text-sm">AfriQuantX</span>
+                </div>
               </motion.div>
             </div>
 
@@ -872,7 +888,10 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     />
 
                     <motion.div style={{ x: isActive ? parallaxX : 0, y: isActive ? parallaxY : 0 }} className="relative z-10 flex justify-between items-start">
-                      <span className="text-white/90 font-bold tracking-wider text-lg">NXG Wallet</span>
+                      <div className="flex items-center gap-2">
+                        <img src="/logo.svg" alt="AfriQuantX Logo" className="w-6 h-6 object-contain shrink-0" />
+                        <span className="text-white/95 font-bold tracking-wider text-base">AfriQuantX</span>
+                      </div>
                       <div className="w-12 h-8 bg-white/20 rounded-md flex items-center justify-center backdrop-blur-md shadow-inner">
                         <span className="text-white font-bold italic text-xs">VISA</span>
                       </div>
@@ -971,9 +990,12 @@ export function CardSystem({ onBack }: CardSystemProps) {
                           <p className="text-white/60 font-mono text-xs">tok_nx_9821...441</p>
                         </div>
                       </div>
-                      <p className="text-white/30 text-[8px] text-center uppercase tracking-widest">
-                        Issued by NXG Financial Services. Call 1-800-NXG-CARD if found.
-                      </p>
+                      <div className="flex items-center justify-center gap-1.5 opacity-65">
+                        <img src="/logo.svg" alt="AfriQuantX Logo" className="w-3.5 h-3.5 object-contain shrink-0" />
+                        <p className="text-white/60 text-[8px] text-center uppercase tracking-widest">
+                          Issued by AfriQuantX Financial Services. Call 1-800-AQX-CARD if found.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </motion.div>

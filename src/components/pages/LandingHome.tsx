@@ -25,6 +25,7 @@ import { AfriQuantXInvestmentBankSection } from '../ui/AfriQuantXInvestmentBankS
 import { PlatformVideoPlayerSection } from '../ui/PlatformVideoPlayerSection';
 import { AfricanPartnersMarquee } from '../ui/AfricanPartnersMarquee';
 import { RealTimePortfolioCommand } from '../ui/RealTimePortfolioCommand';
+import { AFRIQUANTX_FAQS } from '../../lib/seoManager';
 
 interface LandingHomeProps {
   onNavigatePage: (page: string) => void;
@@ -425,6 +426,28 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               <h3 className="text-lg font-bold text-white">03. Controlled Secondary Transfers</h3>
               <p className="text-sm text-zinc-400 leading-relaxed">Order Book, RFQ, Allowlisted P2P, and admin-approved transfer controls.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12B. INSTITUTIONAL RWA & PLATFORM FAQ (INDEXABLE RICH SNIPPETS) */}
+      <section className="py-16 sm:py-20 bg-white text-[#0A0A0A] px-6 sm:px-8 w-full">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-zinc-600 text-sm sm:text-base">
+              Everything institutions and private investors need to know about AfriQuantX.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {AFRIQUANTX_FAQS.map((faq) => (
+              <article key={faq.question} className="p-6 rounded-2xl bg-zinc-50 space-y-2">
+                <h3 className="text-base font-bold text-[#0A0A0A]">{faq.question}</h3>
+                <p className="text-sm text-zinc-600 leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

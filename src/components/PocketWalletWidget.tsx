@@ -23,7 +23,10 @@ export function PocketWalletWidget({
           <div className="card-inner">
             <div className="card-top">
               <div className="chip" />
-              <span className="font-mono font-bold text-xs tracking-wider">AFRIQUANTX</span>
+              <div className="flex items-center gap-1.5">
+                <img src="/logo.svg" alt="AfriQuantX Logo" className="w-4 h-4 object-contain shrink-0" />
+                <span className="font-mono font-bold text-xs tracking-wider">AFRIQUANTX</span>
+              </div>
             </div>
             <div className="card-bottom">
               <div>
@@ -43,7 +46,10 @@ export function PocketWalletWidget({
           <div className="card-inner">
             <div className="card-top">
               <div className="chip" />
-              <span className="font-mono font-bold text-xs tracking-wider">AQX SETTLE</span>
+              <div className="flex items-center gap-1.5">
+                <img src="/logo.svg" alt="AfriQuantX Logo" className="w-4 h-4 object-contain shrink-0" />
+                <span className="font-mono font-bold text-xs tracking-wider">AQX SETTLE</span>
+              </div>
             </div>
             <div className="card-bottom">
               <div>
@@ -63,7 +69,10 @@ export function PocketWalletWidget({
           <div className="card-inner">
             <div className="card-top">
               <div className="chip" />
-              <span className="font-mono font-extrabold text-xs tracking-wider text-[#003087]">WHOP V5</span>
+              <div className="flex items-center gap-1.5">
+                <img src="/logo.svg" alt="AfriQuantX Logo" className="w-4 h-4 object-contain brightness-0 opacity-85 shrink-0" />
+                <span className="font-mono font-extrabold text-xs tracking-wider text-[#003087]">WHOP V5</span>
+              </div>
             </div>
             <div className="card-bottom">
               <div>

@@ -425,7 +425,11 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                     
                     <div className="flex justify-between items-start relative z-10">
                       <div>
-                        <p className="text-white/70 text-sm font-medium flex items-center gap-2">
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <img src="/logo.svg" alt="AfriQuantX Logo" className="w-4 h-4 object-contain shrink-0 opacity-95" />
+                          <span className="text-[11px] font-bold tracking-wider uppercase text-white/95">AfriQuantX</span>
+                        </div>
+                        <p className="text-white/75 text-xs font-medium flex items-center gap-2">
                           {card.type}
                           {isActive && <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">Tap to manage</span>}
                         </p>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
 import { Layout } from './components/Layout';
 import { Dashboard } from './components/Dashboard';
@@ -51,22 +51,230 @@ import {
   type InvestorIdentity,
   type WorkspaceRole,
 } from './lib/roleAccess';
+import { getPathForTab, resolveRouteFromLocation } from './lib/routeConfig';
+import { applyRouteSeoClient } from './lib/seoManager';
+
+interface NavEntry {
+  tab: string;
+  landingPage: string;
+  companyId: string | null;
+  path: string;
+}
+
+const PUBLIC_TABS = new Set(['landing', 'business', 'about', 'intro', 'aqei', 'auth']);
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasSeenIntro, setHasSeenIntro] = useState(() => localStorage.getItem('hasSeenIntro') === 'true');
+  const initialLocation =
+    typeof window !== 'undefined'
+      ? resolveRouteFromLocation(window.location.pathname, window.location.search)
+      : { tab: 'landing', landingPage: 'home', companyId: null };
 
-  const [isUserOnboarded, setIsUserOnboarded] = useState(false);
+  const initialOnboarded =
+    typeof window !== 'undefined' && localStorage.getItem('isUserOnboarded') === 'true';
+
+  const resolvedInitialTab = (() => {
+    if (PUBLIC_TABS.has(initialLocation.tab)) {
+      return initialLocation.tab;
+    }
+    if (initialOnboarded) {
+      return initialLocation.tab;
+    }
+    return typeof window !== 'undefined' && localStorage.getItem('hasSeenIntro') === 'true'
+      ? 'auth'
+      : 'landing';
+  })();
+
+  const initialPath = getPathForTab(resolvedInitialTab, {
+    companyId: initialLocation.companyId,
+    landingPage: initialLocation.landingPage,
+  });
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasSeenIntro, setHasSeenIntro] = useState(
+    () => typeof window !== 'undefined' && localStorage.getItem('hasSeenIntro') === 'true'
+  );
+
+  const [isUserOnboarded, setIsUserOnboarded] = useState(initialOnboarded);
   const [authChecked, setAuthChecked] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const verifiedUserId = useRef<string | null>(null);
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
+
+  const [activeTab, setActiveTabState] = useState<string>(resolvedInitialTab);
+  const [landingPage, setLandingPage] = useState<string>(initialLocation.landingPage);
+  const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(initialLocation.companyId);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const [navHistory, setNavHistory] = useState<{ stack: NavEntry[]; index: number }>({
+    stack: [
+      {
+        tab: resolvedInitialTab,
+        landingPage: initialLocation.landingPage,
+        companyId: initialLocation.companyId,
+        path: initialPath,
+      },
+    ],
+    index: 0,
+  });
 
   const [userRole, setUserRole] = useState<WorkspaceRole>('investor');
   const [investorIdentity, setInvestorIdentity] = useState<InvestorIdentity | null>(null);
   const [companyPosition, setCompanyPosition] = useState<CompanyPosition | null>(null);
+
+  // Preserve requested deep link when unauthenticated user visits a workspace URL directly
+  useEffect(() => {
+    if (!initialOnboarded && !PUBLIC_TABS.has(initialLocation.tab) && typeof window !== 'undefined') {
+      sessionStorage.setItem(
+        'aqx_pending_route',
+        JSON.stringify({ tab: initialLocation.tab, companyId: initialLocation.companyId })
+      );
+    }
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(
+        {
+          aqx: true,
+          idx: 0,
+          tab: resolvedInitialTab,
+          landingPage: initialLocation.landingPage,
+          companyId: initialLocation.companyId,
+          path: initialPath,
+        },
+        '',
+        initialPath
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Dynamically keep document <title>, <meta>, OpenGraph, canonical URL, and JSON-LD synced
+  useEffect(() => {
+    applyRouteSeoClient(activeTab, {
+      landingPage,
+      companyId: selectedCompanyId,
+    });
+  }, [activeTab, landingPage, selectedCompanyId]);
+
+  const navigateTo = useCallback(
+    (
+      nextTab: string,
+      opts?: { companyId?: string | null; landingPage?: string; replace?: boolean }
+    ) => {
+      const normalizedTab = nextTab === 'intro' ? 'landing' : nextTab;
+      const nextLandingPage =
+        normalizedTab === 'business'
+          ? 'business'
+          : normalizedTab === 'about'
+            ? 'about'
+            : normalizedTab === 'landing'
+              ? opts?.landingPage || 'home'
+              : opts?.landingPage ?? landingPage;
+
+      const nextCompanyId =
+        opts?.companyId !== undefined
+          ? opts.companyId
+          : normalizedTab === 'company-profile'
+            ? selectedCompanyId
+            : null;
+
+      const nextPath = getPathForTab(normalizedTab, {
+        companyId: nextCompanyId,
+        landingPage: nextLandingPage,
+      });
+
+      setActiveTabState(normalizedTab);
+      setLandingPage(nextLandingPage);
+      if (opts?.companyId !== undefined || normalizedTab !== 'company-profile') {
+        setSelectedCompanyId(nextCompanyId);
+      }
+
+      setNavHistory((prev) => {
+        const current = prev.stack[prev.index];
+        if (
+          !opts?.replace &&
+          current &&
+          current.tab === normalizedTab &&
+          current.landingPage === nextLandingPage &&
+          current.companyId === nextCompanyId &&
+          current.path === nextPath
+        ) {
+          return prev;
+        }
+
+        const entry: NavEntry = {
+          tab: normalizedTab,
+          landingPage: nextLandingPage,
+          companyId: nextCompanyId,
+          path: nextPath,
+        };
+
+        if (opts?.replace) {
+          const updated = [...prev.stack];
+          updated[prev.index] = entry;
+          if (typeof window !== 'undefined') {
+            window.history.replaceState({ aqx: true, idx: prev.index, ...entry }, '', nextPath);
+          }
+          return { stack: updated, index: prev.index };
+        }
+
+        const sliced = prev.stack.slice(0, prev.index + 1);
+        const nextStack = [...sliced, entry];
+        const nextIdx = nextStack.length - 1;
+        if (typeof window !== 'undefined') {
+          window.history.pushState({ aqx: true, idx: nextIdx, ...entry }, '', nextPath);
+        }
+        return { stack: nextStack, index: nextIdx };
+      });
+    },
+    [landingPage, selectedCompanyId]
+  );
+
+  // Sync browser Back and Forward buttons cleanly
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const state = event.state;
+      if (state?.aqx && typeof state.tab === 'string') {
+        setActiveTabState(state.tab);
+        setLandingPage(state.landingPage || 'home');
+        setSelectedCompanyId(state.companyId ?? null);
+        if (typeof state.idx === 'number') {
+          setNavHistory((prev) => {
+            if (state.idx >= 0 && state.idx < prev.stack.length) {
+              return { ...prev, index: state.idx };
+            }
+            return prev;
+          });
+        }
+        return;
+      }
+
+      const resolved = resolveRouteFromLocation(
+        window.location.pathname,
+        window.location.search
+      );
+      setActiveTabState(resolved.tab);
+      setLandingPage(resolved.landingPage);
+      setSelectedCompanyId(resolved.companyId);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const canGoBack = navHistory.index > 0;
+  const canGoForward = navHistory.index < navHistory.stack.length - 1;
+
+  const handleGoBack = useCallback(() => {
+    if (!canGoBack) return;
+    if (typeof window !== 'undefined') {
+      window.history.back();
+    }
+  }, [canGoBack]);
+
+  const handleGoForward = useCallback(() => {
+    if (!canGoForward) return;
+    if (typeof window !== 'undefined') {
+      window.history.forward();
+    }
+  }, [canGoForward]);
 
   const syncFromStorage = () => {
     const identity = getStoredWorkspaceIdentity();
@@ -167,22 +375,20 @@ export default function App() {
   useEffect(() => {
     if (!authChecked) return;
 
-    if (!isUserOnboarded && activeTab !== 'auth' && activeTab !== 'aqei' && activeTab !== 'intro') {
-      if (activeTab === 'admin') {
-        setActiveTab('auth');
-      } else if (hasSeenIntro) {
-        setActiveTab('auth');
+    if (!isUserOnboarded && !PUBLIC_TABS.has(activeTab)) {
+      if (activeTab === 'admin' || hasSeenIntro) {
+        navigateTo('auth', { replace: true });
       } else {
-        setActiveTab('intro');
+        navigateTo('landing', { replace: true, landingPage: 'home' });
       }
       return;
     }
 
     // Strict role-based route guard: redirect if current tab is not permitted for active workspace role
     if (isUserOnboarded && !canRoleAccessTab(userRole, activeTab)) {
-      setActiveTab('dashboard');
+      navigateTo('dashboard', { replace: true });
     }
-  }, [isUserOnboarded, activeTab, hasSeenIntro, userRole, authChecked]);
+  }, [isUserOnboarded, activeTab, hasSeenIntro, userRole, authChecked, navigateTo]);
 
   const handleRoleChange = (role: WorkspaceRole) => {
     setUserRole(role);
@@ -201,7 +407,7 @@ export default function App() {
       localStorage.setItem('aqxFineRole', 'SUPER_ADMIN');
     }
     if (!canRoleAccessTab(role, activeTab)) {
-      setActiveTab('dashboard');
+      navigateTo('dashboard');
     }
   };
 
@@ -242,12 +448,23 @@ export default function App() {
       localStorage.removeItem('investorIdentity');
       localStorage.setItem('aqxFineRole', getCompanyPositionMeta(selection.companyPosition).platformRole);
     }
-    setActiveTab('dashboard');
+    navigateTo('dashboard');
   };
 
   const handleNavigateToCompany = (companyId: string) => {
-    setSelectedCompanyId(companyId);
-    setActiveTab('company-profile');
+    navigateTo('company-profile', { companyId });
+  };
+
+  const handleLandingPageChange = (page: string) => {
+    if (page === 'business') {
+      navigateTo('business', { landingPage: 'business' });
+    } else if (page === 'about') {
+      navigateTo('about', { landingPage: 'about' });
+    } else if (page === 'home' || page === 'landing') {
+      navigateTo('landing', { landingPage: 'home' });
+    } else {
+      navigateTo(page);
+    }
   };
 
   const handleIntroComplete = (tab?: string) => {
@@ -255,9 +472,9 @@ export default function App() {
     setHasSeenIntro(true);
     localStorage.setItem('hasSeenIntro', 'true');
     if (tab === 'aqei') {
-      setActiveTab('aqei');
+      navigateTo('aqei');
     } else {
-      setActiveTab('auth');
+      navigateTo('auth');
     }
   };
 
@@ -265,7 +482,7 @@ export default function App() {
     setIsLoading(true);
     setHasSeenIntro(true);
     localStorage.setItem('hasSeenIntro', 'true');
-    setActiveTab('auth');
+    navigateTo('auth');
   };
 
   const handleAuthComplete = () => {
@@ -275,8 +492,21 @@ export default function App() {
     syncFromStorage();
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('nxg_auth_state_changed'));
+      const pendingRaw = sessionStorage.getItem('aqx_pending_route');
+      if (pendingRaw) {
+        sessionStorage.removeItem('aqx_pending_route');
+        try {
+          const parsed = JSON.parse(pendingRaw) as { tab?: string; companyId?: string | null };
+          if (parsed?.tab) {
+            navigateTo(parsed.tab, { companyId: parsed.companyId ?? null });
+            return;
+          }
+        } catch {
+          // ignore malformed pending route
+        }
+      }
     }
-    setActiveTab('dashboard');
+    navigateTo('dashboard');
   };
 
   const handleLogout = async () => {
@@ -303,19 +533,39 @@ export default function App() {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('nxg_auth_state_changed'));
     }
-    setActiveTab('intro');
+    navigateTo('landing', { landingPage: 'home' });
   };
 
   const needsSubRoleOnboarding =
     isUserOnboarded &&
     ((userRole === 'investor' && !investorIdentity) || (userRole === 'company' && !companyPosition));
 
-  const renderContent = () => {
-    if (!hasSeenIntro && !isUserOnboarded) {
-      return <Onboarding onComplete={handleIntroComplete} />;
-    }
+  const isLandingRoute =
+    activeTab === 'landing' ||
+    activeTab === 'business' ||
+    activeTab === 'about' ||
+    activeTab === 'intro';
 
+  const currentPath = getPathForTab(activeTab, {
+    companyId: selectedCompanyId,
+    landingPage,
+  });
+
+  const renderContent = () => {
     if (!isUserOnboarded) {
+      if (isLandingRoute) {
+        return (
+          <Onboarding
+            currentPage={landingPage}
+            onNavigatePage={handleLandingPageChange}
+            onComplete={handleIntroComplete}
+            canGoBack={canGoBack}
+            canGoForward={canGoForward}
+            onGoBack={handleGoBack}
+            onGoForward={handleGoForward}
+          />
+        );
+      }
       if (activeTab === 'aqei') {
         return <AQEI />;
       }
@@ -332,65 +582,80 @@ export default function App() {
 
     if (effectiveTab.startsWith('market-forex-order-')) {
       const orderId = effectiveTab.replace('market-forex-order-', '');
-      return <ForexMarket setActiveTab={setActiveTab} view="order" orderId={orderId} />;
+      return <ForexMarket setActiveTab={navigateTo} view="order" orderId={orderId} />;
     }
 
     switch (effectiveTab) {
       case 'landing':
+      case 'business':
+      case 'about':
         return (
           <LandingPage
+            currentPage={
+              effectiveTab === 'business'
+                ? 'business'
+                : effectiveTab === 'about'
+                  ? 'about'
+                  : landingPage
+            }
+            onNavigatePage={handleLandingPageChange}
             onNavigateToAuth={handleNavigateToAuth}
-            onNavigateToDashboard={() => setActiveTab('dashboard')}
-            onNavigateToAQEI={() => setActiveTab('aqei')}
+            onNavigateToDashboard={() => navigateTo('dashboard')}
+            onNavigateToAQEI={() => navigateTo('aqei')}
+            isAuthenticated={isUserOnboarded}
+            canGoBack={canGoBack}
+            canGoForward={canGoForward}
+            onGoBack={handleGoBack}
+            onGoForward={handleGoForward}
           />
         );
       case 'dashboard':
         return (
           <Dashboard
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateTo}
             userRole={userRole}
             investorIdentity={investorIdentity}
             companyPosition={companyPosition}
           />
         );
       case 'tokenisation-hub':
-        return <TokenisationHub setActiveTab={setActiveTab} />;
+        return <TokenisationHub setActiveTab={navigateTo} />;
       case 'kyc-kyb':
         return <KycKybCenter />;
       case 'issuer-dashboard':
-        return <IssuerDashboard setActiveTab={setActiveTab} />;
+        return <IssuerDashboard setActiveTab={navigateTo} />;
       case 'governance-audit':
         return <ComplianceGovernanceHub />;
       case 'integrations':
-        return <InstitutionalIntegrationsHub setActiveTab={setActiveTab} />;
+        return <InstitutionalIntegrationsHub setActiveTab={navigateTo} />;
       case 'wallet':
-        return <Wallet setActiveTab={setActiveTab} />;
+        return <Wallet setActiveTab={navigateTo} />;
       case 'portfolio':
-        return <Portfolio setActiveTab={setActiveTab} />;
+        return <Portfolio setActiveTab={navigateTo} />;
       case 'marketplace':
         return (
           <Marketplace
             onNavigateToCompany={handleNavigateToCompany}
-            onNavigateToOnboarding={() => setActiveTab('company-onboarding')}
-            setActiveTab={setActiveTab}
+            onNavigateToOnboarding={() => navigateTo('company-onboarding')}
+            setActiveTab={navigateTo}
           />
         );
       case 'trade':
-        return <Trade setActiveTab={setActiveTab} />;
+        return <Trade setActiveTab={navigateTo} />;
       case 'ipo-launch':
-        return <IPOLaunchHub setActiveTab={setActiveTab} />;
+        return <IPOLaunchHub setActiveTab={navigateTo} />;
       case 'algo-trading':
-        return <AlgorithmicTradingDesk setActiveTab={setActiveTab} />;
+        return <AlgorithmicTradingDesk setActiveTab={navigateTo} />;
       case 'valuation-workbench':
-        return <ValuationWorkbench setActiveTab={setActiveTab} />;
+        return <ValuationWorkbench setActiveTab={navigateTo} />;
       case 'index':
-        return <Index setActiveTab={setActiveTab} />;
+        return <Index setActiveTab={navigateTo} />;
       case 'aqei':
         return <AQEI />;
       case 'reports':
-        return <ReportViewer setActiveTab={setActiveTab} />;
+        return <ReportViewer setActiveTab={navigateTo} />;
       case 'tax-compliance':
-        return <TaxComplianceModule setActiveTab={setActiveTab} />;
+        return <TaxComplianceModule setActiveTab={navigateTo} />;
       case 'settings':
         return (
           <Settings
@@ -399,93 +664,93 @@ export default function App() {
             companyPosition={companyPosition}
             onRoleChange={handleRoleChange}
             onUpdateSubRole={handleUpdateSubRole}
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateTo}
           />
         );
       case 'company-profile':
         return (
           <CompanyProfile
             companyId={selectedCompanyId}
-            onBack={() => setActiveTab('marketplace')}
-            setActiveTab={setActiveTab}
+            onBack={canGoBack ? handleGoBack : () => navigateTo('marketplace')}
+            setActiveTab={navigateTo}
           />
         );
       case 'company-onboarding':
         return (
           <CompanyOnboarding
-            onBack={() => setActiveTab('marketplace')}
-            setActiveTab={setActiveTab}
+            onBack={canGoBack ? handleGoBack : () => navigateTo('marketplace')}
+            setActiveTab={navigateTo}
           />
         );
       case 'activity':
-        return <ActivityCenter setActiveTab={setActiveTab} />;
+        return <ActivityCenter setActiveTab={navigateTo} />;
       case 'intelligence-ngx':
-        return <AQXIntelligence setActiveTab={setActiveTab} />;
+        return <AQXIntelligence setActiveTab={navigateTo} />;
       case 'intelligence-ngx-assistant':
-        return <AQXAssistant setActiveTab={setActiveTab} />;
+        return <AQXAssistant setActiveTab={navigateTo} />;
       case 'payouts':
-        return <PayoutsCenter setActiveTab={setActiveTab} />;
+        return <PayoutsCenter setActiveTab={navigateTo} />;
       case 'payouts-q4':
-        return <PayoutsCenter setActiveTab={setActiveTab} initialView="q4-dividend" />;
+        return <PayoutsCenter setActiveTab={navigateTo} initialView="q4-dividend" />;
       case 'payouts-q3':
-        return <PayoutsCenter setActiveTab={setActiveTab} initialView="q3-history" />;
+        return <PayoutsCenter setActiveTab={navigateTo} initialView="q3-history" />;
       case 'performance':
-        return <PerformanceAnalytics setActiveTab={setActiveTab} />;
+        return <PerformanceAnalytics setActiveTab={navigateTo} />;
       case 'performance-1M':
-        return <PerformanceAnalytics setActiveTab={setActiveTab} initialRange="1M" />;
+        return <PerformanceAnalytics setActiveTab={navigateTo} initialRange="1M" />;
       case 'performance-3M':
-        return <PerformanceAnalytics setActiveTab={setActiveTab} initialRange="3M" />;
+        return <PerformanceAnalytics setActiveTab={navigateTo} initialRange="3M" />;
       case 'performance-6M':
-        return <PerformanceAnalytics setActiveTab={setActiveTab} initialRange="6M" />;
+        return <PerformanceAnalytics setActiveTab={navigateTo} initialRange="6M" />;
       case 'performance-1Y':
-        return <PerformanceAnalytics setActiveTab={setActiveTab} initialRange="1Y" />;
+        return <PerformanceAnalytics setActiveTab={navigateTo} initialRange="1Y" />;
       case 'performance-ALL':
-        return <PerformanceAnalytics setActiveTab={setActiveTab} initialRange="ALL" />;
+        return <PerformanceAnalytics setActiveTab={navigateTo} initialRange="ALL" />;
       case 'search':
         return (
           <GlobalSearch
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateTo}
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
             onNavigateToCompany={handleNavigateToCompany}
           />
         );
       case 'market-secondary':
-        return <SecondaryMarket setActiveTab={setActiveTab} initialView="hub" />;
+        return <SecondaryMarket setActiveTab={navigateTo} initialView="hub" />;
       case 'market-secondary-asset-paystack':
-        return <SecondaryMarket setActiveTab={setActiveTab} initialView="asset" assetSlug="paystack-payst" />;
+        return <SecondaryMarket setActiveTab={navigateTo} initialView="asset" assetSlug="paystack-payst" />;
       case 'market-secondary-trade-paystack':
-        return <SecondaryMarket setActiveTab={setActiveTab} initialView="trade" assetSlug="paystack-payst" tradeType="buy" />;
+        return <SecondaryMarket setActiveTab={navigateTo} initialView="trade" assetSlug="paystack-payst" tradeType="buy" />;
       case 'market-secondary-confirmation':
-        return <SecondaryMarket setActiveTab={setActiveTab} initialView="confirmation" />;
+        return <SecondaryMarket setActiveTab={navigateTo} initialView="confirmation" />;
       case 'market-forex':
-        return <ForexMarket setActiveTab={setActiveTab} view="hub" />;
+        return <ForexMarket setActiveTab={navigateTo} view="hub" />;
       case 'market-forex-confirmation':
-        return <ForexMarket setActiveTab={setActiveTab} view="confirmation" />;
+        return <ForexMarket setActiveTab={navigateTo} view="confirmation" />;
       case 'market-forex-history':
-        return <ForexMarket setActiveTab={setActiveTab} view="history" />;
+        return <ForexMarket setActiveTab={navigateTo} view="history" />;
       case 'market-forex-liquidity':
-        return <ForexMarket setActiveTab={setActiveTab} view="liquidity" />;
+        return <ForexMarket setActiveTab={navigateTo} view="liquidity" />;
       case 'market-forex-positions':
-        return <ForexMarket setActiveTab={setActiveTab} view="positions" />;
+        return <ForexMarket setActiveTab={navigateTo} view="positions" />;
       case 'market-forex-analytics':
-        return <ForexMarket setActiveTab={setActiveTab} view="analytics" />;
+        return <ForexMarket setActiveTab={navigateTo} view="analytics" />;
       default:
         if (effectiveTab.startsWith('market-forex-pair-')) {
           const pairSlug = effectiveTab.replace('market-forex-pair-', '');
-          return <ForexMarket setActiveTab={setActiveTab} view="pair" pairSlug={pairSlug} />;
+          return <ForexMarket setActiveTab={navigateTo} view="pair" pairSlug={pairSlug} />;
         }
         if (effectiveTab.startsWith('market-forex-trade-')) {
           const pairSlug = effectiveTab.replace('market-forex-trade-', '');
-          return <ForexMarket setActiveTab={setActiveTab} view="trade" pairSlug={pairSlug} />;
+          return <ForexMarket setActiveTab={navigateTo} view="trade" pairSlug={pairSlug} />;
         }
         if (effectiveTab.startsWith('market-forex-order-')) {
           const orderId = effectiveTab.replace('market-forex-order-', '');
-          return <ForexMarket setActiveTab={setActiveTab} view="order" orderId={orderId} />;
+          return <ForexMarket setActiveTab={navigateTo} view="order" orderId={orderId} />;
         }
         return (
           <Dashboard
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateTo}
             userRole={userRole}
             investorIdentity={investorIdentity}
             companyPosition={companyPosition}
@@ -505,17 +770,17 @@ export default function App() {
       );
     }
     if (activeTab === 'admin' && isUserOnboarded && userRole === 'admin') {
-      return <AdminPanel onExit={() => setActiveTab('dashboard')} />;
+      return <AdminPanel onExit={canGoBack ? handleGoBack : () => navigateTo('dashboard')} />;
     }
 
-    if (!hasSeenIntro && !isUserOnboarded) {
+    if (isLandingRoute) {
       return renderContent();
     }
 
     return (
       <Layout
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={navigateTo}
         onLogout={handleLogout}
         userRole={userRole}
         investorIdentity={investorIdentity}
@@ -523,6 +788,11 @@ export default function App() {
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         isAuthenticated={isUserOnboarded}
+        currentPath={currentPath}
+        canGoBack={canGoBack}
+        canGoForward={canGoForward}
+        onGoBack={handleGoBack}
+        onGoForward={handleGoForward}
       >
         {renderContent()}
       </Layout>
