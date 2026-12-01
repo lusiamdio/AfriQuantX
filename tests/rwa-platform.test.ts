@@ -575,5 +575,58 @@ test('API v1: Visa status, Account & Wallet, Visa Direct, Alias, and Card Valida
   }
 });
 
+test('API v1: VALR exchange status, RBAC enforcement, validation, and fail-closed behavior', async () => {
+  const statusRes = await fetch(`${base}/valr/status`);
+  assert.equal(statusRes.status, 200);
+  const statusJson = await statusRes.json();
+  assert.equal(statusJson.host, 'api.valr.com');
+  assert.ok(Array.isArray(statusJson.permissions));
+
+  // Regulator cannot query authenticated balances or trade
+  const forbiddenBal = await fetch(`${base}/valr/balances`, {
+    headers: { 'x-aqx-role': 'REGULATOR_OBSERVER' },
+  });
+  assert.equal(forbiddenBal.status, 403);
+
+  // Investor cannot execute subaccount internal transfers
+  const forbiddenTransfer = await fetch(`${base}/valr/transfers/internal`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-aqx-role': 'INVESTOR' },
+    body: JSON.stringify({ fromId: '0', toId: 'sub-1', currencyCode: 'ZAR', amount: '100' }),
+  });
+  assert.equal(forbiddenTransfer.status, 403);
+
+  // Invalid pair returns 400
+  const badOrderBook = await fetch(`${base}/valr/orderbook/bad!pair`);
+  assert.equal(badOrderBook.status, 400);
+  assert.equal((await badOrderBook.json()).error, 'INVALID_PAIR');
+
+  if (!process.env.VALR_API_KEY || !process.env.VALR_API_SECRET) {
+    const [balRes, mktOrderRes, lmtOrderRes, transferRes] = await Promise.all([
+      fetch(`${base}/valr/balances`, { headers: { 'x-aqx-role': 'INSTITUTIONAL_INVESTOR' } }),
+      fetch(`${base}/valr/orders/market`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-aqx-role': 'INSTITUTIONAL_INVESTOR' },
+        body: JSON.stringify({ pair: 'BTCZAR', side: 'BUY', quoteAmount: '500' }),
+      }),
+      fetch(`${base}/valr/orders/limit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-aqx-role': 'INSTITUTIONAL_INVESTOR' },
+        body: JSON.stringify({ pair: 'BTCZAR', side: 'BUY', quantity: '0.001', price: '1000000' }),
+      }),
+      fetch(`${base}/valr/transfers/internal`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-aqx-role': 'SUPER_ADMIN' },
+        body: JSON.stringify({ fromId: '0', toId: 'sub-1', currencyCode: 'ZAR', amount: '100' }),
+      }),
+    ]);
+    for (const r of [balRes, mktOrderRes, lmtOrderRes, transferRes]) {
+      assert.equal(r.status, 503);
+    }
+  }
+});
+
+
+
 
 

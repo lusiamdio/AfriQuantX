@@ -446,7 +446,7 @@ export function ComplianceGovernanceHub() {
               </button>
             </div>
             {health?.infra && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-[11px]">
                 <div className="p-2.5 rounded-lg bg-neutral-900/70">
                   <div className="text-zinc-400">Redis Store</div>
                   <div className="font-mono font-semibold text-white mt-0.5">
@@ -476,6 +476,19 @@ export function ComplianceGovernanceHub() {
                   </div>
                   <div className="text-zinc-500 font-mono truncate">
                     {health.infra.visa?.host || 'sandbox.api.visa.com'}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-neutral-900/70">
+                  <div className="text-zinc-400">VALR Exchange</div>
+                  <div className="font-mono font-semibold text-white mt-0.5">
+                    {health.infra.valr?.connected
+                      ? 'Connected'
+                      : health.infra.valr?.configured
+                        ? 'Degraded'
+                        : 'Unconfigured'}
+                  </div>
+                  <div className="text-zinc-500 font-mono truncate">
+                    {health.infra.valr?.keyLabel || health.infra.valr?.host || 'api.valr.com'}
                   </div>
                 </div>
               </div>

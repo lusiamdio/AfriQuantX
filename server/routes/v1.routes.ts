@@ -3,6 +3,7 @@ import { rwaPlatformService, type RequestActor } from '../services/rwaPlatform.s
 import { redisService } from '../services/redis.service.js';
 import { blockchainRpcService } from '../services/blockchainRpc.service.js';
 import { visaService } from '../services/visa.service.js';
+import { valrService } from '../services/valr.service.js';
 import type { PlatformRole } from '../../src/types/rwa.js';
 
 const router = Router();
@@ -749,5 +750,192 @@ router.post('/visa/pop/eligibility/card', async (req, res) => {
   }
 });
 
+// VALR Exchange Integration (View access, Trade, Internal Transfer)
+const VALR_VIEW_ROLES: PlatformRole[] = [
+  'INVESTOR',
+  'INSTITUTIONAL_INVESTOR',
+  'ASSET_ADMINISTRATOR',
+  'CUSTODIAN',
+  'COMPLIANCE_OFFICER',
+  'SUPER_ADMIN',
+];
+
+const VALR_TRADE_ROLES: PlatformRole[] = [
+  'INVESTOR',
+  'INSTITUTIONAL_INVESTOR',
+  'ASSET_ADMINISTRATOR',
+  'CUSTODIAN',
+  'SUPER_ADMIN',
+];
+
+const VALR_TRANSFER_ROLES: PlatformRole[] = [
+  'INSTITUTIONAL_INVESTOR',
+  'ASSET_ADMINISTRATOR',
+  'CUSTODIAN',
+  'SUPER_ADMIN',
+];
+
+const VALR_CLIENT_ERRORS = new Set([
+  'INVALID_PAIR',
+  'INVALID_ORDER_SIDE',
+  'INVALID_AMOUNT',
+  'INVALID_QUANTITY',
+  'INVALID_PRICE',
+  'MISSING_ORDER_AMOUNT',
+  'INVALID_CURRENCY',
+  'INVALID_ACCOUNT_ID',
+  'INVALID_TRANSFER_ACCOUNTS',
+  'INVALID_ORDER_ID',
+  'INVALID_CUSTOMER_ORDER_ID',
+]);
+
+function handleValrError(res: Response, err: unknown, fallbackCode: string) {
+  const e = err as Error & { statusCode?: number };
+  const status = e.statusCode || (VALR_CLIENT_ERRORS.has(e.message) ? 400 : 502);
+  res.status(status).json({ error: e.message || fallbackCode });
+}
+
+router.get('/valr/status', async (_req, res) => {
+  const status = await valrService.getHealthStatus();
+  res.json(status);
+});
+
+router.get('/valr/markets', async (req, res) => {
+  try {
+    const pairs = typeof req.query.pairs === 'string' ? req.query.pairs : undefined;
+    const markets = await valrService.getMarketSummaries(pairs);
+    res.json({ provider: 'VALR', markets });
+  } catch (err) {
+    handleValrError(res, err, 'VALR_MARKETS_FAILED');
+  }
+});
+
+router.get('/valr/orderbook/:pair', async (req, res) => {
+  try {
+    const book = await valrService.getOrderBook(req.params.pair);
+    res.json({ provider: 'VALR', ...book });
+  } catch (err) {
+    handleValrError(res, err, 'VALR_ORDERBOOK_FAILED');
+  }
+});
+
+router.get('/valr/balances', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_VIEW_ROLES, res)) return;
+  try {
+    const includeZero = req.query.includeZero === 'true';
+    const balances = await valrService.getBalances(includeZero);
+    res.json({ provider: 'VALR', balances });
+  } catch (err) {
+    handleValrError(res, err, 'VALR_BALANCES_FAILED');
+  }
+});
+
+router.get('/valr/subaccounts', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_VIEW_ROLES, res)) return;
+  try {
+    const subaccounts = await valrService.getSubaccounts();
+    res.json({ provider: 'VALR', subaccounts });
+  } catch (err) {
+    handleValrError(res, err, 'VALR_SUBACCOUNTS_FAILED');
+  }
+});
+
+router.get('/valr/orders/open', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_VIEW_ROLES, res)) return;
+  try {
+    const orders = await valrService.getOpenOrders();
+    res.json({ provider: 'VALR', orders });
+  } catch (err) {
+    handleValrError(res, err, 'VALR_OPEN_ORDERS_FAILED');
+  }
+});
+
+router.get('/valr/orders/history', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_VIEW_ROLES, res)) return;
+  try {
+    const orders = await valrService.getOrderHistory();
+    res.json({ provider: 'VALR', orders });
+  } catch (err) {
+    handleValrError(res, err, 'VALR_ORDER_HISTORY_FAILED');
+  }
+});
+
+router.post('/valr/orders/market', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_TRADE_ROLES, res)) return;
+  try {
+    const result = await valrService.placeMarketOrder({
+      pair: String(req.body?.pair || ''),
+      side: String(req.body?.side || '').toUpperCase() as 'BUY' | 'SELL',
+      baseAmount: typeof req.body?.baseAmount === 'string' || typeof req.body?.baseAmount === 'number'
+        ? String(req.body.baseAmount)
+        : undefined,
+      quoteAmount: typeof req.body?.quoteAmount === 'string' || typeof req.body?.quoteAmount === 'number'
+        ? String(req.body.quoteAmount)
+        : undefined,
+      customerOrderId: typeof req.body?.customerOrderId === 'string' ? req.body.customerOrderId : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleValrError(res, err, 'VALR_MARKET_ORDER_FAILED');
+  }
+});
+
+router.post('/valr/orders/limit', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_TRADE_ROLES, res)) return;
+  try {
+    const result = await valrService.placeLimitOrder({
+      pair: String(req.body?.pair || ''),
+      side: String(req.body?.side || '').toUpperCase() as 'BUY' | 'SELL',
+      quantity: String(req.body?.quantity || ''),
+      price: String(req.body?.price || ''),
+      postOnly: Boolean(req.body?.postOnly),
+      timeInForce:
+        req.body?.timeInForce === 'FOK' || req.body?.timeInForce === 'IOC' ? req.body.timeInForce : 'GTC',
+      customerOrderId: typeof req.body?.customerOrderId === 'string' ? req.body.customerOrderId : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleValrError(res, err, 'VALR_LIMIT_ORDER_FAILED');
+  }
+});
+
+router.delete('/valr/orders/order', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_TRADE_ROLES, res)) return;
+  try {
+    const result = await valrService.cancelOrder(
+      String(req.body?.orderId || ''),
+      String(req.body?.pair || '')
+    );
+    res.json(result);
+  } catch (err) {
+    handleValrError(res, err, 'VALR_CANCEL_ORDER_FAILED');
+  }
+});
+
+router.post('/valr/transfers/internal', async (req, res) => {
+  const actor = extractActor(req);
+  if (!requireRole(actor, VALR_TRANSFER_ROLES, res)) return;
+  try {
+    const result = await valrService.internalSubaccountTransfer({
+      fromId: String(req.body?.fromId ?? '0'),
+      toId: String(req.body?.toId ?? ''),
+      currencyCode: String(req.body?.currencyCode || ''),
+      amount: String(req.body?.amount || ''),
+      allowBorrow: typeof req.body?.allowBorrow === 'boolean' ? req.body.allowBorrow : undefined,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    handleValrError(res, err, 'VALR_INTERNAL_TRANSFER_FAILED');
+  }
+});
+
 export default router;
+
 

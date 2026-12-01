@@ -11,6 +11,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { TwelveDataTrade } from './TwelveDataTrade';
 import { FinnhubTrade } from './FinnhubTrade';
 import { OvexRfqTrading } from './OvexRfqTrading';
+import { ValrExchangeHub } from './ValrExchangeHub';
 import {
   AreaChart,
   Area,
@@ -33,7 +34,7 @@ export function Trade({ setActiveTab }: { setActiveTab: (tab: string) => void })
   const [selectedAssetId, setSelectedAssetId] = useState(MOCK_ASSETS[0].id);
   const selectedAsset = assets.find(a => a.id === selectedAssetId) || assets[0];
 
-  const [activeSubTab, setActiveSubTab] = useState<'ovex' | 'finnhub' | 'twelvedata' | 'private'>('ovex');
+  const [activeSubTab, setActiveSubTab] = useState<'valr' | 'ovex' | 'finnhub' | 'twelvedata' | 'private'>('valr');
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(true);
 
   const [orderType, setOrderType] = useState<'market' | 'limit'>('market');
@@ -303,6 +304,7 @@ export function Trade({ setActiveTab }: { setActiveTab: (tab: string) => void })
 
                 <nav className="space-y-1">
                   {[
+                    { id: 'valr', label: 'VALR Spot & Transfers', icon: ArrowRightLeft, color: 'text-emerald-400', desc: 'Live ZAR & Crypto' },
                     { id: 'ovex', label: 'OVEX RFQ & AltcoinTrader', icon: Zap, color: 'text-emerald-400', desc: 'Deep Liquidity RFQ' },
                     { id: 'finnhub', label: 'Finnhub Live WS', icon: Radio, color: 'text-emerald-400', desc: 'Real-time WebSocket' },
                     { id: 'twelvedata', label: 'Twelve Data WS', icon: Radio, color: 'text-sky-400', desc: 'FX & Global Feeds' },
@@ -369,7 +371,9 @@ export function Trade({ setActiveTab }: { setActiveTab: (tab: string) => void })
 
         {/* WORKSPACE AREA */}
         <div className="flex-1 min-w-0 w-full">
-          {activeSubTab === 'ovex' ? (
+          {activeSubTab === 'valr' ? (
+            <ValrExchangeHub />
+          ) : activeSubTab === 'ovex' ? (
             <OvexRfqTrading />
           ) : activeSubTab === 'finnhub' ? (
             <FinnhubTrade setActiveTab={setActiveTab} />

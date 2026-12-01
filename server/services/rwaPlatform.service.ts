@@ -38,6 +38,7 @@ import {
 import { redisService } from './redis.service.js';
 import { blockchainRpcService } from './blockchainRpc.service.js';
 import { visaService } from './visa.service.js';
+import { valrService } from './valr.service.js';
 
 export interface RequestActor {
   userId: string;
@@ -1015,10 +1016,11 @@ class RwaPlatformStore {
   }
 
   async getSystemHealthLive() {
-    const [redisHealth, rpcHealth, visaHealth] = await Promise.all([
+    const [redisHealth, rpcHealth, visaHealth, valrHealth] = await Promise.all([
       redisService.ping(),
       blockchainRpcService.getHealthStatus(),
       visaService.getHealthStatus(),
+      valrService.getHealthStatus(),
     ]);
 
     const overallStatus =
@@ -1037,6 +1039,7 @@ class RwaPlatformStore {
         redis: redisHealth,
         multichainRpc: rpcHealth,
         visa: visaHealth,
+        valr: valrHealth,
       },
       services: [
         { name: 'API Gateway (/api/v1)', status: 'HEALTHY', latencyMs: 12, mode: 'LIVE_SERVER' },
@@ -1061,6 +1064,14 @@ class RwaPlatformStore {
           status: visaHealth.mode,
           latencyMs: visaHealth.latencyMs,
           mode: `${visaHealth.host} (Two-Way SSL${visaHealth.mtlsConfigured ? ' Active' : ' Cert Pending'})`,
+        },
+        {
+          name: 'VALR Spot & Treasury Exchange',
+          status: valrHealth.mode,
+          latencyMs: valrHealth.latencyMs,
+          mode: valrHealth.connected
+            ? `${valrHealth.host} (${valrHealth.keyLabel || 'API Key'} · ${valrHealth.permissions.join(', ') || 'Active'})`
+            : `${valrHealth.host} (Keys Required)`,
         },
         { name: 'Payment Providers (11 Currencies)', status: 'ADAPTER_READY', latencyMs: 18, mode: 'REQUIRES_PSP_CREDENTIALS' },
         { name: 'KYC / KYB Screening Adapter', status: 'INTERNAL_WORKFLOW_ACTIVE', latencyMs: 9, mode: 'REQUIRES_EXTERNAL_SANCTIONS_FEED' },
