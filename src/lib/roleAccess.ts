@@ -104,6 +104,18 @@ const INVESTOR_ALLOWED_TABS = new Set<string>([
   'landing',
   'business',
   'about',
+  'markets',
+  'trading',
+  'companies',
+  'ipo-listings',
+  'investors',
+  'brokers',
+  'news',
+  'education',
+  'regulation',
+  'esg',
+  'developers',
+  'contact',
 ]);
 
 const COMPANY_ALLOWED_TABS = new Set<string>([
@@ -125,6 +137,19 @@ const COMPANY_ALLOWED_TABS = new Set<string>([
   'landing',
   'business',
   'about',
+  'markets',
+  'trading',
+  'companies',
+  'company-profile',
+  'ipo-listings',
+  'investors',
+  'brokers',
+  'news',
+  'education',
+  'regulation',
+  'esg',
+  'developers',
+  'contact',
 ]);
 
 const ADMIN_ALLOWED_TABS = new Set<string>([

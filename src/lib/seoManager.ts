@@ -67,7 +67,11 @@ export function buildStructuredDataGraph(meta: PageRouteMeta, origin: string) {
               ? '/marketplace'
               : meta.breadcrumbParent === 'AQX Intelligence'
                 ? '/intelligence'
-                : '/';
+                : meta.breadcrumbParent === 'Markets & Indices'
+                  ? '/markets'
+                  : meta.breadcrumbParent === 'Listed Companies'
+                    ? '/companies'
+                    : '/';
       breadcrumbItems.push({
         '@type': 'ListItem',
         position: 2,

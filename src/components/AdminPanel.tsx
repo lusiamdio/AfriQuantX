@@ -18,14 +18,28 @@ interface AdminPanelProps {
   onExit: () => void;
 }
 
+import {
+  INITIAL_BROKERS,
+  LISTED_SECURITIES,
+  OFFICIAL_EXCHANGE_ANNOUNCEMENTS,
+} from '../lib/exchangeData';
+
 const adminNavItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'users', label: 'Users', icon: Users },
+  { id: 'users', label: 'User Management', icon: Users },
+  { id: 'investments', label: 'Issuer Management', icon: TrendingUp },
+  { id: 'brokers', label: 'Broker Management', icon: ShieldAlert },
+  { id: 'listings', label: 'Listing Management', icon: FileText },
+  { id: 'market-ops', label: 'Market Operations', icon: Activity },
+  { id: 'disclosures', label: 'Disclosure Mgmt', icon: Bell },
+  { id: 'compliance', label: 'Compliance & AML', icon: ShieldAlert },
+  { id: 'fees', label: 'Fees & Billing', icon: Wallet },
   { id: 'wallets', label: 'Wallets & Tx', icon: Wallet },
-  { id: 'investments', label: 'Investments', icon: TrendingUp },
   { id: 'nft', label: 'NFT & Crypto', icon: ImageIcon },
-  { id: 'compliance', label: 'Compliance', icon: ShieldAlert },
-  { id: 'content', label: 'Content', icon: Bell },
+  { id: 'content', label: 'Content Mgmt', icon: FileText },
+  { id: 'reporting', label: 'Reporting', icon: Download },
+  { id: 'audit', label: 'Audit Management', icon: Eye },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'settings', label: 'Settings', icon: Settings },
   { id: 'ai-insights', label: 'AI Insights', icon: Sparkles },
 ];
@@ -203,6 +217,22 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
   const [aiSearch, setAiSearch] = useState('');
   const [aiTypeFilter, setAiTypeFilter] = useState('All Types');
   const [showAlertsPopover, setShowAlertsPopover] = useState(false);
+
+  // Additional Exchange Administration module states (Brokers, Listings, Market Ops, Disclosures, Notifications)
+  const [exchangeMarketState, setExchangeMarketState] = useState<'OPEN' | 'PRE-MARKET' | 'HALTED'>('OPEN');
+  const [brokerStatuses, setBrokerStatuses] = useState<Record<string, string>>(
+    Object.fromEntries(INITIAL_BROKERS.map((b) => [b.id, b.status]))
+  );
+  const [securityStatuses, setSecurityStatuses] = useState<Record<string, string>>(
+    Object.fromEntries(LISTED_SECURITIES.map((s) => [s.id, s.status]))
+  );
+  const [disclosuresQueue, setDisclosuresQueue] = useState(
+    OFFICIAL_EXCHANGE_ANNOUNCEMENTS.map((a) => ({ ...a, reviewState: 'Published' }))
+  );
+  const [broadcastSubject, setBroadcastSubject] = useState('Continuous Trading & T+0 Settlement Advisory');
+  const [broadcastLog, setBroadcastLog] = useState<Array<{ id: string; subject: string; audience: string; sentAt: string }>>([
+    { id: 'NTF-101', subject: 'Q4 Corporate Action Window Notice', audience: 'All Clearing Brokers & Issuers', sentAt: '2026-12-12 08:30 UTC' },
+  ]);
 
   const notifyAdmin = (msg: string) => {
     setAdminNotice(msg);
@@ -1796,10 +1826,256 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
           </div>
         );
+      case 'brokers':
+        return (
+          <div className="bg-[#121826] rounded-lg p-4 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">Broker & Trading Member Administration</h3>
+              <button
+                type="button"
+                onClick={() => downloadCsv('aqx_brokers.csv', ['Code', 'Firm', 'License', 'Status'], INITIAL_BROKERS.map((b) => [b.firmCode, b.name, b.licenseNumber, brokerStatuses[b.id]]))}
+                className="px-3 py-1.5 rounded-lg bg-white/5 text-xs text-zinc-200 hover:bg-white/10"
+              >
+                Export Broker Registry
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="text-zinc-400 uppercase border-b border-white/10">
+                  <tr>
+                    <th className="py-2 pr-3">Firm</th>
+                    <th className="py-2 px-3">License</th>
+                    <th className="py-2 px-3">Compliance</th>
+                    <th className="py-2 px-3">Status</th>
+                    <th className="py-2 pl-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {INITIAL_BROKERS.map((b) => {
+                    const status = brokerStatuses[b.id] || b.status;
+                    return (
+                      <tr key={b.id}>
+                        <td className="py-2.5 pr-3 font-semibold text-white">{b.name}</td>
+                        <td className="py-2.5 px-3 font-mono text-zinc-400">{b.licenseNumber}</td>
+                        <td className="py-2.5 px-3 font-mono text-emerald-400">{b.complianceScore}/100</td>
+                        <td className="py-2.5 px-3">{status}</td>
+                        <td className="py-2.5 pl-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = status === 'Active' ? 'Suspended' : 'Active';
+                              setBrokerStatuses((prev) => ({ ...prev, [b.id]: next }));
+                              notifyAdmin(`Updated broker ${b.firmCode} status to ${next}.`);
+                            }}
+                            className="px-2.5 py-1 rounded bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                          >
+                            {status === 'Active' ? 'Suspend' : 'Reinstate'}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      case 'listings':
+        return (
+          <div className="bg-[#121826] rounded-lg p-4 space-y-4">
+            <h3 className="text-base font-bold text-white">Listing Management (6 Segments)</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="text-zinc-400 uppercase border-b border-white/10">
+                  <tr>
+                    <th className="py-2 pr-3">Ticker</th>
+                    <th className="py-2 px-3">Issuer</th>
+                    <th className="py-2 px-3">Segment</th>
+                    <th className="py-2 px-3">Status</th>
+                    <th className="py-2 pl-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {LISTED_SECURITIES.map((sec) => {
+                    const st = securityStatuses[sec.id] || sec.status;
+                    return (
+                      <tr key={sec.id}>
+                        <td className="py-2.5 pr-3 font-mono font-bold text-amber-400">{sec.ticker}</td>
+                        <td className="py-2.5 px-3 text-white">{sec.name}</td>
+                        <td className="py-2.5 px-3 text-zinc-400">{sec.segment}</td>
+                        <td className="py-2.5 px-3">{st}</td>
+                        <td className="py-2.5 pl-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = st === 'Active' ? 'Halted' : 'Active';
+                              setSecurityStatuses((prev) => ({ ...prev, [sec.id]: next }));
+                              notifyAdmin(`Listing ${sec.ticker} set to ${next}.`);
+                            }}
+                            className="px-2.5 py-1 rounded bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                          >
+                            {st === 'Active' ? 'Halt Book' : 'Resume Book'}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      case 'market-ops':
+        return (
+          <div className="bg-[#121826] rounded-lg p-5 space-y-4">
+            <h3 className="text-base font-bold text-white">Exchange Market Operations & Session Control</h3>
+            <div className="flex flex-wrap gap-2">
+              {(['PRE-MARKET', 'OPEN', 'HALTED'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => {
+                    setExchangeMarketState(mode);
+                    notifyAdmin(`Exchange matching engine state switched to ${mode}.`);
+                  }}
+                  className={cn(
+                    'px-4 py-2 rounded-lg text-xs font-bold cursor-pointer',
+                    exchangeMarketState === mode ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-zinc-300 hover:bg-white/10'
+                  )}
+                >
+                  Session: {mode}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2">
+              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Continuous Trading</div><div className="font-mono font-bold text-white mt-1">08:00 – 17:00 CAT</div></div>
+              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Settlement Cycle</div><div className="font-mono font-bold text-emerald-400 mt-1">T+0 Instant / T+2 CSD</div></div>
+              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Circuit Breaker</div><div className="font-mono font-bold text-white mt-1">+/- 10% Intraday Collar</div></div>
+            </div>
+          </div>
+        );
+      case 'disclosures':
+        return (
+          <div className="bg-[#121826] rounded-lg p-4 space-y-3">
+            <h3 className="text-base font-bold text-white">Issuer Disclosure & SENS Filing Review</h3>
+            <div className="space-y-2 text-xs">
+              {disclosuresQueue.map((d) => (
+                <div key={d.id} className="rounded-lg bg-black/30 p-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="font-mono text-amber-400">{d.category} · {d.date}</div>
+                    <div className="font-semibold text-white mt-0.5">{d.title}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDisclosuresQueue((prev) => prev.map((x) => (x.id === d.id ? { ...x, reviewState: x.reviewState === 'Published' ? 'Archived' : 'Published' } : x)));
+                      notifyAdmin(`Updated filing ${d.id}.`);
+                    }}
+                    className="px-2.5 py-1 rounded bg-white/10 text-white shrink-0 cursor-pointer"
+                  >
+                    {d.reviewState}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'fees':
+        return (
+          <div className="bg-[#121826] rounded-lg p-5 space-y-4 text-xs">
+            <h3 className="text-base font-bold text-white">Exchange Fees, Listing Charges & Broker Billing</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Monthly Listing & Trading Fees</div><div className="font-mono text-lg font-bold text-white mt-1">$1,428,900</div></div>
+              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Equities Trade Fee</div><div className="font-mono text-lg font-bold text-emerald-400 mt-1">{settingsState.tradingFee}%</div></div>
+              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Main Board Initial Fee</div><div className="font-mono text-lg font-bold text-white mt-1">$45,000</div></div>
+            </div>
+          </div>
+        );
+      case 'reporting':
+        return (
+          <div className="bg-[#121826] rounded-lg p-5 space-y-4 text-xs">
+            <h3 className="text-base font-bold text-white">Regulatory, Clearing & Market Statistics Reporting</h3>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => downloadCsv('aqx_daily_market_stats.csv', ['Ticker', 'Name', 'Segment', 'Price', 'VolumeUSD_M'], LISTED_SECURITIES.map((s) => [s.ticker, s.name, s.segment, s.price, s.volumeUsdM]))}
+                className="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold cursor-pointer"
+              >
+                Download Daily Market Bulletin CSV
+              </button>
+              <button
+                type="button"
+                onClick={handleExportLogs}
+                className="px-4 py-2 rounded-lg bg-white/10 text-white font-semibold cursor-pointer"
+              >
+                Download Audit & Compliance Pack
+              </button>
+            </div>
+          </div>
+        );
+      case 'audit':
+        return (
+          <div className="bg-[#121826] rounded-lg p-4 space-y-3">
+            <div className="flex justify-between items-center">
+              <h3 className="text-base font-bold text-white">Immutable Exchange Audit Management</h3>
+              <button
+                type="button"
+                onClick={() => downloadCsv('aqx_admin_audit_logs.csv', ['ID', 'Action', 'Admin', 'Target', 'Time', 'IP'], auditLogsList.map((l) => [l.id, l.action, l.admin, l.target, l.time, l.ip]))}
+                className="px-3 py-1.5 rounded bg-white/10 text-xs text-white cursor-pointer"
+              >
+                Export CSV
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="text-zinc-400 uppercase border-b border-white/10">
+                  <tr><th className="py-2">Admin</th><th className="py-2">Action</th><th className="py-2">Target</th><th className="py-2">Time</th></tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {auditLogsList.map((log) => (
+                    <tr key={log.id}><td className="py-2 text-zinc-300">{log.admin}</td><td className="py-2 font-semibold text-white">{log.action}</td><td className="py-2 text-zinc-400">{log.target}</td><td className="py-2 text-zinc-500">{log.time}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      case 'notifications':
+        return (
+          <div className="bg-[#121826] rounded-lg p-5 space-y-4 text-xs">
+            <h3 className="text-base font-bold text-white">Exchange-Wide Notification & Bulletin Dispatch</h3>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={broadcastSubject}
+                onChange={(e) => setBroadcastSubject(e.target.value)}
+                className="flex-1 bg-black/30 rounded-lg px-3 py-2 text-white"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setBroadcastLog((prev) => [{ id: `NTF-${102 + prev.length}`, subject: broadcastSubject, audience: 'All Exchange Participants', sentAt: new Date().toISOString().slice(0, 16) + ' UTC' }, ...prev]);
+                  notifyAdmin(`Dispatched bulletin "${broadcastSubject}" to all active participants.`);
+                }}
+                className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold cursor-pointer"
+              >
+                Broadcast Alert
+              </button>
+            </div>
+            <div className="space-y-2">
+              {broadcastLog.map((b) => (
+                <div key={b.id} className="rounded bg-black/30 p-3 flex justify-between">
+                  <span><strong className="text-white">{b.subject}</strong> · {b.audience}</span>
+                  <span className="font-mono text-zinc-400">{b.sentAt}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
       default:
         return (
           <div className="flex items-center justify-center h-full text-zinc-500">
-            Module under construction
+            Select an Exchange Administration module
           </div>
         );
     }

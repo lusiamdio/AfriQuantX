@@ -68,6 +68,8 @@ interface LayoutProps {
 const allNavItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   // Investor & Market Discovery
+  { id: 'markets', label: 'Markets & Indices', icon: BarChart3 },
+  { id: 'companies', label: 'Listed Companies', icon: Building2 },
   { id: 'marketplace', label: 'RWA Marketplace', icon: Store },
   { id: 'index', label: 'AQX RWA100 Index', icon: BarChart3 },
   { id: 'portfolio', label: 'Portfolio', icon: Briefcase },
@@ -81,6 +83,7 @@ const allNavItems = [
   { id: 'issuer-dashboard', label: 'Issuer Console', icon: Building2 },
   { id: 'tokenisation-hub', label: 'Tokenisation Hub', icon: Layers },
   { id: 'ipo-launch', label: 'Capital Raise & IPO', icon: Rocket },
+  { id: 'brokers', label: 'Brokers & Members', icon: Building2 },
   // Role-adapted Compliance, Valuation, Distributions & Reports
   { id: 'kyc-kyb', label: 'KYC / KYB Center', icon: ShieldCheck },
   { id: 'valuation-workbench', label: 'Valuation Models', icon: Calculator },
@@ -88,8 +91,13 @@ const allNavItems = [
   { id: 'tax-compliance', label: 'Tax & Compliance', icon: Scale },
   { id: 'reports', label: 'Reports & Audits', icon: BarChart3 },
   { id: 'integrations', label: 'Integrations Hub', icon: Layers },
-  // Investor Intelligence
+  // Investor Intelligence, Education & Surveillance
   { id: 'aqei', label: 'AQEI Intelligence', icon: BrainCircuit },
+  { id: 'news', label: 'News & Disclosures', icon: Bell },
+  { id: 'education', label: 'Academy & Simulator', icon: BrainCircuit },
+  { id: 'regulation', label: 'Surveillance & Rules', icon: ShieldAlert },
+  { id: 'esg', label: 'ESG & Green Bonds', icon: Layers },
+  { id: 'developers', label: 'Market Data API', icon: Cpu },
   // Governance & Admin
   { id: 'governance-audit', label: 'Governance & Audit', icon: ShieldCheck },
   { id: 'activity', label: 'Activity Center', icon: Bell },

@@ -41,6 +41,13 @@ import { IssuerDashboard } from './components/IssuerDashboard';
 import { ComplianceGovernanceHub } from './components/ComplianceGovernanceHub';
 import { InitialLoader } from './components/InitialLoader';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { ExchangeMarketsHub } from './components/ExchangeMarketsHub';
+import { ListedCompaniesDirectory } from './components/ListedCompaniesDirectory';
+import { BrokerPortal } from './components/BrokerPortal';
+import { ExchangeNewsAnnouncements } from './components/ExchangeNewsAnnouncements';
+import { ExchangeRegulationHub } from './components/ExchangeRegulationHub';
+import { InvestorEducationCenter } from './components/InvestorEducationCenter';
+import { ExchangePortalsHub } from './components/ExchangePortalsHub';
 import { AnimatePresence } from 'motion/react';
 import {
   canRoleAccessTab,
@@ -61,7 +68,27 @@ interface NavEntry {
   path: string;
 }
 
-const PUBLIC_TABS = new Set(['landing', 'business', 'about', 'intro', 'aqei', 'auth']);
+const PUBLIC_TABS = new Set([
+  'landing',
+  'business',
+  'about',
+  'intro',
+  'aqei',
+  'auth',
+  'markets',
+  'trading',
+  'companies',
+  'company-profile',
+  'ipo-listings',
+  'investors',
+  'brokers',
+  'news',
+  'education',
+  'regulation',
+  'esg',
+  'developers',
+  'contact',
+]);
 
 export default function App() {
   const initialLocation =
@@ -456,6 +483,11 @@ export default function App() {
   };
 
   const handleLandingPageChange = (page: string) => {
+    if (page.startsWith('company:')) {
+      const cid = page.slice('company:'.length);
+      navigateTo('company-profile', { companyId: cid });
+      return;
+    }
     if (page === 'business') {
       navigateTo('business', { landingPage: 'business' });
     } else if (page === 'about') {
@@ -546,6 +578,9 @@ export default function App() {
     activeTab === 'about' ||
     activeTab === 'intro';
 
+  const isPublicExchangePage =
+    PUBLIC_TABS.has(activeTab) && activeTab !== 'auth' && activeTab !== 'aqei';
+
   const currentPath = getPathForTab(activeTab, {
     companyId: selectedCompanyId,
     landingPage,
@@ -553,11 +588,15 @@ export default function App() {
 
   const renderContent = () => {
     if (!isUserOnboarded) {
-      if (isLandingRoute) {
+      if (isPublicExchangePage) {
+        const publicPageKey =
+          activeTab === 'landing' || activeTab === 'intro' ? landingPage || 'home' : activeTab;
         return (
           <Onboarding
-            currentPage={landingPage}
+            currentPage={publicPageKey}
+            selectedCompanyId={selectedCompanyId}
             onNavigatePage={handleLandingPageChange}
+            onNavigateToCompany={handleNavigateToCompany}
             onComplete={handleIntroComplete}
             canGoBack={canGoBack}
             canGoForward={canGoForward}
@@ -598,7 +637,9 @@ export default function App() {
                   ? 'about'
                   : landingPage
             }
+            selectedCompanyId={selectedCompanyId}
             onNavigatePage={handleLandingPageChange}
+            onNavigateToCompany={handleNavigateToCompany}
             onNavigateToAuth={handleNavigateToAuth}
             onNavigateToDashboard={() => navigateTo('dashboard')}
             onNavigateToAQEI={() => navigateTo('aqei')}
@@ -608,6 +649,81 @@ export default function App() {
             onGoBack={handleGoBack}
             onGoForward={handleGoForward}
           />
+        );
+      case 'markets':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <ExchangeMarketsHub
+              initialMode="markets"
+              onNavigateTab={navigateTo}
+              onSelectCompany={handleNavigateToCompany}
+            />
+          </div>
+        );
+      case 'trading':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <ExchangeMarketsHub
+              initialMode="trading"
+              onNavigateTab={navigateTo}
+              onSelectCompany={handleNavigateToCompany}
+            />
+          </div>
+        );
+      case 'companies':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <ListedCompaniesDirectory
+              onSelectCompany={handleNavigateToCompany}
+              onNavigateTab={navigateTo}
+            />
+          </div>
+        );
+      case 'ipo-listings':
+        return <IPOLaunchHub setActiveTab={navigateTo} />;
+      case 'brokers':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <BrokerPortal onNavigateTab={navigateTo} />
+          </div>
+        );
+      case 'news':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <ExchangeNewsAnnouncements
+              setActiveTab={navigateTo}
+              onSelectCompany={handleNavigateToCompany}
+            />
+          </div>
+        );
+      case 'regulation':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <ExchangeRegulationHub
+              setActiveTab={navigateTo}
+              onSelectCompany={handleNavigateToCompany}
+            />
+          </div>
+        );
+      case 'education':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <InvestorEducationCenter setActiveTab={navigateTo} />
+          </div>
+        );
+      case 'investors':
+      case 'esg':
+      case 'developers':
+      case 'contact':
+        return (
+          <div className="bg-slate-50 rounded-xl">
+            <ExchangePortalsHub
+              view={effectiveTab}
+              isAuthenticated={isUserOnboarded}
+              setActiveTab={navigateTo}
+              onSelectCompany={handleNavigateToCompany}
+            />
+          </div>
         );
       case 'dashboard':
         return (
@@ -773,7 +889,7 @@ export default function App() {
       return <AdminPanel onExit={canGoBack ? handleGoBack : () => navigateTo('dashboard')} />;
     }
 
-    if (isLandingRoute) {
+    if (isLandingRoute || (!isUserOnboarded && isPublicExchangePage)) {
       return renderContent();
     }
 

@@ -8,6 +8,72 @@ import {
   PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
 import { BiometricAuthModal } from './BiometricAuthModal';
+import { CORPORATE_ACTIONS_CALENDAR, LISTED_SECURITIES, type ListingSegment } from '../lib/exchangeData';
+
+const LISTING_SEGMENTS: Array<{
+  segment: ListingSegment;
+  minMarketCap: string;
+  profitTrack: string;
+  freeFloat: string;
+  initialFeeUsd: number;
+  annualFeeUsd: number;
+  highlight: string;
+}> = [
+  {
+    segment: 'Main Board',
+    minMarketCap: '$50M+',
+    profitTrack: '3-Year Audited IFRS Track Record',
+    freeFloat: '20% Minimum',
+    initialFeeUsd: 45000,
+    annualFeeUsd: 18000,
+    highlight: 'Flagship blue-chip equity listings across Pan-African & dual-listed international corridors.',
+  },
+  {
+    segment: 'Alternative Investment Market',
+    minMarketCap: '$10M+',
+    profitTrack: '1-Year Audited + Competent Person Report',
+    freeFloat: '15% Minimum',
+    initialFeeUsd: 18000,
+    annualFeeUsd: 8500,
+    highlight: 'High-growth infrastructure, clean energy, and mid-cap expansion companies.',
+  },
+  {
+    segment: 'SME Growth Market',
+    minMarketCap: '$2M+',
+    profitTrack: 'Incubator & Working Capital Track',
+    freeFloat: '10% Minimum',
+    initialFeeUsd: 5500,
+    annualFeeUsd: 3200,
+    highlight: 'Fast-track SME & startup capital formation with streamlined disclosure rules.',
+  },
+  {
+    segment: 'Corporate Bonds',
+    minMarketCap: '$15M Issue Size',
+    profitTrack: 'Investment-Grade or ICMA Green Rating',
+    freeFloat: 'Institutional & Retail Notes',
+    initialFeeUsd: 14000,
+    annualFeeUsd: 6000,
+    highlight: 'Senior, subordinated, sukuk, and certified ICMA green corporate debt instruments.',
+  },
+  {
+    segment: 'Government Securities',
+    minMarketCap: 'Sovereign / Municipal Mandate',
+    profitTrack: 'Central Bank / Debt Office Auction',
+    freeFloat: 'Primary Dealer Network',
+    initialFeeUsd: 0,
+    annualFeeUsd: 0,
+    highlight: 'Treasury bills, sovereign Eurobonds, and sub-national infrastructure bonds.',
+  },
+  {
+    segment: 'ETFs',
+    minMarketCap: '$5M Seed NAV',
+    profitTrack: 'Approved Authorised Participant & Index',
+    freeFloat: 'Daily Creation / Redemption',
+    initialFeeUsd: 9500,
+    annualFeeUsd: 4800,
+    highlight: 'Physical-backed index ETFs, commodity ETCs, and multi-market African trackers.',
+  },
+];
 
 export interface IPODeal {
   id: string;
@@ -116,7 +182,16 @@ const MOCK_IPOS: IPODeal[] = [
 export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) => void }) {
   const [ipos, setIpos] = useState<IPODeal[]>(MOCK_IPOS);
   const [selectedIpo, setSelectedIpo] = useState<IPODeal>(MOCK_IPOS[0]);
-  const [activeTab, setActiveInternalTab] = useState<'bookbuild' | 'allotment' | 'vdr' | 'pipeline'>('bookbuild');
+  const [activeTab, setActiveInternalTab] = useState<'bookbuild' | 'segments' | 'apply' | 'allotment' | 'vdr' | 'pipeline'>('bookbuild');
+  const [selectedSegmentTab, setSelectedSegmentTab] = useState<ListingSegment>('Main Board');
+  const [eligMarketCapM, setEligMarketCapM] = useState(65);
+  const [eligYearsAudited, setEligYearsAudited] = useState(3);
+  const [eligFloatPct, setEligFloatPct] = useState(22);
+  const [listingApplications, setListingApplications] = useState([
+    { id: 'LIST-2026-88', company: 'EastAfrica Grid Infrastructure Plc', segment: 'Main Board' as ListingSegment, targetUsdM: 120, status: 'Exchange Committee Review', submitted: '2026-12-04' },
+    { id: 'LIST-2026-84', company: 'Nile Agritech Cold-Chain Ltd', segment: 'SME Growth Market' as ListingSegment, targetUsdM: 14, status: 'Prospectus Cleared', submitted: '2026-11-28' },
+  ]);
+  const [newListingForm, setNewListingForm] = useState({ company: '', segment: 'SME Growth Market' as ListingSegment, targetUsdM: '15', sponsor: 'Standard Bank Securities & CIB' });
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(true);
 
   // Interactive Bid Placement State
@@ -310,9 +385,11 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
                 <nav className="space-y-1">
                   {[
-                    { id: 'bookbuild', label: 'Bookbuilding & Bids', icon: Layers, desc: 'Live Demand & Placement' },
+                    { id: 'bookbuild', label: 'Bookbuilding & IPOs', icon: Layers, desc: 'Upcoming IPOs & Live Demand' },
+                    { id: 'segments', label: '6 Listing Segments', icon: Globe, desc: 'Eligibility & Listing Fees' },
+                    { id: 'apply', label: 'Apply for Listing', icon: Send, desc: 'Submission & Status Tracker' },
                     { id: 'allotment', label: 'Algorithmic Allotment', icon: Award, desc: 'Pro-Rata & DvP Settlement' },
-                    { id: 'vdr', label: 'Virtual Data Room', icon: FileText, desc: 'Audited Prospectus & NDA' },
+                    { id: 'vdr', label: 'Virtual Data Room', icon: FileText, desc: 'IPO Prospectus Downloads' },
                     { id: 'pipeline', label: 'Syndicate Underwriting', icon: Landmark, desc: 'Bookrunner Commitments' },
                   ].map((tab) => {
                     const Icon = tab.icon;
@@ -838,6 +915,197 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 5: 6 Exchange Listing Segments, Eligibility & Fee Estimator */}
+      {activeTab === 'segments' && (
+        <div className="space-y-4">
+          <div className="bg-neutral-950 rounded-lg p-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-bold text-white">Six Regulated Exchange Listing Segments</h3>
+                <p className="text-xs text-zinc-400 mt-0.5">Select a market tier to review admission criteria, ongoing disclosure rules, and listed securities.</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {LISTING_SEGMENTS.map((seg) => (
+                <button
+                  key={seg.segment}
+                  type="button"
+                  onClick={() => setSelectedSegmentTab(seg.segment)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    selectedSegmentTab === seg.segment ? 'bg-white text-black' : 'bg-white/5 text-zinc-300 hover:bg-white/10'
+                  }`}
+                >
+                  {seg.segment}
+                </button>
+              ))}
+            </div>
+            {(() => {
+              const activeSeg = LISTING_SEGMENTS.find((s) => s.segment === selectedSegmentTab) || LISTING_SEGMENTS[0];
+              const segIssuers = LISTED_SECURITIES.filter((sec) => sec.segment === activeSeg.segment);
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-black rounded-xl p-4 text-xs">
+                  <div className="space-y-2">
+                    <div className="text-sm font-bold text-white">{activeSeg.segment}</div>
+                    <p className="text-zinc-400">{activeSeg.highlight}</p>
+                    <div className="grid grid-cols-2 gap-2 pt-2 font-mono">
+                      <div><span className="text-zinc-500 block">Min Threshold</span><span className="text-white font-bold">{activeSeg.minMarketCap}</span></div>
+                      <div><span className="text-zinc-500 block">Free Float</span><span className="text-white font-bold">{activeSeg.freeFloat}</span></div>
+                      <div><span className="text-zinc-500 block">Initial Fee</span><span className="text-emerald-400 font-bold">${activeSeg.initialFeeUsd.toLocaleString()}</span></div>
+                      <div><span className="text-zinc-500 block">Annual Fee</span><span className="text-white font-bold">${activeSeg.annualFeeUsd.toLocaleString()}</span></div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-zinc-400 font-semibold">Audited Track Record Requirement</div>
+                    <div className="text-white">{activeSeg.profitTrack}</div>
+                    <div className="text-zinc-400 font-semibold pt-2">Active Securities ({segIssuers.length})</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {segIssuers.map((s) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setActiveTab?.('companies')}
+                          className="px-2 py-1 rounded bg-white/10 font-mono text-white hover:bg-white/20 cursor-pointer"
+                        >
+                          {s.ticker} · ${s.price.toFixed(2)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+
+          <div className="bg-neutral-950 rounded-lg p-4 space-y-3">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Company Listing Eligibility Assessment</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label className="text-zinc-400 block mb-1">Estimated Market Cap / Size ($M)</label>
+                <input type="number" value={eligMarketCapM} onChange={(e) => setEligMarketCapM(Number(e.target.value) || 0)} className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono" />
+              </div>
+              <div>
+                <label className="text-zinc-400 block mb-1">Audited Financial Years</label>
+                <input type="number" value={eligYearsAudited} onChange={(e) => setEligYearsAudited(Number(e.target.value) || 0)} className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono" />
+              </div>
+              <div>
+                <label className="text-zinc-400 block mb-1">Planned Public Free Float (%)</label>
+                <input type="number" value={eligFloatPct} onChange={(e) => setEligFloatPct(Number(e.target.value) || 0)} className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono" />
+              </div>
+            </div>
+            <div className="rounded-lg bg-emerald-500/10 p-3 text-xs text-emerald-300 font-mono">
+              Recommended Track:{' '}
+              <strong className="text-white">
+                {eligMarketCapM >= 50 && eligYearsAudited >= 3 && eligFloatPct >= 20
+                  ? 'Main Board Eligible (Dual Cross-Listing Supported)'
+                  : eligMarketCapM >= 10 && eligYearsAudited >= 1 && eligFloatPct >= 15
+                    ? 'Alternative Investment Market (AIM) Eligible'
+                    : eligMarketCapM >= 2
+                      ? 'SME Growth Market Incubator Eligible'
+                      : 'Pre-Listing Venture Readiness Track'}
+              </strong>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 6: New Listing Application Submission & Status Tracker */}
+      {activeTab === 'apply' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!newListingForm.company.trim()) return;
+              setListingApplications((prev) => [
+                {
+                  id: `LIST-2026-${90 + prev.length}`,
+                  company: newListingForm.company.trim(),
+                  segment: newListingForm.segment,
+                  targetUsdM: Number(newListingForm.targetUsdM) || 10,
+                  status: 'Sponsor Due Diligence Submitted',
+                  submitted: new Date().toISOString().slice(0, 10),
+                },
+                ...prev,
+              ]);
+              setNewListingForm({ company: '', segment: 'SME Growth Market', targetUsdM: '15', sponsor: 'Standard Bank Securities & CIB' });
+            }}
+            className="bg-neutral-950 rounded-lg p-4 space-y-3 text-xs"
+          >
+            <h3 className="text-base font-bold text-white">Submit New Listing / IPO Application</h3>
+            <div>
+              <label className="text-zinc-400 block mb-1">Legal Entity Name</label>
+              <input
+                required
+                type="text"
+                value={newListingForm.company}
+                onChange={(e) => setNewListingForm((f) => ({ ...f, company: e.target.value }))}
+                placeholder="e.g. Rift Valley Clean Power Plc"
+                className="w-full bg-black rounded-lg px-3 py-2 text-white"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-zinc-400 block mb-1">Target Segment</label>
+                <select
+                  value={newListingForm.segment}
+                  onChange={(e) => setNewListingForm((f) => ({ ...f, segment: e.target.value as ListingSegment }))}
+                  className="w-full bg-black rounded-lg px-3 py-2 text-white"
+                >
+                  {LISTING_SEGMENTS.map((s) => (
+                    <option key={s.segment} value={s.segment}>{s.segment}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-zinc-400 block mb-1">Target Offering ($M)</label>
+                <input
+                  type="number"
+                  value={newListingForm.targetUsdM}
+                  onChange={(e) => setNewListingForm((f) => ({ ...f, targetUsdM: e.target.value }))}
+                  className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-zinc-400 block mb-1">Designated Sponsor / Transaction Adviser</label>
+              <input
+                type="text"
+                value={newListingForm.sponsor}
+                onChange={(e) => setNewListingForm((f) => ({ ...f, sponsor: e.target.value }))}
+                className="w-full bg-black rounded-lg px-3 py-2 text-white"
+              />
+            </div>
+            <button type="submit" className="w-full py-2.5 rounded-lg bg-white text-black font-bold uppercase tracking-wider cursor-pointer">
+              Submit Application to Listings Committee
+            </button>
+          </form>
+
+          <div className="bg-neutral-950 rounded-lg p-4 space-y-3 text-xs">
+            <h3 className="text-base font-bold text-white">Listing Application Tracker & Upcoming Calendar</h3>
+            <div className="space-y-2">
+              {listingApplications.map((app) => (
+                <div key={app.id} className="bg-black rounded-lg p-3 flex items-center justify-between">
+                  <div>
+                    <div className="font-mono text-zinc-400">{app.id} · {app.submitted}</div>
+                    <div className="font-bold text-white mt-0.5">{app.company}</div>
+                    <div className="text-zinc-400">{app.segment} · ${app.targetUsdM}M Target</div>
+                  </div>
+                  <span className="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 font-semibold">{app.status}</span>
+                </div>
+              ))}
+            </div>
+            <div className="pt-2 border-t border-white/10 space-y-1.5">
+              <div className="font-semibold text-zinc-400">Upcoming IPO & Listing Dates</div>
+              {CORPORATE_ACTIONS_CALENDAR.slice(0, 3).map((ev) => (
+                <div key={ev.id} className="flex justify-between text-zinc-300">
+                  <span><strong className="font-mono text-white">{ev.ticker}</strong> · {ev.actionType}</span>
+                  <span className="font-mono text-zinc-400">{ev.date}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}

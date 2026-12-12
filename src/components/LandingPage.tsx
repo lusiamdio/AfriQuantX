@@ -1,18 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
   ArrowLeft,
+  ChevronDown,
   Menu,
   X,
 } from 'lucide-react';
 import { LandingHome } from './pages/LandingHome';
 import { BusinessPage } from './pages/BusinessPage';
 import { AboutPage } from './pages/AboutPage';
+import { SharedFooter } from './pages/SharedFooter';
+import { ExchangeMarketsHub } from './ExchangeMarketsHub';
+import { ListedCompaniesDirectory } from './ListedCompaniesDirectory';
+import { CompanyProfile } from './CompanyProfile';
+import { IPOLaunchHub } from './IPOLaunchHub';
+import { BrokerPortal } from './BrokerPortal';
+import { ExchangeNewsAnnouncements } from './ExchangeNewsAnnouncements';
+import { ExchangeRegulationHub } from './ExchangeRegulationHub';
+import { InvestorEducationCenter } from './InvestorEducationCenter';
+import { ExchangePortalsHub } from './ExchangePortalsHub';
 
 interface LandingPageProps {
   currentPage?: string;
+  selectedCompanyId?: string | null;
   onNavigatePage?: (page: string) => void;
+  onNavigateToCompany?: (companyId: string) => void;
   onNavigateToAuth?: () => void;
   onNavigateToDashboard?: () => void;
   onNavigateToAQEI?: () => void;
@@ -23,9 +36,25 @@ interface LandingPageProps {
   onGoForward?: () => void;
 }
 
+const EXCHANGE_MORE_MENU = [
+  { id: 'investors', label: 'Investor Portal', href: '/investors' },
+  { id: 'brokers', label: 'Brokers & Members', href: '/brokers' },
+  { id: 'news', label: 'News & Announcements', href: '/news' },
+  { id: 'education', label: 'Education & Simulator', href: '/education' },
+  { id: 'regulation', label: 'Surveillance & Rulebook', href: '/regulation' },
+  { id: 'esg', label: 'ESG & Green Bonds', href: '/esg' },
+  { id: 'developers', label: 'Open Market Data API', href: '/developers' },
+  { id: 'aqei', label: 'AQEI Index', href: '/aqei' },
+  { id: 'business', label: 'Institutional & Business', href: '/business' },
+  { id: 'about', label: 'About Us', href: '/about' },
+  { id: 'contact', label: 'Contact & Regional Desks', href: '/contact' },
+];
+
 export function LandingPage({
   currentPage: controlledPage,
+  selectedCompanyId = null,
   onNavigatePage: externalNavigatePage,
+  onNavigateToCompany,
   onNavigateToAuth,
   onNavigateToDashboard,
   onNavigateToAQEI,
@@ -40,6 +69,8 @@ export function LandingPage({
   const [isScrolled, setIsScrolled] = useState(false);
   const [showStickyCTA, setShowStickyCTA] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [exchangeMenuOpen, setExchangeMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,9 +82,28 @@ export function LandingPage({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setExchangeMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
   const handleNavigatePage = (page: string) => {
+    setExchangeMenuOpen(false);
+    setMobileMenuOpen(false);
+    if (page.startsWith('company:')) {
+      const cid = page.slice('company:'.length);
+      if (onNavigateToCompany) {
+        onNavigateToCompany(cid);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
     if (page === 'aqei' && onNavigateToAQEI) {
-      setMobileMenuOpen(false);
       onNavigateToAQEI();
       return;
     }
@@ -62,16 +112,30 @@ export function LandingPage({
     } else {
       setInternalPage(page);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectCompany = (id: string) => {
+    setExchangeMenuOpen(false);
     setMobileMenuOpen(false);
+    if (onNavigateToCompany) {
+      onNavigateToCompany(id);
+    } else if (externalNavigatePage) {
+      externalNavigatePage(`company:${id}`);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navItems = [
     { id: 'home', label: 'Home', href: '/' },
-    { id: 'business', label: 'Business', href: '/business' },
-    { id: 'about', label: 'About', href: '/about' },
-    { id: 'aqei', label: 'AQEI Index', href: '/aqei' },
+    { id: 'markets', label: 'Markets', href: '/markets' },
+    { id: 'companies', label: 'Listed Companies', href: '/companies' },
+    { id: 'trading', label: 'Trading', href: '/trading' },
+    { id: 'ipo-listings', label: 'IPO & Listings', href: '/ipo-listings' },
   ];
+
+  const isHeroPage = currentPage === 'home' || currentPage === 'business' || currentPage === 'about';
+  const solidHeader = !isHeroPage || isScrolled;
 
   const renderActivePage = () => {
     switch (currentPage) {
@@ -79,6 +143,95 @@ export function LandingPage({
         return <BusinessPage onNavigatePage={handleNavigatePage} onNavigateToAuth={onNavigateToAuth} />;
       case 'about':
         return <AboutPage onNavigatePage={handleNavigatePage} onNavigateToAuth={onNavigateToAuth} />;
+      case 'markets':
+        return (
+          <ExchangeMarketsHub
+            initialMode="markets"
+            onNavigateTab={handleNavigatePage}
+            onSelectCompany={handleSelectCompany}
+          />
+        );
+      case 'trading':
+        return (
+          <ExchangeMarketsHub
+            initialMode="trading"
+            onNavigateTab={handleNavigatePage}
+            onSelectCompany={handleSelectCompany}
+          />
+        );
+      case 'companies':
+        return (
+          <ListedCompaniesDirectory
+            onSelectCompany={handleSelectCompany}
+            onNavigateTab={handleNavigatePage}
+          />
+        );
+      case 'company-profile':
+        return (
+          <CompanyProfile
+            companyId={selectedCompanyId}
+            onBack={canGoBack && onGoBack ? onGoBack : () => handleNavigatePage('companies')}
+            setActiveTab={(tab) => handleNavigatePage(tab)}
+          />
+        );
+      case 'ipo-listings':
+        return (
+          <div className="bg-[#07090E] min-h-[calc(100vh-76px)] px-4 py-6 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+              <IPOLaunchHub setActiveTab={handleNavigatePage} />
+            </div>
+          </div>
+        );
+      case 'brokers':
+        return <BrokerPortal onNavigateTab={handleNavigatePage} />;
+      case 'news':
+        return (
+          <ExchangeNewsAnnouncements
+            setActiveTab={(tab, opts) => {
+              if (tab === 'company-profile' && opts?.companyId) {
+                handleSelectCompany(opts.companyId);
+              } else {
+                handleNavigatePage(tab);
+              }
+            }}
+            onSelectCompany={handleSelectCompany}
+          />
+        );
+      case 'regulation':
+        return (
+          <ExchangeRegulationHub
+            setActiveTab={(tab, opts) => {
+              if (tab === 'company-profile' && opts?.companyId) {
+                handleSelectCompany(opts.companyId);
+              } else {
+                handleNavigatePage(tab);
+              }
+            }}
+            onSelectCompany={handleSelectCompany}
+          />
+        );
+      case 'education':
+        return <InvestorEducationCenter setActiveTab={(tab) => handleNavigatePage(tab)} />;
+      case 'investors':
+      case 'esg':
+      case 'developers':
+      case 'contact':
+        return (
+          <ExchangePortalsHub
+            view={currentPage}
+            isAuthenticated={isAuthenticated}
+            setActiveTab={(tab, opts) => {
+              if (tab === 'auth') {
+                onNavigateToAuth?.();
+              } else if (tab === 'company-profile' && opts?.companyId) {
+                handleSelectCompany(opts.companyId);
+              } else {
+                handleNavigatePage(tab);
+              }
+            }}
+            onSelectCompany={handleSelectCompany}
+          />
+        );
       case 'home':
       default:
         return (
@@ -93,15 +246,15 @@ export function LandingPage({
 
   return (
     <div className="min-h-screen bg-white text-[#191C1F] font-sans selection:bg-[#0666EB] selection:text-white relative">
-      {/* GLOBAL TRANSPARENT HEADER NAVBAR */}
+      {/* GLOBAL HEADER NAVBAR */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 h-[76px] transition-all duration-300 flex items-center ${
-          isScrolled ? 'bg-[#0D0F13]/85 backdrop-blur-md shadow-lg' : 'bg-transparent'
+          solidHeader ? 'bg-[#0D0F13]/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex items-center justify-between gap-3">
           {/* Left: Back/Forward Controls + Brand Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
             {(canGoBack || canGoForward) && (
               <div className="hidden sm:flex items-center gap-1 mr-1">
                 <button
@@ -133,17 +286,17 @@ export function LandingPage({
                 e.preventDefault();
                 handleNavigatePage('home');
               }}
-              className="flex items-center gap-2 cursor-pointer group"
+              className="flex items-center gap-2 cursor-pointer group whitespace-nowrap shrink-0"
             >
               <img src="/logo.svg" alt="AfriQuantX Logo" className="w-7 h-7 object-contain shrink-0" />
-              <span className="font-extrabold text-2xl tracking-tight text-white drop-shadow-sm">
+              <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white drop-shadow-sm">
                 AfriQuant<span className="text-[#D9A94E]">X</span>
               </span>
             </a>
           </div>
 
-          {/* Desktop Navigation Links with real href redirect URLs */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/90">
+          {/* Desktop Primary Exchange Navigation + Exchange Menu */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 text-sm font-semibold text-white/90">
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -152,7 +305,7 @@ export function LandingPage({
                   e.preventDefault();
                   handleNavigatePage(item.id);
                 }}
-                className={`cursor-pointer transition-all duration-200 relative py-1 px-1 ${
+                className={`cursor-pointer whitespace-nowrap shrink-0 transition-all duration-200 relative py-1 px-0.5 ${
                   currentPage === item.id ? 'text-white font-bold' : 'text-white/75 hover:text-white'
                 }`}
               >
@@ -165,10 +318,44 @@ export function LandingPage({
                 )}
               </a>
             ))}
+
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setExchangeMenuOpen((o) => !o)}
+                className="flex items-center gap-1 whitespace-nowrap shrink-0 py-1 px-1 text-white/80 hover:text-white cursor-pointer"
+                aria-expanded={exchangeMenuOpen}
+              >
+                <span>Portals</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${exchangeMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {exchangeMenuOpen && (
+                <div className="absolute right-0 top-10 w-64 rounded-xl border border-slate-800 bg-[#0D0F13] p-2 shadow-2xl z-50">
+                  {EXCHANGE_MORE_MENU.map((sub) => (
+                    <a
+                      key={sub.id}
+                      href={sub.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePage(sub.id);
+                      }}
+                      className={`block rounded-lg px-3 py-2 text-xs font-medium transition ${
+                        currentPage === sub.id
+                          ? 'bg-[#D9A94E] text-[#0D0F13] font-bold'
+                          : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      {sub.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             {isAuthenticated && onNavigateToDashboard ? (
               <a
                 href="/dashboard"
@@ -176,9 +363,9 @@ export function LandingPage({
                   e.preventDefault();
                   onNavigateToDashboard();
                 }}
-                className="h-10 px-5 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
+                className="h-10 px-4 whitespace-nowrap shrink-0 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
               >
-                <span>Open Dashboard</span>
+                <span>Open Workspace</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
             ) : (
@@ -189,7 +376,7 @@ export function LandingPage({
                     e.preventDefault();
                     onNavigateToAuth?.();
                   }}
-                  className="text-sm font-semibold text-white/90 hover:text-[#D9A94E] transition-colors px-3 py-2 cursor-pointer"
+                  className="text-sm font-semibold text-white/90 hover:text-[#D9A94E] transition-colors px-2.5 py-2 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Log in
                 </a>
@@ -200,9 +387,9 @@ export function LandingPage({
                     e.preventDefault();
                     onNavigateToAuth?.();
                   }}
-                  className="h-10 px-5 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
+                  className="h-10 px-4 whitespace-nowrap shrink-0 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
                 >
-                  <span>Get the app</span>
+                  <span>Open Account</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </a>
               </>
@@ -228,7 +415,7 @@ export function LandingPage({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-x-0 top-[76px] z-40 bg-[#0A0A0A] text-white p-3.5 shadow-2xl lg:hidden space-y-4"
+            className="fixed inset-x-0 top-[76px] z-40 max-h-[80vh] overflow-y-auto bg-[#0A0A0A] text-white p-4 shadow-2xl lg:hidden space-y-4"
           >
             {(canGoBack || canGoForward) && (
               <div className="flex items-center gap-2 pb-1">
@@ -259,8 +446,8 @@ export function LandingPage({
               </div>
             )}
 
-            <div className="flex flex-col gap-2 font-semibold text-base">
-              {navItems.map((item) => (
+            <div className="flex flex-col gap-1.5 font-semibold text-sm">
+              {[...navItems, ...EXCHANGE_MORE_MENU].map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
@@ -268,7 +455,7 @@ export function LandingPage({
                     e.preventDefault();
                     handleNavigatePage(item.id);
                   }}
-                  className={`py-3 px-4 rounded-xl cursor-pointer transition-all ${
+                  className={`py-2.5 px-4 rounded-xl cursor-pointer transition-all ${
                     currentPage === item.id
                       ? 'bg-[#D9A94E] text-[#0D0F13] font-bold'
                       : 'text-zinc-300 hover:bg-white/5'
@@ -279,7 +466,7 @@ export function LandingPage({
               ))}
             </div>
 
-            <div className="pt-4 space-y-3">
+            <div className="pt-2">
               <a
                 href="/auth"
                 onClick={(e) => {
@@ -287,7 +474,7 @@ export function LandingPage({
                   setMobileMenuOpen(false);
                   onNavigateToAuth?.();
                 }}
-                className="block w-full text-center py-4 rounded-full bg-[#D9A94E] text-[#0D0F13] font-bold text-sm tracking-tight shadow-md"
+                className="block w-full text-center py-3.5 rounded-full bg-[#D9A94E] text-[#0D0F13] font-bold text-sm tracking-tight shadow-md"
               >
                 Sign In / Open Account
               </a>
@@ -296,9 +483,9 @@ export function LandingPage({
         )}
       </AnimatePresence>
 
-      {/* PERSISTENT STICKY BOTTOM CTA */}
+      {/* PERSISTENT STICKY BOTTOM CTA on Hero pages */}
       <AnimatePresence>
-        {showStickyCTA && (
+        {showStickyCTA && isHeroPage && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -314,8 +501,7 @@ export function LandingPage({
               }}
               className="px-7 py-3.5 rounded-full bg-[#0A0A0A] hover:bg-black text-white text-sm font-bold shadow-[0_10px_30px_rgba(0,0,0,0.25)] flex items-center gap-3 group hover:scale-[1.03] transition-all"
             >
-              <div className="w-2 h-2 rounded-full bg-gradient-to-r from-[#0666EB] to-[#7C4DFF] animate-pulse" />
-              <span>Get AfriQuantX</span>
+              <span>Open AfriQuantX Account</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </motion.div>
@@ -323,7 +509,12 @@ export function LandingPage({
       </AnimatePresence>
 
       {/* RENDER ACTIVE PAGE CONTENT */}
-      <main className="relative z-10">{renderActivePage()}</main>
+      <main className={`relative z-10 ${isHeroPage ? '' : 'pt-[76px] bg-slate-50 min-h-screen'}`}>
+        {renderActivePage()}
+      </main>
+      {!isHeroPage && (
+        <SharedFooter onNavigatePage={handleNavigatePage} onNavigateToAuth={onNavigateToAuth} />
+      )}
     </div>
   );
 }

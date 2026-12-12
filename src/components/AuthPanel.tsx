@@ -267,9 +267,6 @@ export function AuthPanel({ onComplete, authError, onAuthAttempt }: AuthPanelPro
         </div>
 
         <div className="space-y-2 max-w-md">
-          <p className="text-xs font-semibold text-white">
-            Africa&apos;s AI-Powered Real-World Asset Investment Infrastructure
-          </p>
           <p className="text-xs text-slate-400 leading-relaxed">
             Role-gated Investor desks and Company tokenisation consoles with SPV compliance.
           </p>

@@ -68,77 +68,44 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
         {/* Navigation Link Columns */}
         <nav aria-label="Footer Navigation" className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-5">
           <div className="space-y-4">
-            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">SOLUTIONS</h5>
+            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">MARKETS &amp; LISTINGS</h5>
             <ul className="space-y-2.5 text-zinc-400 text-sm">
-              <li>
-                <a href="/wallet" onClick={(e) => { e.preventDefault(); onNavigatePage('wallet'); }} className="hover:text-white transition-colors block">Global Multi-Currency</a>
-              </li>
-              <li>
-                <a href="/markets/forex" onClick={(e) => { e.preventDefault(); onNavigatePage('market-forex'); }} className="hover:text-white transition-colors block">Instant FX Clearing</a>
-              </li>
-              <li>
-                <a href="/tokenisation" onClick={(e) => { e.preventDefault(); onNavigatePage('tokenisation-hub'); }} className="hover:text-white transition-colors block">SPV Asset Tokenisation</a>
-              </li>
-              <li>
-                <a href="/marketplace" onClick={(e) => { e.preventDefault(); onNavigatePage('marketplace'); }} className="hover:text-white transition-colors block">RWA Marketplace Vaults</a>
-              </li>
-              <li>
-                <a href="/markets/secondary" onClick={(e) => { e.preventDefault(); onNavigatePage('market-secondary'); }} className="hover:text-white transition-colors block">Controlled Secondary Desk</a>
-              </li>
+              <li><a href="/markets" onClick={(e) => { e.preventDefault(); onNavigatePage('markets'); }} className="hover:text-white transition-colors block">Markets &amp; Indices</a></li>
+              <li><a href="/trading" onClick={(e) => { e.preventDefault(); onNavigatePage('trading'); }} className="hover:text-white transition-colors block">Order Execution</a></li>
+              <li><a href="/companies" onClick={(e) => { e.preventDefault(); onNavigatePage('companies'); }} className="hover:text-white transition-colors block">Listed Companies</a></li>
+              <li><a href="/ipo-listings" onClick={(e) => { e.preventDefault(); onNavigatePage('ipo-listings'); }} className="hover:text-white transition-colors block">IPO &amp; New Listings</a></li>
+              <li><a href="/esg" onClick={(e) => { e.preventDefault(); onNavigatePage('esg'); }} className="hover:text-white transition-colors block">ESG &amp; Green Bonds</a></li>
             </ul>
           </div>
 
           <div className="space-y-4">
-            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">PLATFORM</h5>
+            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">PORTALS &amp; EDUCATION</h5>
             <ul className="space-y-2.5 text-zinc-400 text-sm">
-              <li>
-                <a href="/aqei" onClick={(e) => { e.preventDefault(); onNavigatePage('aqei'); }} className="hover:text-white transition-colors block">AQEI Quantitative Index</a>
-              </li>
-              <li>
-                <a href="/rwa100-index" onClick={(e) => { e.preventDefault(); onNavigatePage('index'); }} className="hover:text-white transition-colors block">AQX RWA100 Benchmark</a>
-              </li>
-              <li>
-                <a href="/business" onClick={(e) => { e.preventDefault(); onNavigatePage('business'); }} className="hover:text-white transition-colors block">Enterprise Treasury</a>
-              </li>
-              <li>
-                <a href="/about" onClick={(e) => { e.preventDefault(); onNavigatePage('about'); }} className="hover:text-white transition-colors block">Architecture & SLAs</a>
-              </li>
+              <li><a href="/investors" onClick={(e) => { e.preventDefault(); onNavigatePage('investors'); }} className="hover:text-white transition-colors block">Investor Portal</a></li>
+              <li><a href="/brokers" onClick={(e) => { e.preventDefault(); onNavigatePage('brokers'); }} className="hover:text-white transition-colors block">Brokers &amp; Members</a></li>
+              <li><a href="/education" onClick={(e) => { e.preventDefault(); onNavigatePage('education'); }} className="hover:text-white transition-colors block">Academy &amp; Simulator</a></li>
+              <li><a href="/aqei" onClick={(e) => { e.preventDefault(); onNavigatePage('aqei'); }} className="hover:text-white transition-colors block">AQEI Intelligence</a></li>
             </ul>
           </div>
 
           <div className="space-y-4">
-            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">INSTITUTIONAL</h5>
+            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">TRANSPARENCY &amp; API</h5>
             <ul className="space-y-2.5 text-zinc-400 text-sm">
-              <li>
-                <a href="/business" onClick={(e) => { e.preventDefault(); onNavigatePage('business'); }} className="hover:text-white transition-colors block">Investment Banking Advisory</a>
-              </li>
-              <li>
-                <a href="/ipo-launch" onClick={(e) => { e.preventDefault(); onNavigatePage('ipo-launch'); }} className="hover:text-white transition-colors block">Underwriting & Syndication</a>
-              </li>
-              <li>
-                <a href="/auth" onClick={(e) => { e.preventDefault(); onNavigateToAuth?.(); }} className="hover:text-white transition-colors block">Account Onboarding</a>
-              </li>
-              <li>
-                <a href="/about" onClick={(e) => { e.preventDefault(); onNavigatePage('about'); }} className="hover:text-white transition-colors block">Compliance Protocols</a>
-              </li>
+              <li><a href="/news" onClick={(e) => { e.preventDefault(); onNavigatePage('news'); }} className="hover:text-white transition-colors block">News &amp; Disclosures</a></li>
+              <li><a href="/regulation" onClick={(e) => { e.preventDefault(); onNavigatePage('regulation'); }} className="hover:text-white transition-colors block">Surveillance &amp; Rulebook</a></li>
+              <li><a href="/developers" onClick={(e) => { e.preventDefault(); onNavigatePage('developers'); }} className="hover:text-white transition-colors block">Open Market Data API</a></li>
+              <li><a href="/business" onClick={(e) => { e.preventDefault(); onNavigatePage('business'); }} className="hover:text-white transition-colors block">Institutional Solutions</a></li>
             </ul>
           </div>
 
           <div className="space-y-4">
-            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">COMPANY</h5>
+            <h5 className="font-mono font-bold text-white uppercase tracking-wider text-[11px]">EXCHANGE</h5>
             <ul className="space-y-2.5 text-zinc-400 text-sm">
-              <li>
-                <a href="/" onClick={(e) => { e.preventDefault(); onNavigatePage('home'); }} className="hover:text-white transition-colors block">AfriQuantX Home</a>
-              </li>
-              <li>
-                <a href="/about" onClick={(e) => { e.preventDefault(); onNavigatePage('about'); }} className="hover:text-white transition-colors block">About AfriQuantX</a>
-              </li>
-              <li>
-                <a href="/business" onClick={(e) => { e.preventDefault(); onNavigatePage('business'); }} className="hover:text-white transition-colors block">Institutional Solutions</a>
-              </li>
-              <li>
-                <a href="/sitemap.xml" className="hover:text-white transition-colors block">XML Sitemap</a>
-              </li>
+              <li><a href="/" onClick={(e) => { e.preventDefault(); onNavigatePage('home'); }} className="hover:text-white transition-colors block">AfriQuantX Home</a></li>
+              <li><a href="/about" onClick={(e) => { e.preventDefault(); onNavigatePage('about'); }} className="hover:text-white transition-colors block">About AfriQuantX</a></li>
+              <li><a href="/contact" onClick={(e) => { e.preventDefault(); onNavigatePage('contact'); }} className="hover:text-white transition-colors block">Regional Desks</a></li>
+              <li><a href="/auth" onClick={(e) => { e.preventDefault(); onNavigateToAuth?.(); }} className="hover:text-white transition-colors block">Member Login</a></li>
+              <li><a href="/sitemap.xml" className="hover:text-white transition-colors block">XML Sitemap</a></li>
             </ul>
           </div>
         </nav>

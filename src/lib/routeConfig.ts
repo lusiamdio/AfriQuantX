@@ -91,6 +91,186 @@ export const STATIC_PAGE_ROUTES: PageRouteMeta[] = [
     breadcrumbParent: 'Home',
   },
   {
+    tab: 'markets',
+    path: '/markets',
+    label: 'Markets & Indices',
+    title: 'Live Stock Exchange Markets, Indices & Order Book – AfriQuantX',
+    description:
+      'Monitor real-time Pan-African indices (AQX-ALL, JSE, NGX, NSE), stock prices, bid/ask spreads, Level-2 market depth, and FX rates.',
+    keywords:
+      'African stock exchange live prices, JSE NGX NSE indices, AfriQuantX markets, bid ask market depth Africa',
+    indexable: true,
+    isPublic: true,
+    priority: '0.95',
+    changefreq: 'daily',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'trading',
+    path: '/trading',
+    label: 'Trading Terminal',
+    title: 'Equities, Bonds & ETFs Order Execution – AfriQuantX Exchange',
+    description:
+      'Execute Market, Limit, and Stop orders across listed African equities, sovereign bonds, and ETFs via licensed clearing brokers.',
+    keywords:
+      'buy African stocks online, stock trading platform Africa, limit stop market orders AfriQuantX',
+    indexable: true,
+    isPublic: true,
+    priority: '0.95',
+    changefreq: 'daily',
+    breadcrumbParent: 'Markets & Indices',
+  },
+  {
+    tab: 'companies',
+    path: '/companies',
+    label: 'Listed Companies',
+    title: 'Listed Companies Directory & Financials – AfriQuantX Exchange',
+    description:
+      'Explore listed African corporations across Main Board, AIM, SME Growth, Corporate Bonds, Government Securities, and ETFs.',
+    keywords:
+      'listed African companies directory, JSE NGX listed stocks financials, compare African equities',
+    indexable: true,
+    isPublic: true,
+    priority: '0.95',
+    changefreq: 'daily',
+    breadcrumbParent: 'Markets & Indices',
+  },
+  {
+    tab: 'ipo-listings',
+    path: '/ipo-listings',
+    label: 'IPO & New Listings',
+    title: 'IPO Calendar, Listing Segments & Capital Raising – AfriQuantX',
+    description:
+      'View upcoming African IPOs, compare 6 regulated listing segments, check company eligibility, download prospectuses, and apply to list.',
+    keywords:
+      'African IPO calendar, list company on stock exchange Africa, SME growth listing, Main Board IPO requirements',
+    indexable: true,
+    isPublic: true,
+    priority: '0.90',
+    changefreq: 'daily',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'investors',
+    path: '/investors',
+    label: 'Investor Portal',
+    title: 'Investor Portal, Watchlists & Dividend Projections – AfriQuantX',
+    description:
+      'Manage personalized stock watchlists, price alerts, dividend income projections, portfolio diversification, and tax statements.',
+    keywords:
+      'investor portal Africa, stock watchlist price alerts, African dividend tracker, tax compliance reports',
+    indexable: true,
+    isPublic: true,
+    priority: '0.90',
+    changefreq: 'daily',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'brokers',
+    path: '/brokers',
+    label: 'Brokers & Trading Members',
+    title: 'Licensed Brokers & Trading Member Portal – AfriQuantX Exchange',
+    description:
+      'Verify licensed brokerage firms, review member admission steps, manage settlement reports, and submit regulatory broker applications.',
+    keywords:
+      'licensed African stock brokers, exchange trading member portal, broker dealer onboarding Africa',
+    indexable: true,
+    isPublic: true,
+    priority: '0.90',
+    changefreq: 'weekly',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'news',
+    path: '/news',
+    label: 'News & Announcements',
+    title: 'Exchange News, Company Disclosures & SENS Filings – AfriQuantX',
+    description:
+      'Read official exchange notices, listed company disclosures, financial results, dividend announcements, and automated material alerts.',
+    keywords:
+      'African stock market news, SENS disclosures announcements, listed company earnings dividends',
+    indexable: true,
+    isPublic: true,
+    priority: '0.90',
+    changefreq: 'daily',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'education',
+    path: '/education',
+    label: 'Education & Virtual Simulator',
+    title: 'Investor Education Academy & Virtual Stock Simulator – AfriQuantX',
+    description:
+      'Learn capital markets with structured courses, stock market terminology dictionary, research reports, and our $100,000 Virtual Simulator.',
+    keywords:
+      'stock market education Africa, virtual stock market simulator, investing terminology dictionary, African market research',
+    indexable: true,
+    isPublic: true,
+    priority: '0.90',
+    changefreq: 'weekly',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'regulation',
+    path: '/regulation',
+    label: 'Market Regulation & Surveillance',
+    title: 'Market Surveillance, Regulatory Compliance & Rulebooks – AfriQuantX',
+    description:
+      'Explore live anomaly detection, insider-window controls, trading halts, broker compliance scorecards, and downloadable rulebooks.',
+    keywords:
+      'stock exchange market surveillance, trading compliance rulebook Africa, anomaly insider detection',
+    indexable: true,
+    isPublic: true,
+    priority: '0.88',
+    changefreq: 'weekly',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'esg',
+    path: '/esg',
+    label: 'ESG & Green Finance',
+    title: 'ESG Index & Sustainable Green Bonds Centre – AfriQuantX Exchange',
+    description:
+      'Track the AQX-ESG sustainability index, ICMA-aligned green bond issuances, and verified issuer ESG ratings across Africa.',
+    keywords:
+      'African green bonds, AQX-ESG sustainable index, ESG ratings African stocks',
+    indexable: true,
+    isPublic: true,
+    priority: '0.85',
+    changefreq: 'weekly',
+    breadcrumbParent: 'Markets & Indices',
+  },
+  {
+    tab: 'developers',
+    path: '/developers',
+    label: 'Market Data API & Security',
+    title: 'Open Market Data API & Exchange Security Architecture – AfriQuantX',
+    description:
+      'Test live REST market data endpoints and inspect institutional TLS/mTLS, RBAC, KYC/AML, and DDoS resilience controls.',
+    keywords:
+      'stock market data API Africa, exchange REST API JSON, institutional capital markets security',
+    indexable: true,
+    isPublic: true,
+    priority: '0.85',
+    changefreq: 'weekly',
+    breadcrumbParent: 'Home',
+  },
+  {
+    tab: 'contact',
+    path: '/contact',
+    label: 'Contact Exchange Desks',
+    title: 'Contact Regional Exchange Desks (Johannesburg, Lagos, Nairobi, London) – AfriQuantX',
+    description:
+      'Reach listings, trading member admission, market data, and regulatory desks across AfriQuantX regional exchange offices.',
+    keywords:
+      'contact AfriQuantX, Johannesburg Lagos Nairobi London stock exchange desk',
+    indexable: true,
+    isPublic: true,
+    priority: '0.80',
+    changefreq: 'weekly',
+    breadcrumbParent: 'Home',
+  },
+  {
     tab: 'dashboard',
     path: '/dashboard',
     label: 'Dashboard',
@@ -437,7 +617,7 @@ export const STATIC_PAGE_ROUTES: PageRouteMeta[] = [
   },
   {
     tab: 'company-profile',
-    path: '/companies',
+    path: '/company-profile',
     label: 'Asset & Company Profile',
     title: 'Verified Company & RWA Offering Profile – AfriQuantX',
     description:
@@ -445,10 +625,10 @@ export const STATIC_PAGE_ROUTES: PageRouteMeta[] = [
     keywords:
       'African company profile, RWA asset passport, verified issuer financials',
     indexable: true,
-    isPublic: false,
+    isPublic: true,
     priority: '0.80',
     changefreq: 'daily',
-    breadcrumbParent: 'RWA Marketplace',
+    breadcrumbParent: 'Listed Companies',
   },
   {
     tab: 'company-onboarding',

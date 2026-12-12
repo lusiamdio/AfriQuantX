@@ -58,3 +58,33 @@ test('SEO: injectSeoIntoHtml outputs route-specific canonical, OpenGraph, Twitte
   const adminHtml = injectSeoIntoHtml(shellHtml, '/admin', origin);
   assert.ok(adminHtml.includes('noindex, nofollow'));
 });
+
+test('routing & SEO: all 12 Exchange portal routes resolve cleanly and inject route-specific SEO tags', () => {
+  const shellHtml = `<!doctype html><html><head><title>Placeholder</title></head><body></body></html>`;
+  const origin = 'https://afriquantx.example.com';
+  const exchangePaths = [
+    '/markets',
+    '/trading',
+    '/companies',
+    '/ipo-listings',
+    '/investors',
+    '/brokers',
+    '/news',
+    '/education',
+    '/regulation',
+    '/esg',
+    '/developers',
+    '/contact',
+  ];
+
+  for (const p of exchangePaths) {
+    const resolved = resolveRouteFromLocation(p);
+    assert.equal(getPathForTab(resolved.tab), p);
+    const meta = getRouteMeta(resolved.tab);
+    const html = injectSeoIntoHtml(shellHtml, p, origin);
+    const escapedTitle = meta.title.replace(/&/g, '&amp;');
+    assert.ok(html.includes(`<title>${escapedTitle}</title>`), `Missing title for ${p}`);
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${p}" />`), `Missing canonical for ${p}`);
+    assert.ok(html.includes('index, follow'), `Missing index directive for ${p}`);
+  }
+});

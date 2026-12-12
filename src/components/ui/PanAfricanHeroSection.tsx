@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ChevronDown, Sparkles, Shield, TrendingUp, Globe2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Shield, TrendingUp, Globe2 } from 'lucide-react';
 
 interface PanAfricanHeroSectionProps {
   onNavigateToAuth: () => void;
@@ -101,11 +101,6 @@ export function PanAfricanHeroSection({
         
         {/* Left Column: Copy & CTAs */}
         <div className="lg:col-span-6 space-y-6 text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9A94E]/15 text-[#D9A94E] text-xs font-mono font-bold tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Pan-African Capital Infrastructure</span>
-          </div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

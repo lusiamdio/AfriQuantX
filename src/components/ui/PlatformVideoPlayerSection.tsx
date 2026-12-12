@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Play, Pause, Volume2, VolumeX, Maximize2, ShieldCheck, Cpu, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Maximize2, ShieldCheck, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { LiveMarketTicker } from './LiveMarketTicker';
 
 interface PlatformVideoPlayerSectionProps {
@@ -68,19 +68,6 @@ export function PlatformVideoPlayerSection({
                 </div>
               </div>
             )}
-
-            {/* Top Video Header Overlay Badges */}
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-white">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>AFRIQUANTX PLATFORM SHOWCASE 2026</span>
-              </div>
-
-              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-[#D5FF2F]">
-                <Cpu className="w-3.5 h-3.5 text-[#00C805]" />
-                <span>QUANTITATIVE ENGINE v4.2 DEMO</span>
-              </div>
-            </div>
 
             {/* Bottom Floating Controls Overlay */}
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between z-20">

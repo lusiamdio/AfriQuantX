@@ -1,15 +1,27 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { 
-  ArrowLeft, ShieldCheck, TrendingUp, Users, 
-  Briefcase, Activity, FileText, ChevronRight, 
-  BrainCircuit, Download, ExternalLink, Play, Wallet,
-  FileSpreadsheet, X, AlertTriangle, Target, RefreshCw
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Download,
+  FileText,
+  Mail,
+  Phone,
+  ShieldCheck,
+  TrendingUp,
+  Users,
 } from 'lucide-react';
-import { 
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, 
-  Tooltip, ResponsiveContainer, BarChart, Bar
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
 } from 'recharts';
+import { LISTED_SECURITIES, type ListedSecurity } from '../lib/exchangeData';
 
 interface CompanyProfileProps {
   companyId: string | null;
@@ -17,803 +29,423 @@ interface CompanyProfileProps {
   setActiveTab: (tab: string) => void;
 }
 
-const performanceData = [
-  { month: 'Jan', revenue: 120000, users: 4500 },
-  { month: 'Feb', revenue: 145000, users: 5200 },
-  { month: 'Mar', revenue: 160000, users: 6100 },
-  { month: 'Apr', revenue: 190000, users: 7800 },
-  { month: 'May', revenue: 220000, users: 9200 },
-  { month: 'Jun', revenue: 280000, users: 11500 },
-];
-
-const fundingHistory = [
-  { round: 'Seed', date: 'Oct 2024', amount: '$1.2M', valuation: '$5M', lead: 'Pan-African Ventures' },
-  { round: 'Pre-Seed', date: 'Jan 2024', amount: '$250K', valuation: '$1.5M', lead: 'Angel Syndicate' },
-];
-
-const leadership = [
-  { name: 'Sarah Odedina', role: 'Founder & CEO', prev: 'ex-Paystack, Stanford GSB' },
-  { name: 'Michael Chen', role: 'CTO', prev: 'ex-Google, MIT' },
-  { name: 'David Nwachukwu', role: 'Head of Growth', prev: 'ex-Uber Africa' },
-];
-
 export function CompanyProfile({ companyId, onBack, setActiveTab }: CompanyProfileProps) {
-  const [localActiveTab, setLocalActiveTab] = useState<'overview' | 'financials' | 'dataroom'>('overview');
-  const [showInvestModal, setShowInvestModal] = useState(false);
-  const [investmentAmount, setInvestmentAmount] = useState(10000);
-  const [previewDoc, setPreviewDoc] = useState<{name: string, type: string, size: string, date: string} | null>(null);
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [docDownloadMsg, setDocDownloadMsg] = useState<string | null>(null);
+  const security: ListedSecurity = useMemo(() => {
+    if (!companyId) return LISTED_SECURITIES[0];
+    const clean = companyId.toLowerCase();
+    return (
+      LISTED_SECURITIES.find(
+        (s) =>
+          s.id.toLowerCase() === clean ||
+          s.ticker.toLowerCase() === clean ||
+          s.name.toLowerCase().includes(clean)
+      ) ?? LISTED_SECURITIES[0]
+    );
+  }, [companyId]);
 
-  const triggerDocDownload = (filename: string, body: string) => {
-    const blob = new Blob([body], { type: 'text/plain;charset=utf-8;' });
+  const [tab, setTab] = useState<'overview' | 'financials' | 'governance' | 'reports'>('overview');
+  const [downloadNote, setDownloadNote] = useState<string | null>(null);
+  const [following, setFollowing] = useState(false);
+
+  const downloadReport = (label: string, ext: string) => {
+    const content = [
+      `AFRIQUANTX OFFICIAL ISSUER REPORT — ${security.name} (${security.ticker})`,
+      `Document: ${label}`,
+      `Exchange: ${security.exchange} · Segment: ${security.segment}`,
+      `Sector: ${security.sector} (${security.industry})`,
+      `Listing Date: ${security.listingDate}`,
+      `Current Share Price: $${security.price.toFixed(2)}`,
+      `Market Capitalization: $${security.marketCapUsdB.toFixed(2)}B`,
+      `Issued Shares: ${security.issuedSharesM.toFixed(1)}M`,
+      `P/E Ratio: ${security.peRatio}x · Dividend Yield: ${security.dividendYieldPct}%`,
+      `ESG Score: ${security.esgScore}/100 (Grade ${security.esgGrade})`,
+      '',
+      'Financial Statements Summary (USD Millions):',
+      ...security.financials.map(
+        (f) =>
+          `${f.year}: Revenue $${f.revenueUsdM}M | EBITDA $${f.ebitdaUsdM}M | Net Income $${f.netIncomeUsdM}M | EPS $${f.epsUsd}`
+      ),
+      '',
+      `Investor Relations Contact: ${security.irContact.officer} (${security.irContact.email})`,
+    ].join('\n');
+
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = filename;
+    a.download = `${security.ticker}_${label.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.${ext}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setDocDownloadMsg(`Downloaded ${filename}`);
+    setDownloadNote(`Downloaded ${label} for ${security.ticker}.`);
   };
 
-  const equityEarned = (investmentAmount / 2000000) * 100; // Assuming $2M valuation for example
-  const quarterlyReturn = 8.5; // Fixed percentage for example
-
-  const [historyData, setHistoryData] = useState<any[]>([]);
-  const [isLoadingHistory, setIsLoadingHistory] = useState(false);
-
-  React.useEffect(() => {
-    if (localActiveTab === 'financials') {
-      setIsLoadingHistory(true);
-      fetch('/api/market/twelvedata/time_series/AAPL')
-        .then(res => {
-          if (!res.ok) throw new Error("HTTP error");
-          const contentType = res.headers.get("content-type");
-          if (contentType && contentType.includes("application/json")) {
-            return res.json();
-          }
-          throw new Error("Not JSON");
-        })
-        .then(data => {
-          if (data.values && Array.isArray(data.values)) {
-            const formatted = [...data.values].reverse().map((item: any) => ({
-              date: item.datetime.length > 10 ? item.datetime.split(' ')[0] : item.datetime,
-              price: parseFloat(item.close || item.price || 0)
-            }));
-            setHistoryData(formatted);
-          } else {
-            throw new Error("Invalid structure");
-          }
-        })
-        .catch(err => {
-          // Generate beautiful historical simulated timeline
-          const mockValues = [];
-          let basePrice = 185.40;
-          for (let i = 20; i >= 0; i--) {
-            const dateObj = new Date();
-            dateObj.setDate(dateObj.getDate() - i);
-            const rand = 1 + (Math.random() * 0.03 - 0.015);
-            basePrice = basePrice * rand;
-            mockValues.push({
-              date: dateObj.toLocaleDateString('en-US', { month:'short', day:'numeric'}),
-              price: parseFloat(basePrice.toFixed(2))
-            });
-          }
-          setHistoryData(mockValues);
-        })
-        .finally(() => {
-          setIsLoadingHistory(false);
-        });
-    }
-  }, [localActiveTab]);
-
   return (
-    <div className="space-y-4">
-      {/* Header & Navigation */}
-      <div className="flex items-center justify-between">
-        <button 
-          onClick={onBack}
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4"/>
-          <span>Back to Marketplace</span>
-        </button>
-        <div className="flex items-center gap-3">
+    <div className="min-h-screen bg-[#07090E] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Top Breadcrumb & Actions */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setIsFollowing((prev) => !prev)}
-            className={`px-4 py-2 rounded-xl font-medium transition-all bg-white/[0.03] ${ isFollowing ?'bg-emerald-500/15 text-emerald-300':'bg-white/5 text-white hover:bg-white/10'}`}
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer"
           >
-            {isFollowing ? 'Following ✓' : 'Follow'}
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Listed Companies Directory</span>
           </button>
-          <button 
-            onClick={() => setShowInvestModal(true)}
-            className="px-3.5 py-2 rounded-xl bg-[#0066FF] text-white font-medium hover:bg-[#0066FF]/80 transition-all shadow-[0_0_15px_rgba(0,102,255,0.3)]"
-          >
-            Invest Now
-          </button>
-        </div>
-      </div>
 
-      {/* Hero Section */}
-      <div className="relative rounded-xl overflow-hidden bg-white/[0.02] backdrop-blur-xl">
-        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-[#00C896]/20 via-[#0066FF]/20 to-[#FFFFFF]/20"/>
-        <div className="p-4 pt-16 relative z-10 flex flex-col md:flex-row gap-4 items-start md:items-end">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#00C896] to-[#0066FF] flex items-center justify-center shrink-0 shadow-lg shadow-[#00C896]/20">
-            <span className="text-sm font-bold text-white">NA</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFollowing((f) => !f)}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                following
+                  ? 'bg-emerald-500/20 text-emerald-300'
+                  : 'bg-white/5 hover:bg-white/10 text-white'
+              }`}
+            >
+              {following ? 'On Watchlist & Alerts Active' : 'Add to Watchlist'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('trading')}
+              className="px-4 py-2 rounded-lg bg-[#D9A94E] hover:bg-[#e5b75f] text-[#0D0F13] text-xs font-bold transition-colors cursor-pointer"
+            >
+              Trade {security.ticker}
+            </button>
           </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00C896]/10 text-[#00C896] text-xs font-medium">
-                <ShieldCheck className="w-3.5 h-3.5"/>
-                Verified Company
+        </div>
+
+        {/* Company Identity Header */}
+        <div className="rounded-xl bg-[#0D111A] border border-white/[0.07] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-start gap-4">
+            <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center font-mono font-extrabold text-base text-[#D9A94E] shrink-0">
+              {security.ticker}
+            </div>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                <span>{security.exchange}</span>
+                <span aria-hidden="true">·</span>
+                <span>{security.segment}</span>
+                <span aria-hidden="true">·</span>
+                <span>{security.sector}</span>
+                <span aria-hidden="true">·</span>
+                <span>Listed {security.listingDate}</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                {security.name}
+              </h1>
+              <p className="text-sm text-slate-400 max-w-2xl">{security.description}</p>
+            </div>
+          </div>
+
+          <div className="text-left lg:text-right shrink-0 space-y-1">
+            <div className="text-3xl font-extrabold font-mono tabular-nums text-white">
+              ${security.price.toFixed(2)}
+            </div>
+            <div
+              className={`text-xs font-mono tabular-nums font-semibold ${
+                security.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+              }`}
+            >
+              {security.changePct >= 0 ? '+' : ''}
+              {security.changePct.toFixed(2)}% Session Change · Status: {security.status}
+            </div>
+          </div>
+        </div>
+
+        {/* Key Market Statistics */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {[
+            { label: 'Market Capitalization', value: `$${security.marketCapUsdB.toFixed(2)}B` },
+            { label: 'Issued Shares', value: `${security.issuedSharesM.toFixed(1)}M` },
+            { label: 'Bid / Ask', value: `${security.bid.toFixed(2)} / ${security.ask.toFixed(2)}` },
+            { label: 'P/E Ratio', value: security.peRatio > 0 ? `${security.peRatio.toFixed(1)}x` : 'Fixed' },
+            { label: 'Dividend Yield', value: `${security.dividendYieldPct.toFixed(2)}%` },
+            { label: 'ESG Rating', value: `${security.esgGrade} (${security.esgScore}/100)` },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-lg bg-[#0D111A] border border-white/[0.06] p-3.5 space-y-1"
+            >
+              <span className="text-[11px] text-slate-400 block">{stat.label}</span>
+              <span className="text-sm font-bold font-mono tabular-nums text-white block">
+                {stat.value}
               </span>
             </div>
-            <p className="text-zinc-400 text-lg w-full">
-              Global consumer internet group and one of the largest technology investors in the world.
-            </p>
-          </div>
-          <div className="flex gap-4 w-full md:w-auto">
-            <div className="bg-white/5 rounded-lg p-4 flex-1 md:w-32">
-              <p className="text-zinc-500 text-xs mb-1">AI Growth Score</p>
-              <p className="text-sm font-mono text-[#00C896]">94/100</p>
-            </div>
-            <div className="bg-white/5 rounded-lg p-4 flex-1 md:w-32">
-              <p className="text-zinc-500 text-xs mb-1">Risk Level</p>
-              <p className="text-sm font-mono text-[#0066FF]">Low</p>
-            </div>
-            <div className="bg-white/5 rounded-lg p-4 flex-1 md:w-32">
-              <p className="text-zinc-500 text-xs mb-1">Investor Sentiment</p>
-              <p className="text-sm font-mono text-[#00C896]">Bullish</p>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
 
-      {/* Tabs */}
-      <div className="flex items-center gap-2 pb-px">
-        {['overview', 'financials', 'dataroom'].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setLocalActiveTab(tab as any)}
-            className={`px-3.5 py-3 text-sm font-medium capitalize transition-all relative ${ localActiveTab === tab ?'text-white':'text-zinc-500 hover:text-zinc-300'}`}
+        {/* Section Tabs */}
+        <div className="flex flex-wrap gap-1.5 p-1 bg-[#0D111A] border border-white/[0.06] rounded-lg w-fit">
+          {[
+            { id: 'overview', label: 'Performance & Shareholding' },
+            { id: 'financials', label: 'Financial Statements & Dividends' },
+            { id: 'governance', label: 'Board, Governance & IR Contact' },
+            { id: 'reports', label: 'Annual Reports & Announcements' },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id as typeof tab)}
+              className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                tab === item.id ? 'bg-white text-slate-950' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {downloadNote && (
+          <div
+            role="status"
+            className="p-3 rounded-lg bg-emerald-500/10 text-emerald-300 text-xs flex items-center gap-2"
           >
-            {tab === 'dataroom' ? 'Data Room' : tab}
-            {localActiveTab === tab && (
-              <motion.div 
-                layoutId="profile-tab"
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0066FF]"
-              />
-            )}
-          </button>
-        ))}
-      </div>
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{downloadNote}</span>
+          </div>
+        )}
 
-      {/* Tab Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 space-y-4">
-          {localActiveTab === 'overview' && (
-            <>
-              {/* Promotional Video */}
-              <section className="relative rounded-xl overflow-hidden aspect-video bg-zinc-900 group cursor-pointer"onClick={() => setIsPlayingVideo(true)}>
-                {!isPlayingVideo ? (
-                  <>
-                    <img src="https://picsum.photos/seed/agripay/1280/720?blur=2"alt="Video Thumbnail"className="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity"referrerPolicy="no-referrer"/>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl">
-                        <Play className="w-6 h-6 text-white ml-1"/>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-6 left-6">
-                      <h3 className="text-xs font-bold text-white">Naspers - Vision 2026</h3>
-                      <p className="text-sm text-zinc-300">2:45 • Company Overview</p>
-                    </div>
-                  </>
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-black">
-                    <div className="text-center space-y-4">
-                      <Play className="w-12 h-12 text-zinc-600 mx-auto"/>
-                      <p className="text-zinc-400">Video player placeholder</p>
-                      <button onClick={(e) => { e.stopPropagation(); setIsPlayingVideo(false); }} className="text-sm text-[#0066FF] hover:text-[#0066FF]/80">Close Video</button>
-                    </div>
-                  </div>
-                )}
-              </section>
+        {/* Tab 1: Historical Share Performance & Shareholding Structure */}
+        {tab === 'overview' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-8 rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-emerald-400" />
+                Historical Share Performance (30 Sessions)
+              </h2>
+              <div className="h-[260px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={security.priceHistory}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
+                    <YAxis domain={['auto', 'auto']} stroke="#64748b" fontSize={11} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#0A0D14',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        borderRadius: '8px',
+                        fontSize: '12px',
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="close"
+                      stroke="#10b981"
+                      fill="rgba(16,185,129,0.15)"
+                      strokeWidth={2}
+                      name="Close ($)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
 
-              {/* Business Overview */}
-              <section className="space-y-4">
-                
-                <div className="prose prose-invert max-w-none text-zinc-400 leading-relaxed">
-                  <p>
-                    Naspers digitizes agricultural supply chains, payments, and crop receipts for cooperatives.
-                  </p>
-                  <p>
-                    Operating in Nigeria, Kenya, and Ghana with $2M+ monthly volume (+15% MoM).
-                  </p>
-                </div>
-              </section>
-
-              {/* AI Insights */}
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <BrainCircuit className="w-5 h-5 text-[#FFFFFF]"/>
-                  
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-3 rounded-lg bg-gradient-to-br from-[#00C896]/10 to-transparent">
-                    <TrendingUp className="w-6 h-6 text-[#00C896] mb-3"/>
-                    <h3 className="text-white font-medium mb-2">Growth Potential</h3>
-                    <p className="text-sm text-zinc-400">Strong East Africa growth; projected 3x expansion over 18 months.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-gradient-to-br from-[#FF3B3B]/10 to-transparent">
-                    <AlertTriangle className="w-6 h-6 text-[#FF3B3B] mb-3"/>
-                    <h3 className="text-white font-medium mb-2">Risk Assessment</h3>
-                    <p className="text-sm text-zinc-400">Moderate licensing risk and telecom dependency in new markets.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-gradient-to-br from-[#0066FF]/10 to-transparent">
-                    <Target className="w-6 h-6 text-[#0066FF] mb-3"/>
-                    <h3 className="text-white font-medium mb-2">Market Opportunities</h3>
-                    <p className="text-sm text-zinc-400">Micro-insurance expansion opens cross-sell upside across farmer networks.</p>
-                  </div>
-                </div>
-              </section>
-
-              {/* Product Ecosystem */}
-              <section className="space-y-4">
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-3 rounded-lg bg-white/5">
-                    <div className="w-10 h-10 rounded-xl bg-[#00C896]/20 flex items-center justify-center mb-4">
-                      <Wallet className="w-5 h-5 text-[#00C896]"/>
+            <div className="lg:col-span-4 rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-4">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <Users className="w-4 h-4 text-[#D9A94E]" />
+                Shareholding Structure
+              </h2>
+              <div className="space-y-3">
+                {security.shareholding.map((row) => (
+                  <div key={row.holder} className="space-y-1.5">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-slate-300">{row.holder}</span>
+                      <span className="font-mono font-bold tabular-nums text-white">
+                        {row.pct.toFixed(1)}%
+                      </span>
                     </div>
-                    <h3 className="text-white font-medium mb-2">AgriWallet</h3>
-                    <p className="text-sm text-zinc-400">Digital wallet for farmers to receive instant payments from buyers and cooperatives.</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-white/5">
-                    <div className="w-10 h-10 rounded-xl bg-[#0066FF]/20 flex items-center justify-center mb-4">
-                      <TrendingUp className="w-5 h-5 text-[#0066FF]"/>
+                    <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#D9A94E]"
+                        style={{ width: `${row.pct}%` }}
+                      />
                     </div>
-                    <h3 className="text-white font-medium mb-2">YieldCredit</h3>
-                    <p className="text-sm text-zinc-400">Micro-loans based on historical crop yield data and digital payment history.</p>
                   </div>
-                </div>
-              </section>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
-              {/* Funding Round Details */}
-              <section className="space-y-4">
-                
-                <div className="overflow-x-auto bg-white/5 rounded-lg">
-                  <table className="w-full text-left whitespace-nowrap">
-                    <thead>
-                      <tr className="bg-white/5">
-                        <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Round Type</th>
-                        <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Date</th>
-                        <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Amount Raised</th>
-                        <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Valuation</th>
-                        <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Lead Investor</th>
+        {/* Tab 2: Financial Statements, Quarterly Results & Dividend History */}
+        {tab === 'financials' && (
+          <div className="space-y-5">
+            <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <h2 className="text-sm font-bold text-white">Annual Financial Statements (USD Millions)</h2>
+              {security.financials.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs font-mono tabular-nums">
+                    <thead className="text-slate-400 border-b border-white/[0.08]">
+                      <tr>
+                        <th className="py-2 pr-4 font-sans">Fiscal Year</th>
+                        <th className="py-2 pr-4 text-right">Revenue</th>
+                        <th className="py-2 pr-4 text-right">EBITDA</th>
+                        <th className="py-2 pr-4 text-right">Net Income</th>
+                        <th className="py-2 pr-4 text-right">EPS</th>
+                        <th className="py-2 text-right">Debt / Equity</th>
                       </tr>
                     </thead>
-                    <tbody className="">
-                      {fundingHistory.map((round, i) => (
-                        <tr key={i} className="hover:bg-white/5 transition-colors">
-                          <td className="px-2.5 py-1.5 text-xs font-medium text-white">{round.round}</td>
-                          <td className="px-2.5 py-1.5 text-xs text-zinc-400">{round.date}</td>
-                          <td className="px-2.5 py-1.5 text-xs font-mono text-[#00C896]">{round.amount}</td>
-                          <td className="px-2.5 py-1.5 text-xs font-mono text-zinc-300">{round.valuation}</td>
-                          <td className="px-2.5 py-1.5 text-xs text-[#0066FF]">{round.lead}</td>
+                    <tbody className="divide-y divide-white/[0.05]">
+                      {security.financials.map((row) => (
+                        <tr key={row.year}>
+                          <td className="py-2.5 pr-4 font-bold text-white">{row.year}</td>
+                          <td className="py-2.5 pr-4 text-right text-slate-200">${row.revenueUsdM.toLocaleString()}M</td>
+                          <td className="py-2.5 pr-4 text-right text-slate-200">${row.ebitdaUsdM.toLocaleString()}M</td>
+                          <td className="py-2.5 pr-4 text-right text-emerald-400">${row.netIncomeUsdM.toLocaleString()}M</td>
+                          <td className="py-2.5 pr-4 text-right text-white">${row.epsUsd.toFixed(2)}</td>
+                          <td className="py-2.5 text-right text-slate-300">{row.debtToEquity.toFixed(2)}x</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              </section>
-
-              {/* Leadership */}
-              <section className="space-y-4">
-                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {leadership.map((leader, i) => (
-                    <div key={i} className="p-4 rounded-lg bg-white/5 flex flex-col items-center text-center">
-                      <div className="w-16 h-16 rounded-full bg-zinc-800 mb-3"/>
-                      <h4 className="text-white font-medium">{leader.name}</h4>
-                      <p className="text-xs text-[#0066FF] mb-2">{leader.role}</p>
-                      <p className="text-xs text-zinc-500">{leader.prev}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </>
-          )}
-
-          {localActiveTab === 'financials' && (
-            <div className="space-y-4">
-              {/* Historical Prices (Stockdio) */}
-              <section className="space-y-4">
-                <div className="flex items-center justify-between">
-                  
-                  <span className="flex items-center gap-1 text-xs text-[#0066FF] bg-[#0066FF]/10 px-2 py-1 rounded-lg">
-                    <Activity className="w-3 h-3"/> Market Data
-                  </span>
-                </div>
-                <div className="w-full bg-[#0A0A0A] rounded-xl p-3.5 min-h-[350px] flex flex-col justify-between">
-                  {isLoadingHistory ? (
-                    <div className="flex-1 flex flex-col items-center justify-center text-zinc-500 py-6">
-                      <RefreshCw className="w-8 h-8 animate-spin text-[#0066FF] mb-3" />
-                      <span className="text-xs font-mono">Syncing TwelveData Core...</span>
-                    </div>
-                  ) : (
-                    <div className="h-72 w-full mt-2">
-                      <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
-                        <AreaChart data={historyData}>
-                          <defs>
-                            <linearGradient id="historyGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%"stopColor="#0066FF"stopOpacity={0.3}/>
-                              <stop offset="95%"stopColor="#0066FF"stopOpacity={0}/>
-                            </linearGradient>
-                          </defs>
-                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.02)" vertical={false} />
-                          <XAxis 
-                            dataKey="date" 
-                            stroke="#52525b" 
-                            fontSize={10} 
-                            tickLine={false} 
-                            axisLine={false} 
-                          />
-                          <YAxis 
-                            stroke="#52525b" 
-                            fontSize={10} 
-                            tickLine={false} 
-                            axisLine={false} 
-                            domain={['auto', 'auto']}
-                          />
-                          <Tooltip 
-                            contentStyle={{ backgroundColor: '#09090b', borderColor: 'transparent', borderRadius: '12px' }}
-                            labelStyle={{ color:'#a1a1aa', fontWeight:'bold', fontSize:'11px'}}
-                            itemStyle={{ color:'#0066FF', fontSize:'12px', fontWeight:'bold'}}
-                          />
-                          <Area 
-                            type="monotone" 
-                            dataKey="price" 
-                            stroke="#0066FF" 
-                            strokeWidth={2}
-                            fillOpacity={1} 
-                            fill="url(#historyGrad)" 
-                          />
-                        </AreaChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-                  <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono mt-4 pt-4">
-                    <span>Continuous TwelveData & Finnhub Smart Feed Integration</span>
-                    <span>All prices in USD</span>
-                  </div>
-                </div>
-              </section>
-
-              {/* Live Dashboards */}
-              <section className="space-y-4">
-                <div className="flex items-center justify-between">
-                  
-                  <span className="flex items-center gap-1 text-xs text-[#00C896] bg-[#00C896]/10 px-2 py-1 rounded-lg">
-                    <Activity className="w-3 h-3"/> Live Data
-                  </span>
-                </div>
-                <div className="h-72 w-full bg-white/5 rounded-xl p-3.5">
-                  <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
-                    <AreaChart data={performanceData}>
-                      <defs>
-                        <linearGradient id="colorRev"x1="0"y1="0"x2="0"y2="1">
-                          <stop offset="5%"stopColor="#00C896"stopOpacity={0.3}/>
-                          <stop offset="95%"stopColor="#00C896"stopOpacity={0}/>
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                      <XAxis dataKey="month" stroke="rgba(255,255,255,0.2)" fontSize={12} tickLine={false} axisLine={false} />
-                      <YAxis stroke="rgba(255,255,255,0.2)" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
-                      <Tooltip 
-                        contentStyle={{ backgroundColor: '#0A0F1C', borderColor: 'transparent', borderRadius: '12px' }}
-                        itemStyle={{ color:'#00C896'}}
-                      />
-                      <Area type="monotone" dataKey="revenue" stroke="#00C896" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
-              </section>
-
-              <section className="space-y-4">
-                
-                <div className="space-y-3">
-                  {fundingHistory.map((round, i) => (
-                    <div key={i} className="flex items-center justify-between p-4 rounded-lg bg-white/5">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <h4 className="text-white font-medium">{round.round}</h4>
-                          <span className="text-xs text-zinc-500">{round.date}</span>
-                        </div>
-                        <p className="text-sm text-zinc-400">Lead: {round.lead}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-white font-mono">{round.amount}</p>
-                        <p className="text-xs text-zinc-500">Valuation: {round.valuation}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </div>
-          )}
-
-          {localActiveTab === 'dataroom' && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between mb-3">
-                
-                <button
-                  type="button"
-                  onClick={() =>
-                    triggerDocDownload(
-                      'Naspers_DataRoom_Manifest.txt',
-                      'Premium Data Room Manifest:\n- Q2 2025 Financial Statements.pdf (2.4 MB)\n- Cap Table & Ownership.xlsx (1.1 MB)\n- Investor Pitch Deck v4.pdf (8.5 MB)\n- Certificate of Incorporation.pdf (0.8 MB)\n'
-                    )
-                  }
-                  className="text-sm text-[#0066FF] hover:text-[#0066FF]/80 flex items-center gap-1"
-                >
-                  <Download className="w-4 h-4"/> Download All
-                </button>
-              </div>
-              {docDownloadMsg && (
-                <p role="status"className="text-xs text-emerald-400 bg-emerald-500/10 rounded-xl px-3 py-2">
-                  {docDownloadMsg}
-                </p>
+              ) : (
+                <p className="text-xs text-slate-400">Fixed-income or index instrument — coupon/distribution schedule below.</p>
               )}
-              
-              {[
-                { name: 'Q2 2025 Financial Statements.pdf', type: 'Financials', size: '2.4 MB', date: 'Oct 12, 2025' },
-                { name: 'Cap Table & Ownership.xlsx', type: 'Legal', size: '1.1 MB', date: 'Oct 10, 2025' },
-                { name: 'Investor Pitch Deck v4.pdf', type: 'Pitch', size: '8.5 MB', date: 'Oct 05, 2025' },
-                { name: 'Certificate of Incorporation.pdf', type: 'Legal', size: '0.8 MB', date: 'Jan 15, 2024' },
-              ].map((doc, i) => (
-                <div 
-                  key={i} 
-                  onClick={() => setPreviewDoc(doc)}
-                  className="flex items-center justify-between p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer group"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${doc.name.endsWith('.xlsx') ?'bg-[#00C896]/10 text-[#00C896]':'bg-[#0066FF]/10 text-[#0066FF]'}`}>
-                      {doc.name.endsWith('.xlsx') ? <FileSpreadsheet className="w-5 h-5"/> : <FileText className="w-5 h-5"/>}
-                    </div>
-                    <div>
-                      <h4 className="text-white font-medium group-hover:text-[#0066FF] transition-colors">{doc.name}</h4>
-                      <div className="flex items-center gap-3 text-xs text-zinc-500 mt-1">
-                        <span className="px-2 py-0.5 rounded-md bg-white/5">{doc.type}</span>
-                        <span>{doc.size}</span>
-                        <span>{doc.date}</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+                <h2 className="text-sm font-bold text-white">Quarterly Financial Results</h2>
+                {security.quarterlyResults.length > 0 ? (
+                  <div className="divide-y divide-white/[0.05] text-xs font-mono tabular-nums">
+                    {security.quarterlyResults.map((q) => (
+                      <div key={q.quarter} className="py-2.5 flex items-center justify-between">
+                        <span className="font-bold text-white">{q.quarter}</span>
+                        <span className="text-slate-300">Rev ${q.revenueUsdM}M</span>
+                        <span className="text-slate-300">Net ${q.netProfitUsdM}M</span>
+                        <span className={q.yoyGrowthPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                          {q.yoyGrowthPct >= 0 ? '+' : ''}
+                          {q.yoyGrowthPct}% YoY
+                        </span>
                       </div>
-                    </div>
-                  </div>
-                  <Download className="w-5 h-5 text-zinc-500 opacity-0 group-hover:opacity-100 transition-opacity"/>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-3">
-          {/* AI Insights */}
-          <div className="p-3.5 rounded-xl bg-gradient-to-b from-[#0066FF]/10 to-transparent relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-4 opacity-10">
-              <BrainCircuit className="w-24 h-24 text-[#0066FF]"/>
-            </div>
-            <div className="flex items-center gap-2 mb-4 relative z-10">
-              <BrainCircuit className="w-5 h-5 text-[#0066FF]"/>
-              <h3 className="text-white font-medium">AI Generated Insights</h3>
-            </div>
-            <div className="space-y-4 relative z-10">
-              <div className="p-3 rounded-lg bg-black/20">
-                <p className="text-xs text-zinc-300 leading-relaxed">
-                  <strong className="text-[#00C896]">Growth:</strong> 94% cooperative retention signals strong product-market fit.
-                </p>
-              </div>
-              <div className="p-3 rounded-lg bg-black/20">
-                <p className="text-xs text-zinc-300 leading-relaxed">
-                  <strong className="text-[#FF3B3B]">Risk:</strong> High Kenya telecom dependency; diversify payment rails.
-                </p>
-              </div>
-              <div className="p-3 rounded-lg bg-black/20">
-                <p className="text-xs text-zinc-300 leading-relaxed">
-                  <strong className="text-[#0066FF]">Upside:</strong> West Africa expansion adds +40% TAM over 18 months.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Stats */}
-          <div className="p-3.5 rounded-xl bg-white/5 space-y-4">
-            <h3 className="text-white font-medium mb-2">Company Details</h3>
-            <div className="flex justify-between items-center py-2">
-              <span className="text-zinc-500 text-sm">Founded</span>
-              <span className="text-white text-sm">2023</span>
-            </div>
-            <div className="flex justify-between items-center py-2">
-              <span className="text-zinc-500 text-sm">Headquarters</span>
-              <span className="text-white text-sm">Lagos, Nigeria</span>
-            </div>
-            <div className="flex justify-between items-center py-2">
-              <span className="text-zinc-500 text-sm">Employees</span>
-              <span className="text-white text-sm">45-100</span>
-            </div>
-            <div className="flex justify-between items-center py-2">
-              <span className="text-zinc-500 text-sm">Website</span>
-              <a href="https://agripay.africa"target="_blank"rel="noopener noreferrer"className="text-[#0066FF] text-sm flex items-center gap-1 hover:underline">
-                agripay.africa <ExternalLink className="w-3 h-3"/>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Invest Modal */}
-      <AnimatePresence>
-        {showInvestModal && (
-          <motion.div 
-            key="invest-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          >
-            <div 
-              onClick={() => setShowInvestModal(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-md bg-[#0A0F1C] rounded-xl shadow-2xl p-3.5 overflow-hidden"
-            >
-              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#00C896] to-[#0066FF]"/>
-              <div className="flex justify-between items-center mb-3">
-                
-                <button onClick={() => setShowInvestModal(false)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
-                  <X className="w-5 h-5"/>
-                </button>
-              </div>
-              
-              <div className="space-y-4">
-                <div className="p-4 rounded-lg bg-white/5 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00C896] to-[#0066FF] flex items-center justify-center shrink-0">
-                    <span className="text-lg font-bold text-white">AP</span>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-medium">Naspers</h3>
-                    <p className="text-sm text-zinc-400">Series A Equity</p>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Investment Amount</label>
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400">$</span>
-                    <input 
-                      type="number" 
-                      value={investmentAmount} 
-                      onChange={(e) => setInvestmentAmount(Number(e.target.value))}
-                      className="w-full bg-black/40 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
-                    />
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-white/5 space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-zinc-400">Company Name</span>
-                    <span className="text-white font-medium">Naspers</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-zinc-400">Investment Amount</span>
-                    <span className="text-white font-medium font-mono">${investmentAmount.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-zinc-400">Equity Earned</span>
-                    <span className="text-white font-medium font-mono">{equityEarned.toFixed(2)}%</span>
-                  </div>
-                  <div className="flex justify-between text-sm pt-2">
-                    <span className="text-zinc-400">Quarterly Return</span>
-                    <span className="text-[#00C896] font-bold font-mono">~{quarterlyReturn}%</span>
-                  </div>
-                </div>
-
-                <div className="flex gap-3 mt-4">
-                  <button 
-                    onClick={() => setShowInvestModal(false)}
-                    className="flex-1 py-4 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-all"
-                  >
-                    Cancel
-                  </button>
-                  <button 
-                    onClick={() => {
-                      setShowInvestModal(false);
-                      setActiveTab('portfolio');
-                    }}
-                    className="flex-1 py-4 rounded-xl bg-gradient-to-r from-[#0066FF] to-[#00C896] text-white font-bold hover:shadow-[0_0_20px_rgba(0,102,255,0.4)] transition-all"
-                  >
-                    Confirm Investment
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Document Preview Modal */}
-      <AnimatePresence>
-        {previewDoc && (
-          <motion.div 
-            key="doc-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          >
-            <div 
-              onClick={() => setPreviewDoc(null)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full h-[80vh] bg-[#0A0F1C] rounded-xl shadow-2xl flex flex-col overflow-hidden"
-            >
-              <div className="flex justify-between items-center p-4 bg-white/5">
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${previewDoc.name.endsWith('.xlsx') ?'bg-[#00C896]/10 text-[#00C896]':'bg-[#0066FF]/10 text-[#0066FF]'}`}>
-                    {previewDoc.name.endsWith('.xlsx') ? <FileSpreadsheet className="w-5 h-5"/> : <FileText className="w-5 h-5"/>}
-                  </div>
-                  <div>
-                    <h3 className="text-white font-medium">{previewDoc.name}</h3>
-                    <p className="text-xs text-zinc-400">{previewDoc.size} • {previewDoc.date}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      triggerDocDownload(
-                        `${previewDoc.name}.txt`,
-                        `Document: ${previewDoc.name}\nCategory: ${previewDoc.type}\nSize: ${previewDoc.size}\nDate: ${previewDoc.date}\nVerified by AfriQuantX Data Room.\n`
-                      )
-                    }
-                    className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white text-sm font-medium transition-colors flex items-center gap-2"
-                  >
-                    <Download className="w-4 h-4"/> Download
-                  </button>
-                  <button onClick={() => setPreviewDoc(null)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
-                    <X className="w-5 h-5"/>
-                  </button>
-                </div>
-              </div>
-              
-              <div className="flex-1 bg-zinc-900/50 flex flex-col p-4 overflow-hidden">
-                {previewDoc.name.endsWith('.xlsx') ? (
-                  <div className="flex-1 bg-white rounded-xl overflow-hidden flex flex-col">
-                    <div className="h-10 bg-zinc-50 flex items-center px-4 gap-4">
-                      <div className="flex gap-1">
-                        <div className="w-3 h-3 rounded-full bg-red-400"/>
-                        <div className="w-3 h-3 rounded-full bg-amber-400"/>
-                        <div className="w-3 h-3 rounded-full bg-green-400"/>
-                      </div>
-                      <div className="flex-1 text-center text-xs font-medium text-zinc-500">
-                        {previewDoc.name} - Read Only
-                      </div>
-                    </div>
-                    <div className="flex-1 p-4 overflow-auto">
-                      <table className="w-full text-sm text-left text-zinc-600">
-                        <thead className="text-xs text-zinc-700 bg-zinc-100 uppercase">
-                          <tr>
-                            <th className="px-2.5 py-2 bg-white/[0.03]">Shareholder</th>
-                            <th className="px-2.5 py-2 bg-white/[0.03]">Shares</th>
-                            <th className="px-2.5 py-2 bg-white/[0.03]">Ownership %</th>
-                            <th className="px-2.5 py-2 bg-white/[0.03]">Class</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr className="bg-white">
-                            <td className="px-2.5 py-2 font-medium text-zinc-900 bg-white/[0.03]">Founders</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">5,000,000</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">50.0%</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">Common</td>
-                          </tr>
-                          <tr className="bg-zinc-50">
-                            <td className="px-2.5 py-2 font-medium text-zinc-900 bg-white/[0.03]">Seed Investors</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">2,500,000</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">25.0%</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">Preferred Seed</td>
-                          </tr>
-                          <tr className="bg-white">
-                            <td className="px-2.5 py-2 font-medium text-zinc-900 bg-white/[0.03]">Series A Investors</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">1,500,000</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">15.0%</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">Preferred A</td>
-                          </tr>
-                          <tr className="bg-zinc-50">
-                            <td className="px-2.5 py-2 font-medium text-zinc-900 bg-white/[0.03]">Option Pool</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">1,000,000</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">10.0%</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">Options</td>
-                          </tr>
-                          <tr className="bg-zinc-100 font-bold">
-                            <td className="px-2.5 py-2 text-zinc-900 bg-white/[0.03]">Total</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">10,000,000</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]">100.0%</td>
-                            <td className="px-2.5 py-2 bg-white/[0.03]"></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
+                    ))}
                   </div>
                 ) : (
-                  <div className="flex-1 bg-zinc-800 rounded-xl overflow-hidden flex flex-col items-center py-3.5 px-4 overflow-y-auto">
-                    <div className="w-full bg-white shadow-2xl min-h-[800px] p-5 flex flex-col">
-                      <div className="pb-6 mb-4 flex justify-between items-end">
-                        <div className="text-sm font-bold text-zinc-900 tracking-tight">Naspers</div>
-                        <div className="text-sm text-zinc-500 uppercase tracking-widest">{previewDoc.type}</div>
-                      </div>
-                      
-                      <div className="flex-1 space-y-3 text-zinc-800">
-                        
-                        
-                        <div className="space-y-4">
-                          
-                          <p className="leading-relaxed">
-                            Naspers digitizes agricultural supply chains, payments, and crop receipts for cooperatives.
-                          </p>
-                          <p className="leading-relaxed">
-                            Operating in Nigeria, Kenya, and Ghana with $2M+ monthly volume (+15% MoM).
-                          </p>
-                        </div>
-
-                        <div className="space-y-4 mt-8">
-                          
-                          <div className="grid grid-cols-2 gap-3 mt-4">
-                            <div className="bg-zinc-50 p-4 rounded-lg">
-                              <div className="text-sm text-zinc-500 mb-1">Q2 2025 Revenue</div>
-                              <div className="text-sm font-bold text-zinc-900">$850,000</div>
-                            </div>
-                            <div className="bg-zinc-50 p-4 rounded-lg">
-                              <div className="text-sm text-zinc-500 mb-1">Gross Margin</div>
-                              <div className="text-sm font-bold text-zinc-900">68%</div>
-                            </div>
-                            <div className="bg-zinc-50 p-4 rounded-lg">
-                              <div className="text-sm text-zinc-500 mb-1">Active Users</div>
-                              <div className="text-sm font-bold text-zinc-900">11,500+</div>
-                            </div>
-                            <div className="bg-zinc-50 p-4 rounded-lg">
-                              <div className="text-sm text-zinc-500 mb-1">CAC</div>
-                              <div className="text-sm font-bold text-zinc-900">$12.50</div>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="mt-auto pt-5 text-center text-xs text-zinc-400">
-                          CONFIDENTIAL AND PROPRIETARY - DO NOT DISTRIBUTE
-                          <br />
-                          Page 1 of 12
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <p className="text-xs text-slate-400">Quarterly earnings do not apply to sovereign or ETF instruments.</p>
                 )}
               </div>
-            </motion.div>
-          </motion.div>
+
+              <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+                <h2 className="text-sm font-bold text-white">Dividend & Coupon History</h2>
+                {security.dividends.length > 0 ? (
+                  <div className="divide-y divide-white/[0.05] text-xs font-mono tabular-nums">
+                    {security.dividends.map((d) => (
+                      <div key={d.exDate} className="py-2.5 flex items-center justify-between">
+                        <span className="text-white font-semibold">{d.type} · Ex {d.exDate}</span>
+                        <span className="text-slate-400">Pay {d.payDate}</span>
+                        <span className="text-emerald-400 font-bold">
+                          ${d.amountUsd.toFixed(2)} ({d.yieldPct}%)
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-400">Growth issuer reinvests operating cash flows into expansion.</p>
+                )}
+              </div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+
+        {/* Tab 3: Board of Directors, Governance & IR Contact */}
+        {tab === 'governance' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                Board of Directors & Governance Oversight
+              </h2>
+              <div className="divide-y divide-white/[0.05] text-xs">
+                {security.board.map((member) => (
+                  <div key={member.name} className="py-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div className="font-bold text-white">{member.name}</div>
+                      <div className="text-slate-400">{member.role}</div>
+                    </div>
+                    <div className="text-right font-mono text-slate-300">
+                      <div>{member.independent ? 'Independent' : 'Executive / Non-Indep'}</div>
+                      <div className="text-slate-500">Tenure: {member.tenure}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-4">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#D9A94E]" />
+                Investor Relations Contact
+              </h2>
+              <div className="space-y-2.5 text-xs text-slate-300">
+                <div className="font-semibold text-white">{security.irContact.officer}</div>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-slate-400" />
+                  <span>{security.irContact.email}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+                  <span className="font-mono">{security.irContact.phone}</span>
+                </div>
+                <div className="text-slate-400 pt-1">{security.irContact.office}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 4: Downloadable Reports & Official Announcements */}
+        {tab === 'reports' && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#D9A94E]" />
+                Downloadable Annual Reports & Governance Filings
+              </h2>
+              <div className="space-y-2">
+                {[
+                  'FY2026 Audited Annual Financial Report',
+                  'Q3 2026 Interim Disclosure & Ratio Pack',
+                  'Corporate Governance Charter & King IV Audit',
+                  'ESG Sustainability & Carbon Assurance Report',
+                ].map((doc) => (
+                  <button
+                    key={doc}
+                    type="button"
+                    onClick={() => downloadReport(doc, 'txt')}
+                    className="w-full p-3 rounded-lg bg-black/30 hover:bg-white/[0.06] border border-white/[0.05] flex items-center justify-between text-xs text-left transition-colors cursor-pointer"
+                  >
+                    <span className="font-medium text-white">{doc}</span>
+                    <span className="text-[#D9A94E] inline-flex items-center gap-1 font-mono shrink-0">
+                      <Download className="w-3.5 h-3.5" />
+                      Download
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-emerald-400" />
+                Company Announcements
+              </h2>
+              <div className="divide-y divide-white/[0.05] text-xs">
+                {security.announcements.map((ann) => (
+                  <div key={ann.id} className="py-3 space-y-1">
+                    <div className="text-slate-400 font-mono text-[11px]">
+                      {ann.date} · {ann.category}
+                    </div>
+                    <div className="font-semibold text-white">{ann.title}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
