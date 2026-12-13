@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Play, Pause, Volume2, VolumeX, Maximize2, ShieldCheck, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { LiveMarketTicker } from './LiveMarketTicker';
+import { Play, Pause, Volume2, VolumeX, CheckCircle2 } from 'lucide-react';
 
 interface PlatformVideoPlayerSectionProps {
   videoId?: string;
@@ -18,16 +16,10 @@ export function PlatformVideoPlayerSection({
   const [isMuted, setIsMuted] = useState(true);
 
   return (
-    <div className="relative w-full bg-[#000000] text-white overflow-hidden">
-      
-      {/* Integrated Live Market Ticker in Video Section */}
-      <div className="w-full">
-        <LiveMarketTicker />
-      </div>
-
+    <div className="relative w-full bg-[#071426] text-white overflow-hidden">
       <div className="relative py-14 sm:py-20">
         {/* Glow Backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] bg-gradient-to-r from-blue-600/15 via-emerald-500/15 to-[#D9A94E]/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] bg-gradient-to-r from-[#1769FF]/15 via-[#00B88A]/12 to-[#D7A94B]/10 rounded-full blur-[140px] pointer-events-none" />
 
         {/* Main Centered Container */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 space-y-6">

@@ -1,22 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(:not(.light-mode), :not(.light-mode) *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-revolut-black: #07090E;
-  --color-revolut-ink: #0D111A;
-  --color-revolut-grey: #F5F5F7;
-  --color-revolut-darkgrey: #E5E5EA;
-  --color-revolut-blue: #0666EB;
+  --color-navy-950: #071426;
+  --color-navy-900: #101F35;
+  --color-electric-blue: #1769FF;
+  --color-market-green: #00B88A;
+  --color-market-red: #E84B55;
+  --color-gold-premium: #D7A94B;
+  --color-slate-muted: #8B98AA;
+
+  --color-revolut-black: #071426;
+  --color-revolut-ink: #101F35;
+  --color-revolut-grey: #F5F7FA;
+  --color-revolut-darkgrey: #E5E9F0;
+  --color-revolut-blue: #1769FF;
   --color-revolut-violet: #7C4DFF;
-  --color-revolut-green: #00C805;
-  --color-revolut-emerald: #10B981;
-  --color-revolut-gold: #F5A623;
+  --color-revolut-green: #00B88A;
+  --color-revolut-emerald: #00B88A;
+  --color-revolut-gold: #D7A94B;
 
-  --animate-ticker: ticker 30s linear infinite;
+  --animate-ticker: ticker 42s linear infinite;
 
   @keyframes ticker {
     0% { transform: translateX(0); }
@@ -36,7 +44,7 @@
 
 @layer base {
   body {
-    @apply bg-[#07090E] text-slate-100 antialiased selection:bg-emerald-400/30 selection:text-white;
+    @apply bg-[#071426] text-slate-100 antialiased selection:bg-[#1769FF]/30 selection:text-white;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -122,6 +130,51 @@
   }
   .perspective-1000 {
     perspective: 1000px;
+  }
+  .glass-card-dark {
+    background-color: rgba(16, 31, 53, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px rgba(3, 10, 22, 0.35);
+    transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  }
+  .glass-card-dark:hover {
+    box-shadow: inset 0 0 0 1px rgba(23, 105, 255, 0.45), 0 18px 40px rgba(3, 10, 22, 0.52);
+  }
+  .glass-card-light {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgba(7, 20, 38, 0.08), 0 6px 24px rgba(7, 20, 38, 0.04);
+    transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card-light:hover {
+    box-shadow: inset 0 0 0 1px rgba(23, 105, 255, 0.35), 0 16px 36px rgba(7, 20, 38, 0.09);
+  }
+  .hairline-dark {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  }
+  .hairline-light {
+    box-shadow: inset 0 0 0 1px rgba(7, 20, 38, 0.09);
+  }
+  .animate-ticker-pauseable {
+    animation: ticker 44s linear infinite;
+  }
+  .group:hover .animate-ticker-pauseable,
+  .animate-ticker-pauseable:hover,
+  .animate-ticker-pauseable:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker-pauseable,
+  .animate-ticker,
+  .animate-spin,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
   }
 }
 

@@ -48,7 +48,7 @@ import { ExchangeNewsAnnouncements } from './components/ExchangeNewsAnnouncement
 import { ExchangeRegulationHub } from './components/ExchangeRegulationHub';
 import { InvestorEducationCenter } from './components/InvestorEducationCenter';
 import { ExchangePortalsHub } from './components/ExchangePortalsHub';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
 import {
   canRoleAccessTab,
   getCompanyPositionMeta,
@@ -916,7 +916,7 @@ export default function App() {
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}>
       <AnimatePresence mode="wait">
         {isLoading && (
           <InitialLoader key="initial-loader" onLoaded={() => setIsLoading(false)} />
@@ -927,6 +927,6 @@ export default function App() {
       </div>
       {mainContent()}
       <CookieConsentBanner />
-    </>
+    </MotionConfig>
   );
 }

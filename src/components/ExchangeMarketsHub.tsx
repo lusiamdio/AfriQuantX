@@ -1,15 +1,12 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
-  Activity,
   ArrowDownRight,
   ArrowUpRight,
   BarChart3,
-  BookOpen,
   CheckCircle2,
-  Clock,
   FileCheck2,
   Search,
-  ShieldCheck,
 } from 'lucide-react';
 import {
   ComposedChart,
@@ -181,12 +178,12 @@ export function ExchangeMarketsHub({
   };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#071426] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Page Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
           <div className="space-y-1.5">
-            <p className="text-xs font-mono text-emerald-400">
+            <p className="text-xs font-mono uppercase tracking-wider text-[#00B88A]">
               {initialMode === 'trading'
                 ? 'Electronic Trading & Licensed Broker Routing'
                 : 'Real-Time Market Intelligence & Order Book'}
@@ -196,7 +193,7 @@ export function ExchangeMarketsHub({
                 ? 'Exchange Order Execution & Settlement'
                 : 'Pan-African Stock Market Data & Indices'}
             </h1>
-            <p className="text-sm text-slate-400 max-w-2xl">
+            <p className="text-sm text-[#8B98AA] max-w-2xl">
               Live equities, corporate bonds, sovereign notes, and ETFs with multi-venue order book visibility and broker-routed settlement.
             </p>
           </div>
@@ -205,14 +202,14 @@ export function ExchangeMarketsHub({
             <button
               type="button"
               onClick={() => onNavigateTab?.('companies')}
-              className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
               Listed Companies Directory
             </button>
             <button
               type="button"
               onClick={() => onNavigateTab?.('brokers')}
-              className="px-4 py-2 rounded-lg bg-[#D9A94E] hover:bg-[#e5b75f] text-xs font-bold text-[#0D0F13] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#1769FF] hover:bg-[#2a77ff] text-xs font-bold text-white transition-colors cursor-pointer"
             >
               Licensed Broker Desk
             </button>
@@ -224,21 +221,21 @@ export function ExchangeMarketsHub({
           {MARKET_INDICES.map((idx) => (
             <div
               key={idx.symbol}
-              className="rounded-lg bg-[#0D111A] border border-white/[0.06] p-3 space-y-1"
+              className="rounded-xl glass-card-dark p-3 space-y-1"
             >
               <div className="flex items-center justify-between text-[11px] font-mono">
                 <span className="font-bold text-white">{idx.symbol}</span>
-                <span className="text-emerald-400">{idx.status}</span>
+                <span className="text-[#00B88A]">{idx.status}</span>
               </div>
               <div className="text-base font-bold text-white font-mono tabular-nums">
                 {idx.value.toLocaleString()}
               </div>
               <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
-                <span className={idx.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                <span className={idx.changePct >= 0 ? 'text-[#00B88A]' : 'text-[#E84B55]'}>
                   {idx.changePct >= 0 ? '+' : ''}
                   {idx.changePct.toFixed(2)}%
                 </span>
-                <span className="text-slate-500">${idx.volumeUsdM.toFixed(0)}M vol</span>
+                <span className="text-[#8B98AA]">${idx.volumeUsdM.toFixed(0)}M vol</span>
               </div>
             </div>
           ))}
@@ -248,10 +245,10 @@ export function ExchangeMarketsHub({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left 8 Cols: Active Instrument Quote & Interactive OHLC/Volume Chart */}
           <div className="lg:col-span-8 space-y-4">
-            <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-4 sm:p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/[0.06]">
+            <div className="rounded-2xl glass-card-dark p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
+                  <div className="flex items-center gap-2 text-xs text-[#8B98AA] font-mono">
                     <span>{activeSecurity.exchange}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeSecurity.segment}</span>
@@ -265,7 +262,7 @@ export function ExchangeMarketsHub({
                     <button
                       type="button"
                       onClick={() => onSelectCompany?.(activeSecurity.id)}
-                      className="text-xs font-medium text-[#D9A94E] hover:underline cursor-pointer"
+                      className="text-xs font-medium text-[#1769FF] hover:underline cursor-pointer"
                     >
                       View Company Profile
                     </button>
@@ -278,7 +275,7 @@ export function ExchangeMarketsHub({
                   </div>
                   <div
                     className={`text-xs font-mono tabular-nums inline-flex items-center gap-1 ${
-                      activeSecurity.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                      activeSecurity.changePct >= 0 ? 'text-[#00B88A]' : 'text-[#E84B55]'
                     }`}
                   >
                     {activeSecurity.changePct >= 0 ? (
@@ -334,22 +331,29 @@ export function ExchangeMarketsHub({
 
               {/* Timeframe Switcher */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-[#8B98AA]">
                   Price Action & Intraday Turnover
                 </span>
-                <div className="flex items-center gap-1 p-1 bg-black/40 rounded-lg">
+                <div className="flex items-center gap-1 p-1 bg-[#071426] rounded-xl hairline-dark">
                   {(['1D', '1W', '1M', '1Y', 'ALL'] as const).map((tf) => (
                     <button
                       key={tf}
                       type="button"
                       onClick={() => setTimeframe(tf)}
-                      className={`px-2.5 py-1 rounded text-xs font-mono transition-colors cursor-pointer ${
+                      className={`relative px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
                         timeframe === tf
-                          ? 'bg-white text-slate-950 font-bold'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'text-white font-bold'
+                          : 'text-[#8B98AA] hover:text-white'
                       }`}
                     >
-                      {tf}
+                      {timeframe === tf && (
+                        <motion.span
+                          layoutId="chartTimeframeTab"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-lg bg-[#1769FF]"
+                        />
+                      )}
+                      <span className="relative z-10">{tf}</span>
                     </button>
                   ))}
                 </div>
@@ -360,34 +364,34 @@ export function ExchangeMarketsHub({
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={chartSeries}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
-                    <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
+                    <XAxis dataKey="date" stroke="#8B98AA" fontSize={11} />
                     <YAxis
                       yAxisId="price"
                       domain={['auto', 'auto']}
-                      stroke="#64748b"
+                      stroke="#8B98AA"
                       fontSize={11}
                       tickFormatter={(v) => `$${v}`}
                     />
                     <YAxis yAxisId="vol" orientation="right" hide />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0A0D14',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        borderRadius: '8px',
+                        backgroundColor: '#071426',
+                        border: '1px solid rgba(23,105,255,0.35)',
+                        borderRadius: '10px',
                         fontSize: '12px',
                       }}
                     />
                     <Bar
                       yAxisId="vol"
                       dataKey="volume"
-                      fill="rgba(59, 130, 246, 0.18)"
+                      fill="rgba(23, 105, 255, 0.22)"
                       name="Volume"
                       radius={[2, 2, 0, 0]}
                     />
                     <Bar
                       yAxisId="price"
                       dataKey="high"
-                      fill="rgba(217, 169, 78, 0.22)"
+                      fill="rgba(215, 169, 75, 0.2)"
                       barSize={6}
                       name="Session High"
                     />
@@ -395,7 +399,7 @@ export function ExchangeMarketsHub({
                       yAxisId="price"
                       type="monotone"
                       dataKey="close"
-                      stroke="#10b981"
+                      stroke="#00B88A"
                       strokeWidth={2.5}
                       dot={false}
                       name="Close ($)"
@@ -404,8 +408,8 @@ export function ExchangeMarketsHub({
                       yAxisId="price"
                       type="monotone"
                       dataKey="open"
-                      stroke="#D9A94E"
-                      strokeWidth={1.2}
+                      stroke="#1769FF"
+                      strokeWidth={1.5}
                       strokeDasharray="4 4"
                       dot={false}
                       name="Open ($)"
@@ -416,10 +420,10 @@ export function ExchangeMarketsHub({
             </div>
 
             {/* Level 2 Order Book Depth */}
-            <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-4 sm:p-5 space-y-3">
+            <div className="rounded-2xl glass-card-dark p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-[#D9A94E]" />
+                  <BarChart3 className="w-4 h-4 text-[#1769FF]" />
                   Live Level-2 Market Depth — {activeSecurity.ticker}
                 </h3>
                 <span className="text-xs font-mono text-slate-400">
@@ -467,26 +471,26 @@ export function ExchangeMarketsHub({
           <div className="lg:col-span-4 space-y-4">
             <form
               onSubmit={handlePlaceOrder}
-              className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-4 sm:p-5 space-y-4"
+              className="rounded-2xl glass-card-dark p-4 sm:p-5 space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white">Order Execution Ticket</h3>
-                <span className="text-[11px] font-mono text-emerald-400">Direct / Broker</span>
+                <span className="text-[11px] font-mono text-[#00B88A]">Direct / Broker</span>
               </div>
 
               {/* Buy / Sell Segmented Toggle */}
-              <div className="grid grid-cols-2 gap-1 p-1 bg-black/40 rounded-lg">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-[#071426] rounded-xl hairline-dark">
                 {(['Buy', 'Sell'] as const).map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => setSide(s)}
-                    className={`py-2 rounded-md text-xs font-bold transition-colors cursor-pointer ${
+                    className={`py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       side === s
                         ? s === 'Buy'
-                          ? 'bg-emerald-500 text-slate-950'
-                          : 'bg-rose-500 text-white'
-                        : 'text-slate-400 hover:text-white'
+                          ? 'bg-[#00B88A] text-[#071426]'
+                          : 'bg-[#E84B55] text-white'
+                        : 'text-[#8B98AA] hover:text-white'
                     }`}
                   >
                     {s} {activeSecurity.ticker}
@@ -496,17 +500,17 @@ export function ExchangeMarketsHub({
 
               {/* Market / Limit / Stop */}
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-400 block">Order Type</label>
-                <div className="grid grid-cols-3 gap-1 p-1 bg-black/40 rounded-lg">
+                <label className="text-xs text-[#8B98AA] block">Order Type</label>
+                <div className="grid grid-cols-3 gap-1 p-1 bg-[#071426] rounded-xl hairline-dark">
                   {(['Market', 'Limit', 'Stop'] as const).map((t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setOrderType(t)}
-                      className={`py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         orderType === t
-                          ? 'bg-white text-slate-950'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'bg-[#1769FF] text-white'
+                          : 'text-[#8B98AA] hover:text-white'
                       }`}
                     >
                       {t}
@@ -517,17 +521,17 @@ export function ExchangeMarketsHub({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Quantity</label>
+                  <label className="text-xs text-[#8B98AA] mb-1 block">Quantity</label>
                   <input
                     type="number"
                     min="1"
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
-                    className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#D9A94E]"
+                    className="w-full bg-[#071426] hairline-dark rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-400 mb-1 block">
+                  <label className="text-xs text-[#8B98AA] mb-1 block">
                     {orderType === 'Market' ? 'Indicative Price' : `${orderType} Price ($)`}
                   </label>
                   <input
@@ -541,30 +545,30 @@ export function ExchangeMarketsHub({
                     }
                     placeholder={activeSecurity.price.toFixed(2)}
                     onChange={(e) => setLimitPrice(e.target.value)}
-                    className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-white disabled:opacity-60 focus:outline-none focus:border-[#D9A94E]"
+                    className="w-full bg-[#071426] hairline-dark rounded-xl px-3 py-2 text-xs font-mono text-white disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs text-slate-400 mb-1 block">
+                <label className="text-xs text-[#8B98AA] mb-1 block">
                   Licensed Broker / Execution Member
                 </label>
                 <select
                   value={executionVenue}
                   onChange={(e) => setExecutionVenue(e.target.value)}
-                  className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D9A94E]"
+                  className="w-full bg-[#071426] hairline-dark rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
                 >
                   {INITIAL_BROKERS.map((b) => (
-                    <option key={b.id} value={b.firmCode} className="bg-[#0D111A]">
+                    <option key={b.id} value={b.firmCode} className="bg-[#071426]">
                       {b.name} ({b.firmCode})
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">Est. Order Value</span>
+              <div className="pt-2 flex items-center justify-between text-xs font-mono" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}>
+                <span className="text-[#8B98AA]">Est. Order Value</span>
                 <span className="text-white font-bold tabular-nums">
                   $
                   {(
@@ -580,7 +584,7 @@ export function ExchangeMarketsHub({
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-lg bg-[#D9A94E] hover:bg-[#e5b75f] text-[#0D0F13] font-bold text-xs transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#1769FF] hover:bg-[#2a77ff] text-white font-bold text-xs transition-colors cursor-pointer"
               >
                 Submit {orderType} {side} Order
               </button>
@@ -588,26 +592,26 @@ export function ExchangeMarketsHub({
               {orderNotice && (
                 <div
                   role="status"
-                  className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-300 text-xs flex items-start gap-2"
+                  className="p-2.5 rounded-xl bg-[#00B88A]/10 text-[#00B88A] text-xs flex items-start gap-2"
                 >
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{orderNotice}</span>
                 </div>
               )}
 
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[11px] text-[#8B98AA] leading-relaxed">
                 Orders execute through regulated trading members with pre-trade KYC, AML, and settlement verification.
               </p>
             </form>
 
             {/* Currency Exchange Rates Table */}
-            <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-4 space-y-3">
+            <div className="rounded-2xl glass-card-dark p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white">Currency Exchange Rates</h3>
                 <button
                   type="button"
                   onClick={() => onNavigateTab?.('market-forex')}
-                  className="text-xs text-[#D9A94E] hover:underline cursor-pointer"
+                  className="text-xs text-[#1769FF] hover:underline cursor-pointer"
                 >
                   Full FX Desk
                 </button>
@@ -617,7 +621,7 @@ export function ExchangeMarketsHub({
                   <div key={fx.pair} className="py-2 flex items-center justify-between">
                     <span className="text-white font-semibold">{fx.pair}</span>
                     <span className="text-slate-300">{fx.rate.toFixed(fx.rate > 10 ? 2 : 4)}</span>
-                    <span className={fx.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                    <span className={fx.changePct >= 0 ? 'text-[#00B88A]' : 'text-[#E84B55]'}>
                       {fx.changePct >= 0 ? '+' : ''}
                       {fx.changePct.toFixed(2)}%
                     </span>
@@ -630,7 +634,7 @@ export function ExchangeMarketsHub({
 
         {/* All Listed Securities Board + Order Blotter */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 rounded-xl bg-[#0D111A] border border-white/[0.06] p-4 space-y-3">
+          <div className="lg:col-span-7 rounded-2xl glass-card-dark p-4 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 className="text-sm font-bold text-white">Market Quote Board</h3>
               <div className="flex flex-wrap items-center gap-2">

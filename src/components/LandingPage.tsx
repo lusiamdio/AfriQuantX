@@ -248,8 +248,10 @@ export function LandingPage({
     <div className="min-h-screen bg-white text-[#191C1F] font-sans selection:bg-[#0666EB] selection:text-white relative">
       {/* GLOBAL HEADER NAVBAR */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 h-[76px] transition-all duration-300 flex items-center ${
-          solidHeader ? 'bg-[#0D0F13]/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 h-[76px] transition-all duration-200 flex items-center ${
+          solidHeader
+            ? 'bg-[#071426]/92 backdrop-blur-md shadow-[inset_0_-1px_0_rgba(255,255,255,0.08),0_10px_30px_rgba(3,10,22,0.45)]'
+            : 'bg-[#071426]/55 backdrop-blur-sm'
         }`}
       >
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -290,7 +292,7 @@ export function LandingPage({
             >
               <img src="/logo.svg" alt="AfriQuantX Logo" className="w-7 h-7 object-contain shrink-0" />
               <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white drop-shadow-sm">
-                AfriQuant<span className="text-[#D9A94E]">X</span>
+                AfriQuant<span className="text-[#1769FF]">X</span>
               </span>
             </a>
           </div>
@@ -305,15 +307,16 @@ export function LandingPage({
                   e.preventDefault();
                   handleNavigatePage(item.id);
                 }}
-                className={`cursor-pointer whitespace-nowrap shrink-0 transition-all duration-200 relative py-1 px-0.5 ${
-                  currentPage === item.id ? 'text-white font-bold' : 'text-white/75 hover:text-white'
+                className={`cursor-pointer whitespace-nowrap shrink-0 transition-all duration-200 relative py-1.5 px-0.5 ${
+                  currentPage === item.id ? 'text-white font-bold' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {item.label}
                 {currentPage === item.id && (
                   <motion.div
                     layoutId="navIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D9A94E] rounded-full"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1769FF] rounded-full"
                   />
                 )}
               </a>
@@ -323,34 +326,42 @@ export function LandingPage({
               <button
                 type="button"
                 onClick={() => setExchangeMenuOpen((o) => !o)}
-                className="flex items-center gap-1 whitespace-nowrap shrink-0 py-1 px-1 text-white/80 hover:text-white cursor-pointer"
+                className="flex items-center gap-1 whitespace-nowrap shrink-0 py-1.5 px-1 text-slate-300 hover:text-white cursor-pointer"
                 aria-expanded={exchangeMenuOpen}
               >
                 <span>Portals</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${exchangeMenuOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${exchangeMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              {exchangeMenuOpen && (
-                <div className="absolute right-0 top-10 w-64 rounded-xl border border-slate-800 bg-[#0D0F13] p-2 shadow-2xl z-50">
-                  {EXCHANGE_MORE_MENU.map((sub) => (
-                    <a
-                      key={sub.id}
-                      href={sub.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigatePage(sub.id);
-                      }}
-                      className={`block rounded-lg px-3 py-2 text-xs font-medium transition ${
-                        currentPage === sub.id
-                          ? 'bg-[#D9A94E] text-[#0D0F13] font-bold'
-                          : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      {sub.label}
-                    </a>
-                  ))}
-                </div>
-              )}
+              <AnimatePresence>
+                {exchangeMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 top-10 w-64 rounded-xl bg-[#0B1A30]/98 backdrop-blur-md hairline-dark p-2 shadow-2xl z-50"
+                  >
+                    {EXCHANGE_MORE_MENU.map((sub) => (
+                      <a
+                        key={sub.id}
+                        href={sub.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavigatePage(sub.id);
+                        }}
+                        className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                          currentPage === sub.id
+                            ? 'bg-[#1769FF] text-white font-bold'
+                            : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        {sub.label}
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </nav>
 
@@ -363,7 +374,7 @@ export function LandingPage({
                   e.preventDefault();
                   onNavigateToDashboard();
                 }}
-                className="h-10 px-4 whitespace-nowrap shrink-0 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
+                className="h-10 px-4 whitespace-nowrap shrink-0 rounded-xl bg-[#1769FF] text-white hover:bg-[#2a77ff] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
               >
                 <span>Open Workspace</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -376,7 +387,7 @@ export function LandingPage({
                     e.preventDefault();
                     onNavigateToAuth?.();
                   }}
-                  className="text-sm font-semibold text-white/90 hover:text-[#D9A94E] transition-colors px-2.5 py-2 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="text-sm font-semibold text-slate-200 hover:text-[#1769FF] transition-colors px-2.5 py-2 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Log in
                 </a>
@@ -387,7 +398,7 @@ export function LandingPage({
                     e.preventDefault();
                     onNavigateToAuth?.();
                   }}
-                  className="h-10 px-4 whitespace-nowrap shrink-0 rounded-full bg-[#D9A94E] text-[#0D0F13] hover:bg-[#e5b75f] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-md cursor-pointer"
+                  className="h-10 px-4 whitespace-nowrap shrink-0 rounded-xl bg-[#1769FF] text-white hover:bg-[#2a77ff] font-bold text-sm tracking-tight transition-all duration-200 flex items-center gap-1.5 group shadow-[0_6px_20px_rgba(23,105,255,0.35)] cursor-pointer"
                 >
                   <span>Open Account</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -474,7 +485,7 @@ export function LandingPage({
                   setMobileMenuOpen(false);
                   onNavigateToAuth?.();
                 }}
-                className="block w-full text-center py-3.5 rounded-full bg-[#D9A94E] text-[#0D0F13] font-bold text-sm tracking-tight shadow-md"
+                className="block w-full text-center py-3.5 rounded-xl bg-[#1769FF] text-white font-bold text-sm tracking-tight shadow-md"
               >
                 Sign In / Open Account
               </a>
@@ -487,10 +498,10 @@ export function LandingPage({
       <AnimatePresence>
         {showStickyCTA && isHeroPage && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 30 }}
-            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.18 }}
             className="fixed bottom-6 right-6 z-40"
           >
             <a
@@ -499,7 +510,7 @@ export function LandingPage({
                 e.preventDefault();
                 onNavigateToAuth?.();
               }}
-              className="px-7 py-3.5 rounded-full bg-[#0A0A0A] hover:bg-black text-white text-sm font-bold shadow-[0_10px_30px_rgba(0,0,0,0.25)] flex items-center gap-3 group hover:scale-[1.03] transition-all"
+              className="px-6 py-3.5 rounded-xl bg-[#1769FF] hover:bg-[#2a77ff] text-white text-sm font-bold shadow-[0_12px_30px_rgba(23,105,255,0.4)] flex items-center gap-3 group hover:-translate-y-0.5 transition-all"
             >
               <span>Open AfriQuantX Account</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -508,9 +519,19 @@ export function LandingPage({
         )}
       </AnimatePresence>
 
-      {/* RENDER ACTIVE PAGE CONTENT */}
+      {/* RENDER ACTIVE PAGE CONTENT WITH FAST TRANSITION */}
       <main className={`relative z-10 ${isHeroPage ? '' : 'pt-[76px] bg-slate-50 min-h-screen'}`}>
-        {renderActivePage()}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${currentPage}:${selectedCompanyId ?? ''}`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {renderActivePage()}
+          </motion.div>
+        </AnimatePresence>
       </main>
       {!isHeroPage && (
         <SharedFooter onNavigatePage={handleNavigatePage} onNavigateToAuth={onNavigateToAuth} />

@@ -1,12 +1,10 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
-  Building2,
   Calendar,
   Download,
   GitCompare,
   Search,
-  TrendingDown,
-  TrendingUp,
 } from 'lucide-react';
 import {
   LineChart,
@@ -23,6 +21,7 @@ import {
   LISTED_SECURITIES,
   type ListingSegment,
 } from '../lib/exchangeData';
+import { InteractiveCompanyCard } from './ui/InteractiveCompanyCard';
 
 interface ListedCompaniesDirectoryProps {
   onSelectCompany: (companyId: string) => void;
@@ -39,7 +38,7 @@ const SEGMENTS: Array<'All' | ListingSegment> = [
   'ETFs',
 ];
 
-const COMPARE_COLORS = ['#D9A94E', '#10b981', '#38bdf8'];
+const COMPARE_COLORS = ['#1769FF', '#00B88A', '#D7A94B'];
 
 export function ListedCompaniesDirectory({
   onSelectCompany,
@@ -118,18 +117,18 @@ export function ListedCompaniesDirectory({
   };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#071426] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
           <div className="space-y-1.5">
-            <p className="text-xs font-mono text-[#D9A94E]">
+            <p className="text-xs font-mono uppercase tracking-wider text-[#1769FF]">
               Official Exchange Registry · All 6 Listing Segments
             </p>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Listed Companies & Securities Directory
             </h1>
-            <p className="text-sm text-slate-400 max-w-2xl">
+            <p className="text-sm text-[#8B98AA] max-w-2xl">
               Explore Main Board blue chips, AIM infrastructure issuers, SME Growth companies, corporate green bonds, sovereign notes, and ETFs.
             </p>
           </div>
@@ -137,15 +136,15 @@ export function ListedCompaniesDirectory({
             <button
               type="button"
               onClick={handleDownloadDirectoryCsv}
-              className="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Export Directory CSV
             </button>
             <button
               type="button"
-              onClick={() => onNavigateTab?.('ipo-launch')}
-              className="px-4 py-2 rounded-lg bg-[#D9A94E] hover:bg-[#e5b75f] text-xs font-bold text-[#0D0F13] cursor-pointer"
+              onClick={() => onNavigateTab?.('ipo-listings')}
+              className="px-4 py-2 rounded-xl bg-[#1769FF] hover:bg-[#2a77ff] text-xs font-bold text-white cursor-pointer"
             >
               Apply for Listing
             </button>
@@ -156,148 +155,81 @@ export function ListedCompaniesDirectory({
         <div className="space-y-3">
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8B98AA] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by company name, stock ticker, country, or industry..."
-                className="w-full bg-[#0D111A] border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D9A94E]"
+                className="w-full bg-[#101F35] hairline-dark rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8B98AA] focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
               />
             </div>
             <select
               value={sector}
               onChange={(e) => setSector(e.target.value)}
-              className="bg-[#0D111A] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D9A94E]"
+              className="bg-[#101F35] hairline-dark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
             >
               {sectors.map((s) => (
-                <option key={s} value={s} className="bg-[#0D111A]">
+                <option key={s} value={s} className="bg-[#071426]">
                   {s === 'All' ? 'All Sectors' : s}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 p-1 bg-[#0D111A] border border-white/[0.06] rounded-lg">
+          <div className="flex flex-wrap gap-1.5 p-1 bg-[#101F35] hairline-dark rounded-xl">
             {SEGMENTS.map((seg) => (
               <button
                 key={seg}
                 type="button"
                 onClick={() => setSegment(seg)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   segment === seg
-                    ? 'bg-white text-slate-950 font-semibold'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'text-white font-semibold'
+                    : 'text-[#8B98AA] hover:text-white'
                 }`}
               >
-                {seg}
+                {segment === seg && (
+                  <motion.span
+                    layoutId="directorySegmentTab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-[#1769FF]"
+                  />
+                )}
+                <span className="relative z-10">{seg}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Company Grid */}
+        {/* Interactive Company Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((sec) => {
-            const isCompared = compareIds.includes(sec.id);
-            return (
-              <article
-                key={sec.id}
-                className="rounded-xl bg-[#0D111A] border border-white/[0.07] p-4 flex flex-col justify-between space-y-4 hover:border-white/20 transition-colors"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center font-mono font-bold text-xs text-[#D9A94E] shrink-0">
-                        {sec.ticker}
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="text-sm font-bold text-white truncate">{sec.name}</h2>
-                        <p className="text-xs text-slate-400 truncate">
-                          {sec.exchange} · {sec.sector} · {sec.country}
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => toggleCompare(sec.id)}
-                      className={`px-2 py-1 rounded text-[11px] font-medium transition-colors cursor-pointer shrink-0 ${
-                        isCompared
-                          ? 'bg-[#D9A94E] text-[#0D0F13] font-bold'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10'
-                      }`}
-                    >
-                      {isCompared ? 'Comparing' : 'Compare'}
-                    </button>
-                  </div>
-
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
-                    {sec.description}
-                  </p>
-
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.06] text-xs font-mono tabular-nums">
-                    <div>
-                      <span className="text-[11px] font-sans text-slate-500 block">Share Price</span>
-                      <span className="font-bold text-white">${sec.price.toFixed(2)}</span>
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-sans text-slate-500 block">Day Change</span>
-                      <span
-                        className={`font-bold inline-flex items-center gap-0.5 ${
-                          sec.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                        }`}
-                      >
-                        {sec.changePct >= 0 ? (
-                          <TrendingUp className="w-3 h-3" />
-                        ) : (
-                          <TrendingDown className="w-3 h-3" />
-                        )}
-                        {sec.changePct >= 0 ? '+' : ''}
-                        {sec.changePct.toFixed(2)}%
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-sans text-slate-500 block">Market Cap</span>
-                      <span className="font-bold text-white">${sec.marketCapUsdB.toFixed(2)}B</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] text-xs">
-                  <span className="text-slate-400">
-                    {sec.segment} · ESG {sec.esgGrade}
-                  </span>
-                  <a
-                    href={`/companies/${encodeURIComponent(sec.id)}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectCompany(sec.id);
-                    }}
-                    className="font-semibold text-[#D9A94E] hover:underline cursor-pointer"
-                  >
-                    Open Profile
-                  </a>
-                </div>
-              </article>
-            );
-          })}
+          {filtered.map((sec) => (
+            <InteractiveCompanyCard
+              key={sec.id}
+              security={sec}
+              onSelectCompany={onSelectCompany}
+              isCompared={compareIds.includes(sec.id)}
+              onToggleCompare={toggleCompare}
+              variant="dark"
+            />
+          ))}
         </div>
 
         {/* Side-by-Side Company & Historical Performance Comparison */}
         {comparedCompanies.length > 0 && (
-          <section className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-5">
+          <section className="rounded-2xl glass-card-dark p-5 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <GitCompare className="w-4 h-4 text-[#D9A94E]" />
+                  <GitCompare className="w-4 h-4 text-[#1769FF]" />
                   Multi-Company Ratios & Rebased Historical Performance (Base 100)
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#8B98AA]">
                   Select up to 3 securities above to compare valuation multiples, dividend yield, and 30-session return trajectory.
                 </p>
               </div>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono text-[#8B98AA]">
                 {comparedCompanies.map((c) => c.ticker).join(' vs ')}
               </span>
             </div>
@@ -307,13 +239,13 @@ export function ListedCompaniesDirectory({
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={comparisonSeries}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
-                    <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
-                    <YAxis domain={['auto', 'auto']} stroke="#64748b" fontSize={11} />
+                    <XAxis dataKey="date" stroke="#8B98AA" fontSize={11} />
+                    <YAxis domain={['auto', 'auto']} stroke="#8B98AA" fontSize={11} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0A0D14',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        borderRadius: '8px',
+                        backgroundColor: '#071426',
+                        border: '1px solid rgba(23,105,255,0.35)',
+                        borderRadius: '10px',
                         fontSize: '12px',
                       }}
                     />
@@ -393,9 +325,9 @@ export function ListedCompaniesDirectory({
         )}
 
         {/* Corporate Action Calendar */}
-        <section className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+        <section className="rounded-2xl glass-card-dark p-5 space-y-3">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#D9A94E]" />
+            <Calendar className="w-4 h-4 text-[#1769FF]" />
             Upcoming Corporate Action Calendar
           </h2>
           <div className="divide-y divide-white/[0.05] text-xs">
@@ -408,7 +340,7 @@ export function ListedCompaniesDirectory({
                   <div className="font-semibold text-white">
                     {item.companyName} ({item.ticker}) — {item.actionType}
                   </div>
-                  <p className="text-slate-400">{item.details}</p>
+                  <p className="text-[#8B98AA]">{item.details}</p>
                 </div>
                 <span className="font-mono text-slate-300 shrink-0">{item.date}</span>
               </div>

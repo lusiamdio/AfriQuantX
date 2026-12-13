@@ -1,96 +1,167 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { TrendingUp, TrendingDown } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowDownRight, ArrowUpRight, PauseCircle } from 'lucide-react';
+import { LISTED_SECURITIES, MARKET_INDICES } from '../../lib/exchangeData';
 
-export interface TickerItem {
-  symbol: string;
-  name: string;
-  price: string;
-  change: string;
-  isPositive: boolean;
-  category: 'FOREX' | 'EQUITY' | 'EUROBOND' | 'PRE-IPO';
+interface LiveMarketTickerProps {
+  onNavigatePage?: (page: string) => void;
 }
 
-const LIVE_MARKET_DATA: TickerItem[] = [
-  { symbol: 'USD/NGN', name: 'Nigerian Naira', price: '1,480.50', change: '+1.12%', isPositive: true, category: 'FOREX' },
-  { symbol: 'FLW.PRE', name: 'Flutterwave Pre-IPO', price: '$3.20B', change: '+4.85%', isPositive: true, category: 'PRE-IPO' },
-  { symbol: 'JSE:TOP40', name: 'JSE Top 40 SA', price: '78,420.10', change: '+0.78%', isPositive: true, category: 'EQUITY' },
-  { symbol: 'NGX:ASI', name: 'NGX All-Share', price: '102,150.30', change: '+1.45%', isPositive: true, category: 'EQUITY' },
-  { symbol: 'NG-2038', name: 'Nigeria Eurobond 7.875%', price: '88.45', change: '-0.24%', isPositive: false, category: 'EUROBOND' },
-  { symbol: 'MNP.PRE', name: 'Moniepoint Pre-IPO', price: '$1.05B', change: '+3.40%', isPositive: true, category: 'PRE-IPO' },
-  { symbol: 'USD/ZAR', name: 'South African Rand', price: '18.24', change: '-0.42%', isPositive: false, category: 'FOREX' },
-  { symbol: 'AQX-PA50', name: 'Pan-Africa 50 Index', price: '3,842.60', change: '+2.15%', isPositive: true, category: 'EQUITY' },
-  { symbol: 'NSE:20', name: 'Nairobi NSE 20', price: '1,754.10', change: '+0.35%', isPositive: true, category: 'EQUITY' },
-  { symbol: 'GH-2032', name: 'Ghana Eurobond 8.125%', price: '76.20', change: '+1.05%', isPositive: true, category: 'EUROBOND' },
-];
+interface TickerEntry {
+  id: string;
+  symbol: string;
+  label: string;
+  price: number;
+  changePct: number;
+  isIndex: boolean;
+}
 
-export function LiveMarketTicker({ className = '' }: { className?: string }) {
-  const tickerLoop = [...LIVE_MARKET_DATA, ...LIVE_MARKET_DATA];
+export function LiveMarketTicker({ onNavigatePage }: LiveMarketTickerProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+
+  const initialItems: TickerEntry[] = useMemo(() => {
+    const indices = MARKET_INDICES.slice(0, 4).map((idx) => ({
+      id: `idx:${idx.symbol}`,
+      symbol: idx.symbol,
+      label: idx.name,
+      price: idx.value,
+      changePct: idx.changePct,
+      isIndex: true,
+    }));
+    const equities = LISTED_SECURITIES.map((sec) => ({
+      id: sec.id,
+      symbol: sec.ticker,
+      label: sec.exchange,
+      price: sec.price,
+      changePct: sec.changePct,
+      isIndex: false,
+    }));
+    return [...indices, ...equities];
+  }, []);
+
+  const [entries, setEntries] = useState<TickerEntry[]>(initialItems);
+  const [flashId, setFlashId] = useState<string | null>(null);
+
+  // Periodic realistic quote updates (updates one instrument cleanly every 4.2s when active)
+  useEffect(() => {
+    if (shouldReduceMotion || hovered) return;
+    let pointer = 0;
+    const timer = window.setInterval(() => {
+      setEntries((prev) => {
+        const target = prev[pointer % prev.length];
+        if (!target) return prev;
+        const stepFactor = ((pointer % 3) - 1) * 0.0014 || 0.0011;
+        const updatedPrice = Number((target.price * (1 + stepFactor)).toFixed(2));
+        const updatedChange = Number((target.changePct + stepFactor * 100).toFixed(2));
+        setFlashId(target.id);
+        return prev.map((item) =>
+          item.id === target.id
+            ? { ...item, price: updatedPrice, changePct: updatedChange }
+            : item
+        );
+      });
+      pointer += 1;
+    }, 4200);
+
+    return () => window.clearInterval(timer);
+  }, [shouldReduceMotion, hovered]);
+
+  useEffect(() => {
+    if (!flashId) return;
+    const clear = window.setTimeout(() => setFlashId(null), 900);
+    return () => window.clearTimeout(clear);
+  }, [flashId]);
+
+  const handleSelect = (item: TickerEntry) => {
+    if (!onNavigatePage) return;
+    if (item.isIndex) {
+      onNavigatePage('markets');
+    } else {
+      onNavigatePage(`company:${item.id}`);
+    }
+  };
+
+  const trackEntries = shouldReduceMotion ? entries : [...entries, ...entries];
 
   return (
-    <div className={`w-full bg-[#0A0A0A] py-2.5 overflow-hidden relative ${className}`}>
-      
-      {/* Edge Fade Overlays */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0A0A0A] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0A0A0A] to-transparent z-10 pointer-events-none" />
-
+    <section
+      aria-label="Live market price ticker"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="group relative bg-[#071426] text-white shadow-[inset_0_-1px_0_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden select-none"
+    >
       <div className="flex items-center">
-        
-        {/* Fixed Left Live Badge */}
-        <div className="shrink-0 pl-6 pr-4 flex items-center gap-2 z-20 bg-[#0A0A0A]">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
+        {/* Left Feed Label */}
+        <div className="shrink-0 z-20 bg-[#101F35] px-4 py-2.5 flex items-center gap-2 shadow-[4px_0_16px_rgba(7,20,38,0.65)]">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1769FF]">
+            AQX Tape
           </span>
-          <span className="font-mono text-[11px] font-bold tracking-wider text-white uppercase flex items-center gap-1">
-            <span>LIVE</span>
-            <span className="text-[#10B981]">MARKETS</span>
+          <span className="text-[11px] text-[#8B98AA] hidden sm:inline">
+            {hovered ? 'Paused' : 'Indicative'}
           </span>
+          {hovered && <PauseCircle className="w-3.5 h-3.5 text-[#8B98AA]" aria-hidden="true" />}
         </div>
 
-        {/* Infinite Framer Motion Scrolling Container */}
-        <div className="flex overflow-hidden select-none">
-          <motion.div
-            className="flex items-center gap-2.5 whitespace-nowrap pl-6"
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{
-              repeat: Infinity,
-              ease: 'linear',
-              duration: 32,
-            }}
+        {/* Continuous Marquee Track */}
+        <div className="flex-1 overflow-hidden">
+          <div
+            className={`flex items-center whitespace-nowrap ${
+              shouldReduceMotion ? 'overflow-x-auto scrollbar-hide' : 'w-max animate-ticker-pauseable'
+            }`}
           >
-            {tickerLoop.map((item, idx) => (
-              <div
-                key={idx}
-                className="inline-flex items-center gap-2.5 px-3 py-1 rounded-lg bg-white/[0.04] transition-colors group cursor-pointer"
-              >
-                {/* Category Badge */}
-                <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded ${ item.category === 'PRE-IPO' ? 'bg-[#7C4DFF]/20 text-[#A78BFA]' : item.category === 'FOREX' ? 'bg-[#0666EB]/20 text-[#60A5FA]' : item.category === 'EUROBOND' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300' }`}>
-                  {item.category}
-                </span>
-
-                <span className="font-mono font-bold text-xs text-white group-hover:text-blue-300 transition-colors">
-                  {item.symbol}
-                </span>
-
-                <span className="font-mono text-xs text-zinc-300">
-                  {item.price}
-                </span>
-
-                <span className={`inline-flex items-center text-xs font-mono font-bold ${ item.isPositive ? 'text-[#10B981]' : 'text-red-400' }`}>
-                  {item.isPositive ? (
-                    <TrendingUp className="w-3 h-3 mr-0.5" />
-                  ) : (
-                    <TrendingDown className="w-3 h-3 mr-0.5" />
-                  )}
-                  {item.change}
-                </span>
-              </div>
-            ))}
-          </motion.div>
+            {trackEntries.map((item, idx) => {
+              const isPositive = item.changePct >= 0;
+              const isFlashing = flashId === item.id;
+              return (
+                <a
+                  key={`${item.id}-${idx}`}
+                  href={item.isIndex ? '/markets' : `/companies/${encodeURIComponent(item.id)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelect(item);
+                  }}
+                  className={`inline-flex items-center gap-2.5 px-4 py-2.5 text-xs transition-colors hover:bg-[#101F35]/90 cursor-pointer ${
+                    isFlashing ? 'bg-[#1769FF]/15' : ''
+                  }`}
+                >
+                  <span className="font-mono font-bold text-white tracking-tight">
+                    {item.symbol}
+                  </span>
+                  <span className="text-[11px] text-[#8B98AA] hidden md:inline">
+                    {item.label}
+                  </span>
+                  <motion.span
+                    key={`${item.id}-${item.price}`}
+                    initial={shouldReduceMotion ? false : { opacity: 0.6, y: -2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="font-mono font-semibold tabular-nums text-slate-100"
+                  >
+                    {item.isIndex ? item.price.toLocaleString(undefined, { minimumFractionDigits: 2 }) : `$${item.price.toFixed(2)}`}
+                  </motion.span>
+                  <span
+                    className={`font-mono font-semibold tabular-nums inline-flex items-center gap-0.5 ${
+                      isPositive ? 'text-[#00B88A]' : 'text-[#E84B55]'
+                    }`}
+                  >
+                    {isPositive ? (
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    ) : (
+                      <ArrowDownRight className="w-3 h-3" aria-hidden="true" />
+                    )}
+                    {isPositive ? '+' : ''}
+                    {item.changePct.toFixed(2)}%
+                  </span>
+                  <span className="text-white/15 pl-2" aria-hidden="true">
+                    ·
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </div>
-
       </div>
-    </div>
+    </section>
   );
 }

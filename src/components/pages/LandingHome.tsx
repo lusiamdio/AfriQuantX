@@ -33,6 +33,10 @@ import { AfriQuantXInvestmentBankSection } from '../ui/AfriQuantXInvestmentBankS
 import { PlatformVideoPlayerSection } from '../ui/PlatformVideoPlayerSection';
 import { AfricanPartnersMarquee } from '../ui/AfricanPartnersMarquee';
 import { RealTimePortfolioCommand } from '../ui/RealTimePortfolioCommand';
+import { LiveMarketTicker } from '../ui/LiveMarketTicker';
+import { InteractiveCompanyCard } from '../ui/InteractiveCompanyCard';
+import { GlobalMarketMap } from '../ui/GlobalMarketMap';
+import { MagneticButton } from '../ui/MagneticButton';
 import { AFRIQUANTX_FAQS } from '../../lib/seoManager';
 
 interface LandingHomeProps {
@@ -164,7 +168,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#191C1F] font-sans selection:bg-[#0666EB] selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-white text-[#071426] font-sans selection:bg-[#1769FF] selection:text-white overflow-x-hidden">
       
       {/* 1. HERO SECTION */}
       <PanAfricanHeroSection 
@@ -173,29 +177,91 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
         onNavigateToDashboard={onNavigateToDashboard}
       />
 
+      {/* 1B. ANIMATED LIVE MARKET TICKER (PAUSE ON HOVER) */}
+      <LiveMarketTicker onNavigatePage={onNavigatePage} />
+
+      {/* 1C. EXPLORE THE MARKET — QUICK-ACCESS EXCHANGE DIRECTORY */}
+      <section className="py-10 sm:py-12 bg-[#F5F7FA] px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                title: 'Listed Companies',
+                subtitle: 'Full equity & bond issuer registry across 6 segments',
+                page: 'companies',
+                icon: Building2,
+              },
+              {
+                title: 'Market Data & Trading',
+                subtitle: 'Live indices, Level-2 depth, and broker execution desk',
+                page: 'markets',
+                icon: BarChart3,
+              },
+              {
+                title: 'IPO & Listing Centre',
+                subtitle: 'Active bookbuilds, listings pipeline, and prospectuses',
+                page: 'ipo-listings',
+                icon: Landmark,
+              },
+              {
+                title: 'Investor Relations & Education',
+                subtitle: 'Dividend calendars, tax tools, and $100k simulator',
+                page: 'education',
+                icon: BookOpen,
+              },
+            ].map((item) => (
+              <motion.a
+                key={item.page}
+                href={`/${item.page}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage(item.page);
+                }}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.18 }}
+                className="group glass-card-light rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#1769FF] transition-colors shrink-0">
+                    <item.icon className="w-5 h-5" />
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#8B98AA] group-hover:text-[#1769FF] group-hover:translate-x-1 transition-all" />
+                </div>
+                <div className="mt-4">
+                  <h2 className="text-base font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors">
+                    {item.title}
+                  </h2>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.subtitle}</p>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2. HOMEPAGE LIVE STOCK EXCHANGE MARKET OVERVIEW */}
-      <section className="py-12 sm:py-16 bg-slate-950 text-white px-4 sm:px-8 border-b border-slate-800">
+      <section className="py-14 sm:py-16 bg-[#071426] text-white px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-amber-400">
-                Market Status: {mainIndex.status} · {mainIndex.hours}
+              <div className="text-xs font-mono uppercase tracking-wider text-[#00B88A]">
+                Market Status: {mainIndex.status} · {mainIndex.hours} · Indicative Feed
               </div>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                AfriQuantX Exchange — Live Market Overview
+                AfriQuantX Exchange — Market Overview
               </h2>
             </div>
             <div className="relative w-full lg:w-96">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8B98AA] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={marketSearch}
                 onChange={(e) => setMarketSearch(e.target.value)}
                 placeholder="Search listed stocks, bonds, ETFs (e.g. NPN, SCOM)..."
-                className="w-full rounded-xl bg-slate-900 border border-slate-700 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-amber-400"
+                className="w-full rounded-xl bg-[#101F35] hairline-dark pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8B98AA] outline-none focus:ring-2 focus:ring-[#1769FF]"
               />
               {searchMatches.length > 0 && (
-                <div className="absolute left-0 right-0 top-12 z-30 rounded-xl border border-slate-700 bg-slate-900 shadow-2xl divide-y divide-slate-800">
+                <div className="absolute left-0 right-0 top-12 z-30 rounded-xl bg-[#0B1A30] hairline-dark shadow-2xl divide-y divide-white/10">
                   {searchMatches.slice(0, 5).map((item) => (
                     <a
                       key={item.id}
@@ -204,13 +270,13 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                         e.preventDefault();
                         onNavigatePage(`company:${item.id}`);
                       }}
-                      className="flex items-center justify-between px-4 py-2.5 text-xs hover:bg-slate-800"
+                      className="flex items-center justify-between px-4 py-2.5 text-xs hover:bg-[#101F35]"
                     >
                       <div>
-                        <span className="font-mono font-bold text-amber-400">{item.ticker}</span>
+                        <span className="font-mono font-bold text-[#1769FF]">{item.ticker}</span>
                         <span className="ml-2 text-white">{item.name}</span>
                       </div>
-                      <span className="font-mono tabular-nums text-emerald-400">${item.price.toFixed(2)}</span>
+                      <span className="font-mono tabular-nums text-[#00B88A]">${item.price.toFixed(2)}</span>
                     </a>
                   ))}
                 </div>
@@ -218,32 +284,32 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             </div>
           </div>
 
-          {/* Main Dashboard Strip: Main Index, Market Cap, Daily Volume, Market Status */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">Main Index ({mainIndex.symbol})</div>
+          {/* Main Dashboard Strip: Glassmorphism KPI Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="rounded-xl glass-card-dark p-4">
+              <div className="text-xs text-[#8B98AA]">Main Index ({mainIndex.symbol})</div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="font-mono text-xl font-bold tabular-nums">{mainIndex.value.toLocaleString()}</span>
-                <span className="font-mono text-xs font-bold text-emerald-400">+{mainIndex.changePct}%</span>
+                <span className="font-mono text-xs font-bold text-[#00B88A]">+{mainIndex.changePct}%</span>
               </div>
             </div>
-            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">Listed Market Capitalisation</div>
+            <div className="rounded-xl glass-card-dark p-4">
+              <div className="text-xs text-[#8B98AA]">Listed Market Capitalisation</div>
               <div className="mt-1 font-mono text-xl font-bold tabular-nums">${totalCapUsdB.toFixed(1)}B</div>
             </div>
-            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">Daily Trading Volume</div>
+            <div className="rounded-xl glass-card-dark p-4">
+              <div className="text-xs text-[#8B98AA]">Daily Trading Volume</div>
               <div className="mt-1 font-mono text-xl font-bold tabular-nums">${dailyVolUsdM.toFixed(1)}M</div>
             </div>
-            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">Settlement & Surveillance</div>
-              <div className="mt-1 text-base font-bold text-emerald-400">T+0 Active · Continuous</div>
+            <div className="rounded-xl glass-card-dark p-4">
+              <div className="text-xs text-[#8B98AA]">Settlement & Surveillance</div>
+              <div className="mt-1 text-base font-bold text-[#00B88A]">T+0 Active · Continuous</div>
             </div>
           </div>
 
           {/* Chart + Movers Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 rounded-xl bg-slate-900/80 border border-slate-800 p-5 flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-2xl glass-card-dark p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-white">AQX Pan-African Benchmark Performance</h3>
@@ -253,7 +319,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                       e.preventDefault();
                       onNavigatePage('markets');
                     }}
-                    className="text-xs font-semibold text-amber-400 hover:underline"
+                    className="text-xs font-semibold text-[#1769FF] hover:underline"
                   >
                     Full Market Terminal
                   </a>
@@ -261,27 +327,40 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 <div className="mt-3 h-48 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={LISTED_SECURITIES[0].priceHistory}>
-                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} />
-                      <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} width={36} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: '12px' }} />
-                      <Area type="monotone" dataKey="close" stroke="#fbbf24" strokeWidth={2} fill="#fbbf24" fillOpacity={0.14} />
+                      <defs>
+                        <linearGradient id="overviewBlueGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#1769FF" stopOpacity={0.32} />
+                          <stop offset="100%" stopColor="#1769FF" stopOpacity={0.0} />
+                        </linearGradient>
+                      </defs>
+                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#8B98AA' }} tickLine={false} axisLine={false} />
+                      <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10, fill: '#8B98AA' }} tickLine={false} axisLine={false} width={36} />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: '#071426',
+                          borderColor: 'rgba(23,105,255,0.35)',
+                          borderRadius: '10px',
+                          fontSize: '12px',
+                        }}
+                      />
+                      <Area type="monotone" dataKey="close" stroke="#1769FF" strokeWidth={2.2} fill="url(#overviewBlueGrad)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
               </div>
               {/* Currency FX Rates Strip */}
-              <div className="mt-4 pt-3 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <div className="mt-4 pt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}>
                 {EXCHANGE_FX_RATES.slice(0, 6).map((fx) => (
-                  <div key={fx.pair} className="rounded bg-slate-950/70 px-2.5 py-1.5 flex items-center justify-between">
-                    <span className="font-mono text-slate-400">{fx.pair}</span>
+                  <div key={fx.pair} className="rounded-lg bg-[#071426]/80 px-2.5 py-1.5 flex items-center justify-between">
+                    <span className="font-mono text-[#8B98AA]">{fx.pair}</span>
                     <span className="font-mono font-semibold tabular-nums text-white">{fx.rate}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-xl bg-slate-900/80 border border-slate-800 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div className="lg:col-span-7 rounded-2xl glass-card-dark p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
                 <div className="flex flex-wrap gap-1.5">
                   {(
                     [
@@ -296,8 +375,8 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                       key={key}
                       type="button"
                       onClick={() => setMoverTab(key)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                        moverTab === key ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                        moverTab === key ? 'bg-[#1769FF] text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'
                       }`}
                     >
                       {label}
@@ -310,7 +389,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                     e.preventDefault();
                     onNavigatePage('companies');
                   }}
-                  className="text-xs font-semibold text-amber-400 hover:underline"
+                  className="text-xs font-semibold text-[#1769FF] hover:underline"
                 >
                   All Companies
                 </a>
@@ -319,7 +398,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               {(moverTab === 'gainers' || moverTab === 'losers' || moverTab === 'active') && (
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="text-slate-400 border-b border-slate-800">
+                    <thead className="text-[#8B98AA]" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
                       <tr>
                         <th className="py-2 pr-3">Ticker</th>
                         <th className="py-2 px-3">Security</th>
@@ -328,9 +407,9 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                         <th className="py-2 pl-3 text-right">Turnover</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/80">
+                    <tbody className="divide-y divide-white/[0.06]">
                       {(moverTab === 'gainers' ? gainers : moverTab === 'losers' ? losers : mostActive).map((sec) => (
-                        <tr key={sec.id} className="hover:bg-slate-800/40">
+                        <tr key={sec.id} className="hover:bg-white/[0.04] transition-colors">
                           <td className="py-2.5 pr-3">
                             <a
                               href={`/companies/${sec.id}`}
@@ -338,7 +417,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                                 e.preventDefault();
                                 onNavigatePage(`company:${sec.id}`);
                               }}
-                              className="font-mono font-bold text-amber-400 hover:underline"
+                              className="font-mono font-bold text-[#1769FF] hover:underline"
                             >
                               {sec.ticker}
                             </a>
@@ -347,13 +426,13 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                           <td className="py-2.5 px-3 text-right font-mono tabular-nums">${sec.price.toFixed(2)}</td>
                           <td
                             className={`py-2.5 px-3 text-right font-mono font-bold tabular-nums ${
-                              sec.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                              sec.changePct >= 0 ? 'text-[#00B88A]' : 'text-[#E84B55]'
                             }`}
                           >
                             {sec.changePct >= 0 ? '+' : ''}
                             {sec.changePct.toFixed(2)}%
                           </td>
-                          <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-slate-400">
+                          <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-[#8B98AA]">
                             ${sec.volumeUsdM.toFixed(1)}M
                           </td>
                         </tr>
@@ -370,11 +449,11 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                     { ticker: 'KGHY', name: 'Kalahari Green Hydrogen & Lithium', track: 'JSE Main Board', raise: 'ZAR 1.40B · Bookbuilding' },
                     { ticker: 'SHTL', name: 'Sahara Telecom Fiber Mesh NG', track: 'NGX Main Board', raise: 'NGN 45B · Allotment Live' },
                   ].map((ipo) => (
-                    <div key={ipo.ticker} className="flex items-center justify-between rounded-lg bg-slate-950/70 p-3">
+                    <div key={ipo.ticker} className="flex items-center justify-between rounded-xl bg-[#071426]/80 p-3">
                       <div>
-                        <span className="font-mono font-bold text-amber-400">{ipo.ticker}</span>
+                        <span className="font-mono font-bold text-[#1769FF]">{ipo.ticker}</span>
                         <span className="ml-2 font-semibold text-white">{ipo.name}</span>
-                        <div className="text-slate-400 mt-0.5">{ipo.track}</div>
+                        <div className="text-[#8B98AA] mt-0.5">{ipo.track}</div>
                       </div>
                       <a
                         href="/ipo-listings"
@@ -382,7 +461,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                           e.preventDefault();
                           onNavigatePage('ipo-listings');
                         }}
-                        className="font-mono font-semibold text-emerald-400 hover:underline"
+                        className="font-mono font-semibold text-[#00B88A] hover:underline"
                       >
                         {ipo.raise}
                       </a>
@@ -394,9 +473,9 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               {moverTab === 'news' && (
                 <div className="mt-3 space-y-2.5 text-xs">
                   {OFFICIAL_EXCHANGE_ANNOUNCEMENTS.slice(0, 4).map((ann) => (
-                    <div key={ann.id} className="rounded-lg bg-slate-950/70 p-3">
-                      <div className="flex items-center justify-between text-slate-400">
-                        <span className="font-semibold text-amber-400">{ann.category}</span>
+                    <div key={ann.id} className="rounded-xl bg-[#071426]/80 p-3">
+                      <div className="flex items-center justify-between text-[#8B98AA]">
+                        <span className="font-semibold text-[#1769FF]">{ann.category}</span>
                         <span className="font-mono">{ann.date}</span>
                       </div>
                       <a
@@ -415,23 +494,67 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               )}
             </div>
           </div>
+
+          {/* Interactive Listed Companies Showcase (Hover Lift + Sparkline + Fundamentals) */}
+          <div className="pt-4 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#1769FF]">
+                  Featured Listed Equities
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-white mt-0.5">
+                  Explore Flagship Exchange Issuers
+                </h3>
+              </div>
+              <a
+                href="/companies"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage('companies');
+                }}
+                className="text-xs font-bold text-[#1769FF] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>View Directory ({LISTED_SECURITIES.length})</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {LISTED_SECURITIES.slice(0, 3).map((sec) => (
+                <InteractiveCompanyCard
+                  key={sec.id}
+                  security={sec}
+                  onSelectCompany={(id) => onNavigatePage(`company:${id}`)}
+                  variant="dark"
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2B. SIX CORE EXCHANGE PILLARS & GLOBAL BENCHMARKS */}
-      <section className="py-12 sm:py-16 bg-white px-4 sm:px-8 border-b border-slate-200">
+      {/* 2B. GLOBAL CAPITAL CONNECTIVITY MAP */}
+      <GlobalMarketMap onNavigatePage={onNavigatePage} />
+
+      {/* 2C. SIX CORE EXCHANGE PILLARS & GLOBAL BENCHMARKS */}
+      <section className="py-14 sm:py-16 bg-white px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.22 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4"
+          >
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Exchange Architecture</span>
-              <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1769FF]">Exchange Architecture</span>
+              <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold text-[#071426] tracking-tight">
                 Six Core Stock Exchange Pillars
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-xl">
-              Every capability required for transparent capital formation, institutional brokerage, listed company disclosures, and regulated clearing.
+              Transparent capital formation, licensed institutional brokerage, corporate disclosures, and automated regulatory surveillance.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
@@ -442,39 +565,42 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               { num: '05', title: 'Market Regulation & Surveillance', desc: 'AI-assisted anomaly & spoofing detection, insider window monitoring, trading halts, and rulebooks.', page: 'regulation', icon: ShieldAlert },
               { num: '06', title: 'Digital Infrastructure & Open API', desc: 'Broker member portals, ESG centre, Open Market Data APIs, MFA/RBAC, and high-availability rails.', page: 'developers', icon: Code2 },
             ].map((pillar) => (
-              <a
+              <motion.a
                 key={pillar.num}
                 href={`/${pillar.page}`}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigatePage(pillar.page);
                 }}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 hover:bg-white hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between"
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.18 }}
+                className="group rounded-2xl glass-card-light bg-[#F5F7FA] p-6 flex flex-col justify-between cursor-pointer"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-600">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold text-[#1769FF]">
                     <span>PILLAR {pillar.num}</span>
-                    <pillar.icon className="w-4 h-4 text-slate-700" />
+                    <pillar.icon className="w-4 h-4 text-[#071426]" />
                   </div>
-                  <h3 className="mt-2 text-lg font-bold text-slate-950">{pillar.title}</h3>
+                  <h3 className="mt-2.5 text-lg font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors">{pillar.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{pillar.desc}</p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-slate-900">
-                  Open {pillar.title} <ArrowRight className="w-3.5 h-3.5" />
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#071426]">
+                  <span>Open {pillar.title}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#1769FF]" />
                 </span>
-              </a>
+              </motion.a>
             ))}
           </div>
 
-          <div className="rounded-xl bg-slate-950 text-white p-5">
-            <div className="text-xs font-mono uppercase tracking-wider text-amber-400 mb-3">
+          <div className="rounded-2xl bg-[#071426] text-white p-6">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#1769FF] mb-3">
               Engineered Against Global Stock Exchange Standards
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
               {INTERNATIONAL_BENCHMARKS.map((bm) => (
-                <div key={bm.code} className="rounded-lg bg-slate-900 p-3 border border-slate-800">
+                <div key={bm.code} className="rounded-xl bg-[#101F35] p-3.5 hairline-dark">
                   <div className="font-mono font-bold text-white">{bm.name} ({bm.code})</div>
-                  <p className="mt-1 text-slate-400">{bm.strength}</p>
+                  <p className="mt-1 text-[#8B98AA]">{bm.strength}</p>
                 </div>
               ))}
             </div>
@@ -488,107 +614,122 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
         <AfricanPartnersMarquee />
       </section>
 
-      {/* 4. RHYTHMIC FULL-BLEED SECTION 1: STATS & CLEARING METRICS (SOFT LIGHT GREY #F5F5F7) */}
-      <section className="py-16 sm:py-24 bg-[#F5F5F7] px-6 sm:px-8 w-full">
+      {/* 4. RHYTHMIC FULL-BLEED SECTION 1: STATS & CLEARING METRICS */}
+      <section className="py-16 sm:py-24 bg-[#F5F7FA] px-6 sm:px-8 w-full">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0666EB]">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.22 }}
+            className="text-center max-w-3xl mx-auto space-y-3"
+          >
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1769FF]">
               INSTITUTIONAL CLEARING SCALE
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071426] tracking-tight">
               Built for speed, security, and institutional scale.
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
-              <span className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">$42.8B+</span>
-              <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">ASSETS UNDER MANAGEMENT</span>
+            <div className="p-6 rounded-2xl glass-card-light space-y-2">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#071426] tracking-tight">$42.8B+</span>
+              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">ASSETS UNDER MANAGEMENT</span>
             </div>
-            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
-              <span className="text-3xl sm:text-4xl font-black text-[#10B981] tracking-tight">300k+</span>
-              <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">ACTIVE INVESTORS</span>
+            <div className="p-6 rounded-2xl glass-card-light space-y-2">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#00B88A] tracking-tight">300k+</span>
+              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">ACTIVE INVESTORS</span>
             </div>
-            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
-              <span className="text-3xl sm:text-4xl font-black text-[#0666EB] tracking-tight">14</span>
-              <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">AFRICAN EXCHANGES</span>
+            <div className="p-6 rounded-2xl glass-card-light space-y-2">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#1769FF] tracking-tight">14</span>
+              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">AFRICAN EXCHANGES</span>
             </div>
-            <div className="p-6 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2">
-              <span className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">99.99%</span>
-              <span className="text-xs font-semibold text-[#6E737B] block uppercase tracking-wider">CLEARING UPTIME</span>
+            <div className="p-6 rounded-2xl glass-card-light space-y-2">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#071426] tracking-tight">99.99%</span>
+              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">CLEARING UPTIME</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. WHY AFRIQUANTX — 3 EQUAL-WIDTH FEATURE CARDS (WHITE SECTION) */}
+      {/* 5. WHY AFRIQUANTX — 3 FEATURE CARDS (WHITE SECTION) */}
       <section className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.22 }}
+          className="text-center max-w-3xl mx-auto space-y-4"
+        >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071426] tracking-tight">
             Every tool you need to build serious wealth.
           </h2>
-          <p className="text-base sm:text-lg text-[#6E737B]">
+          <p className="text-base sm:text-lg text-slate-600">
             Built for institutional execution across global and African markets.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          <div className="bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-5 group flex flex-col justify-between">
+          <div className="bg-[#F5F7FA] glass-card-light rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-14 h-14 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Cpu className="w-7 h-7 text-[#0666EB]"/>
+              <div className="w-12 h-12 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#1769FF] transition-colors">
+                <Cpu className="w-6 h-6 text-[#60A5FA]"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#0A0A0A] tracking-tight">Quantitative Intelligence</h3>
-                <p className="text-sm text-[#6E737B] leading-relaxed">
+                <h3 className="text-xl font-bold text-[#071426] tracking-tight">Quantitative Intelligence</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   Models process 1.4B daily signals across NGX, JSE, NSE, and LSE.
                 </p>
               </div>
             </div>
             <button 
+              type="button"
               onClick={onNavigateToAuth}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#0A0A0A] group-hover:text-[#0666EB] transition-colors pt-4"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors pt-4 cursor-pointer"
             >
               <span>Get Started</span> <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
             </button>
           </div>
 
-          <div className="bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-5 group flex flex-col justify-between">
+          <div className="bg-[#F5F7FA] glass-card-light rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-14 h-14 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-                <PieChart className="w-7 h-7 text-[#10B981]"/>
+              <div className="w-12 h-12 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#00B88A] transition-colors">
+                <PieChart className="w-6 h-6 text-[#00B88A] group-hover:text-white"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#0A0A0A] tracking-tight">Fractional Pre-IPOs</h3>
-                <p className="text-sm text-[#6E737B] leading-relaxed">
+                <h3 className="text-xl font-bold text-[#071426] tracking-tight">Fractional Pre-IPOs</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   Fractional private equity in top African tech companies from $10.
                 </p>
               </div>
             </div>
             <button 
+              type="button"
               onClick={onNavigateToAuth}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#0A0A0A] group-hover:text-[#10B981] transition-colors pt-4"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#071426] group-hover:text-[#00B88A] transition-colors pt-4 cursor-pointer"
             >
               <span>View Opportunities</span> <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
             </button>
           </div>
 
-          <div className="bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 space-y-5 group flex flex-col justify-between">
+          <div className="bg-[#F5F7FA] glass-card-light rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-14 h-14 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Globe className="w-7 h-7 text-[#7C4DFF]"/>
+              <div className="w-12 h-12 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#1769FF] transition-colors">
+                <Globe className="w-6 h-6 text-[#1769FF] group-hover:text-white"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#0A0A0A] tracking-tight">Multi-Currency Wallet</h3>
-                <p className="text-sm text-[#6E737B] leading-relaxed">
+                <h3 className="text-xl font-bold text-[#071426] tracking-tight">Multi-Currency Wallet</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   Hold, convert, and settle NGN, ZAR, KES, EUR, GBP, and USD instantly.
                 </p>
               </div>
             </div>
             <button 
+              type="button"
               onClick={onNavigateToAuth}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#0A0A0A] group-hover:text-[#7C4DFF] transition-colors pt-4"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors pt-4 cursor-pointer"
             >
               <span>Explore Multi-Currency</span> <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
             </button>
@@ -600,53 +741,56 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       {/* 6. REAL-TIME PORTFOLIO COMMAND */}
       <RealTimePortfolioCommand onNavigateToAuth={onNavigateToAuth} />
 
-      {/* 7. PLAN TIERS GRID (STANDARD, PLUS, PREMIUM, METAL, ULTRA — REVOLUT ARCHETYPE) */}
+      {/* 7. PLAN TIERS GRID (STANDARD, PLUS, PREMIUM, METAL, ULTRA) */}
       <section id="account-plans" className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071426] tracking-tight">
             Choose your level of execution.
           </h2>
-          <p className="text-base sm:text-lg text-[#6E737B]">
+          <p className="text-base sm:text-lg text-slate-600">
             Accounts ranging from retail access to institutional syndicates.
           </p>
         </div>
 
-        {/* 5-Column Grid on Desktop, Clean Stack on Mobile */}
+        {/* 5-Column Grid on Desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {plans.map((plan) => {
-            const isSelected = selectedPlan === plan.id;
             return (
               <div
                 key={plan.id}
                 onClick={() => setSelectedPlan(plan.id as any)}
-                className={`rounded-2xl p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative ${plan.popular ?'bg-black text-white shadow-2xl scale-100 lg:scale-[1.03] z-20' : 'bg-[#F5F5F7] text-[#191C1F] hover:bg-[#EBEBEF] '}`}
+                className={`rounded-2xl p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between relative ${
+                  plan.popular
+                    ? 'bg-[#071426] text-white shadow-2xl scale-100 lg:scale-[1.03] z-20'
+                    : 'bg-[#F5F7FA] text-[#071426] hairline-light hover:bg-white hover:shadow-lg'
+                }`}
               >
-                {/* Tier Top Header */}
+                {/* Tier Top Header (Zero static rounded pill badges) */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-tight ${plan.badgeColor}`}>
+                    <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${plan.popular ? 'text-[#1769FF]' : 'text-[#1769FF]'}`}>
                       {plan.badge}
                     </span>
                     {plan.popular && (
-                      <Star className="w-4 h-4 fill-[#F5A623] text-[#F5A623]"/>
+                      <Star className="w-4 h-4 fill-[#D7A94B] text-[#D7A94B]"/>
                     )}
                   </div>
 
                   <div>
-                    <h3 className={`text-lg font-extrabold tracking-tight ${plan.popular ?'text-white' : 'text-[#0A0A0A]'}`}>
+                    <h3 className={`text-lg font-extrabold tracking-tight ${plan.popular ? 'text-white' : 'text-[#071426]'}`}>
                       {plan.name}
                     </h3>
-                    <p className={`text-xs mt-1 leading-relaxed ${plan.popular ?'text-zinc-400' : 'text-[#6E737B]'}`}>
+                    <p className={`text-xs mt-1 leading-relaxed ${plan.popular ? 'text-slate-400' : 'text-slate-600'}`}>
                       {plan.description}
                     </p>
                   </div>
 
                   <div className="pt-2">
-                    <span className={`text-2xl font-black tracking-tight ${plan.popular ?'text-white' : 'text-[#0A0A0A]'}`}>
+                    <span className={`font-mono tabular-nums text-2xl font-black tracking-tight ${plan.popular ? 'text-white' : 'text-[#071426]'}`}>
                       {plan.price}
                     </span>
-                    <span className={`text-xs ${plan.popular ?'text-zinc-400' : 'text-[#6E737B]'}`}>
+                    <span className={`text-xs ${plan.popular ? 'text-slate-400' : 'text-slate-500'}`}>
                       {plan.period}
                     </span>
                   </div>
@@ -655,8 +799,8 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                   <ul className="space-y-2.5 pt-4 text-xs">
                     {plan.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-start gap-2 leading-tight">
-                        <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${plan.popular ?'text-[#10B981]' : 'text-[#0666EB]'}`} />
-                        <span className={plan.popular ?'text-zinc-300' : 'text-[#4A4D52]'}>
+                        <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${plan.popular ? 'text-[#00B88A]' : 'text-[#1769FF]'}`} />
+                        <span className={plan.popular ? 'text-slate-300' : 'text-slate-700'}>
                           {feat}
                         </span>
                       </li>
@@ -667,8 +811,13 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 {/* Bottom CTA Button */}
                 <div className="pt-6">
                   <button
+                    type="button"
                     onClick={onNavigateToAuth}
-                    className={`w-full py-3.5 px-4 rounded-full font-bold text-xs tracking-tight transition-all duration-200 hover:scale-[1.02] ${plan.popular ?'bg-white text-black hover:bg-zinc-100 shadow-md' : 'bg-[#0A0A0A] text-white hover:bg-black shadow-sm'}`}
+                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-xs tracking-tight transition-all duration-200 cursor-pointer ${
+                      plan.popular
+                        ? 'bg-[#1769FF] text-white hover:bg-[#2a77ff] shadow-md'
+                        : 'bg-[#071426] text-white hover:bg-[#101F35] shadow-sm'
+                    }`}
                   >
                     {plan.ctaText}
                   </button>
@@ -736,74 +885,81 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 12. REAL-WORLD ASSET TOKENISATION & COMPLIANCE ARCHITECTURE */}
-      <section className="py-16 sm:py-24 bg-[#080A0F] text-white px-6 sm:px-8 w-full">
+      <section className="py-16 sm:py-24 bg-[#071426] text-white px-6 sm:px-8 w-full">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1769FF]">
+              Market Surveillance & Legal Finality
+            </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               Compliance-First Asset Tokenisation &amp; Digital Capital Markets
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400">Separates on-chain registries from legal SPVs across ERC-3643 and L2 rails.</p>
+            <p className="text-sm sm:text-base text-[#8B98AA]">Separates on-chain registries from legal SPVs across ERC-3643 and regulated L2 settlement rails.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="p-6 rounded-2xl bg-neutral-950 space-y-3">
+            <div className="p-6 rounded-2xl glass-card-dark space-y-3">
               <h3 className="text-lg font-bold text-white">01. AQX Digital Asset Passports</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">13-stage asset verification covering legal structure, valuation, and data rooms.</p>
+              <p className="text-sm text-[#8B98AA] leading-relaxed">13-stage asset verification covering legal structure, valuation, and auditable data rooms.</p>
             </div>
-            <div className="p-6 rounded-2xl bg-neutral-950 space-y-3">
+            <div className="p-6 rounded-2xl glass-card-dark space-y-3">
               <h3 className="text-lg font-bold text-white">02. Deterministic &amp; Auditable Math</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">Fixed-point accounting, idempotent subscriptions, payouts, and maker-checker governance.</p>
+              <p className="text-sm text-[#8B98AA] leading-relaxed">Fixed-point accounting, idempotent subscriptions, payouts, and maker-checker governance.</p>
             </div>
-            <div className="p-6 rounded-2xl bg-neutral-950 space-y-3">
+            <div className="p-6 rounded-2xl glass-card-dark space-y-3">
               <h3 className="text-lg font-bold text-white">03. Controlled Secondary Transfers</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">Order Book, RFQ, Allowlisted P2P, and admin-approved transfer controls.</p>
+              <p className="text-sm text-[#8B98AA] leading-relaxed">Order Book, RFQ, Allowlisted P2P, and regulator-approved transfer controls.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 12B. INSTITUTIONAL RWA & PLATFORM FAQ (INDEXABLE RICH SNIPPETS) */}
-      <section className="py-16 sm:py-20 bg-white text-[#0A0A0A] px-6 sm:px-8 w-full">
+      <section className="py-16 sm:py-20 bg-white text-[#071426] px-6 sm:px-8 w-full">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="text-center space-y-2">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               Frequently Asked Questions
             </h2>
-            <p className="text-zinc-600 text-sm sm:text-base">
+            <p className="text-slate-600 text-sm sm:text-base">
               Everything institutions and private investors need to know about AfriQuantX.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {AFRIQUANTX_FAQS.map((faq) => (
-              <article key={faq.question} className="p-6 rounded-2xl bg-zinc-50 space-y-2">
-                <h3 className="text-base font-bold text-[#0A0A0A]">{faq.question}</h3>
-                <p className="text-sm text-zinc-600 leading-relaxed">{faq.answer}</p>
+              <article key={faq.question} className="p-6 rounded-2xl bg-[#F5F7FA] hairline-light space-y-2">
+                <h3 className="text-base font-bold text-[#071426]">{faq.question}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 13. FINAL CONTRAST BLACK CTA SECTION */}
-      <section className="py-20 sm:py-28 bg-[#000000] text-white px-6 sm:px-8 w-full text-center relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-[#0666EB]/20 to-[#7C4DFF]/20 rounded-full blur-[160px] pointer-events-none"/>
+      {/* 13. FINAL CONTRAST NAVY CTA SECTION */}
+      <section className="py-20 sm:py-28 bg-[#071426] text-white px-6 sm:px-8 w-full text-center relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-[#1769FF]/22 to-[#00B88A]/18 rounded-full blur-[160px] pointer-events-none"/>
 
         <div className="max-w-4xl mx-auto space-y-6 relative z-10">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
             Tokenise Real-World Value. Invest in Africa&apos;s Real Economy.
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base font-normal">
+          <p className="text-[#8B98AA] text-sm sm:text-base font-normal">
             AI Intelligence · Digital Assets · Private Markets · Real-World Assets · African Capital.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
-            <button 
-              onClick={onNavigateToAuth}
-              className="w-full sm:w-auto h-[56px] px-8 rounded-full bg-white text-black hover:bg-zinc-100 font-extrabold text-base tracking-tight transition-all duration-200 shadow-[0_4px_30px_rgba(255,255,255,0.2)] hover:scale-[1.02] flex items-center justify-center gap-3"
+            <MagneticButton
+              href="/auth"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateToAuth();
+              }}
+              className="w-full sm:w-auto h-[54px] px-8 rounded-xl bg-[#1769FF] text-white hover:bg-[#2a77ff] font-extrabold text-base tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(23,105,255,0.4)] flex items-center justify-center gap-3 cursor-pointer"
             >
               <span>Open your account in 3 minutes</span>
               <ArrowRight className="w-5 h-5"/>
-            </button>
+            </MagneticButton>
           </div>
         </div>
       </section>
