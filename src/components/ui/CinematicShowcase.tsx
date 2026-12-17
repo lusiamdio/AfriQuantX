@@ -33,15 +33,15 @@ export function CinematicShowcase() {
       graphicContent: (
         <div className="relative w-full h-full flex items-center justify-center">
           {/* Animated Orbital Radar Nodes */}
-          <div className="relative w-64 h-64 rounded-full border border-emerald-500/30 flex items-center justify-center animate-spin" style={{ animationDuration: '24s' }}>
-            <div className="absolute inset-4 rounded-full bg-white/[0.03]" />
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#D5FF2F] rounded-full shadow-[0_0_15px_#D5FF2F]" />
-            <div className="absolute bottom-4 right-8 w-3 h-3 bg-emerald-400 rounded-full shadow-[0_0_10px_#10B981]" />
+          <div className="relative w-64 h-64 rounded-full flex items-center justify-center animate-spin" style={{ animationDuration: '24s' }}>
+            <div className="absolute inset-4 rounded-full" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#D5FF2F] rounded-full" />
+            <div className="absolute bottom-4 right-8 w-3 h-3 bg-emerald-400 rounded-full" />
           </div>
 
           <div className="absolute text-center space-y-2 pointer-events-none">
             <span className="font-mono text-sm font-extrabold text-[#D5FF2F] tracking-wider">$4.2B+</span>
-            <p className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Sovereign Debt Tracked</p>
+            <p className="font-mono text-xs text-[#8B98AA] uppercase tracking-widest">Sovereign Debt Tracked</p>
           </div>
         </div>
       )
@@ -55,35 +55,35 @@ export function CinematicShowcase() {
       statLabel: 'Average Pre-IPO CAGR',
       badge: 'VERIFIED SPV ACCESS',
       icon: <Zap className="w-5 h-5 text-[#00C805]" />,
-      bgGradient: 'from-black via-zinc-900 to-emerald-950/60',
+      bgGradient: 'from-transparent via-transparent to-transparent',
       graphicContent: (
         <div className="w-full h-full flex flex-col justify-center space-y-4 px-3.5">
-          <div className="flex items-center justify-between p-4 rounded-lg bg-zinc-900/80 backdrop-blur-md">
+          <div className="flex items-center justify-between p-4 rounded-lg">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#00C805]/20 flex items-center justify-center font-bold text-[#00C805]">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-[#00C805]">
                 FLW
               </div>
               <div>
                 <div className="text-white font-bold text-sm">Flutterwave Inc.</div>
-                <div className="text-xs text-zinc-400 font-mono">Series D Secondary</div>
+                <div className="text-xs text-[#8B98AA] font-mono">Series D Secondary</div>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#00C805]/20 text-[#00C805] text-xs font-mono font-bold">
+            <span className="px-3 py-1 rounded-full text-[#00C805] text-xs font-mono font-bold">
               $3.2B Valuation
             </span>
           </div>
 
-          <div className="flex items-center justify-between p-4 rounded-lg bg-zinc-900/80 backdrop-blur-md">
+          <div className="flex items-center justify-between p-4 rounded-lg">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#D5FF2F]/20 flex items-center justify-center font-bold text-[#D5FF2F]">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-[#D5FF2F]">
                 MNP
               </div>
               <div>
                 <div className="text-white font-bold text-sm">Moniepoint Financial</div>
-                <div className="text-xs text-zinc-400 font-mono">Series C SPV</div>
+                <div className="text-xs text-[#8B98AA] font-mono">Series C SPV</div>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#D5FF2F]/20 text-[#D5FF2F] text-xs font-mono font-bold">
+            <span className="px-3 py-1 rounded-full text-[#D5FF2F] text-xs font-mono font-bold">
               $1.0B Unicorn
             </span>
           </div>
@@ -93,26 +93,26 @@ export function CinematicShowcase() {
     {
       id: 'automated-yield',
       tag: 'SCENE 03 // AUTONOMOUS YIELD VAULTS',
-      title: 'Hedated Dollar Treasury Yields at 14.8% APY',
+      title: 'Hedged Dollar Treasury Yields at 14.8% APY',
       subtitle: 'Automated smart contracts continuously balance capital across high-yield African Eurobonds, inflation-protected sovereign paper, and FX swaps.',
       stat: '14.80%',
       statLabel: 'Net Dollar APY',
       badge: 'ZERO CAPITAL LOSS HEDGE',
       icon: <ShieldCheck className="w-5 h-5 text-emerald-400" />,
-      bgGradient: 'from-emerald-950 via-zinc-950 to-black',
+      bgGradient: 'from-transparent via-transparent to-transparent',
       graphicContent: (
         <div className="w-full h-full flex items-center justify-center relative">
           <div className="w-full max-w-xs space-y-3">
-            <div className="flex justify-between font-mono text-xs text-zinc-400">
+            <div className="flex justify-between font-mono text-xs text-[#8B98AA]">
               <span>VAULT ALLOCATION</span>
               <span className="text-[#D5FF2F]">AUTOMATED</span>
             </div>
-            <div className="w-full h-3 bg-zinc-800 rounded-full overflow-hidden flex">
+            <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden flex">
               <div className="h-full bg-[#00C805] w-[55%]" />
               <div className="h-full bg-[#D5FF2F] w-[30%]" />
               <div className="h-full bg-emerald-400 w-[15%]" />
             </div>
-            <div className="grid grid-cols-3 gap-2 font-mono text-[10px] text-zinc-400 pt-2">
+            <div className="grid grid-cols-3 gap-2 font-mono text-[10px] text-[#8B98AA] pt-2">
               <div className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-[#00C805]" /> Eurobonds
               </div>
@@ -140,14 +140,14 @@ export function CinematicShowcase() {
   const currentScene = scenes[activeSceneIdx];
 
   return (
-    <div className="w-full relative rounded-xl overflow-hidden bg-black text-white shadow-[0_25px_70px_rgba(0,0,0,0.8)]">
+    <div className="w-full relative rounded-xl overflow-hidden text-white">
       
       {/* Film Aspect Ratio Header Bar */}
-      <div className="h-12 bg-zinc-900/90 px-3.5 flex items-center justify-between text-xs font-mono text-zinc-400">
+      <div className="h-12 px-3.5 flex items-center justify-between text-xs font-mono text-[#8B98AA]">
         <div className="flex items-center gap-3">
           <Film className="w-4 h-4 text-[#D5FF2F] animate-pulse" />
           <span className="tracking-widest uppercase font-bold text-white">CINEMATIC PRODUCT TRAILER</span>
-          <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-300">21:9 ULTRA-WIDE</span>
+          <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] text-slate-300">21:9 ULTRA-WIDE</span>
         </div>
 
         <div className="flex items-center gap-4">
@@ -163,21 +163,6 @@ export function CinematicShowcase() {
 
       {/* Main Film Stage Viewport */}
       <div className="relative min-h-[460px] lg:min-h-[500px] flex flex-col justify-between p-4 lg:p-14">
-        
-        {/* Dynamic Background Motion */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentScene.id}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute inset-0 bg-gradient-to-br ${currentScene.bgGradient} -z-10`}
-          />
-        </AnimatePresence>
-
-        {/* Cinematic Spotlight Flare */}
-        <div className="absolute top-0 right-1/3 w-96 h-96 bg-[#D5FF2F]/10 rounded-full blur-[120px] pointer-events-none" />
 
         {/* Top Tag & Badge */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -191,7 +176,7 @@ export function CinematicShowcase() {
             <span>{currentScene.tag}</span>
           </motion.div>
 
-          <span className="px-3 py-1 rounded-full bg-zinc-800/80 text-xs font-mono font-bold text-emerald-400">
+          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold text-emerald-400">
             {currentScene.badge}
           </span>
         </div>
@@ -209,7 +194,7 @@ export function CinematicShowcase() {
                 className="space-y-4"
               >
                 
-                <p className="text-base lg:text-lg text-zinc-300 leading-relaxed font-sans">
+                <p className="text-base lg:text-lg text-slate-300 leading-relaxed font-sans">
                   {currentScene.subtitle}
                 </p>
               </motion.div>
@@ -220,14 +205,14 @@ export function CinematicShowcase() {
                 <div className="text-sm font-extrabold font-mono text-[#D5FF2F]">
                   {currentScene.stat}
                 </div>
-                <div className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+                <div className="text-xs font-mono text-[#8B98AA] uppercase tracking-wider">
                   {currentScene.statLabel}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 h-[240px] lg:h-[280px] rounded-lg bg-zinc-950/70 backdrop-blur-md p-4 flex items-center justify-center overflow-hidden relative">
+          <div className="lg:col-span-5 h-[240px] lg:h-[280px] rounded-lg p-4 flex items-center justify-center overflow-hidden relative">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`graphic-${currentScene.id}`}
@@ -253,7 +238,7 @@ export function CinematicShowcase() {
                   setActiveSceneIdx(idx);
                   setIsPlaying(false);
                 }}
-                className={`h-2.5 rounded-full transition-all duration-300 ${ activeSceneIdx === idx ? 'w-12 bg-[#D5FF2F]' : 'w-3 bg-zinc-700 hover:bg-zinc-500' }`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${ activeSceneIdx === idx ? 'w-12 bg-[#D5FF2F]' : 'w-3 bg-white/20 hover:bg-white/40' }`}
               />
             ))}
           </div>
@@ -264,7 +249,7 @@ export function CinematicShowcase() {
                 setActiveSceneIdx((prev) => (prev - 1 + scenes.length) % scenes.length);
                 setIsPlaying(false);
               }}
-              className="p-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white transition-colors"
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -273,7 +258,7 @@ export function CinematicShowcase() {
                 setActiveSceneIdx((prev) => (prev + 1) % scenes.length);
                 setIsPlaying(false);
               }}
-              className="p-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white transition-colors"
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

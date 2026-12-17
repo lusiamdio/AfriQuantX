@@ -221,10 +221,7 @@ export function AnimatedQuoteCarousel({
   const current = quotes[activeIdx];
 
   return (
-    <div className={`rounded-xl p-4 lg:p-5 relative overflow-hidden transition-all duration-300 bg-white/[0.03] ${ darkTheme ? 'bg-zinc-900 border-zinc-800 text-white shadow-2xl' : 'bg-[#F9F9FB] border-gray-200/90 text-black shadow-xl' }`}>
-      {/* Background Subtle Accent */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C805]/5 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="rounded-xl p-4 lg:p-5 relative overflow-hidden transition-all duration-300 text-white">
       {/* Quote Icon */}
       <div className="text-sm font-serif text-[#00C805] mb-4 select-none opacity-80">“</div>
 
@@ -239,22 +236,22 @@ export function AnimatedQuoteCarousel({
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="space-y-3 w-full"
           >
-            <p className="text-sm font-medium leading-relaxed tracking-tight">
+            <p className="text-sm font-medium leading-relaxed tracking-tight text-slate-100">
               {current.quote}
             </p>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
               <div className="flex items-center gap-3">
                 <div>
-                  <div className="font-bold text-base">{current.author}</div>
-                  <div className={`text-xs font-mono ${darkTheme ? 'text-zinc-400' : 'text-gray-500'}`}>
+                  <div className="font-bold text-base text-white">{current.author}</div>
+                  <div className="text-xs font-mono text-[#8B98AA]">
                     {current.role} {current.company ? `• ${current.company}` : ''}
                   </div>
                 </div>
               </div>
 
               {current.roi && (
-                <span className="px-3.5 py-1.5 rounded-full bg-[#00C805]/15 text-[#00C805] font-mono font-bold text-xs">
+                <span className="px-3.5 py-1.5 rounded-full text-[#00C805] font-mono font-bold text-xs">
                   {current.roi}
                 </span>
               )}
@@ -269,7 +266,7 @@ export function AnimatedQuoteCarousel({
           <button
             key={idx}
             onClick={() => setActiveIdx(idx)}
-            className={`h-2 rounded-full transition-all duration-300 ${ activeIdx === idx ? 'w-8 bg-[#00C805]' : darkTheme ? 'w-2 bg-zinc-700 hover:bg-zinc-500' : 'w-2 bg-gray-300 hover:bg-gray-400' }`}
+            className={`h-2 rounded-full transition-all duration-300 ${ activeIdx === idx ? 'w-8 bg-[#00C805]' : 'w-2 bg-white/25 hover:bg-white/40' }`}
           />
         ))}
       </div>

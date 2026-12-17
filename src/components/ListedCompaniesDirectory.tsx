@@ -11,7 +11,6 @@ import {
   Line,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer,
   Legend,
@@ -120,7 +119,7 @@ export function ListedCompaniesDirectory({
     <div className="min-h-screen bg-[#071426] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4">
           <div className="space-y-1.5">
             <p className="text-xs font-mono uppercase tracking-wider text-[#1769FF]">
               Official Exchange Registry · All 6 Listing Segments
@@ -136,7 +135,7 @@ export function ListedCompaniesDirectory({
             <button
               type="button"
               onClick={handleDownloadDirectoryCsv}
-              className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Export Directory CSV
@@ -161,13 +160,13 @@ export function ListedCompaniesDirectory({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by company name, stock ticker, country, or industry..."
-                className="w-full bg-[#101F35] hairline-dark rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8B98AA] focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
+                className="w-full bg-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8B98AA] focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
               />
             </div>
             <select
               value={sector}
               onChange={(e) => setSector(e.target.value)}
-              className="bg-[#101F35] hairline-dark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
+              className="bg-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
             >
               {sectors.map((s) => (
                 <option key={s} value={s} className="bg-[#071426]">
@@ -177,7 +176,7 @@ export function ListedCompaniesDirectory({
             </select>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 p-1 bg-[#101F35] hairline-dark rounded-xl">
+          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl">
             {SEGMENTS.map((seg) => (
               <button
                 key={seg}
@@ -218,7 +217,7 @@ export function ListedCompaniesDirectory({
 
         {/* Side-by-Side Company & Historical Performance Comparison */}
         {comparedCompanies.length > 0 && (
-          <section className="rounded-2xl glass-card-dark p-5 space-y-5">
+          <section className="rounded-2xl p-5 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -238,13 +237,11 @@ export function ListedCompaniesDirectory({
               <div className="lg:col-span-7 h-[240px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={comparisonSeries}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
                     <XAxis dataKey="date" stroke="#8B98AA" fontSize={11} />
                     <YAxis domain={['auto', 'auto']} stroke="#8B98AA" fontSize={11} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: '#071426',
-                        border: '1px solid rgba(23,105,255,0.35)',
                         borderRadius: '10px',
                         fontSize: '12px',
                       }}
@@ -266,7 +263,7 @@ export function ListedCompaniesDirectory({
 
               <div className="lg:col-span-5 overflow-x-auto">
                 <table className="w-full text-left text-xs font-mono tabular-nums">
-                  <thead className="text-slate-400 border-b border-white/[0.08]">
+                  <thead className="text-slate-400">
                     <tr>
                       <th className="py-2 pr-2 font-sans">Metric</th>
                       {comparedCompanies.map((c) => (
@@ -276,7 +273,7 @@ export function ListedCompaniesDirectory({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.05]">
+                  <tbody>
                     <tr>
                       <td className="py-2 pr-2 font-sans text-slate-400">Share Price</td>
                       {comparedCompanies.map((c) => (
@@ -325,12 +322,12 @@ export function ListedCompaniesDirectory({
         )}
 
         {/* Corporate Action Calendar */}
-        <section className="rounded-2xl glass-card-dark p-5 space-y-3">
+        <section className="rounded-2xl p-5 space-y-3">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
             <Calendar className="w-4 h-4 text-[#1769FF]" />
             Upcoming Corporate Action Calendar
           </h2>
-          <div className="divide-y divide-white/[0.05] text-xs">
+          <div className="text-xs">
             {CORPORATE_ACTIONS_CALENDAR.map((item) => (
               <div
                 key={item.id}

@@ -89,7 +89,7 @@ export function CommandPalette({ isOpen, onClose, onNavigate, userRole = 'invest
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+          className="absolute inset-0 bg-[#071426]/80 backdrop-blur-md"
           onClick={onClose}
         />
         <motion.div
@@ -97,9 +97,9 @@ export function CommandPalette({ isOpen, onClose, onNavigate, userRole = 'invest
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -12 }}
           transition={{ duration: 0.16 }}
-          className="relative w-full bg-[#0D111A] rounded-lg shadow-2xl overflow-hidden"
+          className="relative w-full max-w-2xl bg-[#0B1A30] rounded-lg shadow-2xl overflow-hidden"
         >
-          <div className="flex items-center px-4 py-3.5 bg-white/[0.03]">
+          <div className="flex items-center px-4 py-3.5 bg-white/10">
             <Search className="w-4 h-4 text-slate-400 mr-3 shrink-0"/>
             <input
               ref={inputRef}
@@ -107,9 +107,9 @@ export function CommandPalette({ isOpen, onClose, onNavigate, userRole = 'invest
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Jump to workspace section..."
-              className="flex-1 bg-transparent outline-none text-white text-sm placeholder:text-slate-500"
+              className="flex-1 bg-transparent outline-none text-white text-sm placeholder:text-slate-400"
             />
-            <kbd className="px-2 py-0.5 bg-white/5 rounded text-[10px] font-mono text-slate-400">
+            <kbd className="px-2 py-0.5 bg-white/10 rounded text-[10px] font-mono text-slate-300">
               ESC
             </kbd>
           </div>
@@ -126,10 +126,10 @@ export function CommandPalette({ isOpen, onClose, onNavigate, userRole = 'invest
                         onNavigate(action.id);
                         onClose();
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.06] text-left group transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-left group transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#141A26] flex items-center justify-center text-slate-300 group-hover:text-emerald-400 transition-colors">
+                        <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-slate-300 group-hover:text-emerald-400 transition-colors">
                           <Icon className="w-4 h-4"/>
                         </div>
                         <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors">

@@ -84,38 +84,41 @@ ${entries}
     res.type('application/xml').send(xml);
   });
 
-  // Vite middleware for development
+  // Vite middleware for development (bind port immediately while Vite warms up)
   if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
+    const vitePromise = createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
 
     // Inject route-specific SEO tags for HTML page crawls / direct links in dev mode
     app.use(async (req, res, next) => {
-      if (
-        req.method !== 'GET' ||
-        req.path.startsWith('/api') ||
-        req.path.startsWith('/@') ||
-        req.path.startsWith('/src/') ||
-        req.path.startsWith('/node_modules/') ||
-        /\.[a-zA-Z0-9]+$/.test(req.path) ||
-        !req.headers.accept?.includes('text/html')
-      ) {
-        return next();
-      }
       try {
-        const rawHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf-8');
-        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-        const enriched = injectSeoIntoHtml(transformed, req.path, resolveOrigin(req));
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(enriched);
+        const vite = await vitePromise;
+        if (
+          req.method !== 'GET' ||
+          req.path.startsWith('/api') ||
+          req.path.startsWith('/@') ||
+          req.path.startsWith('/src/') ||
+          req.path.startsWith('/node_modules/') ||
+          /\.[a-zA-Z0-9]+$/.test(req.path) ||
+          !req.headers.accept?.includes('text/html')
+        ) {
+          return vite.middlewares(req, res, next);
+        }
+        try {
+          const rawHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf-8');
+          const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+          const enriched = injectSeoIntoHtml(transformed, req.path, resolveOrigin(req));
+          res.status(200).set({ 'Content-Type': 'text/html' }).end(enriched);
+        } catch (err) {
+          vite.ssrFixStacktrace(err as Error);
+          next(err);
+        }
       } catch (err) {
-        vite.ssrFixStacktrace(err as Error);
         next(err);
       }
     });
-
-    app.use(vite.middlewares);
   } else {
     // Production static file serving
     const distPath = path.join(__dirname, 'dist');

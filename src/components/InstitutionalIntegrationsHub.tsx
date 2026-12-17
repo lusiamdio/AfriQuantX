@@ -380,7 +380,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
   return (
     <div className="w-full space-y-3 pb-20">
       {/* Institutional Header & Status Strip */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-zinc-900/60 p-3.5 rounded-lg backdrop-blur-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3.5 rounded-lg">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
@@ -394,11 +394,11 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/40 text-xs text-zinc-300 font-mono">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-zinc-300 font-mono">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"/>
             Uptime: <strong className="text-white">{telemetry?.uptime ||'99.99%'}</strong>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/40 text-xs text-zinc-300 font-mono">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-zinc-300 font-mono">
             Throughput: <strong className="text-cyan-400">18,450 msgs/s</strong>
           </div>
           <Button 
@@ -406,7 +406,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             size="sm" 
             onClick={refreshAll} 
             disabled={loading} 
-            className="hover:bg-white/5 text-white"
+            className="hover:bg-white/10 text-white"
           >
             <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh Telemetry
@@ -418,7 +418,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
       <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
         <button
           onClick={() => setActivePillar('market')}
-          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all bg-white/[0.03] ${ activePillar ==='market'?'bg-blue-600/15 text-white shadow-lg shadow-blue-500/10':'bg-zinc-900/40 text-zinc-400 hover:text-white hover:bg-white/5'}`}
+          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all ${ activePillar ==='market'?'bg-blue-600/20 text-white shadow-lg shadow-blue-500/10':'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <TrendingUp className="w-5 h-5 mb-1.5 text-blue-400"/>
           <span className="text-xs font-semibold">1. Market Feeds</span>
@@ -427,7 +427,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
         <button
           onClick={() => setActivePillar('alerts')}
-          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all bg-white/[0.03] ${ activePillar ==='alerts'?'bg-purple-600/15 text-white shadow-lg shadow-purple-500/10':'bg-zinc-900/40 text-zinc-400 hover:text-white hover:bg-white/5'}`}
+          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all ${ activePillar ==='alerts'?'bg-purple-600/20 text-white shadow-lg shadow-purple-500/10':'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <Bell className="w-5 h-5 mb-1.5 text-purple-400"/>
           <span className="text-xs font-semibold">2. Multi-Alerts</span>
@@ -436,7 +436,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
         <button
           onClick={() => setActivePillar('custody')}
-          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all bg-white/[0.03] ${ activePillar ==='custody'?'bg-emerald-600/15 text-white shadow-lg shadow-emerald-500/10':'bg-zinc-900/40 text-zinc-400 hover:text-white hover:bg-white/5'}`}
+          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all ${ activePillar ==='custody'?'bg-emerald-600/20 text-white shadow-lg shadow-emerald-500/10':'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <Wallet className="w-5 h-5 mb-1.5 text-emerald-400"/>
           <span className="text-xs font-semibold">3. Custody & Rails</span>
@@ -445,7 +445,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
         <button
           onClick={() => setActivePillar('oms')}
-          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all bg-white/[0.03] ${ activePillar ==='oms'?'bg-amber-600/15 text-white shadow-lg shadow-amber-500/10':'bg-zinc-900/40 text-zinc-400 hover:text-white hover:bg-white/5'}`}
+          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all ${ activePillar ==='oms'?'bg-amber-600/20 text-white shadow-lg shadow-amber-500/10':'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <Cpu className="w-5 h-5 mb-1.5 text-amber-400"/>
           <span className="text-xs font-semibold">4. Brokerage & OMS</span>
@@ -454,7 +454,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
         <button
           onClick={() => setActivePillar('compliance')}
-          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all bg-white/[0.03] ${ activePillar ==='compliance'?'bg-cyan-600/15 text-white shadow-lg shadow-cyan-500/10':'bg-zinc-900/40 text-zinc-400 hover:text-white hover:bg-white/5'}`}
+          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all ${ activePillar ==='compliance'?'bg-cyan-600/20 text-white shadow-lg shadow-cyan-500/10':'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <ShieldCheck className="w-5 h-5 mb-1.5 text-cyan-400"/>
           <span className="text-xs font-semibold">5. Compliance & Sync</span>
@@ -463,7 +463,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
         <button
           onClick={() => setActivePillar('membership')}
-          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all bg-white/[0.03] ${ activePillar ==='membership'?'bg-orange-600/15 text-white shadow-lg shadow-orange-500/10':'bg-zinc-900/40 text-zinc-400 hover:text-white hover:bg-white/5'}`}
+          className={`flex flex-col items-center justify-center p-3 rounded-xl text-center transition-all ${ activePillar ==='membership'?'bg-orange-600/20 text-white shadow-lg shadow-orange-500/10':'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <Key className="w-5 h-5 mb-1.5 text-orange-400"/>
           <span className="text-xs font-semibold">6. Membership</span>
@@ -480,7 +480,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
               <div
                 key={v.code}
                 onClick={() => setSelectedVenue(v.code)}
-                className={`p-3.5 rounded-xl cursor-pointer transition-all bg-white/[0.03] ${ selectedVenue === v.code ?'bg-blue-600/20 shadow-md shadow-blue-500/10':'bg-zinc-900/50'}`}
+                className={`p-3.5 rounded-xl cursor-pointer transition-all ${ selectedVenue === v.code ?'bg-blue-600/20 shadow-md shadow-blue-500/10':'hover:bg-white/5'}`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-bold text-white text-sm">{v.code}</span>
@@ -501,7 +501,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
           {/* Interactive TradingView & Depth Viewport */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <Card className="lg:col-span-2 bg-zinc-900/50 overflow-hidden">
+            <Card className="lg:col-span-2 bg-transparent overflow-hidden">
               <CardHeader className="pb-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
@@ -523,27 +523,26 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       <button
                         key={tf}
                         onClick={() => setChartTimeframe(tf)}
-                        className={`px-2 py-1 text-xs rounded font-mono ${ chartTimeframe === tf ?'bg-blue-600 text-white font-semibold':'bg-black/40 text-zinc-400 hover:text-white'}`}
+                        className={`px-2 py-1 text-xs rounded font-mono ${ chartTimeframe === tf ?'bg-blue-600 text-white font-semibold':'bg-white/10 text-zinc-400 hover:text-white'}`}
                       >
                         {tf}
                       </button>
                     ))}
-                    <div className="h-4 w-px bg-white/10 mx-1"/>
                     <button
                       onClick={() => setChartIndicators(prev => ({ ...prev, vwap: !prev.vwap }))}
-                      className={`px-2 py-1 text-xs rounded font-mono bg-white/[0.03] ${ chartIndicators.vwap ?'bg-purple-500/20 text-purple-300':'text-zinc-500'}`}
+                      className={`px-2 py-1 text-xs rounded font-mono ml-1 ${ chartIndicators.vwap ?'bg-purple-500/20 text-purple-300':'text-zinc-500'}`}
                     >
                       VWAP
                     </button>
                     <button
                       onClick={() => setChartIndicators(prev => ({ ...prev, twap: !prev.twap }))}
-                      className={`px-2 py-1 text-xs rounded font-mono bg-white/[0.03] ${ chartIndicators.twap ?'bg-cyan-500/20 text-cyan-300':'text-zinc-500'}`}
+                      className={`px-2 py-1 text-xs rounded font-mono ${ chartIndicators.twap ?'bg-cyan-500/20 text-cyan-300':'text-zinc-500'}`}
                     >
                       TWAP
                     </button>
                     <button
                       onClick={() => setChartIndicators(prev => ({ ...prev, ema: !prev.ema }))}
-                      className={`px-2 py-1 text-xs rounded font-mono bg-white/[0.03] ${ chartIndicators.ema ?'bg-amber-500/20 text-amber-300':'text-zinc-500'}`}
+                      className={`px-2 py-1 text-xs rounded font-mono ${ chartIndicators.ema ?'bg-amber-500/20 text-amber-300':'text-zinc-500'}`}
                     >
                       EMA
                     </button>
@@ -557,16 +556,16 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   height={340} 
                   className="w-full h-[340px] block"
                 />
-                <div className="p-3 bg-black/40 flex items-center justify-between text-xs text-zinc-400">
+                <div className="p-3 flex items-center justify-between text-xs text-zinc-400">
                   <div className="flex items-center gap-4">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-0.5 bg-purple-500 inline-block"/> VWAP: {(currentVenueData?.last * 0.9992).toFixed(2)}
+                      <span className="w-2 h-2 rounded-full bg-purple-500 inline-block"/> VWAP: {(currentVenueData?.last * 0.9992).toFixed(2)}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-0.5 bg-cyan-400 inline-block"/> TWAP: {(currentVenueData?.last * 0.9985).toFixed(2)}
+                      <span className="w-2 h-2 rounded-full bg-cyan-400 inline-block"/> TWAP: {(currentVenueData?.last * 0.9985).toFixed(2)}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-0.5 bg-amber-400 inline-block"/> EMA(20): {(currentVenueData?.last * 0.9978).toFixed(2)}
+                      <span className="w-2 h-2 rounded-full bg-amber-400 inline-block"/> EMA(20): {(currentVenueData?.last * 0.9978).toFixed(2)}
                     </span>
                   </div>
                   <span className="font-mono text-emerald-400 flex items-center gap-1">
@@ -578,7 +577,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Sub-Second Order Book Depth (L2/L3) */}
-            <Card className="bg-zinc-900/50 flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-white text-sm font-semibold flex items-center gap-2">
@@ -611,7 +610,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   ))}
                 </div>
 
-                <div className="py-1 px-3 bg-zinc-800/60 rounded flex items-center justify-between text-xs font-mono">
+                <div className="py-1 px-3 rounded flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-400">MID MARKET</span>
                   <span className="text-white font-bold">{(((currentVenueData?.bid || 0) + (currentVenueData?.ask || 0)) / 2).toFixed(2)}</span>
                   <span className="text-emerald-400 text-[10px]">CONNECTED</span>
@@ -643,7 +642,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
           {/* Custom Pine Script Studio & Multi-Asset Correlation Heatmap */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {/* Custom Pine Script Studio */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <div>
@@ -662,7 +661,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                 <textarea
                   value={pineScriptCode}
                   onChange={e => setPineScriptCode(e.target.value)}
-                  className="w-full h-40 bg-black/60 rounded-xl p-3 text-xs font-mono text-zinc-200 focus:outline-none leading-relaxed"
+                  className="w-full h-40 bg-white/10 rounded-xl p-3 text-xs font-mono text-zinc-200 focus:outline-none leading-relaxed"
                   spellCheck={false}
                 />
                 <div className="flex items-center justify-between">
@@ -684,7 +683,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Multi-Asset Correlation Heatmap */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-white text-sm font-semibold flex items-center gap-2">
                   <Globe className="w-4 h-4 text-emerald-400"/>
@@ -749,7 +748,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {/* Telegram Channel */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -768,7 +767,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Discord Webhook */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -787,7 +786,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Slack Enterprise */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -806,7 +805,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Twilio SMS / WhatsApp */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -827,7 +826,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
           {/* Interactive Dispatch Test Bench */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <Send className="w-5 h-5 text-purple-400"/>
@@ -844,13 +843,13 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={alertForm.channel}
                       onChange={e => setAlertForm({ ...alertForm, channel: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="telegram">Telegram Bot API</option>
-                      <option value="discord">Discord Webhook</option>
-                      <option value="slack">Slack Enterprise Grid</option>
-                      <option value="twilio_whatsapp">Twilio WhatsApp Business</option>
-                      <option value="twilio_sms">Twilio Priority SMS</option>
+                      <option value="telegram" className="bg-[#0B1A30]">Telegram Bot API</option>
+                      <option value="discord" className="bg-[#0B1A30]">Discord Webhook</option>
+                      <option value="slack" className="bg-[#0B1A30]">Slack Enterprise Grid</option>
+                      <option value="twilio_whatsapp" className="bg-[#0B1A30]">Twilio WhatsApp Business</option>
+                      <option value="twilio_sms" className="bg-[#0B1A30]">Twilio Priority SMS</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -858,12 +857,12 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={alertForm.alertType}
                       onChange={e => setAlertForm({ ...alertForm, alertType: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="AQEI_ALPHA_SIGNAL">AQEI Alpha Signal</option>
-                      <option value="LIQUIDATION_WARNING">Liquidation / VaR Warning</option>
-                      <option value="FIX_EXECUTION">FIX 4.4 Trade Fill</option>
-                      <option value="AUDIT_DIGEST">Scheduled Daily Audit</option>
+                      <option value="AQEI_ALPHA_SIGNAL" className="bg-[#0B1A30]">AQEI Alpha Signal</option>
+                      <option value="LIQUIDATION_WARNING" className="bg-[#0B1A30]">Liquidation / VaR Warning</option>
+                      <option value="FIX_EXECUTION" className="bg-[#0B1A30]">FIX 4.4 Trade Fill</option>
+                      <option value="AUDIT_DIGEST" className="bg-[#0B1A30]">Scheduled Daily Audit</option>
                     </select>
                   </div>
                 </div>
@@ -873,7 +872,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   <Input
                     value={alertForm.title}
                     onChange={e => setAlertForm({ ...alertForm, title: e.target.value })}
-                    className="bg-black/50 text-white text-xs"
+                    className="bg-white/10 text-white text-xs"
                   />
                 </div>
 
@@ -883,7 +882,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     value={alertForm.message}
                     onChange={e => setAlertForm({ ...alertForm, message: e.target.value })}
                     rows={3}
-                    className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                    className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                   />
                 </div>
 
@@ -893,7 +892,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     placeholder="https://discord.com/api/webhooks/... or https://hooks.slack.com/..."
                     value={alertForm.targetWebhookUrl}
                     onChange={e => setAlertForm({ ...alertForm, targetWebhookUrl: e.target.value })}
-                    className="bg-black/50 text-white text-xs font-mono"
+                    className="bg-white/10 text-white text-xs font-mono"
                   />
                 </div>
 
@@ -909,7 +908,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Live Dispatch Receipt & Audit Trail */}
-            <Card className="bg-zinc-900/50 flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400"/>
@@ -919,7 +918,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
               </CardHeader>
               <CardContent className="space-y-4 flex-1">
                 {dispatchResult ? (
-                  <div className="p-4 rounded-xl bg-black/60 space-y-3">
+                  <div className="p-4 rounded-xl space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-emerald-400 font-bold text-sm flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4"/> Delivered (HTTP 200 OK)
@@ -939,7 +938,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     </p>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-black/30 text-center text-zinc-500 space-y-2">
+                  <div className="p-4 rounded-xl text-center text-zinc-500 space-y-2">
                     <Send className="w-8 h-8 mx-auto text-zinc-600"/>
                     <p className="text-xs">No dispatch triggered yet this session.</p>
                     <p className="text-[11px] text-zinc-600">Click"Dispatch Signal Now"to send an institutional test payload.</p>
@@ -951,7 +950,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   <div className="text-xs font-semibold text-zinc-300">Live Telemetry Queue</div>
                   <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                     {(telemetry?.auditLogs || []).filter((l: any) => l.category.includes('Alert')).slice(0, 4).map((log: any) => (
-                      <div key={log.id} className="p-2 rounded bg-black/40 flex items-center justify-between text-xs">
+                      <div key={log.id} className="py-2 flex items-center justify-between text-xs">
                         <div className="truncate pr-2">
                           <span className="text-white font-mono text-[11px]">{log.id}</span>
                           <span className="text-zinc-400 text-[11px] ml-2 truncate">{log.payloadSummary}</span>
@@ -974,7 +973,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Fireblocks MPC */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -993,7 +992,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Strate & NIBSS Sovereign Rails */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -1012,7 +1011,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Pan-African Sovereign Rails */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
@@ -1033,7 +1032,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
           {/* Interactive Settlement & DvP Simulator */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <ArrowRightLeft className="w-5 h-5 text-emerald-400"/>
@@ -1050,11 +1049,11 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={settleForm.provider}
                       onChange={e => setSettleForm({ ...settleForm, provider: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="Fireblocks MPC">Fireblocks MPC Vault</option>
-                      <option value="Copper ClearLoop">Copper ClearLoop</option>
-                      <option value="BitGo Trust">BitGo Qualified Custody</option>
+                      <option value="Fireblocks MPC" className="bg-[#0B1A30]">Fireblocks MPC Vault</option>
+                      <option value="Copper ClearLoop" className="bg-[#0B1A30]">Copper ClearLoop</option>
+                      <option value="BitGo Trust" className="bg-[#0B1A30]">BitGo Qualified Custody</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -1062,13 +1061,13 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={settleForm.rail}
                       onChange={e => setSettleForm({ ...settleForm, rail: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="Strate CSD (South Africa)">Strate CSD (South Africa - ZAR)</option>
-                      <option value="NIBSS (Nigeria)">NIBSS (Nigeria - NGN)</option>
-                      <option value="M-Pesa Daraja (Kenya)">M-Pesa Daraja 2.0 (Kenya - KES)</option>
-                      <option value="Paystack Instant">Paystack Commercial Rail</option>
-                      <option value="Flutterwave">Flutterwave Multi-Sovereign</option>
+                      <option value="Strate CSD (South Africa)" className="bg-[#0B1A30]">Strate CSD (South Africa - ZAR)</option>
+                      <option value="NIBSS (Nigeria)" className="bg-[#0B1A30]">NIBSS (Nigeria - NGN)</option>
+                      <option value="M-Pesa Daraja (Kenya)" className="bg-[#0B1A30]">M-Pesa Daraja 2.0 (Kenya - KES)</option>
+                      <option value="Paystack Instant" className="bg-[#0B1A30]">Paystack Commercial Rail</option>
+                      <option value="Flutterwave" className="bg-[#0B1A30]">Flutterwave Multi-Sovereign</option>
                     </select>
                   </div>
                 </div>
@@ -1079,13 +1078,13 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={settleForm.asset}
                       onChange={e => setSettleForm({ ...settleForm, asset: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="ZAR">ZAR (South African Rand)</option>
-                      <option value="NGN">NGN (Nigerian Naira)</option>
-                      <option value="KES">KES (Kenyan Shilling)</option>
-                      <option value="EGP">EGP (Egyptian Pound)</option>
-                      <option value="USDC">USDC (Institutional Settlement)</option>
+                      <option value="ZAR" className="bg-[#0B1A30]">ZAR (South African Rand)</option>
+                      <option value="NGN" className="bg-[#0B1A30]">NGN (Nigerian Naira)</option>
+                      <option value="KES" className="bg-[#0B1A30]">KES (Kenyan Shilling)</option>
+                      <option value="EGP" className="bg-[#0B1A30]">EGP (Egyptian Pound)</option>
+                      <option value="USDC" className="bg-[#0B1A30]">USDC (Institutional Settlement)</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -1093,7 +1092,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <Input
                       value={settleForm.amount}
                       onChange={e => setSettleForm({ ...settleForm, amount: e.target.value })}
-                      className="bg-black/50 text-white text-xs font-mono"
+                      className="bg-white/10 text-white text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -1103,7 +1102,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   <Input
                     value={settleForm.counterparty}
                     onChange={e => setSettleForm({ ...settleForm, counterparty: e.target.value })}
-                    className="bg-black/50 text-white text-xs"
+                    className="bg-white/10 text-white text-xs"
                   />
                 </div>
 
@@ -1119,7 +1118,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Settlement Verification Ticket */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-teal-400"/>
@@ -1129,7 +1128,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
               </CardHeader>
               <CardContent className="space-y-4">
                 {settleResult ? (
-                  <div className="p-4 rounded-xl bg-black/60 space-y-3">
+                  <div className="p-4 rounded-xl space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-emerald-400 font-bold text-sm">
                         STATUS: {settleResult.state}
@@ -1144,14 +1143,14 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       <div>Amount: <strong className="text-emerald-300 font-mono">{settleResult.amount} {settleResult.asset}</strong></div>
                       <div>CSD Proof: <strong className="text-zinc-400 font-mono text-[10px]">{settleResult.csdMatchingProof}</strong></div>
                     </div>
-                    <div className="p-2.5 rounded bg-white/5 text-[11px] text-zinc-300 space-y-1">
+                    <div className="py-2 text-[11px] text-zinc-300 space-y-1">
                       <div>Quorum: <span className="text-emerald-400">{settleResult.mpcSignatureQuorum}</span></div>
                       <div>Counterparty: {settleResult.counterparty}</div>
                       <div>Cleared Timestamp: <span className="font-mono text-zinc-400">{settleResult.clearedAt}</span></div>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-black/30 text-center text-zinc-500 space-y-2">
+                  <div className="p-4 rounded-xl text-center text-zinc-500 space-y-2">
                     <Wallet className="w-8 h-8 mx-auto text-zinc-600"/>
                     <p className="text-xs">No active settlement transaction in progress.</p>
                     <p className="text-[11px] text-zinc-600">Select parameters and click"Execute Settlement"to initiate.</p>
@@ -1159,7 +1158,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                 )}
 
                 {/* Non-Custodial Connectors */}
-                <div className="p-3.5 rounded-xl bg-black/40 space-y-2">
+                <div className="p-3.5 rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-semibold text-zinc-300">Non-Custodial Web3 Connectors</div>
                     {activeWeb3Connector && (
@@ -1203,7 +1202,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
       {activePillar ==='oms'&& (
         <div className="space-y-3">
           {/* QuickFIX Engine Telemetry Banner */}
-          <div className="p-4 rounded-xl bg-zinc-900/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center">
                 <Cpu className="w-5 h-5 text-amber-400"/>
@@ -1223,14 +1222,14 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-300">
               <div>Inbound Seq: <span className="text-amber-400 font-bold">48,921</span></div>
-              <div className="text-zinc-600">|</div>
+              <div className="text-zinc-600">•</div>
               <div>Outbound Seq: <span className="text-amber-400 font-bold">48,922</span></div>
             </div>
           </div>
 
           {/* FIX Tag Inspector & SOR Order Dispatch */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <Play className="w-5 h-5 text-amber-400"/>
@@ -1247,13 +1246,13 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={omsForm.symbol}
                       onChange={e => setOmsForm({ ...omsForm, symbol: e.target.value })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white font-mono"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white font-mono"
                     >
-                      <option value="JSE:SBK">JSE:SBK (Standard Bank Group)</option>
-                      <option value="JSE:NPN">JSE:NPN (Naspers Ltd)</option>
-                      <option value="NGX:DANGCEM">NGX:DANGCEM (Dangote Cement)</option>
-                      <option value="NSE:SCOM">NSE:SCOM (Safaricom Kenya)</option>
-                      <option value="EGX:COMI">EGX:COMI (Commercial Intl Bank)</option>
+                      <option value="JSE:SBK" className="bg-[#0B1A30]">JSE:SBK (Standard Bank Group)</option>
+                      <option value="JSE:NPN" className="bg-[#0B1A30]">JSE:NPN (Naspers Ltd)</option>
+                      <option value="NGX:DANGCEM" className="bg-[#0B1A30]">NGX:DANGCEM (Dangote Cement)</option>
+                      <option value="NSE:SCOM" className="bg-[#0B1A30]">NSE:SCOM (Safaricom Kenya)</option>
+                      <option value="EGX:COMI" className="bg-[#0B1A30]">EGX:COMI (Commercial Intl Bank)</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -1263,7 +1262,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                         type="button"
                         size="sm"
                         onClick={() => setOmsForm({ ...omsForm, side: 'BUY' })}
-                        className={`text-xs ${omsForm.side ==='BUY'?'bg-emerald-600 text-white':'bg-black/40 text-zinc-400'}`}
+                        className={`text-xs ${omsForm.side ==='BUY'?'bg-emerald-600 text-white':'bg-white/10 text-zinc-400'}`}
                       >
                         BUY (Side=1)
                       </Button>
@@ -1271,7 +1270,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                         type="button"
                         size="sm"
                         onClick={() => setOmsForm({ ...omsForm, side: 'SELL' })}
-                        className={`text-xs ${omsForm.side ==='SELL'?'bg-rose-600 text-white':'bg-black/40 text-zinc-400'}`}
+                        className={`text-xs ${omsForm.side ==='SELL'?'bg-rose-600 text-white':'bg-white/10 text-zinc-400'}`}
                       >
                         SELL (Side=2)
                       </Button>
@@ -1286,7 +1285,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       type="number"
                       value={omsForm.quantity}
                       onChange={e => setOmsForm({ ...omsForm, quantity: Number(e.target.value) })}
-                      className="bg-black/50 text-white text-xs font-mono"
+                      className="bg-white/10 text-white text-xs font-mono"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -1294,12 +1293,12 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={omsForm.algoType}
                       onChange={e => setOmsForm({ ...omsForm, algoType: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="TWAP">TWAP (Time-Weighted Slices)</option>
-                      <option value="VWAP">VWAP (Volume Benchmark)</option>
-                      <option value="Iceberg">Iceberg (Hidden Depth Slice)</option>
-                      <option value="POV">POV (Percentage of Volume)</option>
+                      <option value="TWAP" className="bg-[#0B1A30]">TWAP (Time-Weighted Slices)</option>
+                      <option value="VWAP" className="bg-[#0B1A30]">VWAP (Volume Benchmark)</option>
+                      <option value="Iceberg" className="bg-[#0B1A30]">Iceberg (Hidden Depth Slice)</option>
+                      <option value="POV" className="bg-[#0B1A30]">POV (Percentage of Volume)</option>
                     </select>
                   </div>
                 </div>
@@ -1310,11 +1309,11 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={omsForm.urgency}
                       onChange={e => setOmsForm({ ...omsForm, urgency: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="LOW">Passive / Low Slippage</option>
-                      <option value="NORMAL">Normal Market Pace</option>
-                      <option value="HIGH">Aggressive Immediate Fill</option>
+                      <option value="LOW" className="bg-[#0B1A30]">Passive / Low Slippage</option>
+                      <option value="NORMAL" className="bg-[#0B1A30]">Normal Market Pace</option>
+                      <option value="HIGH" className="bg-[#0B1A30]">Aggressive Immediate Fill</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -1323,7 +1322,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       type="number"
                       value={omsForm.maxSlippageBps}
                       onChange={e => setOmsForm({ ...omsForm, maxSlippageBps: Number(e.target.value) })}
-                      className="bg-black/50 text-white text-xs font-mono"
+                      className="bg-white/10 text-white text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -1340,7 +1339,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Execution Report & Child Slices */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <Activity className="w-5 h-5 text-amber-400"/>
@@ -1351,7 +1350,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
               <CardContent className="space-y-4">
                 {omsResult ? (
                   <div className="space-y-3">
-                    <div className="p-3.5 rounded-xl bg-black/60 space-y-2">
+                    <div className="p-3.5 rounded-xl space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-amber-400 font-bold text-xs font-mono">
                           ClOrdID: {omsResult.clOrdId}
@@ -1370,7 +1369,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <div className="space-y-1.5">
                       <div className="text-xs font-semibold text-zinc-300">SOR Venue Slices:</div>
                       {omsResult.slices.map((slice: any, idx: number) => (
-                        <div key={idx} className="p-2 rounded bg-black/40 flex items-center justify-between text-xs font-mono">
+                        <div key={idx} className="py-2 flex items-center justify-between text-xs font-mono">
                           <div>
                             <span className="text-white font-semibold">{slice.venue}</span>
                             <span className="text-zinc-400 ml-2">({slice.shares.toLocaleString()} shares)</span>
@@ -1385,13 +1384,13 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       ))}
                     </div>
 
-                    <div className="p-2.5 rounded bg-black/50 text-[11px] font-mono text-zinc-400 space-y-0.5">
+                    <div className="py-2 text-[11px] font-mono text-zinc-400 space-y-0.5">
                       <div className="text-zinc-500 uppercase text-[9px] mb-1">FIX Tags Verified</div>
                       <div>Tag 35=8 | Tag 39=2 (Filled) | Tag 55={omsResult.symbol} | Tag 54={omsResult.side === 'BUY' ? '1' : '2'}</div>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-black/30 text-center text-zinc-500 space-y-2">
+                  <div className="p-4 rounded-xl text-center text-zinc-500 space-y-2">
                     <Cpu className="w-8 h-8 mx-auto text-zinc-600"/>
                     <p className="text-xs">No active execution dispatch.</p>
                     <p className="text-[11px] text-zinc-600">Select symbol and algo strategy to trigger execution.</p>
@@ -1408,7 +1407,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Tax & Portfolio Accounting */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
                   <FileSpreadsheet className="w-4 h-4 text-emerald-400"/> Tax & Ledger Connectors
@@ -1422,7 +1421,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* KYC / AML & Sanctions */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-cyan-400"/> KYC / AML & KYT Engines
@@ -1436,7 +1435,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Cloud Storage Data Room */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
                   <Cloud className="w-4 h-4 text-blue-400"/> Cloud Storage Sync
@@ -1452,7 +1451,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {/* Live KYC / AML & Sanctions Screener */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-cyan-400"/>
@@ -1468,7 +1467,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   <Input
                     value={screenForm.entityName}
                     onChange={e => setScreenForm({ ...screenForm, entityName: e.target.value })}
-                    className="bg-black/50 text-white text-xs"
+                    className="bg-white/10 text-white text-xs"
                   />
                 </div>
 
@@ -1478,7 +1477,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <Input
                       value={screenForm.jurisdiction}
                       onChange={e => setScreenForm({ ...screenForm, jurisdiction: e.target.value })}
-                      className="bg-black/50 text-white text-xs"
+                      className="bg-white/10 text-white text-xs"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -1486,12 +1485,12 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={screenForm.screeningEngine}
                       onChange={e => setScreenForm({ ...screenForm, screeningEngine: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="All Integrated">Sumsub + Chainalysis Combined</option>
-                      <option value="Chainalysis KYT">Chainalysis KYT Only</option>
-                      <option value="Sumsub FastTrack">Sumsub FastTrack</option>
-                      <option value="Persona Identity">Persona Identity</option>
+                      <option value="All Integrated" className="bg-[#0B1A30]">Sumsub + Chainalysis Combined</option>
+                      <option value="Chainalysis KYT" className="bg-[#0B1A30]">Chainalysis KYT Only</option>
+                      <option value="Sumsub FastTrack" className="bg-[#0B1A30]">Sumsub FastTrack</option>
+                      <option value="Persona Identity" className="bg-[#0B1A30]">Persona Identity</option>
                     </select>
                   </div>
                 </div>
@@ -1501,7 +1500,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   <Input
                     value={screenForm.walletAddress}
                     onChange={e => setScreenForm({ ...screenForm, walletAddress: e.target.value })}
-                    className="bg-black/50 text-white text-xs font-mono"
+                    className="bg-white/10 text-white text-xs font-mono"
                   />
                 </div>
 
@@ -1515,7 +1514,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                 </Button>
 
                 {screenResult && (
-                  <div className="p-3.5 rounded-xl bg-black/60 space-y-2 text-xs">
+                  <div className="p-3.5 rounded-xl space-y-2 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-cyan-400 font-bold">STATUS: {screenResult.overallStatus}</span>
                       <Badge className="bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">
@@ -1534,7 +1533,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Cloud Storage Auto-Sync Console */}
-            <Card className="bg-zinc-900/50">
+            <Card className="bg-transparent">
               <CardHeader>
                 <CardTitle className="text-white text-base flex items-center gap-2">
                   <Cloud className="w-5 h-5 text-blue-400"/>
@@ -1550,7 +1549,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                   <Input
                     value={cloudForm.documentTitle}
                     onChange={e => setCloudForm({ ...cloudForm, documentTitle: e.target.value })}
-                    className="bg-black/50 text-white text-xs"
+                    className="bg-white/10 text-white text-xs"
                   />
                 </div>
 
@@ -1560,12 +1559,12 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={cloudForm.destination}
                       onChange={e => setCloudForm({ ...cloudForm, destination: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="google_drive">Google Drive Enterprise</option>
-                      <option value="onedrive">Microsoft OneDrive Vault</option>
-                      <option value="aws_s3">AWS S3 Immutable Bucket</option>
-                      <option value="cloudflare_r2">Cloudflare R2 Data Room</option>
+                      <option value="google_drive" className="bg-[#0B1A30]">Google Drive Enterprise</option>
+                      <option value="onedrive" className="bg-[#0B1A30]">Microsoft OneDrive Vault</option>
+                      <option value="aws_s3" className="bg-[#0B1A30]">AWS S3 Immutable Bucket</option>
+                      <option value="cloudflare_r2" className="bg-[#0B1A30]">Cloudflare R2 Data Room</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -1573,11 +1572,11 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                     <select
                       value={cloudForm.documentType}
                       onChange={e => setCloudForm({ ...cloudForm, documentType: e.target.value as any })}
-                      className="w-full bg-black/50 rounded-lg p-2 text-xs text-white"
+                      className="w-full bg-white/10 rounded-lg p-2 text-xs text-white"
                     >
-                      <option value="pdf">PDF (Audited Vector)</option>
-                      <option value="xlsx">Excel (XLSX Ledger)</option>
-                      <option value="csv">CSV (Raw Telemetry)</option>
+                      <option value="pdf" className="bg-[#0B1A30]">PDF (Audited Vector)</option>
+                      <option value="xlsx" className="bg-[#0B1A30]">Excel (XLSX Ledger)</option>
+                      <option value="csv" className="bg-[#0B1A30]">CSV (Raw Telemetry)</option>
                     </select>
                   </div>
                 </div>
@@ -1592,7 +1591,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                 </Button>
 
                 {cloudSyncResult && (
-                  <div className="p-3.5 rounded-xl bg-black/60 space-y-2 text-xs">
+                  <div className="p-3.5 rounded-xl space-y-2 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-blue-400 font-bold">ARCHIVE CONFIRMED</span>
                       <Badge className="bg-blue-500/20 text-blue-300 font-mono text-[10px]">
@@ -1621,7 +1620,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
         <div className="space-y-3">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
             {/* Whop v5 License Key Management */}
-            <Card className="lg:col-span-2 bg-zinc-900/50">
+            <Card className="lg:col-span-2 bg-transparent">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
@@ -1646,7 +1645,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       value={licenseInput}
                       onChange={e => setLicenseInput(e.target.value)}
                       placeholder="WHOP-..."
-                      className="bg-black/50 text-white font-mono text-xs flex-1"
+                      className="bg-white/10 text-white font-mono text-xs flex-1"
                     />
                     <Button 
                       onClick={handleVerifyLicense} 
@@ -1659,7 +1658,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                 </div>
 
                 {/* Tier Features & Capabilities unlocked */}
-                <div className="p-4 rounded-xl bg-black/40 space-y-3">
+                <div className="py-3 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white uppercase tracking-wider">
                       Active Entitlements: {membershipData?.membershipTier || 'Institutional Prime Tier'}
@@ -1676,7 +1675,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
                       'Telegram, Discord & Slack instant signal dispatch',
                       'One-click Google Drive & S3 cloud sync',
                       'Chainalysis KYT & Sumsub real-time screening',
-'Pan-African multi-sovereign clearing (ZAR, NGN, KES, EGP)'
+                      'Pan-African multi-sovereign clearing (ZAR, NGN, KES, EGP)'
                     ].map((feature, i) => (
                       <div key={i} className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"/>
@@ -1694,7 +1693,7 @@ alertcondition(close > vwapVal, "AQEI_BULLISH_CONVERGENCE", "Price above VWAP co
             </Card>
 
             {/* Tier Comparison & Upgrade Flow */}
-            <Card className="bg-gradient-to-br from-orange-950/30 via-zinc-900/60 to-black flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader>
                 <Badge className="w-fit bg-orange-500 text-black font-bold text-[10px] mb-1">
                   CURRENT TIER

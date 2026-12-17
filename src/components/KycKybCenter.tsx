@@ -67,7 +67,7 @@ export function KycKybCenter() {
   };
 
   return (
-    <div className="space-y-3 bg-black text-white">
+    <div className="space-y-3 text-white">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5">
         <div>
           <p className="text-xs font-medium text-zinc-400">
@@ -78,20 +78,20 @@ export function KycKybCenter() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setProfileType('INDIVIDUAL_KYC')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${ profileType ==='INDIVIDUAL_KYC'?'bg-white text-black' : 'bg-neutral-900 text-zinc-300'}`}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${ profileType ==='INDIVIDUAL_KYC'?'bg-white text-black' : 'bg-white/10 text-zinc-300'}`}
           >
             Individual KYC
           </button>
           <button
             onClick={() => setProfileType('CORPORATE_KYB')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${ profileType ==='CORPORATE_KYB'?'bg-white text-black' : 'bg-neutral-900 text-zinc-300'}`}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${ profileType ==='CORPORATE_KYB'?'bg-white text-black' : 'bg-white/10 text-zinc-300'}`}
           >
             Corporate KYB
           </button>
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-neutral-950 flex items-start gap-3 text-xs text-zinc-300">
+      <div className="py-3 flex items-start gap-3 text-xs text-zinc-300">
         <Lock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"/>
         <div>
           <strong className="text-white">Off-Chain Sensitive Data Boundary:</strong> All personal identity, tax
@@ -109,7 +109,7 @@ export function KycKybCenter() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <form onSubmit={handleSubmit} className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-lg p-3.5 space-y-4 text-xs">
           
 
           <div>
@@ -120,7 +120,7 @@ export function KycKybCenter() {
               value={subjectName}
               onChange={(e) => setSubjectName(e.target.value)}
               placeholder={profileType === 'INDIVIDUAL_KYC' ? 'e.g., Amara Okafor' : 'e.g., Sahel Clean Energy (Pty) Ltd'}
-              className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+              className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               required
             />
           </div>
@@ -131,7 +131,7 @@ export function KycKybCenter() {
               <input
                 value={jurisdiction}
                 onChange={(e) => setJurisdiction(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
@@ -139,7 +139,7 @@ export function KycKybCenter() {
               <input
                 value={taxResidency}
                 onChange={(e) => setTaxResidency(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               />
             </div>
           </div>
@@ -153,7 +153,7 @@ export function KycKybCenter() {
                 value={registrationOrIdRef}
                 onChange={(e) => setRegistrationOrIdRef(e.target.value)}
                 placeholder="ID / CIPC / CAC Ref"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono"
                 required
               />
             </div>
@@ -164,7 +164,7 @@ export function KycKybCenter() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="compliance@entity.com"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               />
             </div>
           </div>
@@ -174,7 +174,7 @@ export function KycKybCenter() {
             <input
               value={sourceOfFunds}
               onChange={(e) => setSourceOfFunds(e.target.value)}
-              className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+              className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
             />
           </div>
 
@@ -186,7 +186,7 @@ export function KycKybCenter() {
               <input
                 value={riskToleranceOrActivity}
                 onChange={(e) => setRiskToleranceOrActivity(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
@@ -196,7 +196,7 @@ export function KycKybCenter() {
                 min={1}
                 value={beneficialOwnersCount}
                 onChange={(e) => setBeneficialOwnersCount(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono"
               />
             </div>
           </div>
@@ -206,7 +206,7 @@ export function KycKybCenter() {
               type="checkbox"
               checked={pepDeclared}
               onChange={(e) => setPepDeclared(e.target.checked)}
-              className="rounded bg-neutral-900"
+              className="rounded bg-white/10"
             />
             <span>Subject or beneficial owner holds a Politically Exposed Person (PEP) status</span>
           </label>
@@ -221,7 +221,7 @@ export function KycKybCenter() {
         </form>
 
         {/* Verification Registry */}
-        <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+        <div className="lg:col-span-7 rounded-lg p-3.5 space-y-4">
           <div className="flex items-center justify-between">
             
             <span className="text-xs font-mono text-zinc-400">{submissions.length} record(s)</span>
@@ -229,7 +229,7 @@ export function KycKybCenter() {
 
           <div className="space-y-3">
             {submissions.map((sub) => (
-              <div key={sub.id} className="p-4 rounded-xl bg-neutral-900/60 space-y-2 text-xs">
+              <div key={sub.id} className="p-4 rounded-xl space-y-2 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="font-bold text-white">{sub.subjectName}</span>

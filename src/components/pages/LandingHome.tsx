@@ -38,6 +38,8 @@ import { InteractiveCompanyCard } from '../ui/InteractiveCompanyCard';
 import { GlobalMarketMap } from '../ui/GlobalMarketMap';
 import { MagneticButton } from '../ui/MagneticButton';
 import { AFRIQUANTX_FAQS } from '../../lib/seoManager';
+import { EXECUTION_PLANS, useExecutionPlan, type ExecutionPlanId } from '../../lib/executionPlans';
+import { PlanCheckoutModal } from '../PlanCheckoutModal';
 
 interface LandingHomeProps {
   onNavigatePage: (page: string) => void;
@@ -46,8 +48,9 @@ interface LandingHomeProps {
 }
 
 export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDashboard }: LandingHomeProps) {
-  // Plan/Account Tier selection tab state (Revolut style: Standard, Plus, Premium, Metal, Ultra)
-  const [selectedPlan, setSelectedPlan] = useState<'standard' | 'plus' | 'premium' | 'metal' | 'ultra'>('metal');
+  const { planId: activePlanId } = useExecutionPlan();
+  const [selectedPlan, setSelectedPlan] = useState<ExecutionPlanId>(activePlanId || 'metal');
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
   
   // Interactive Product Toggle: Physical / Virtual / Sovereign Vault
   const [activeAssetMode, setActiveAssetMode] = useState<'equities' | 'preipo' | 'eurobonds' | 'forex'>('equities');
@@ -73,102 +76,10 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
   const losers = [...LISTED_SECURITIES].sort((a, b) => a.changePct - b.changePct).slice(0, 5);
   const mostActive = [...LISTED_SECURITIES].sort((a, b) => b.volumeUsdM - a.volumeUsdM).slice(0, 5);
 
-  const plans = [
-    {
-      id: 'standard',
-      name: 'Standard',
-      price: '$0',
-      period: '/ month',
-      description: 'Zero-commission Pan-African investing & multi-currency account.',
-      badge:'Free Forever',
-      badgeColor:'bg-zinc-100 text-zinc-700',
-      features: [
-        'Zero commission on dual-listed equities',
-        'NGN, ZAR, KES, USD multi-currency wallet',
-        'Basic AQEI Risk Index scores',
-        'Instant P2P transfers across Africa',
-        'Virtual debit card'
-      ],
-      popular: false,
-      ctaText: 'Get Standard Free'
-    },
-    {
-      id: 'plus',
-      name: 'Plus',
-      price: '$9.99',
-      period: '/ month',
-      description:'Priority FX clearing rates and dedicated pre-IPO allocations.',
-      badge:'Smart Saver',
-      badgeColor:'bg-blue-50 text-blue-700',
-      features: [
-        'Everything in Standard',
-        'Preferred sub-second FX conversion spreads',
-        'Early access to Pre-IPO seed rounds',
-        'Custom virtual cards with disposable numbers',
-        'Automated monthly dividend reinvestment'
-      ],
-      popular: false,
-      ctaText: 'Start 30-Day Free Trial'
-    },
-    {
-      id: 'premium',
-      name: 'Premium',
-      price: '$19.99',
-      period: '/ month',
-      description: 'Comprehensive algorithmic execution with DeepMind risk hedging.',
-      badge:'High Yield',
-      badgeColor:'bg-purple-50 text-purple-700',
-      features: [
-        'Everything in Plus',
-        'Unlimited sub-second FX exchange at real interbank rates',
-        'Autonomous AI quantitative rebalancing',
-        'Global medical & purchase insurance',
-        'Higher daily ATM & instant wire withdrawal limits'
-      ],
-      popular: false,
-      ctaText: 'Upgrade to Premium'
-    },
-    {
-      id: 'metal',
-      name: 'Metal',
-      price: '$34.99',
-      period: '/ month',
-      description: '18g solid steel brushed card, 1.0% cashback & institutional pre-IPOs.',
-      badge:'Most Popular',
-      badgeColor:'bg-[#0A0A0A] text-white',
-      accentGlow:'shadow-[0_8px_32px_rgba(0,0,0,0.12)]',
-      features: [
-        '18g Solid Brushed Metal Card in Platinum or Black',
-        'Up to 1.0% cashback on all stock & merchant purchases',
-        'Direct access to Series B/C private unicorn shares',
-        'Zero-markup Sovereign Eurobond secondary desk',
-        '24/7 dedicated wealth advisory concierge'
-      ],
-      popular: true,
-      ctaText: 'Get Metal Account'
-    },
-    {
-      id: 'ultra',
-      name: 'Ultra',
-      price: '$69.99',
-      period: '/ month',
-      description: 'Platinum-plated luxury card, airport lounge access & syndicate co-investing.',
-      badge:'Platinum Prestige',
-      badgeColor:'bg-amber-100 text-amber-900 border',
-      features: [
-        'Platinum-plated precision laser-etched metal card',
-        'Unlimited complimentary worldwide airport lounge access',
-        'Zero commission on block trades up to $5,000,000',
-        'Direct syndicate co-investing with Tier 1 African VCs',
-        'Full capital loss protection up to $250,000'
-      ],
-      popular: false,
-      ctaText: 'Join Ultra Club'
-    }
-  ];
+  const plans = EXECUTION_PLANS;
 
   return (
-    <div className="min-h-screen bg-white text-[#071426] font-sans selection:bg-[#1769FF] selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#071426] text-white font-sans selection:bg-[#1769FF] selection:text-white overflow-x-hidden">
       
       {/* 1. HERO SECTION */}
       <PanAfricanHeroSection 
@@ -181,7 +92,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       <LiveMarketTicker onNavigatePage={onNavigatePage} />
 
       {/* 1C. EXPLORE THE MARKET — QUICK-ACCESS EXCHANGE DIRECTORY */}
-      <section className="py-10 sm:py-12 bg-[#F5F7FA] px-4 sm:px-8">
+      <section className="py-10 sm:py-12 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
@@ -219,19 +130,19 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 }}
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.18 }}
-                className="group glass-card-light rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
+                className="group rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#1769FF] transition-colors shrink-0">
+                  <div className="w-10 h-10 rounded-xl text-[#1769FF] flex items-center justify-center group-hover:bg-[#1769FF] group-hover:text-white transition-colors shrink-0">
                     <item.icon className="w-5 h-5" />
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#8B98AA] group-hover:text-[#1769FF] group-hover:translate-x-1 transition-all" />
                 </div>
                 <div className="mt-4">
-                  <h2 className="text-base font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors">
+                  <h2 className="text-base font-bold text-white group-hover:text-[#1769FF] transition-colors">
                     {item.title}
                   </h2>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.subtitle}</p>
+                  <p className="text-xs text-[#8B98AA] mt-1 leading-relaxed">{item.subtitle}</p>
                 </div>
               </motion.a>
             ))}
@@ -240,7 +151,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 2. HOMEPAGE LIVE STOCK EXCHANGE MARKET OVERVIEW */}
-      <section className="py-14 sm:py-16 bg-[#071426] text-white px-4 sm:px-8">
+      <section className="py-14 sm:py-16 text-white px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
@@ -258,10 +169,10 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 value={marketSearch}
                 onChange={(e) => setMarketSearch(e.target.value)}
                 placeholder="Search listed stocks, bonds, ETFs (e.g. NPN, SCOM)..."
-                className="w-full rounded-xl bg-[#101F35] hairline-dark pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8B98AA] outline-none focus:ring-2 focus:ring-[#1769FF]"
+                className="w-full rounded-xl bg-white/10 pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8B98AA] outline-none focus:ring-2 focus:ring-[#1769FF]"
               />
               {searchMatches.length > 0 && (
-                <div className="absolute left-0 right-0 top-12 z-30 rounded-xl bg-[#0B1A30] hairline-dark shadow-2xl divide-y divide-white/10">
+                <div className="absolute left-0 right-0 top-12 z-30 rounded-xl bg-[#0B1A30] shadow-2xl">
                   {searchMatches.slice(0, 5).map((item) => (
                     <a
                       key={item.id}
@@ -270,7 +181,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                         e.preventDefault();
                         onNavigatePage(`company:${item.id}`);
                       }}
-                      className="flex items-center justify-between px-4 py-2.5 text-xs hover:bg-[#101F35]"
+                      className="flex items-center justify-between px-4 py-2.5 text-xs hover:bg-white/10"
                     >
                       <div>
                         <span className="font-mono font-bold text-[#1769FF]">{item.ticker}</span>
@@ -284,24 +195,24 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             </div>
           </div>
 
-          {/* Main Dashboard Strip: Glassmorphism KPI Cards */}
+          {/* Main Dashboard Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="rounded-xl glass-card-dark p-4">
+            <div className="rounded-xl p-4">
               <div className="text-xs text-[#8B98AA]">Main Index ({mainIndex.symbol})</div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="font-mono text-xl font-bold tabular-nums">{mainIndex.value.toLocaleString()}</span>
                 <span className="font-mono text-xs font-bold text-[#00B88A]">+{mainIndex.changePct}%</span>
               </div>
             </div>
-            <div className="rounded-xl glass-card-dark p-4">
+            <div className="rounded-xl p-4">
               <div className="text-xs text-[#8B98AA]">Listed Market Capitalisation</div>
               <div className="mt-1 font-mono text-xl font-bold tabular-nums">${totalCapUsdB.toFixed(1)}B</div>
             </div>
-            <div className="rounded-xl glass-card-dark p-4">
+            <div className="rounded-xl p-4">
               <div className="text-xs text-[#8B98AA]">Daily Trading Volume</div>
               <div className="mt-1 font-mono text-xl font-bold tabular-nums">${dailyVolUsdM.toFixed(1)}M</div>
             </div>
-            <div className="rounded-xl glass-card-dark p-4">
+            <div className="rounded-xl p-4">
               <div className="text-xs text-[#8B98AA]">Settlement & Surveillance</div>
               <div className="mt-1 text-base font-bold text-[#00B88A]">T+0 Active · Continuous</div>
             </div>
@@ -309,7 +220,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
 
           {/* Chart + Movers Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 rounded-2xl glass-card-dark p-5 flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-2xl p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-white">AQX Pan-African Benchmark Performance</h3>
@@ -349,9 +260,9 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 </div>
               </div>
               {/* Currency FX Rates Strip */}
-              <div className="mt-4 pt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}>
+              <div className="mt-4 pt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                 {EXCHANGE_FX_RATES.slice(0, 6).map((fx) => (
-                  <div key={fx.pair} className="rounded-lg bg-[#071426]/80 px-2.5 py-1.5 flex items-center justify-between">
+                  <div key={fx.pair} className="rounded-lg px-2.5 py-1.5 flex items-center justify-between">
                     <span className="font-mono text-[#8B98AA]">{fx.pair}</span>
                     <span className="font-mono font-semibold tabular-nums text-white">{fx.rate}</span>
                   </div>
@@ -359,8 +270,8 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl glass-card-dark p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
+            <div className="lg:col-span-7 rounded-2xl p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
                 <div className="flex flex-wrap gap-1.5">
                   {(
                     [
@@ -376,7 +287,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                       type="button"
                       onClick={() => setMoverTab(key)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                        moverTab === key ? 'bg-[#1769FF] text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+                        moverTab === key ? 'bg-[#1769FF] text-white' : 'text-slate-300 hover:bg-white/10'
                       }`}
                     >
                       {label}
@@ -398,7 +309,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               {(moverTab === 'gainers' || moverTab === 'losers' || moverTab === 'active') && (
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="text-[#8B98AA]" style={{ boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.08)' }}>
+                    <thead className="text-[#8B98AA]">
                       <tr>
                         <th className="py-2 pr-3">Ticker</th>
                         <th className="py-2 px-3">Security</th>
@@ -407,7 +318,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                         <th className="py-2 pl-3 text-right">Turnover</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.06]">
+                    <tbody>
                       {(moverTab === 'gainers' ? gainers : moverTab === 'losers' ? losers : mostActive).map((sec) => (
                         <tr key={sec.id} className="hover:bg-white/[0.04] transition-colors">
                           <td className="py-2.5 pr-3">
@@ -449,7 +360,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                     { ticker: 'KGHY', name: 'Kalahari Green Hydrogen & Lithium', track: 'JSE Main Board', raise: 'ZAR 1.40B · Bookbuilding' },
                     { ticker: 'SHTL', name: 'Sahara Telecom Fiber Mesh NG', track: 'NGX Main Board', raise: 'NGN 45B · Allotment Live' },
                   ].map((ipo) => (
-                    <div key={ipo.ticker} className="flex items-center justify-between rounded-xl bg-[#071426]/80 p-3">
+                    <div key={ipo.ticker} className="flex items-center justify-between rounded-xl p-3">
                       <div>
                         <span className="font-mono font-bold text-[#1769FF]">{ipo.ticker}</span>
                         <span className="ml-2 font-semibold text-white">{ipo.name}</span>
@@ -473,7 +384,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
               {moverTab === 'news' && (
                 <div className="mt-3 space-y-2.5 text-xs">
                   {OFFICIAL_EXCHANGE_ANNOUNCEMENTS.slice(0, 4).map((ann) => (
-                    <div key={ann.id} className="rounded-xl bg-[#071426]/80 p-3">
+                    <div key={ann.id} className="rounded-xl p-3">
                       <div className="flex items-center justify-between text-[#8B98AA]">
                         <span className="font-semibold text-[#1769FF]">{ann.category}</span>
                         <span className="font-mono">{ann.date}</span>
@@ -536,7 +447,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       <GlobalMarketMap onNavigatePage={onNavigatePage} />
 
       {/* 2C. SIX CORE EXCHANGE PILLARS & GLOBAL BENCHMARKS */}
-      <section className="py-14 sm:py-16 bg-white px-4 sm:px-8">
+      <section className="py-14 sm:py-16 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -547,11 +458,11 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
           >
             <div>
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1769FF]">Exchange Architecture</span>
-              <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold text-[#071426] tracking-tight">
+              <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Six Core Stock Exchange Pillars
               </h2>
             </div>
-            <p className="text-sm text-slate-600 max-w-xl">
+            <p className="text-sm text-[#8B98AA] max-w-xl">
               Transparent capital formation, licensed institutional brokerage, corporate disclosures, and automated regulatory surveillance.
             </p>
           </motion.div>
@@ -574,17 +485,17 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 }}
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.18 }}
-                className="group rounded-2xl glass-card-light bg-[#F5F7FA] p-6 flex flex-col justify-between cursor-pointer"
+                className="group rounded-2xl p-6 flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono font-bold text-[#1769FF]">
                     <span>PILLAR {pillar.num}</span>
-                    <pillar.icon className="w-4 h-4 text-[#071426]" />
+                    <pillar.icon className="w-4 h-4 text-[#1769FF]" />
                   </div>
-                  <h3 className="mt-2.5 text-lg font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors">{pillar.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{pillar.desc}</p>
+                  <h3 className="mt-2.5 text-lg font-bold text-white group-hover:text-[#1769FF] transition-colors">{pillar.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#8B98AA]">{pillar.desc}</p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#071426]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-[#1769FF]">
                   <span>Open {pillar.title}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#1769FF]" />
                 </span>
@@ -592,13 +503,13 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             ))}
           </div>
 
-          <div className="rounded-2xl bg-[#071426] text-white p-6">
+          <div className="rounded-2xl text-white p-6">
             <div className="text-xs font-mono uppercase tracking-wider text-[#1769FF] mb-3">
               Engineered Against Global Stock Exchange Standards
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
               {INTERNATIONAL_BENCHMARKS.map((bm) => (
-                <div key={bm.code} className="rounded-xl bg-[#101F35] p-3.5 hairline-dark">
+                <div key={bm.code} className="rounded-xl p-3.5">
                   <div className="font-mono font-bold text-white">{bm.name} ({bm.code})</div>
                   <p className="mt-1 text-[#8B98AA]">{bm.strength}</p>
                 </div>
@@ -615,7 +526,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 4. RHYTHMIC FULL-BLEED SECTION 1: STATS & CLEARING METRICS */}
-      <section className="py-16 sm:py-24 bg-[#F5F7FA] px-6 sm:px-8 w-full">
+      <section className="py-16 sm:py-24 px-6 sm:px-8 w-full">
         <div className="max-w-7xl mx-auto space-y-12">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -627,33 +538,33 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1769FF]">
               INSTITUTIONAL CLEARING SCALE
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071426] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
               Built for speed, security, and institutional scale.
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            <div className="p-6 rounded-2xl glass-card-light space-y-2">
-              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#071426] tracking-tight">$42.8B+</span>
-              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">ASSETS UNDER MANAGEMENT</span>
+            <div className="p-6 rounded-2xl space-y-2">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-white tracking-tight">$42.8B+</span>
+              <span className="text-xs font-semibold text-[#8B98AA] block uppercase tracking-wider">ASSETS UNDER MANAGEMENT</span>
             </div>
-            <div className="p-6 rounded-2xl glass-card-light space-y-2">
+            <div className="p-6 rounded-2xl space-y-2">
               <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#00B88A] tracking-tight">300k+</span>
-              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">ACTIVE INVESTORS</span>
+              <span className="text-xs font-semibold text-[#8B98AA] block uppercase tracking-wider">ACTIVE INVESTORS</span>
             </div>
-            <div className="p-6 rounded-2xl glass-card-light space-y-2">
+            <div className="p-6 rounded-2xl space-y-2">
               <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#1769FF] tracking-tight">14</span>
-              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">AFRICAN EXCHANGES</span>
+              <span className="text-xs font-semibold text-[#8B98AA] block uppercase tracking-wider">AFRICAN EXCHANGES</span>
             </div>
-            <div className="p-6 rounded-2xl glass-card-light space-y-2">
-              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-[#071426] tracking-tight">99.99%</span>
-              <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">CLEARING UPTIME</span>
+            <div className="p-6 rounded-2xl space-y-2">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-white tracking-tight">99.99%</span>
+              <span className="text-xs font-semibold text-[#8B98AA] block uppercase tracking-wider">CLEARING UPTIME</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. WHY AFRIQUANTX — 3 FEATURE CARDS (WHITE SECTION) */}
+      {/* 5. WHY AFRIQUANTX — 3 FEATURE PILLARS */}
       <section className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -662,24 +573,24 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
           transition={{ duration: 0.22 }}
           className="text-center max-w-3xl mx-auto space-y-4"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071426] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Every tool you need to build serious wealth.
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-[#8B98AA]">
             Built for institutional execution across global and African markets.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          <div className="bg-[#F5F7FA] glass-card-light rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
+          <div className="rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#1769FF] transition-colors">
-                <Cpu className="w-6 h-6 text-[#60A5FA]"/>
+              <div className="w-12 h-12 rounded-xl text-[#60A5FA] flex items-center justify-center group-hover:bg-[#1769FF] group-hover:text-white transition-colors">
+                <Cpu className="w-6 h-6"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#071426] tracking-tight">Quantitative Intelligence</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-xl font-bold text-white tracking-tight">Quantitative Intelligence</h3>
+                <p className="text-sm text-[#8B98AA] leading-relaxed">
                   Models process 1.4B daily signals across NGX, JSE, NSE, and LSE.
                 </p>
               </div>
@@ -687,20 +598,20 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             <button 
               type="button"
               onClick={onNavigateToAuth}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors pt-4 cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#1769FF] transition-colors pt-4 cursor-pointer"
             >
               <span>Get Started</span> <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
             </button>
           </div>
 
-          <div className="bg-[#F5F7FA] glass-card-light rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
+          <div className="rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#00B88A] transition-colors">
-                <PieChart className="w-6 h-6 text-[#00B88A] group-hover:text-white"/>
+              <div className="w-12 h-12 rounded-xl text-[#00B88A] flex items-center justify-center group-hover:bg-[#00B88A] group-hover:text-white transition-colors">
+                <PieChart className="w-6 h-6"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#071426] tracking-tight">Fractional Pre-IPOs</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-xl font-bold text-white tracking-tight">Fractional Pre-IPOs</h3>
+                <p className="text-sm text-[#8B98AA] leading-relaxed">
                   Fractional private equity in top African tech companies from $10.
                 </p>
               </div>
@@ -708,20 +619,20 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             <button 
               type="button"
               onClick={onNavigateToAuth}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#071426] group-hover:text-[#00B88A] transition-colors pt-4 cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#00B88A] transition-colors pt-4 cursor-pointer"
             >
               <span>View Opportunities</span> <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
             </button>
           </div>
 
-          <div className="bg-[#F5F7FA] glass-card-light rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
+          <div className="rounded-2xl p-6 sm:p-8 space-y-5 group flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#071426] text-white flex items-center justify-center group-hover:bg-[#1769FF] transition-colors">
-                <Globe className="w-6 h-6 text-[#1769FF] group-hover:text-white"/>
+              <div className="w-12 h-12 rounded-xl text-[#1769FF] flex items-center justify-center group-hover:bg-[#1769FF] group-hover:text-white transition-colors">
+                <Globe className="w-6 h-6"/>
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#071426] tracking-tight">Multi-Currency Wallet</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-xl font-bold text-white tracking-tight">Multi-Currency Wallet</h3>
+                <p className="text-sm text-[#8B98AA] leading-relaxed">
                   Hold, convert, and settle NGN, ZAR, KES, EUR, GBP, and USD instantly.
                 </p>
               </div>
@@ -729,7 +640,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
             <button 
               type="button"
               onClick={onNavigateToAuth}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#071426] group-hover:text-[#1769FF] transition-colors pt-4 cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#1769FF] transition-colors pt-4 cursor-pointer"
             >
               <span>Explore Multi-Currency</span> <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
             </button>
@@ -745,10 +656,10 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       <section id="account-plans" className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071426] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Choose your level of execution.
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-[#8B98AA]">
             Accounts ranging from retail access to institutional syndicates.
           </p>
         </div>
@@ -756,21 +667,23 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
         {/* 5-Column Grid on Desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {plans.map((plan) => {
+            const isCurrentActive = activePlanId === plan.id;
+            const isSelectedCard = selectedPlan === plan.id;
             return (
               <div
                 key={plan.id}
-                onClick={() => setSelectedPlan(plan.id as any)}
+                onClick={() => setSelectedPlan(plan.id)}
                 className={`rounded-2xl p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between relative ${
-                  plan.popular
-                    ? 'bg-[#071426] text-white shadow-2xl scale-100 lg:scale-[1.03] z-20'
-                    : 'bg-[#F5F7FA] text-[#071426] hairline-light hover:bg-white hover:shadow-lg'
+                  isSelectedCard || plan.popular
+                    ? 'text-white scale-100 lg:scale-[1.02] z-20'
+                    : 'text-slate-100'
                 }`}
               >
                 {/* Tier Top Header (Zero static rounded pill badges) */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${plan.popular ? 'text-[#1769FF]' : 'text-[#1769FF]'}`}>
-                      {plan.badge}
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1769FF]">
+                      {isCurrentActive ? 'Active Plan' : plan.badge}
                     </span>
                     {plan.popular && (
                       <Star className="w-4 h-4 fill-[#D7A94B] text-[#D7A94B]"/>
@@ -778,19 +691,19 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                   </div>
 
                   <div>
-                    <h3 className={`text-lg font-extrabold tracking-tight ${plan.popular ? 'text-white' : 'text-[#071426]'}`}>
+                    <h3 className="text-lg font-extrabold tracking-tight text-white">
                       {plan.name}
                     </h3>
-                    <p className={`text-xs mt-1 leading-relaxed ${plan.popular ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <p className="text-xs mt-1 leading-relaxed text-slate-400">
                       {plan.description}
                     </p>
                   </div>
 
                   <div className="pt-2">
-                    <span className={`font-mono tabular-nums text-2xl font-black tracking-tight ${plan.popular ? 'text-white' : 'text-[#071426]'}`}>
-                      {plan.price}
+                    <span className="font-mono tabular-nums text-2xl font-black tracking-tight text-white">
+                      {plan.priceLabel}
                     </span>
-                    <span className={`text-xs ${plan.popular ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <span className="text-xs text-slate-400">
                       {plan.period}
                     </span>
                   </div>
@@ -800,7 +713,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                     {plan.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-start gap-2 leading-tight">
                         <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${plan.popular ? 'text-[#00B88A]' : 'text-[#1769FF]'}`} />
-                        <span className={plan.popular ? 'text-slate-300' : 'text-slate-700'}>
+                        <span className="text-slate-300">
                           {feat}
                         </span>
                       </li>
@@ -812,14 +725,20 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
                 <div className="pt-6">
                   <button
                     type="button"
-                    onClick={onNavigateToAuth}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedPlan(plan.id);
+                      setCheckoutPlanId(plan.id);
+                    }}
                     className={`w-full py-3.5 px-4 rounded-xl font-bold text-xs tracking-tight transition-all duration-200 cursor-pointer ${
-                      plan.popular
-                        ? 'bg-[#1769FF] text-white hover:bg-[#2a77ff] shadow-md'
-                        : 'bg-[#071426] text-white hover:bg-[#101F35] shadow-sm'
+                      isCurrentActive
+                        ? 'bg-[#00B88A] text-[#071426] hover:bg-[#10cfa0]'
+                        : plan.popular
+                          ? 'bg-[#1769FF] text-white hover:bg-[#2a77ff]'
+                          : 'bg-white/[0.08] text-white hover:bg-[#1769FF]'
                     }`}
                   >
-                    {plan.ctaText}
+                    {isCurrentActive ? `Current Active Plan (${plan.name})` : plan.ctaText}
                   </button>
                 </div>
               </div>
@@ -844,7 +763,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       {/* 11. INVESTOR TESTIMONIALS */}
       <section className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Trusted by 300,000+ investors &amp; funds.
           </h2>
         </div>
@@ -885,7 +804,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 12. REAL-WORLD ASSET TOKENISATION & COMPLIANCE ARCHITECTURE */}
-      <section className="py-16 sm:py-24 bg-[#071426] text-white px-6 sm:px-8 w-full">
+      <section className="py-16 sm:py-24 text-white px-6 sm:px-8 w-full">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="max-w-3xl space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1769FF]">
@@ -898,15 +817,15 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="p-6 rounded-2xl glass-card-dark space-y-3">
+            <div className="p-6 rounded-2xl space-y-3">
               <h3 className="text-lg font-bold text-white">01. AQX Digital Asset Passports</h3>
               <p className="text-sm text-[#8B98AA] leading-relaxed">13-stage asset verification covering legal structure, valuation, and auditable data rooms.</p>
             </div>
-            <div className="p-6 rounded-2xl glass-card-dark space-y-3">
+            <div className="p-6 rounded-2xl space-y-3">
               <h3 className="text-lg font-bold text-white">02. Deterministic &amp; Auditable Math</h3>
               <p className="text-sm text-[#8B98AA] leading-relaxed">Fixed-point accounting, idempotent subscriptions, payouts, and maker-checker governance.</p>
             </div>
-            <div className="p-6 rounded-2xl glass-card-dark space-y-3">
+            <div className="p-6 rounded-2xl space-y-3">
               <h3 className="text-lg font-bold text-white">03. Controlled Secondary Transfers</h3>
               <p className="text-sm text-[#8B98AA] leading-relaxed">Order Book, RFQ, Allowlisted P2P, and regulator-approved transfer controls.</p>
             </div>
@@ -915,21 +834,21 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 12B. INSTITUTIONAL RWA & PLATFORM FAQ (INDEXABLE RICH SNIPPETS) */}
-      <section className="py-16 sm:py-20 bg-white text-[#071426] px-6 sm:px-8 w-full">
+      <section className="py-16 sm:py-20 text-white px-6 sm:px-8 w-full">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="text-center space-y-2">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               Frequently Asked Questions
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base">
+            <p className="text-[#8B98AA] text-sm sm:text-base">
               Everything institutions and private investors need to know about AfriQuantX.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {AFRIQUANTX_FAQS.map((faq) => (
-              <article key={faq.question} className="p-6 rounded-2xl bg-[#F5F7FA] hairline-light space-y-2">
-                <h3 className="text-base font-bold text-[#071426]">{faq.question}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+              <article key={faq.question} className="p-6 rounded-2xl space-y-2">
+                <h3 className="text-base font-bold text-white">{faq.question}</h3>
+                <p className="text-sm text-[#8B98AA] leading-relaxed">{faq.answer}</p>
               </article>
             ))}
           </div>
@@ -937,9 +856,7 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
       </section>
 
       {/* 13. FINAL CONTRAST NAVY CTA SECTION */}
-      <section className="py-20 sm:py-28 bg-[#071426] text-white px-6 sm:px-8 w-full text-center relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-[#1769FF]/22 to-[#00B88A]/18 rounded-full blur-[160px] pointer-events-none"/>
-
+      <section className="py-20 sm:py-28 text-white px-6 sm:px-8 w-full text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto space-y-6 relative z-10">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
             Tokenise Real-World Value. Invest in Africa&apos;s Real Economy.
@@ -966,6 +883,20 @@ export function LandingHome({ onNavigatePage, onNavigateToAuth, onNavigateToDash
 
       {/* FOOTER */}
       <SharedFooter onNavigatePage={onNavigatePage} onNavigateToAuth={onNavigateToAuth} />
+
+      <PlanCheckoutModal
+        isOpen={checkoutPlanId !== null}
+        initialPlanId={checkoutPlanId || selectedPlan}
+        onClose={() => setCheckoutPlanId(null)}
+        continueLabel={onNavigateToDashboard ? 'Enter Platform Experience' : 'Continue to Account Access'}
+        onContinueAction={() => {
+          if (onNavigateToDashboard) {
+            onNavigateToDashboard();
+          } else {
+            onNavigateToAuth();
+          }
+        }}
+      />
 
     </div>
   );

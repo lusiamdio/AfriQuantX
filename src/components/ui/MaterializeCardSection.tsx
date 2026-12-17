@@ -102,28 +102,24 @@ export function MaterializeCardSection({
 
   return (
     <section id="cards-experience" className="py-20 sm:py-28 px-6 sm:px-8 max-w-7xl mx-auto space-y-12 relative overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
-      
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-r from-[#D9A94E]/10 via-[#0666EB]/10 to-[#34A87E]/10 rounded-full blur-[160px] pointer-events-none" />
-
       {/* 1. Header Section */}
       <div className="text-center max-w-3xl mx-auto space-y-4 relative z-10">
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">
           SPEND &amp; TREASURY CARDS
         </span>
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0D0F13] leading-[1.06]">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
           Physical, Virtual, or Crypto.
         </h2>
-        <p className="text-[#6E737B] text-base lg:text-lg leading-relaxed font-normal">Switch between physical steel card, virtual card, and Web3 liquidity.</p>
+        <p className="text-[#8B98AA] text-base lg:text-lg leading-relaxed font-normal">Switch between physical steel card, virtual card, and Web3 liquidity.</p>
 
         {/* Master 3-Way Mode Switcher */}
         <div className="pt-4 flex justify-center">
-          <div className="inline-flex p-1.5 rounded-full bg-[#F4F1E8] shadow-inner relative max-w-full overflow-x-auto">
+          <div className="inline-flex p-1.5 rounded-full relative max-w-full overflow-x-auto">
             
             {/* 1. Physical Mode */}
             <button
               onClick={() => triggerAssembly('physical')}
-              className={`relative z-10 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 flex items-center gap-2 shrink-0 ${ cardMode === 'physical' ? 'text-white' : 'text-[#6E737B] hover:text-[#0D0F13]' }`}
+              className={`relative z-10 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 flex items-center gap-2 shrink-0 ${ cardMode === 'physical' ? 'text-white' : 'text-[#8B98AA] hover:text-white' }`}
             >
               <CreditCard className="w-4 h-4" />
               <span>Physical 18g Metal</span>
@@ -132,7 +128,7 @@ export function MaterializeCardSection({
             {/* 2. Virtual Holographic Mode */}
             <button
               onClick={() => triggerAssembly('virtual')}
-              className={`relative z-10 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 flex items-center gap-2 shrink-0 ${ cardMode === 'virtual' ? 'text-white' : 'text-[#6E737B] hover:text-[#0D0F13]' }`}
+              className={`relative z-10 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 flex items-center gap-2 shrink-0 ${ cardMode === 'virtual' ? 'text-white' : 'text-[#8B98AA] hover:text-white' }`}
             >
               <Zap className="w-4 h-4" />
               <span>Virtual Holographic</span>
@@ -141,7 +137,7 @@ export function MaterializeCardSection({
             {/* 3. AfriQuantX Crypto Card */}
             <button
               onClick={() => triggerAssembly('crypto')}
-              className={`relative z-10 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 flex items-center gap-2 shrink-0 ${ cardMode === 'crypto' ? 'text-white' : 'text-[#6E737B] hover:text-[#0D0F13]' }`}
+              className={`relative z-10 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 flex items-center gap-2 shrink-0 ${ cardMode === 'crypto' ? 'text-white' : 'text-[#8B98AA] hover:text-white' }`}
             >
               <Coins className="w-4 h-4 text-[#D9A94E]" />
               <span>AfriQuantX Crypto Card</span>
@@ -150,7 +146,7 @@ export function MaterializeCardSection({
             {/* Sliding Pill Indicator */}
             <motion.div
               layoutId="cardModeActivePill3"
-              className="absolute inset-y-1.5 rounded-full bg-[#0D0F13] shadow-md"
+              className="absolute inset-y-1.5 rounded-full bg-[#1769FF] shadow-md"
               style={{
                 left: cardMode === 'physical' ? '6px' : cardMode === 'virtual' ? 'calc(33.33% + 2px)' : 'calc(66.66% + 2px)',
                 right: cardMode === 'physical' ? 'calc(66.66% + 2px)' : cardMode === 'virtual' ? 'calc(33.33% + 2px)' : '6px',
@@ -206,7 +202,7 @@ export function MaterializeCardSection({
               {cardMode === 'physical' && (
                 <div 
                   key={`physical-${assemblyKey}-${finish}`}
-                  className={`w-full h-full rounded-lg p-3.5 sm:p-3.5 relative overflow-hidden shadow-[0_24px_60px_rgba(13,15,19,0.35)] transition-colors duration-500 flex flex-col justify-between bg-white/[0.03] ${finish === 'obsidian' ? 'bg-gradient-to-tr from-[#0D0F13] via-[#1A1D24] to-[#0A0C0E] border-white/15 text-white' : finish === 'platinum' ? 'bg-gradient-to-tr from-[#D1D5DB] via-[#F3F4F6] to-[#9CA3AF] border-white/60 text-[#111827]' : 'bg-gradient-to-tr from-[#2A1F0D] via-[#4A3818] to-[#1F170A] border-[#D9A94E]/40 text-amber-100' }`}
+                  className={`w-full h-full rounded-lg p-3.5 sm:p-3.5 relative overflow-hidden shadow-[0_24px_60px_rgba(13,15,19,0.35)] transition-colors duration-500 flex flex-col justify-between ${finish === 'obsidian' ? 'bg-gradient-to-tr from-[#0D0F13] via-[#1A1D24] to-[#0A0C0E] text-white' : finish === 'platinum' ? 'bg-gradient-to-tr from-[#D1D5DB] via-[#F3F4F6] to-[#9CA3AF] text-[#111827]' : 'bg-gradient-to-tr from-[#2A1F0D] via-[#4A3818] to-[#1F170A] text-amber-100' }`}
                 >
                   
                   {/* Subtle Brushed Metal Texture Lines */}
@@ -252,7 +248,7 @@ export function MaterializeCardSection({
                                 delay: distFromCenter * 0.035,
                                 ease: [0.22, 1, 0.36, 1], // Custom overshoot bezier
                               }}
-                              className={`rounded-sm bg-white/[0.03] ${ finish === 'platinum' ? 'bg-zinc-300 border-zinc-200' : finish === 'gold' ? 'bg-[#8B6B2B] border-[#D9A94E]/60' : 'bg-zinc-800 border-zinc-700/80' }`}
+                              className={`rounded-sm ${ finish === 'platinum' ? 'bg-zinc-300' : finish === 'gold' ? 'bg-[#8B6B2B]' : 'bg-zinc-800' }`}
                             />
                           );
                         })}
@@ -344,7 +340,7 @@ export function MaterializeCardSection({
 
                     {/* Tier Badge */}
                     <div className="shrink-0">
-                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-extrabold tracking-wider bg-white/[0.03] ${ finish === 'platinum' ? 'bg-black text-white border-black' : finish === 'gold' ? 'bg-[#D9A94E] text-[#0D0F13] border-[#D9A94E]' : 'bg-white/10 text-white border-white/20' }`}>
+                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-extrabold tracking-wider ${ finish === 'platinum' ? 'bg-[#071426] text-white' : finish === 'gold' ? 'bg-[#D9A94E] text-[#0D0F13]' : 'bg-white/10 text-white' }`}>
                         {finish === 'gold' ? 'ROYAL GOLD' : finish === 'platinum' ? 'PLATINUM' : 'OBSIDIAN METAL'}
                       </span>
                     </div>
@@ -608,7 +604,7 @@ export function MaterializeCardSection({
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => triggerAssembly(cardMode)}
-              className="px-4 py-2 rounded-full bg-[#F4F1E8] hover:bg-[#EAE6D8] text-[#0D0F13] text-xs font-mono font-bold transition-all flex items-center gap-2 hover:scale-105"
+              className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-mono font-bold transition-all flex items-center gap-2 hover:scale-105"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-[#D9A94E] ${isAssembling ? 'animate-spin' : ''}`} />
               <span>
@@ -621,12 +617,12 @@ export function MaterializeCardSection({
             </button>
 
             {cardMode === 'physical' && (
-              <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#F4F1E8]">
+              <div className="flex items-center gap-1.5 p-1 rounded-full">
                 {(['obsidian', 'platinum', 'gold'] as FinishOption[]).map((f) => (
                   <button
                     key={f}
                     onClick={() => setFinish(f)}
-                    className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase transition-all ${ finish === f ? 'bg-[#0D0F13] text-white shadow-sm' : 'text-[#6E737B] hover:text-[#0D0F13]' }`}
+                    className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase transition-all ${ finish === f ? 'bg-[#1769FF] text-white shadow-sm' : 'text-[#8B98AA] hover:text-white' }`}
                   >
                     {f}
                   </button>
@@ -637,14 +633,14 @@ export function MaterializeCardSection({
             {cardMode === 'virtual' && (
               <button
                 onClick={() => setIsDisposable(!isDisposable)}
-                className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-bold transition-all bg-white/[0.03] ${ isDisposable ? 'bg-[#0666EB] text-white border-[#0666EB]' : 'bg-[#F4F1E8] text-[#6E737B] border-black/[0.08] hover:text-[#0D0F13]' }`}
+                className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-bold transition-all ${ isDisposable ? 'bg-[#0666EB] text-white' : 'bg-white/10 text-slate-300 hover:text-white' }`}
               >
                 {isDisposable ? 'Disposable Burner Active' : 'Enable Disposable Mode'}
               </button>
             )}
 
             {cardMode === 'crypto' && (
-              <div className="px-3 py-1.5 rounded-full bg-[#34A87E]/10 text-[#34A87E] text-[10px] font-mono font-bold flex items-center gap-1.5">
+              <div className="px-3 py-1.5 rounded-full text-[#34A87E] text-[10px] font-mono font-bold flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5" />
                 <span>Auto-Converts to NGN / KES / ZAR at POS</span>
               </div>
@@ -675,7 +671,7 @@ export function MaterializeCardSection({
               )}
             </div>
 
-            <h3 className="text-sm font-extrabold text-[#0D0F13] tracking-tight">
+            <h3 className="text-lg font-extrabold text-white tracking-tight">
               {cardMode === 'physical' 
                 ? 'Precision 18g Solid Stainless Steel' 
                 : cardMode === 'virtual'
@@ -683,7 +679,7 @@ export function MaterializeCardSection({
                 : 'Spend Crypto Anywhere with Instant Local Fiat Liquidity'}
             </h3>
 
-            <p className="text-sm text-[#6E737B] leading-relaxed">
+            <p className="text-sm text-[#8B98AA] leading-relaxed">
               {cardMode === 'physical'
                 ? 'CNC machine-milled from a single sheet of aerospace-grade stainless steel with laser-etched micro-lettering and biometric contactless clearing.'
                 : cardMode === 'virtual'
@@ -693,62 +689,62 @@ export function MaterializeCardSection({
           </div>
 
           {/* Technical Specs Matrix */}
-          <div className="p-3.5 rounded-lg bg-[#F4F1E8] space-y-3.5 font-mono text-xs">
+          <div className="p-3.5 rounded-lg space-y-3.5 font-mono text-xs">
             {cardMode === 'physical' ? (
               <>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">CARD WEIGHT & BUILD</span>
-                  <span className="font-bold text-[#0D0F13]">18.0 Grams (Solid Steel)</span>
+                  <span className="text-[#8B98AA]">CARD WEIGHT & BUILD</span>
+                  <span className="font-bold text-white">18.0 Grams (Solid Steel)</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">FX CLEARING SPREAD</span>
+                  <span className="text-[#8B98AA]">FX CLEARING SPREAD</span>
                   <span className="font-bold text-[#34A87E]">0.0% Interbank Spot Rate</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">ATM WITHDRAWAL LIMIT</span>
-                  <span className="font-bold text-[#0D0F13]">$10,000 / Day Worldwide</span>
+                  <span className="text-[#8B98AA]">ATM WITHDRAWAL LIMIT</span>
+                  <span className="font-bold text-white">$10,000 / Day Worldwide</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6E737B]">GLOBAL LOUNGE ACCESS</span>
+                  <span className="text-[#8B98AA]">GLOBAL LOUNGE ACCESS</span>
                   <span className="font-bold text-[#D9A94E]">1,400+ International Airports</span>
                 </div>
               </>
             ) : cardMode === 'virtual' ? (
               <>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">ISSUANCE TIME</span>
+                  <span className="text-[#8B98AA]">ISSUANCE TIME</span>
                   <span className="font-bold text-[#34A87E]">0.05 Seconds (Instant)</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">DYNAMIC SECURITY</span>
-                  <span className="font-bold text-[#0666EB]">60s Rotating 3D CVV</span>
+                  <span className="text-[#8B98AA]">DYNAMIC SECURITY</span>
+                  <span className="font-bold text-[#60A5FA]">60s Rotating 3D CVV</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">BURNER PROTECTION</span>
-                  <span className="font-bold text-[#7C4DFF]">Auto-Destruct on Merchant Charge</span>
+                  <span className="text-[#8B98AA]">BURNER PROTECTION</span>
+                  <span className="font-bold text-[#A78BFA]">Auto-Destruct on Merchant Charge</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6E737B]">WALLET PROVISIONING</span>
-                  <span className="font-bold text-[#0D0F13]">Instant Apple / Google Pay</span>
+                  <span className="text-[#8B98AA]">WALLET PROVISIONING</span>
+                  <span className="font-bold text-white">Instant Apple / Google Pay</span>
                 </div>
               </>
             ) : (
               <>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">SUPPORTED ASSETS</span>
-                  <span className="font-bold text-[#0D0F13]">USDC, USDT, SOL, ETH, BTC</span>
+                  <span className="text-[#8B98AA]">SUPPORTED ASSETS</span>
+                  <span className="font-bold text-white">USDC, USDT, SOL, ETH, BTC</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">STAKING CASHBACK</span>
+                  <span className="text-[#8B98AA]">STAKING CASHBACK</span>
                   <span className="font-bold text-[#D9A94E]">2.5% Paid in AQX / USDC</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5">
-                  <span className="text-[#6E737B]">GAS FEES AT POS</span>
+                  <span className="text-[#8B98AA]">GAS FEES AT POS</span>
                   <span className="font-bold text-[#34A87E]">$0.00 (Gasless Relayer)</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6E737B]">CHAIN SETTLEMENT</span>
-                  <span className="font-bold text-[#0D0F13]">Polygon, Arbitrum & Solana</span>
+                  <span className="text-[#8B98AA]">CHAIN SETTLEMENT</span>
+                  <span className="font-bold text-white">Polygon, Arbitrum & Solana</span>
                 </div>
               </>
             )}
@@ -758,7 +754,7 @@ export function MaterializeCardSection({
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               onClick={onNavigateToAuth}
-              className="h-[50px] px-4 rounded-full bg-[#0D0F13] text-white hover:bg-black font-bold text-sm tracking-tight transition-all duration-200 shadow-[0_4px_20px_rgba(13,15,19,0.18)] hover:scale-[1.02] flex items-center justify-center gap-2 group"
+              className="h-[50px] px-4 rounded-full bg-[#1769FF] text-white hover:bg-[#2a77ff] font-bold text-sm tracking-tight transition-all duration-200 shadow-[0_4px_20px_rgba(23,105,255,0.28)] hover:scale-[1.02] flex items-center justify-center gap-2 group"
             >
               <span>
                 {cardMode === 'physical' 
@@ -772,7 +768,7 @@ export function MaterializeCardSection({
 
             <button
               onClick={() => triggerAssembly(cardMode === 'physical' ? 'virtual' : cardMode === 'virtual' ? 'crypto' : 'physical')}
-              className="h-[50px] px-3.5 rounded-full bg-[#F4F1E8] hover:bg-[#EAE6D8] text-[#0D0F13] font-bold text-xs tracking-tight transition-all"
+              className="h-[50px] px-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs tracking-tight transition-all"
             >
               <span>Switch Card Type</span>
             </button>

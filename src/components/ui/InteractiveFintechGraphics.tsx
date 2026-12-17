@@ -7,7 +7,7 @@ import {
   Send, Award, CreditCard, Network, Database, ArrowUpRight
 } from 'lucide-react';
 import { 
-  ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, BarChart, Bar 
+  ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, BarChart, Bar 
 } from 'recharts';
 
 // --- 1. GLASSMORPHISM FLOATING 3D HERO DASHBOARD WIDGET ---
@@ -26,11 +26,8 @@ export function GlassmorphismHeroDashboard() {
 
   return (
     <div className="relative w-full my-8 p-1">
-      {/* Subtle Background Glow */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/20 via-cyan-500/20 to-emerald-500/20 rounded-xl blur-2xl opacity-60 pointer-events-none"/>
-
-      {/* Main Glass Panel */}
-      <div className="relative bg-zinc-950/90 text-white rounded-xl shadow-2xl p-3.5 md:p-4 backdrop-blur-xl overflow-hidden space-y-3">
+      {/* Main Panel */}
+      <div className="relative text-white rounded-xl p-3.5 md:p-4 overflow-hidden space-y-3">
         
         {/* Top Header Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
@@ -49,7 +46,7 @@ export function GlassmorphismHeroDashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1 bg-zinc-900/80 p-1 rounded-xl">
+          <div className="flex items-center gap-1 p-1 rounded-xl">
             <button
               onClick={() => setActiveTab('balance')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${ activeTab ==='balance'?'bg-blue-600 text-white font-bold' : 'text-zinc-400 hover:text-white'}`}
@@ -81,7 +78,6 @@ export function GlassmorphismHeroDashboard() {
                   <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
               <XAxis dataKey="month" stroke="#71717a" fontSize={11} tickLine={false} />
               <YAxis stroke="#71717a" fontSize={11} tickLine={false} axisLine={false} />
               <Tooltip 
@@ -93,12 +89,12 @@ export function GlassmorphismHeroDashboard() {
           </ResponsiveContainer>
         </div>
 
-        {/* 3D Floating Sub-Widgets Row */}
+        {/* Sub-Widgets Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
           {/* Card 1: Multi-Currency */}
           <motion.div 
             whileHover={{ y: -4 }}
-            className="p-4 rounded-lg bg-zinc-900/60 backdrop-blur-md space-y-2 relative overflow-hidden"
+            className="p-4 rounded-lg space-y-2 relative overflow-hidden"
           >
             <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
               <span>MULTI-CURRENCY</span>
@@ -111,7 +107,7 @@ export function GlassmorphismHeroDashboard() {
           {/* Card 2: AI Risk Score */}
           <motion.div 
             whileHover={{ y: -4 }}
-            className="p-4 rounded-lg bg-zinc-900/60 backdrop-blur-md space-y-2 relative overflow-hidden"
+            className="p-4 rounded-lg space-y-2 relative overflow-hidden"
           >
             <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
               <span>AQEI NEURAL SCORE</span>
@@ -124,7 +120,7 @@ export function GlassmorphismHeroDashboard() {
           {/* Card 3: Security & Custody */}
           <motion.div 
             whileHover={{ y: -4 }}
-            className="p-4 rounded-lg bg-zinc-900/60 backdrop-blur-md space-y-2 relative overflow-hidden"
+            className="p-4 rounded-lg space-y-2 relative overflow-hidden"
           >
             <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
               <span>CUSTODY VAULT</span>
@@ -176,9 +172,9 @@ export function AIDecisionTreeFlow() {
   ];
 
   return (
-    <div className="py-4 px-3.5 bg-zinc-950 text-white rounded-xl my-10 space-y-4">
+    <div className="py-4 px-3.5 text-white rounded-xl my-10 space-y-4">
       <div className="text-center w-full space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-mono font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-blue-400 text-xs font-mono font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5"/>
           <span>AQEI NEURAL DECISION ARCHITECTURE</span>
         </div>
@@ -199,7 +195,7 @@ export function AIDecisionTreeFlow() {
               key={item.step}
               onClick={() => setSelectedStep(item.step)}
               whileHover={{ scale: 1.02 }}
-              className={`p-3 rounded-lg cursor-pointer transition-all space-y-3 relative overflow-hidden bg-white/[0.03] ${ isActive ?'bg-blue-600/20 shadow-[0_0_20px_rgba(59,130,246,0.2)]' : 'bg-zinc-900/60'}`}
+              className="p-3 rounded-lg cursor-pointer transition-all space-y-3 relative overflow-hidden"
             >
               {isActive && (
                 <div className="absolute top-0 left-0 right-0 h-1 bg-blue-500"/>
@@ -207,7 +203,7 @@ export function AIDecisionTreeFlow() {
               
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-blue-400">0{item.step}</span>
-                <div className={`p-2 rounded-xl ${isActive ?'bg-blue-500 text-white' : 'bg-zinc-800 text-zinc-400'}`}>
+                <div className={`p-2 rounded-xl ${isActive ?'bg-blue-500 text-white' : 'text-zinc-400'}`}>
                   <Icon className="w-5 h-5"/>
                 </div>
               </div>
@@ -228,10 +224,7 @@ export function SecurityVaultCard() {
   const [unlocked, setUnlocked] = useState(false);
 
   return (
-    <div className="w-full p-6 sm:p-8 rounded-2xl bg-zinc-950 text-white space-y-6 relative overflow-hidden">
-      {/* Background Security Wave Pattern */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"/>
-
+    <div className="w-full p-6 sm:p-8 rounded-2xl text-white space-y-6 relative overflow-hidden">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4">
         <div className="space-y-2">
           <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -244,15 +237,15 @@ export function SecurityVaultCard() {
 
         <button
           onClick={() => setUnlocked(!unlocked)}
-          className={`px-5 py-3 rounded-full text-xs font-mono font-bold transition-all flex items-center gap-2 shrink-0 ${ unlocked ?'bg-emerald-500/20 text-emerald-400 shadow-lg shadow-emerald-500/10' : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-600/20'}`}
+          className={`px-5 py-3 rounded-full text-xs font-mono font-bold transition-all flex items-center gap-2 shrink-0 ${ unlocked ?'bg-emerald-500 text-[#071426]' : 'bg-blue-600 text-white hover:bg-blue-700'}`}
         >
-          {unlocked ? <Lock className="w-4 h-4 text-emerald-400"/> : <Key className="w-4 h-4"/>}
+          {unlocked ? <Lock className="w-4 h-4"/> : <Key className="w-4 h-4"/>}
           <span>{unlocked ? 'VAULT ACTIVE & VERIFIED' : 'TEST BIOMETRIC AUTH'}</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-xl bg-zinc-900/80 space-y-3">
+        <div className="p-5 rounded-xl space-y-3">
           <div className="flex items-center justify-between">
             <Fingerprint className="w-6 h-6 text-blue-400"/>
             <span className="text-[11px] font-mono text-zinc-500">LAYER 1</span>
@@ -261,7 +254,7 @@ export function SecurityVaultCard() {
           <div className="text-xs sm:text-sm text-zinc-400 leading-relaxed">WebAuthn, Hardware Passkeys &amp; Corporate Threshold Signatures.</div>
         </div>
 
-        <div className="p-5 rounded-xl bg-zinc-900/80 space-y-3">
+        <div className="p-5 rounded-xl space-y-3">
           <div className="flex items-center justify-between">
             <Lock className="w-6 h-6 text-emerald-400"/>
             <span className="text-[11px] font-mono text-zinc-500">LAYER 2</span>
@@ -270,7 +263,7 @@ export function SecurityVaultCard() {
           <div className="text-xs sm:text-sm text-zinc-400 leading-relaxed">Data at rest and in transit encrypted with isolated keys.</div>
         </div>
 
-        <div className="p-5 rounded-xl bg-zinc-900/80 space-y-3">
+        <div className="p-5 rounded-xl space-y-3">
           <div className="flex items-center justify-between">
             <FileCheck className="w-6 h-6 text-cyan-400"/>
             <span className="text-[11px] font-mono text-zinc-500">LAYER 3</span>
@@ -294,20 +287,20 @@ export function CustomerJourneyFlow() {
   ];
 
   return (
-    <div className="w-full py-8 px-6 sm:px-8 bg-[#F5F5F7] rounded-2xl space-y-6">
+    <div className="w-full py-8 px-6 sm:px-8 rounded-2xl space-y-6 text-white">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <h3 className="text-xl sm:text-2xl font-extrabold text-black tracking-tight">Your Seamless Wealth Journey</h3>
-        <p className="text-xs sm:text-sm font-mono text-gray-600">From setup to institutional execution in under 3 minutes.</p>
+        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Your Seamless Wealth Journey</h3>
+        <p className="text-xs sm:text-sm font-mono text-[#8B98AA]">From setup to institutional execution in under 3 minutes.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
         {steps.map((s, idx) => (
-          <div key={idx} className="p-4 rounded-xl bg-white shadow-sm text-center space-y-2 relative hover:shadow-md transition-shadow">
-            <div className="w-9 h-9 rounded-full bg-black text-white font-mono text-xs font-bold flex items-center justify-center mx-auto mb-2">
+          <div key={idx} className="p-4 rounded-xl text-center space-y-2 relative">
+            <div className="w-9 h-9 rounded-full bg-[#1769FF] text-white font-mono text-xs font-bold flex items-center justify-center mx-auto mb-2">
               {s.num}
             </div>
-            <div className="font-bold text-sm text-black">{s.label}</div>
-            <div className="text-xs text-gray-500 leading-tight">{s.desc}</div>
+            <div className="font-bold text-sm text-white">{s.label}</div>
+            <div className="text-xs text-[#8B98AA] leading-tight">{s.desc}</div>
           </div>
         ))}
       </div>
@@ -418,47 +411,32 @@ export function GlobalPaymentMesh() {
   ];
 
   return (
-    <div className="w-full rounded-xl bg-[#07090E] text-white overflow-hidden shadow-2xl relative">
-      
-      {/* Background World Grid & Ambient Glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(6,102,235,0.18),rgba(255,255,255,0))]"/>
-      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-[#D9A94E]/10 rounded-full blur-[120px] pointer-events-none"/>
-      <div className="absolute -bottom-32 right-1/4 w-96 h-96 bg-[#34A87E]/10 rounded-full blur-[120px] pointer-events-none"/>
-      
-      {/* Subtle Matrix Grid Texture */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{ 
-          backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-          backgroundSize: '40px 40px' 
-        }} 
-      />
-
+    <div className="w-full rounded-xl text-white overflow-hidden relative">
       <div className="relative z-10 p-6 sm:p-8 lg:p-10 space-y-6">
         
         {/* Top Header Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] text-xs font-mono font-semibold text-[#D9A94E]">
-              <span className="w-2 h-2 rounded-full bg-[#34A87E] animate-ping"/>
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#D9A94E]">
+              <span className="w-2 h-2 rounded-full bg-[#34A87E]"/>
               <span className="tracking-widest uppercase">REAL-TIME MULTI-ASSET SETTLEMENT MESH</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F4F1E8] tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Pan-African &amp; Global Liquidity Corridors
             </h3>
-            <p className="text-sm sm:text-base text-[#F4F1E8]/60">Low-latency FIX 4.4 routing across 14 African liquidity venues.</p>
+            <p className="text-sm sm:text-base text-[#8B98AA]">Low-latency FIX 4.4 routing across 14 African liquidity venues.</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-            <div className="px-4 py-2.5 rounded-lg bg-white/[0.04] flex items-center gap-3">
+            <div className="px-4 py-2.5 rounded-lg flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-[#34A87E]"/>
-              <span className="text-[#F4F1E8]/60">Aggregate 24h Mesh Volume:</span>
-              <span className="text-[#F4F1E8] font-bold">$70.6B USD</span>
+              <span className="text-[#8B98AA]">Aggregate 24h Mesh Volume:</span>
+              <span className="text-white font-bold">$70.6B USD</span>
             </div>
 
-            <div className="px-4 py-2.5 rounded-lg bg-white/[0.04] flex items-center gap-3">
+            <div className="px-4 py-2.5 rounded-lg flex items-center gap-3">
               <Activity className="w-3.5 h-3.5 text-[#0666EB]"/>
-              <span className="text-[#F4F1E8]/60">Clearing Latency:</span>
+              <span className="text-[#8B98AA]">Clearing Latency:</span>
               <span className="text-[#34A87E] font-bold">&lt; 410μs</span>
             </div>
           </div>
@@ -467,8 +445,8 @@ export function GlobalPaymentMesh() {
         {/* Central Interactive Motion Graphic Mesh Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           
-          {/* Main Visualizer Stage: High-tech Geodesic SVG Map with Animated Pulse Arcs */}
-          <div className="lg:col-span-8 rounded-xl bg-[#0B0E14] p-3.5 sm:p-4 relative min-h-[380px] sm:min-h-[460px] flex flex-col justify-between overflow-hidden">
+          {/* Main Visualizer Stage */}
+          <div className="lg:col-span-8 rounded-xl p-3.5 sm:p-4 relative min-h-[380px] sm:min-h-[460px] flex flex-col justify-between overflow-hidden">
             
             {/* SVG Connecting Curves & Beacons */}
             <div className="absolute inset-0 pointer-events-none">
@@ -539,7 +517,7 @@ export function GlobalPaymentMesh() {
                     </div>
 
                     {/* Floating City Label */}
-                    <div className={`mt-2 px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold whitespace-nowrap transition-all duration-300 shadow-md ${ isSelected ?'bg-[#0D0F13] text-[#D9A94E] ' : 'bg-black/70 text-white/90 '}`}>
+                    <div className={`mt-2 px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold whitespace-nowrap transition-all duration-300 shadow-md ${ isSelected ?'bg-[#0B1A30] text-[#D9A94E]' : 'bg-[#0B1A30]/85 text-white/90'}`}>
                       <span>{node.city}</span>
                       <span className="text-[9px] text-[#34A87E] ml-1.5 hidden sm:inline">{node.latency}</span>
                     </div>
@@ -566,52 +544,52 @@ export function GlobalPaymentMesh() {
           {/* Right Column: Deep Node Inspector & Liquidity Metrics */}
           <div className="lg:col-span-4 flex flex-col justify-between space-y-3">
             
-            <div className="p-3.5 rounded-xl bg-[#0B0E14] space-y-2.5">
+            <div className="p-3.5 rounded-xl space-y-2.5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#F4F1E8]/50">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#8B98AA]">
                     SELECTED LIQUIDITY HUB
                   </span>
-                  <h4 className="text-sm font-extrabold text-[#F4F1E8] tracking-tight">
+                  <h4 className="text-sm font-extrabold text-white tracking-tight">
                     {activeNode.city}
                   </h4>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#34A87E]/10 text-[#34A87E] text-[11px] font-mono font-bold">
+                <span className="px-2.5 py-1 rounded-full text-[#34A87E] text-[11px] font-mono font-bold">
                   {activeNode.status}
                 </span>
               </div>
 
               <div className="space-y-3 pt-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F4F1E8]/60">Integration Engine:</span>
-                  <span className="text-[#F4F1E8] font-bold">{activeNode.hub}</span>
+                  <span className="text-[#8B98AA]">Integration Engine:</span>
+                  <span className="text-white font-bold">{activeNode.hub}</span>
                 </div>
                 
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F4F1E8]/60">Live Benchmark FX:</span>
+                  <span className="text-[#8B98AA]">Live Benchmark FX:</span>
                   <span className="text-[#D9A94E] font-bold">{activeNode.rate}</span>
                 </div>
 
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F4F1E8]/60">Clearing Latency:</span>
+                  <span className="text-[#8B98AA]">Clearing Latency:</span>
                   <span className="text-[#34A87E] font-bold">{activeNode.latency}</span>
                 </div>
 
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F4F1E8]/60">24h Corridor Volume:</span>
-                  <span className="text-[#F4F1E8] font-bold">{activeNode.volume}</span>
+                  <span className="text-[#8B98AA]">24h Corridor Volume:</span>
+                  <span className="text-white font-bold">{activeNode.volume}</span>
                 </div>
               </div>
 
               <div className="pt-2">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#F4F1E8]/50 mb-2">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#8B98AA] mb-2">
                   DIRECT ACTIVE ROUTING CORRIDORS
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {activeNode.connections.map(cId => {
                     const target = nodes.find(n => n.id === cId);
                     return (
-                      <span key={cId} className="px-2.5 py-1 rounded-lg bg-white/[0.04] text-[11px] font-mono text-[#F4F1E8]/80">
+                      <span key={cId} className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">
                         → {target?.city}
                       </span>
                     );
@@ -621,8 +599,8 @@ export function GlobalPaymentMesh() {
             </div>
 
             {/* Live Streaming Clearing Transactions Stream */}
-            <div className="p-3.5 rounded-xl bg-[#0B0E14] space-y-3">
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase text-[#F4F1E8]/50">
+            <div className="p-3.5 rounded-xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase text-[#8B98AA]">
                 <span>RECENT MESH SETTLEMENTS</span>
                 <span className="text-[#34A87E] flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#34A87E] animate-pulse"/>
@@ -634,9 +612,9 @@ export function GlobalPaymentMesh() {
                 {recentFlows.map((flow, idx) => (
                   <div key={idx} className="flex items-center justify-between text-xs font-mono py-1.5">
                     <div>
-                      <span className="text-[#F4F1E8] font-bold">{flow.from}</span>
-                      <span className="text-[#F4F1E8]/40 mx-1.5">→</span>
-                      <span className="text-[#F4F1E8] font-bold">{flow.to}</span>
+                      <span className="text-white font-bold">{flow.from}</span>
+                      <span className="text-[#8B98AA] mx-1.5">→</span>
+                      <span className="text-white font-bold">{flow.to}</span>
                     </div>
                     <div className="text-right">
                       <div className="text-[#D9A94E] font-bold">{flow.amount}</div>
@@ -659,14 +637,14 @@ export function GlobalPaymentMesh() {
               <button
                 key={n.id}
                 onClick={() => setSelectedNodeId(n.id)}
-                className={`p-3.5 rounded-lg text-left transition-all duration-200 ${ isSelected ?'bg-[#141720] shadow-md' : 'bg-white/[0.03] '}`}
+                className={`p-3.5 rounded-lg text-left transition-all duration-200 ${ isSelected ? 'bg-[#1769FF]/20' : 'hover:bg-white/5'}`}
               >
-                <div className="text-xs font-bold text-[#F4F1E8] flex items-center justify-between">
+                <div className="text-xs font-bold text-white flex items-center justify-between">
                   <span>{n.city}</span>
                   <span className="text-[10px] font-mono text-[#34A87E]">{n.latency}</span>
                 </div>
                 <div className="text-[11px] font-mono text-[#D9A94E] mt-1 truncate">{n.rate}</div>
-                <div className="text-[9px] font-mono text-[#F4F1E8]/40 mt-0.5 truncate">{n.hub}</div>
+                <div className="text-[9px] font-mono text-[#8B98AA] mt-0.5 truncate">{n.hub}</div>
               </button>
             );
           })}

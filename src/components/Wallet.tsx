@@ -4,10 +4,12 @@ import {
   Wallet as WalletIcon, Send, ArrowDownToLine, ArrowUpFromLine, RefreshCw, 
   CreditCard, Bitcoin, Image as ImageIcon, Briefcase, BrainCircuit,
   ChevronRight, Plus, ShieldCheck, Activity, ArrowRightLeft, QrCode,
-  Landmark, Smartphone, TrendingUp, Search, Info
+  Landmark, Smartphone, TrendingUp, Search, Info, Lock, Sparkles
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { useExecutionPlan, type ExecutionPlanId } from '../lib/executionPlans';
+import { PlanCheckoutModal } from './PlanCheckoutModal';
 
 import { CardSystem } from './CardSystem';
 
@@ -73,8 +75,11 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
   const [dbTransactions, setDbTransactions] = useState<any[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showWithdrawConfirmation, setShowWithdrawConfirmation] = useState(false);
-  const WITHDRAWAL_LIMIT = 50000;
-  const WITHDRAWAL_THRESHOLD = 10000;
+  const { plan, isUnlocked } = useExecutionPlan();
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
+  const [showLoungePass, setShowLoungePass] = useState(false);
+  const WITHDRAWAL_LIMIT = plan.entitlements.dailyWithdrawalLimitUsd;
+  const WITHDRAWAL_THRESHOLD = Math.min(10000, WITHDRAWAL_LIMIT);
 
   useEffect(() => {
     fetchWalletData();
@@ -304,7 +309,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
     >
       {/* Pull to Refresh Indicator */}
       <motion.div 
-        className="absolute left-1/2 -translate-x-1/2 -top-12 flex items-center justify-center w-10 h-10 bg-zinc-800 rounded-full shadow-lg z-50"
+        className="absolute left-1/2 -translate-x-1/2 -top-12 flex items-center justify-center w-10 h-10 bg-[#0B1A30] rounded-full shadow-lg z-50"
         animate={{ 
           y: isRefreshing ? 60 : 0,
           rotate: isRefreshing ? 360 : 0,
@@ -321,14 +326,61 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
-          
-          <p className="text-zinc-400 mt-1">The Intelligent Multi-Asset Financial Operating System.</p>
+          <p className="text-zinc-300 mt-1">
+            {plan.name} Execution · Daily Withdrawal Limit <strong className="text-white font-mono">${WITHDRAWAL_LIMIT.toLocaleString()}</strong> · {plan.entitlements.fxLabel}
+          </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-sm font-medium">
-          <ShieldCheck className="w-4 h-4"/>
-          Secured & Encrypted
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <span className="text-[#00B88A] font-semibold flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4"/>
+            {plan.entitlements.capitalLossProtectionUsd > 0
+              ? `Loss Shield $${plan.entitlements.capitalLossProtectionUsd.toLocaleString()}`
+              : plan.entitlements.medicalPurchaseInsurance
+                ? 'Medical & Purchase Cover Active'
+                : 'Standard Custody'}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              if (isUnlocked('ultra')) {
+                setShowLoungePass((prev) => !prev);
+              } else {
+                setCheckoutPlanId('ultra');
+              }
+            }}
+            className="text-xs font-semibold text-[#1769FF] hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            {isUnlocked('ultra') ? (
+              <>
+                <QrCode className="w-3.5 h-3.5 text-[#00B88A]" />
+                <span>{showLoungePass ? 'Hide Lounge Pass' : 'Airport Lounge Pass'}</span>
+              </>
+            ) : (
+              <>
+                <Lock className="w-3.5 h-3.5 text-amber-400" />
+                <span>Unlock Airport Lounge (Ultra)</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCheckoutPlanId(plan.id)}
+            className="text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+          >
+            Upgrade Tier
+          </button>
         </div>
       </div>
+
+      {showLoungePass && isUnlocked('ultra') && (
+        <div className="py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="space-y-1">
+            <p className="font-mono uppercase text-[#00B88A] font-bold">Ultra Worldwide Airport Lounge Pass</p>
+            <p className="text-white font-semibold">Unlimited Complimentary Priority Entry · Member AQX-ULTRA-8841</p>
+          </div>
+          <span className="font-mono text-slate-300">Valid Across 1,500+ International Lounges</span>
+        </div>
+      )}
 
       {/* Top Section: Total Balance & Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -336,7 +388,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white/[0.02] rounded-xl p-4 backdrop-blur-xl relative overflow-hidden flex flex-col justify-between"
+          className="p-4 relative overflow-hidden flex flex-col justify-between"
         >
           
           <div>
@@ -344,8 +396,8 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               Total Net Worth
             </p>
             <p className="text-base font-bold text-white tracking-tight">${totalNetWorth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-sm font-medium flex items-center gap-1">
+            <div className="flex items-center gap-2 mt-1">
+              <span className="text-emerald-400 text-sm font-medium flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5"/> +5.2% All Time
               </span>
             </div>
@@ -362,9 +414,9 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               <button 
                 key={action.id}
                 onClick={() => setShowActionModal(action.id)}
-                className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all group"
+                className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg hover:bg-white/5 transition-all group cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 rounded-xl text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <action.icon className="w-5 h-5"/>
                 </div>
                 <span className="text-xs font-medium text-zinc-300">{action.label}</span>
@@ -492,16 +544,16 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="bg-white/[0.02] rounded-xl p-3.5 md:p-4 backdrop-blur-xl"
+        className="py-3.5 md:py-4"
       >
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-3">
           
-          <div className="flex bg-black/20 p-1 rounded-xl overflow-x-auto max-w-full scrollbar-hide">
+          <div className="flex gap-1 p-1 overflow-x-auto max-w-full scrollbar-hide">
             {assetTabs.map((tab) => (
               <button 
                 key={tab.id}
                 onClick={() => setActiveAssetTab(tab.id)}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${activeAssetTab === tab.id ?'bg-white/10 text-white shadow-sm' : 'text-zinc-400 hover:text-white'}`}
+                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${activeAssetTab === tab.id ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white'}`}
               >
                 {tab.label}
               </button>
@@ -511,19 +563,19 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredAccounts.map((account) => (
-            <div key={account.id} className="p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer group flex items-center justify-between">
+            <div key={account.id} className="p-3 rounded-lg hover:bg-white/[0.04] transition-colors cursor-pointer group flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${account.bg} ${account.color} group-hover:scale-110 transition-transform`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${account.color} group-hover:scale-110 transition-transform`}>
                   <account.icon className="w-5 h-5"/>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-white">{account.name}</p>
-                  <p className="text-xs text-zinc-500 capitalize">{account.type}</p>
+                  <p className="text-xs text-zinc-400 capitalize">{account.type}</p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-sm font-bold text-white">{account.balance}</p>
-                <p className="text-xs text-zinc-500">${account.usdValue.toLocaleString()}</p>
+                <p className="text-xs text-zinc-400">${account.usdValue.toLocaleString()}</p>
               </div>
             </div>
           ))}
@@ -531,32 +583,27 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
       </motion.div>
 
       {/* Middle Section: AI Insights & Asset Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* AI Financial Brain */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="lg:col-span-2 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-xl p-3.5 md:p-4 relative overflow-hidden"
+          className="lg:col-span-2 py-3.5 relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 p-3.5 opacity-10 pointer-events-none">
-            <BrainCircuit className="w-48 h-48 text-blue-500"/>
-          </div>
-          
           <div className="flex items-center gap-3 mb-3 relative z-10">
-            <div className="p-2.5 rounded-xl bg-blue-500/20 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+            <div className="p-2 text-blue-400">
               <BrainCircuit className="w-6 h-6"/>
             </div>
             <div>
-              
               <p className="text-sm text-blue-400">Real-time smart decisions</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-            <div className="bg-black/20 rounded-lg p-3 backdrop-blur-md hover:bg-black/30 transition-colors cursor-pointer group">
+            <div className="rounded-lg p-3 hover:bg-white/[0.04] transition-colors cursor-pointer group">
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
+                <div className="p-1.5 text-amber-400 shrink-0">
                   <Activity className="w-5 h-5"/>
                 </div>
                 <div>
@@ -578,9 +625,9 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               </div>
             </div>
 
-            <div className="bg-black/20 rounded-lg p-3 backdrop-blur-md hover:bg-black/30 transition-colors cursor-pointer group">
+            <div className="rounded-lg p-3 hover:bg-white/[0.04] transition-colors cursor-pointer group">
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0">
+                <div className="p-1.5 text-emerald-400 shrink-0">
                   <TrendingUp className="w-5 h-5"/>
                 </div>
                 <div>
@@ -603,7 +650,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
             </div>
           </div>
           {walletNotice && (
-            <div role="status" className={`mt-4 relative z-10 rounded-xl px-4 py-2.5 text-xs bg-white/[0.03] ${ walletNotice.type ==='error'?'bg-rose-500/10 text-rose-300' : 'bg-emerald-500/10 text-emerald-300'}`}>
+            <div role="status" className={`mt-4 relative z-10 py-2 text-xs ${walletNotice.type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>
               {walletNotice.text}
             </div>
           )}
@@ -614,7 +661,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white/[0.02] rounded-xl p-3.5 backdrop-blur-xl flex flex-col"
+          className="py-3.5 flex flex-col"
         >
           <h3 className="text-lg font-semibold text-white mb-3">Asset Allocation</h3>
           <div className="h-48 w-full relative">
@@ -635,7 +682,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                   ))}
                 </Pie>
                 <RechartsTooltip 
-                  contentStyle={{ backgroundColor: '#0a0a0a', borderColor: 'transparent', borderRadius: '12px' }}
+                  contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '12px' }}
                   itemStyle={{ color:'#fff'}}
                   formatter={(value: number) =>`$${value.toLocaleString()}`}
                 />
@@ -643,21 +690,21 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
             </ResponsiveContainer>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
               <span className="text-sm font-bold text-white">4</span>
-              <span className="text-xs text-zinc-500">Asset Types</span>
+              <span className="text-xs text-zinc-400">Asset Types</span>
             </div>
           </div>
-          <div className="mt-4 space-y-3 flex-1 overflow-y-auto pr-2">
+          <div className="mt-4 space-y-2 flex-1 overflow-y-auto pr-2">
             {assetData.map((item, i) => (
-              <div key={i} className="flex items-center justify-between text-sm p-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer">
+              <div key={i} className="flex items-center justify-between text-sm p-2 rounded-xl hover:bg-white/[0.04] transition-colors cursor-pointer">
                 <div className="flex items-center gap-3">
-                  <div className="p-1.5 rounded-lg" style={{ backgroundColor:`${item.color}20`, color: item.color }}>
+                  <div className="p-1" style={{ color: item.color }}>
                     <item.icon className="w-4 h-4"/>
                   </div>
                   <span className="text-zinc-300 font-medium">{item.name}</span>
                 </div>
                 <div className="text-right">
                   <span className="text-white font-medium block">${item.value.toLocaleString()}</span>
-                  <span className="text-xs text-zinc-500">{Math.round((item.value / totalNetWorth) * 100)}%</span>
+                  <span className="text-xs text-zinc-400">{Math.round((item.value / (totalNetWorth || 1)) * 100)}%</span>
                 </div>
               </div>
             ))}
@@ -670,11 +717,11 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="bg-white/[0.02] rounded-xl p-3.5 md:p-4 backdrop-blur-xl"
+        className="py-3.5 md:py-4"
       >
         <div className="flex justify-between items-center mb-3">
           
-          <button onClick={() => setActiveTab('portfolio')} className="text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center gap-1 transition-colors">
+          <button onClick={() => setActiveTab('portfolio')} className="text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center gap-1 transition-colors cursor-pointer">
             View All <ChevronRight className="w-4 h-4"/>
           </button>
         </div>
@@ -706,7 +753,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               }}
             >
               <div className="flex items-center gap-4 relative z-10">
-                <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${ tx.type ==='deposit'?'bg-emerald-500/10 text-emerald-400': tx.type ==='withdrawal'?'bg-red-500/10 text-red-400': tx.type ==='convert'?'bg-blue-500/10 text-blue-400': tx.type ==='invest'|| tx.type ==='trade'|| tx.type ==='investment'?'bg-purple-500/10 text-purple-400' : 'bg-zinc-500/10 text-zinc-400'}`}>
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${ tx.type ==='deposit'?'text-emerald-400': tx.type ==='withdrawal'?'text-red-400': tx.type ==='convert'?'text-blue-400': tx.type ==='invest'|| tx.type ==='trade'|| tx.type ==='investment'?'text-purple-400' : 'text-zinc-400'}`}>
                   {tx.type ==='deposit'? <ArrowDownToLine className="w-5 h-5"/> :
                    tx.type ==='withdrawal'? <ArrowDownToLine className="w-5 h-5 rotate-180 text-red-400"/> :
                    tx.type ==='convert'? <RefreshCw className="w-5 h-5"/> :
@@ -741,15 +788,14 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
           >
             <div 
               onClick={() => setShowActionModal(null)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#071426]/80 backdrop-blur-md"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-md bg-[#0a0a0f] rounded-xl shadow-2xl p-3.5 overflow-hidden"
+              className="relative w-full max-w-md bg-[#0B1A30] rounded-xl shadow-2xl p-5 overflow-hidden"
             >
-              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500"/>
               <div className="flex justify-between items-center mb-3">
                 <p className="text-sm font-bold text-white capitalize">{showActionModal}</p>
                 <button onClick={() => setShowActionModal(null)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
@@ -766,33 +812,33 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                       value={sendRecipient}
                       onChange={(e) => setSendRecipient(e.target.value)}
                       placeholder="Search / @Username / QR"
-                      className="w-full bg-black/40 rounded-xl pl-11 pr-10 py-3.5 text-white outline-none transition-colors"
+                      className="w-full bg-white/10 rounded-xl pl-11 pr-10 py-3.5 text-white outline-none transition-colors"
                     />
-                    <QrCode className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 hover:text-white cursor-pointer"/>
+                    <QrCode className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 hover:text-white cursor-pointer"/>
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Select Asset</label>
+                    <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Select Asset</label>
                     <select
                       value={sendAsset}
                       onChange={(e) => setSendAsset(e.target.value)}
-                      className="w-full bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors appearance-none"
+                      className="w-full bg-white/10 rounded-xl px-4 py-3.5 text-white outline-none transition-colors appearance-none"
                     >
-                      <option className="bg-[#0a0a0f]">ZAR Wallet (R 245,890.00)</option>
-                      <option className="bg-[#0a0a0f]">BTC Wallet (0.45 BTC)</option>
-                      <option className="bg-[#0a0a0f]">AQX Equity (850 Shares)</option>
+                      <option className="bg-[#0B1A30]">ZAR Wallet (R 245,890.00)</option>
+                      <option className="bg-[#0B1A30]">BTC Wallet (0.45 BTC)</option>
+                      <option className="bg-[#0B1A30]">AQX Equity (850 Shares)</option>
                     </select>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Amount</label>
+                    <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Amount</label>
                     <div className="relative">
                       <input
                         type="number"
                         value={sendAmount}
                         onChange={(e) => setSendAmount(e.target.value)}
                         placeholder="0.00"
-                        className="w-full bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
+                        className="w-full bg-white/10 rounded-xl px-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                       />
                       <button
                         type="button"
@@ -808,7 +854,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-blue-500/10 flex items-start gap-3">
+                  <div className="py-2 flex items-start gap-3">
                     <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5"/>
                     <div>
                       <p className="text-sm text-blue-400 font-medium">Auto-detecting best route (low fees)...</p>
@@ -830,7 +876,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                       setSendRecipient('');
                       setShowActionModal(null);
                     }}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all"
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 transition-all"
                   >
                     Confirm Transfer
                   </button>
@@ -840,30 +886,30 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               {showActionModal === 'deposit' && (
                 <div className="space-y-2.5">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Select Method</label>
+                    <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Select Method</label>
                     <div className="grid grid-cols-3 gap-2">
                       <button onClick={() => setActiveTab('trade')} className="p-3 rounded-xl bg-blue-500/20 text-blue-400 text-sm font-medium flex flex-col items-center gap-2">
                         <CreditCard className="w-5 h-5"/> Card
                       </button>
-                      <button onClick={() => setActiveTab('trade')} className="p-3 rounded-xl bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium flex flex-col items-center gap-2">
+                      <button onClick={() => setActiveTab('trade')} className="p-3 rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium flex flex-col items-center gap-2">
                         <Landmark className="w-5 h-5"/> Bank
                       </button>
-                      <button onClick={() => setActiveTab('trade')} className="p-3 rounded-xl bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium flex flex-col items-center gap-2">
+                      <button onClick={() => setActiveTab('trade')} className="p-3 rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium flex flex-col items-center gap-2">
                         <Bitcoin className="w-5 h-5"/> Crypto
                       </button>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <input type="text" placeholder="Card Number" className="w-full bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors" />
+                    <input type="text" placeholder="Card Number" className="w-full bg-white/10 rounded-xl px-4 py-3.5 text-white outline-none transition-colors" />
                     <div className="flex gap-3">
-                      <input type="text" placeholder="MM/YY" className="w-1/2 bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors" />
-                      <input type="text" placeholder="CVC" className="w-1/2 bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors" />
+                      <input type="text" placeholder="MM/YY" className="w-1/2 bg-white/10 rounded-xl px-4 py-3.5 text-white outline-none transition-colors" />
+                      <input type="text" placeholder="CVC" className="w-1/2 bg-white/10 rounded-xl px-4 py-3.5 text-white outline-none transition-colors" />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Amount to Deposit</label>
+                    <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Amount to Deposit</label>
                     <div className="relative">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400">$</span>
                       <input 
@@ -871,7 +917,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         placeholder="0.00" 
                         value={depositAmount}
                         onChange={(e) => setDepositAmount(e.target.value)}
-                        className="w-full bg-black/40 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
+                        className="w-full bg-white/10 rounded-xl pl-8 pr-4 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                       />
                     </div>
                   </div>
@@ -884,9 +930,9 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                       </div>
                       <button 
                         onClick={() => setIsRecurring(!isRecurring)}
-                        className={`w-12 h-6 rounded-full transition-colors relative ${isRecurring ?'bg-blue-500' : 'bg-white/10'}`}
+                        className={`w-12 h-6 rounded-full transition-colors relative ${isRecurring ? 'bg-blue-500' : 'bg-white/15'}`}
                       >
-                        <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${isRecurring ?'left-7' : 'left-1'}`} />
+                        <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${isRecurring ? 'left-7' : 'left-1'}`} />
                       </button>
                     </div>
 
@@ -896,7 +942,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                           <button
                             key={interval}
                             onClick={() => setRecurringInterval(interval)}
-                            className={`p-2 rounded-xl text-sm font-medium capitalize transition-colors ${ recurringInterval === interval ?'bg-blue-500/20 text-blue-400' : 'bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white'}`}
+                            className={`p-2 rounded-xl text-sm font-medium capitalize transition-colors ${recurringInterval === interval ? 'bg-blue-500/20 text-blue-400' : 'text-zinc-400 hover:bg-white/10 hover:text-white'}`}
                           >
                             {interval}
                           </button>
@@ -908,7 +954,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                   <button 
                     onClick={handleDepositSubmit}
                     disabled={isSubmitting || !depositAmount || parseFloat(depositAmount) <= 0}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all disabled:opacity-50"
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 transition-all disabled:opacity-50"
                   >
                     {isSubmitting ?'Processing...': (isRecurring ?`Schedule ${recurringInterval} Deposit`:'Deposit Now')}
                   </button>
@@ -918,17 +964,17 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               {showActionModal === 'withdraw' && !showWithdrawConfirmation && (
                 <div className="space-y-2.5">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Select Destination</label>
-                    <select className="w-full bg-black/40 rounded-xl px-4 py-3.5 text-white outline-none transition-colors appearance-none">
-                      <option className="bg-[#0a0a0f]">Linked Bank Account (...4829)</option>
-                      <option className="bg-[#0a0a0f]">External Crypto Wallet</option>
-                      <option className="bg-[#0a0a0f]">Debit Card (...4281)</option>
+                    <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Select Destination</label>
+                    <select className="w-full bg-white/10 rounded-xl px-4 py-3.5 text-white outline-none transition-colors appearance-none">
+                      <option className="bg-[#0B1A30]">Linked Bank Account (...4829)</option>
+                      <option className="bg-[#0B1A30]">External Crypto Wallet</option>
+                      <option className="bg-[#0B1A30]">Debit Card (...4281)</option>
                     </select>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Amount to Withdraw</label>
+                      <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Amount to Withdraw</label>
                       <span className="text-xs text-zinc-400">Daily Limit: ${WITHDRAWAL_LIMIT.toLocaleString()}</span>
                     </div>
                     <div className="relative">
@@ -938,7 +984,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         placeholder="0.00" 
                         value={withdrawAmount}
                         onChange={(e) => setWithdrawAmount(e.target.value)}
-                        className="w-full bg-black/40 rounded-xl pl-8 pr-16 py-3.5 text-white outline-none transition-colors text-xs font-medium"
+                        className="w-full bg-white/10 rounded-xl pl-8 pr-16 py-3.5 text-white outline-none transition-colors text-xs font-medium"
                       />
                       <button
                         type="button"
@@ -953,7 +999,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                     )}
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white/5 space-y-2">
+                  <div className="py-2 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-zinc-400">Withdrawal Fee</span>
                       <span className="text-white font-medium">$2.50</span>
@@ -967,7 +1013,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                   <button 
                     onClick={handleWithdrawSubmit}
                     disabled={!withdrawAmount || parseFloat(withdrawAmount) <= 0 || parseFloat(withdrawAmount) > WITHDRAWAL_LIMIT}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Continue
                   </button>
@@ -977,7 +1023,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
               {showActionModal === 'withdraw' && showWithdrawConfirmation && (
                 <div className="space-y-2.5">
                   <div className="flex flex-col items-center justify-center py-4 text-center">
-                    <div className="w-16 h-16 rounded-full bg-amber-500/20 flex items-center justify-center mb-4">
+                    <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4">
                       <ShieldCheck className="w-8 h-8 text-amber-400"/>
                     </div>
                     <h3 className="text-xs font-bold text-white mb-2">High Value Transfer</h3>
@@ -987,7 +1033,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-amber-500/10 flex items-start gap-3">
+                  <div className="py-2 flex items-start gap-3">
                     <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5"/>
                     <p className="text-sm text-amber-400/90">
                       For your security, withdrawals over ${WITHDRAWAL_THRESHOLD.toLocaleString()} may be subject to additional manual review by our compliance team.
@@ -997,13 +1043,13 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                   <div className="flex gap-3 mt-4">
                     <button 
                       onClick={() => setShowWithdrawConfirmation(false)}
-                      className="flex-1 py-4 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-all"
+                      className="flex-1 py-4 rounded-xl text-white font-medium hover:bg-white/10 transition-all"
                     >
                       Back
                     </button>
                     <button 
                       onClick={confirmWithdrawal}
-                      className="flex-1 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-all"
+                      className="flex-1 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold transition-all"
                     >
                       Confirm
                     </button>
@@ -1013,17 +1059,17 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
 
               {showActionModal === 'convert' && (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-lg bg-white/5 transition-colors">
-                    <label className="text-xs text-zinc-500 uppercase font-bold tracking-wider">From</label>
+                  <div className="p-3 rounded-lg bg-white/10 transition-colors">
+                    <label className="text-xs text-zinc-400 uppercase font-bold tracking-wider">From</label>
                     <div className="flex justify-between items-center mt-2">
                       <select
                         value={convertFrom}
                         onChange={(e) => setConvertFrom(e.target.value)}
                         className="bg-transparent text-white font-bold text-xs outline-none appearance-none cursor-pointer"
                       >
-                        <option className="bg-[#0a0a0f]" value="BTC (Bitcoin)">BTC (Bitcoin)</option>
-                        <option className="bg-[#0a0a0f]" value="USD Cash">USD Cash</option>
-                        <option className="bg-[#0a0a0f]" value="Naspers Equity">Naspers Equity</option>
+                        <option className="bg-[#0B1A30]" value="BTC (Bitcoin)">BTC (Bitcoin)</option>
+                        <option className="bg-[#0B1A30]" value="USD Cash">USD Cash</option>
+                        <option className="bg-[#0B1A30]" value="Naspers Equity">Naspers Equity</option>
                       </select>
                       <input
                         type="number"
@@ -1033,7 +1079,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         className="bg-transparent text-right text-sm font-medium text-white outline-none w-1/2"
                       />
                     </div>
-                    <p className="text-xs text-zinc-500 mt-2">Source: {convertFrom}</p>
+                    <p className="text-xs text-zinc-400 mt-2">Source: {convertFrom}</p>
                   </div>
                   
                   <div className="flex justify-center -my-3 relative z-10">
@@ -1045,23 +1091,23 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                         setConvertTo(prevFrom);
                       }}
                       aria-label="Swap conversion assets"
-                      className="w-10 h-10 rounded-full bg-blue-500 hover:bg-blue-400 flex items-center justify-center transition-colors shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+                      className="w-10 h-10 rounded-full bg-blue-500 hover:bg-blue-400 flex items-center justify-center transition-colors"
                     >
                       <ArrowRightLeft className="w-4 h-4 text-white rotate-90"/>
                     </button>
                   </div>
 
-                  <div className="p-4 rounded-lg bg-white/5 transition-colors">
-                    <label className="text-xs text-zinc-500 uppercase font-bold tracking-wider">To</label>
+                  <div className="p-3 rounded-lg bg-white/10 transition-colors">
+                    <label className="text-xs text-zinc-400 uppercase font-bold tracking-wider">To</label>
                     <div className="flex justify-between items-center mt-2">
                       <select
                         value={convertTo}
                         onChange={(e) => setConvertTo(e.target.value)}
                         className="bg-transparent text-white font-bold text-xs outline-none appearance-none cursor-pointer"
                       >
-                        <option className="bg-[#0a0a0f]" value="AQX Equity">AQX Equity</option>
-                        <option className="bg-[#0a0a0f]" value="ETH">ETH</option>
-                        <option className="bg-[#0a0a0f]" value="USD Cash">USD Cash</option>
+                        <option className="bg-[#0B1A30]" value="AQX Equity">AQX Equity</option>
+                        <option className="bg-[#0B1A30]" value="ETH">ETH</option>
+                        <option className="bg-[#0B1A30]" value="USD Cash">USD Cash</option>
                       </select>
                       <input
                         type="text"
@@ -1073,7 +1119,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white/5 flex justify-between items-center text-sm">
+                  <div className="py-2 flex justify-between items-center text-sm">
                     <span className="text-zinc-400">Exchange Rate</span>
                     <span className="text-white font-medium">1 BTC = 350 AQX Shares</span>
                   </div>
@@ -1090,7 +1136,7 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
                       setConvertFromAmt('');
                       setShowActionModal(null);
                     }}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all"
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold mt-2 transition-all"
                   >
                     Convert Now
                   </button>
@@ -1100,6 +1146,17 @@ export function Wallet({ setActiveTab }: { setActiveTab: (tab: string) => void }
           </motion.div>
         )}
       </AnimatePresence>
+      <PlanCheckoutModal
+        isOpen={Boolean(checkoutPlanId)}
+        initialPlanId={checkoutPlanId || plan.id}
+        onClose={() => setCheckoutPlanId(null)}
+        onActivated={(activatedId) => {
+          setWalletNotice({
+            type: 'success',
+            text: `Activated ${activatedId.toUpperCase()} tier — daily withdrawal limit updated to $${WITHDRAWAL_LIMIT.toLocaleString()}.`,
+          });
+        }}
+      />
     </motion.div>
   );
 }

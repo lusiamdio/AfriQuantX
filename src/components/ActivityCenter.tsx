@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  ArrowLeft, Search, Filter, Download, ChevronDown, ChevronUp, 
+  Search, Filter, Download, ChevronDown, ChevronUp, 
   TrendingUp, TrendingDown, Activity, FileText, Briefcase, 
   ArrowRightLeft, DollarSign, BrainCircuit, ExternalLink, ShieldCheck, Loader2,
   BellRing, Zap
@@ -241,14 +241,6 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <button 
-            onClick={() => setActiveTab('dashboard')}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-4"
-          >
-            <ArrowLeft className="w-4 h-4"/>
-            <span>Back to Dashboard</span>
-          </button>
-          
           <p className="text-zinc-400 mt-1">Track all your transactions, investments, and financial events in real-time.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -267,7 +259,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
               link.click();
               URL.revokeObjectURL(url);
             }}
-            className="px-4 py-2 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-all flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-white/10 text-white font-medium hover:bg-white/20 transition-all flex items-center gap-2 cursor-pointer"
           >
             <Download className="w-4 h-4"/> Export CSV
           </button>
@@ -281,9 +273,9 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
       </div>
 
       {/* AI Insights Panel */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-transparent flex items-start gap-4">
-          <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center shrink-0">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 py-2">
+        <div className="py-2 flex items-start gap-4">
+          <div className="w-10 h-10 flex items-center justify-center shrink-0">
             <Activity className="w-5 h-5 text-blue-400"/>
           </div>
           <div>
@@ -291,8 +283,8 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
             <p className="text-sm text-zinc-400">Your trading activity increased by 32% this week compared to the previous 7 days.</p>
           </div>
         </div>
-        <div className="p-3 rounded-lg bg-gradient-to-br from-emerald-500/10 to-transparent flex items-start gap-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0">
+        <div className="py-2 flex items-start gap-4">
+          <div className="w-10 h-10 flex items-center justify-center shrink-0">
             <TrendingUp className="w-5 h-5 text-emerald-400"/>
           </div>
           <div>
@@ -303,9 +295,9 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
       </div>
 
       {/* Filters & Search */}
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-center p-4 rounded-lg bg-white/5">
-        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl flex-wrap">
+      <div className="flex flex-col md:flex-row gap-4 justify-between items-center py-2">
+        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <div className="flex items-center gap-1 flex-wrap">
             {[
               { label: 'All', value: 'All' },
               { label: 'Price Alerts', value: 'Price Alert' },
@@ -317,31 +309,31 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
               <button
                 key={item.label}
                 onClick={() => setFilterType(item.value)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${ filterType === item.value ?'bg-white/10 text-white font-bold' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${ filterType === item.value ? 'bg-white text-slate-950 font-bold' : 'text-zinc-400 hover:text-white'}`}
               >
                 {item.label}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl">
+          <div className="flex items-center gap-1">
             {['All Time', 'Today', 'Last 7 Days', 'Last 30 Days'].map(range => (
               <button
                 key={range}
                 onClick={() => setDateRange(range)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${ dateRange === range ?'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${ dateRange === range ? 'bg-white text-slate-950 font-bold' : 'text-zinc-400 hover:text-white'}`}
               >
                 {range}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl">
+          <div className="flex items-center gap-1">
             {['All', 'Gains', 'Losses'].map(perf => (
               <button
                 key={perf}
                 onClick={() => setPerformanceFilter(perf)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${ performanceFilter === perf ?'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${ performanceFilter === perf ? 'bg-white text-slate-950 font-bold' : 'text-zinc-400 hover:text-white'}`}
               >
                 {perf}
               </button>
@@ -357,27 +349,27 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
               placeholder="Search asset, company..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-black/40 rounded-xl pl-9 pr-4 py-2 text-sm text-white focus:outline-none transition-colors"
+              className="w-full bg-white/10 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
             />
           </div>
         </div>
       </div>
 
       {/* Activity Table */}
-      <div className="bg-white/5 rounded-xl overflow-hidden">
+      <div className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left whitespace-nowrap">
             <thead>
-              <tr className="bg-black/20">
-                <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Type</th>
-                <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Asset / Event</th>
-                <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Time</th>
-                <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider text-right">Amount</th>
-                <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider text-right">Performance</th>
-                <th className="px-2.5 py-1.5 w-10"></th>
+              <tr>
+                <th className="px-2.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Type</th>
+                <th className="px-2.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Asset / Event</th>
+                <th className="px-2.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Time</th>
+                <th className="px-2.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider text-right">Amount</th>
+                <th className="px-2.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider text-right">Performance</th>
+                <th className="px-2.5 py-2 w-10"></th>
               </tr>
             </thead>
-            <tbody className="">
+            <tbody>
               {isLoading ? (
                 <tr>
                   <td colSpan={6} className="p-4 text-center">
@@ -398,23 +390,23 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                   <React.Fragment key={activity.id}>
                     <tr 
                       onClick={() => toggleRow(activity)}
-                      className={`hover:bg-white/[0.02] transition-colors cursor-pointer ${expandedRow === activity.id ?'bg-white/[0.02]' : ''}`}
+                      className="transition-opacity hover:opacity-80 cursor-pointer"
                     >
-                    <td className="px-2.5 py-1.5">
-                      <div className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.03] ${getBgForType(activity.type)}`}>
+                    <td className="px-2.5 py-2">
+                      <div className="inline-flex items-center gap-2">
                         {getIconForType(activity.type)}
                         <span className="text-xs font-medium text-white">{activity.type}</span>
                       </div>
                     </td>
-                    <td className="px-2.5 py-1.5">
+                    <td className="px-2.5 py-2">
                       <span className="text-sm font-medium text-white">{activity.asset}</span>
                     </td>
-                    <td className="px-2.5 py-1.5 text-xs text-zinc-400">{activity.time}</td>
-                    <td className="px-2.5 py-1.5 text-xs font-mono text-white text-right">
+                    <td className="px-2.5 py-2 text-xs text-zinc-400">{activity.time}</td>
+                    <td className="px-2.5 py-2 text-xs font-mono text-white text-right">
                       {activity.type === 'Payout' || activity.type === 'Trade' && activity.amount > 0 ? '+' : ''}
                       ${activity.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
-                    <td className="px-2.5 py-1.5 text-right">
+                    <td className="px-2.5 py-2 text-right">
                       {activity.performance !== null ? (
                         <span className={`inline-flex items-center gap-1 text-sm font-medium ${activity.performance >= 0 ?'text-emerald-400' : 'text-red-400'}`}>
                           {activity.performance >= 0 ? <TrendingUp className="w-3 h-3"/> : <TrendingDown className="w-3 h-3"/>}
@@ -424,7 +416,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                         <span className="text-zinc-500">—</span>
                       )}
                     </td>
-                    <td className="px-2.5 py-1.5 text-zinc-500">
+                    <td className="px-2.5 py-2 text-zinc-500">
                       {expandedRow === activity.id ? <ChevronUp className="w-5 h-5"/> : <ChevronDown className="w-5 h-5"/>}
                     </td>
                   </tr>
@@ -433,14 +425,14 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                   <AnimatePresence>
                     {expandedRow === activity.id && (
                       <tr>
-                        <td colSpan={6} className="p-0 bg-white/[0.03]">
+                        <td colSpan={6} className="p-0">
                           <motion.div 
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden bg-black/40"
+                            className="overflow-hidden"
                           >
-                            <div className="p-3.5 grid grid-cols-1 lg:grid-cols-3 gap-3">
+                            <div className="py-3.5 px-2.5 grid grid-cols-1 lg:grid-cols-3 gap-4">
                               {/* AI Insight */}
                               <div className="lg:col-span-2 space-y-3">
                                 <div className="flex items-center gap-2 text-blue-400">
@@ -449,7 +441,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                                 </div>
                                 {isGeneratingInsight === activity.id ? (
                                   <div className="flex items-center gap-2 text-zinc-400 text-sm animate-pulse">
-                                    <div className="w-4 h-4 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
+                                    <Loader2 className="w-4 h-4 text-blue-500 animate-spin" />
                                     Analyzing transaction data...
                                   </div>
                                 ) : (
@@ -468,13 +460,13 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                                   <span className="text-xs text-zinc-500 uppercase tracking-wider">Counterparty</span>
                                   <div className="flex items-center gap-2 mt-1">
                                     <ShieldCheck className="w-4 h-4 text-emerald-400"/>
-                                    <span className="text-sm text-white">{activity.counterparty ||'Verified Entity'}</span>
+                                    <span className="text-sm text-white">{activity.counterparty || 'Verified Entity'}</span>
                                   </div>
                                 </div>
                                 
                                 {activity.type === 'Price Alert' ? (
                                   <div className="space-y-3">
-                                    <div className="p-3 bg-amber-500/10 rounded-xl space-y-1">
+                                    <div className="py-2 space-y-1">
                                       <div className="text-[10px] font-mono text-amber-400 uppercase font-bold flex items-center gap-1.5">
                                         <BellRing className="w-3.5 h-3.5 text-amber-400"/>
                                         <span>Automated Alert Action Ready</span>
@@ -486,7 +478,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                                         e.stopPropagation();
                                         setActiveTab('algo-trading');
                                       }}
-                                      className="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)] flex items-center justify-center gap-2 cursor-pointer"
+                                      className="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
                                     >
                                       <Zap className="w-4 h-4 fill-black"/>
                                       <span>Execute in Algorithmic Trading Desk →</span>
@@ -497,7 +489,7 @@ export function ActivityCenter({ setActiveTab }: ActivityCenterProps) {
                                     <span className="text-xs text-zinc-500 uppercase tracking-wider">Linked Documents</span>
                                     <div className="mt-2 space-y-2">
                                       {activity.documents.map((doc, i) => (
-                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer group">
+                                        <div key={i} className="flex items-center justify-between py-1.5 transition-colors cursor-pointer group">
                                           <div className="flex items-center gap-2">
                                             <FileText className="w-4 h-4 text-zinc-400 group-hover:text-blue-400 transition-colors"/>
                                             <span className="text-xs text-zinc-300 group-hover:text-white transition-colors">{doc}</span>

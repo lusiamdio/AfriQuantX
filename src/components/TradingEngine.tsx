@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { generateTradingSignals } from '../services/geminiService';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { OvexRfqTrading } from './OvexRfqTrading';
 
 // Sound design using Web Audio API
@@ -256,47 +256,42 @@ export function TradingEngine() {
   };
 
   return (
-    <div className="flex-1 bg-gradient-to-b from-[#0A0F1C] to-[#04060C] rounded-xl flex flex-col overflow-hidden relative backdrop-blur-3xl shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="flex-1 flex flex-col overflow-hidden relative animate-in fade-in slide-in-from-bottom-4 duration-500">
       {aiUnavailable && <p role="status" className="p-4 text-sm text-amber-300">{aiUnavailable}</p>}
       {engineNotice && (
-        <div role="status" className="mx-6 mt-4 p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between relative z-20">
+        <div role="status" className="mx-6 mt-4 py-2 text-emerald-300 text-xs font-mono flex items-center justify-between relative z-20">
           <span>{engineNotice}</span>
           <button type="button" onClick={() => setEngineNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
         </div>
       )}
-      
-      {/* Visual Accent top border */}
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0057FF] via-[#F9B233] to-[#00C853]"/>
 
       {/* Institutional Top Control Bar */}
-      <div className="p-3.5 bg-white/[0.01] flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
+      <div className="py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#0057FF]/20 to-[#00C853]/10 flex items-center justify-center shadow-[0_0_15px_rgba(0,87,255,0.15)]">
+          <div className="w-10 h-10 flex items-center justify-center">
             <Radio className="w-6 h-6 text-[#00C853] animate-pulse"/>
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-white font-extrabold tracking-tight text-xs">Nautilus Algorithmic Engine</span>
-              <span className="bg-[#00C853]/10 px-2 py-0.5 rounded text-[10px] text-[#00C853] font-mono font-bold uppercase">RUST CORE</span>
+              <span className="px-2 py-0.5 text-[10px] text-[#00C853] font-mono font-bold uppercase">RUST CORE</span>
             </div>
             <p className="text-sm text-zinc-400 mt-1">Institutional-grade multi-venue high-frequency algorithmic engine.</p>
           </div>
         </div>
 
         {/* Engine Telemetry Metrics */}
-        <div className="flex items-center gap-4 bg-white/5 p-3 rounded-lg text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-5 py-2 text-xs font-mono">
           <div className="flex items-center gap-2">
             <Cpu className="w-4 h-4 text-[#F9B233]"/>
             <span className="text-zinc-500">Latency:</span>
             <span className="text-[#00C853] font-bold">410ns</span>
           </div>
-          <div className="h-4 w-px bg-white/10"/>
           <div className="flex items-center gap-2">
             <Server className="w-4 h-4 text-[#0057FF]"/>
             <span className="text-zinc-500">Venue Sync:</span>
             <span className="text-emerald-400 font-bold">STABLE</span>
           </div>
-          <div className="h-4 w-px bg-white/10"/>
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-purple-400"/>
             <span className="text-zinc-500">Memory:</span>
@@ -306,7 +301,7 @@ export function TradingEngine() {
       </div>
 
       {/* Premium Tab Bar */}
-      <div className="flex bg-black/30 p-1">
+      <div className="flex flex-wrap gap-2 py-2">
         {[
           { id: 'ovex_rfq', label: 'OVEX OTC & RFQ Mesh', icon: Zap },
           { id: 'nautilus_strategies', label: 'Strategies Console', icon: Settings2 },
@@ -320,16 +315,16 @@ export function TradingEngine() {
               playSoundEffect('click');
               setActiveTab(tab.id as any);
             }}
-            className={`flex-1 py-3 px-4 flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider transition-all bg-white/[0.03] ${ activeTab === tab.id ?'text-white bg-white/[0.02]' : 'text-zinc-400 hover:text-white hover:bg-white/[0.01]'}`}
+            className={`py-2 px-4 rounded-lg flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${ activeTab === tab.id ? 'bg-white text-slate-950' : 'text-zinc-400 hover:text-white'}`}
           >
-            <tab.icon className={`w-4 h-4 ${activeTab === tab.id ?'text-[#FFFFFF]' : 'text-zinc-400'}`} />
+            <tab.icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-slate-950' : 'text-zinc-400'}`} />
             <span>{tab.label}</span>
           </button>
         ))}
       </div>
 
       {/* Main Container */}
-      <div className="flex-1 overflow-y-auto p-3.5 relative z-10">
+      <div className="flex-1 overflow-y-auto py-3.5 relative z-10">
         <AnimatePresence mode="wait">
           
           {/* TAB 0: OVEX OTC & RFQ Mesh */}
@@ -369,14 +364,13 @@ export function TradingEngine() {
                       <div
                         key={strat.id}
                         onClick={() => setSelectedStrategy(strat)}
-                        className={`p-3 rounded-lg transition-all cursor-pointer relative overflow-hidden group bg-white/[0.03] ${ isSelected ?'bg-white/[0.04] shadow-[0_0_20px_rgba(0,200,83,0.05)]' : 'bg-white/[0.01]'}`}
+                        className={`py-3 transition-all cursor-pointer relative overflow-hidden group ${isSelected ? 'opacity-100' : 'opacity-80 hover:opacity-100'}`}
                       >
-                        <div className={`absolute top-0 left-0 w-1 h-full ${isRunning ?'bg-[#00C853]' : 'bg-zinc-600'}`} />
-                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pl-3">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                           <div className="space-y-1">
                             <div className="flex items-center gap-3">
                               <h4 className="text-lg font-bold text-white tracking-tight">{strat.name}</h4>
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${ isRunning ?'bg-[#00C853]/10 text-[#00C853] ' : 'bg-white/5 text-zinc-400 '}`}>
+                              <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${ isRunning ?'text-[#00C853]' : 'text-zinc-400'}`}>
                                 {strat.status}
                               </span>
                             </div>
@@ -384,12 +378,11 @@ export function TradingEngine() {
                           </div>
 
                           {/* Quick Performance Metrics */}
-                          <div className="flex items-center gap-4 sm:text-right font-mono">
+                          <div className="flex items-center gap-5 sm:text-right font-mono">
                             <div className="space-y-1">
                               <span className="text-[10px] text-zinc-500 uppercase">Latency</span>
                               <p className="text-xs font-bold text-zinc-300">{strat.latency}</p>
                             </div>
-                            <div className="h-8 w-px bg-white/10"/>
                             <div className="space-y-1">
                               <span className="text-[10px] text-zinc-500 uppercase">Net Profit</span>
                               <p className={`text-xs font-bold ${isRunning ?'text-[#00C853]' : 'text-zinc-500'}`}>{strat.profit}</p>
@@ -398,7 +391,7 @@ export function TradingEngine() {
                         </div>
 
                         {/* Expandable Footer controls */}
-                        <div className="mt-4 pt-4 pl-3 flex justify-between items-center">
+                        <div className="mt-4 pt-2 flex justify-between items-center">
                           <span className="text-[10px] font-mono text-zinc-500 uppercase">Venue: <strong className="text-zinc-300">{strat.venue}</strong></span>
                           
                           <button
@@ -406,7 +399,7 @@ export function TradingEngine() {
                               e.stopPropagation();
                               toggleStrategy(strat.id);
                             }}
-                            className={`px-4 py-1.5 rounded-xl text-xs font-bold font-mono uppercase tracking-wider flex items-center gap-2 transition-all ${ isRunning ?'bg-[#FF3B3B]/10 hover:bg-[#FF3B3B]/20 text-[#FF3B3B] ' : 'bg-[#00C853]/10 hover:bg-[#00C853]/20 text-[#00C853] '}`}
+                            className={`px-4 py-1.5 rounded-xl text-xs font-bold font-mono uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${ isRunning ?'bg-[#FF3B3B] text-white hover:bg-[#FF3B3B]/90' : 'bg-[#00C853] text-black hover:bg-[#00C853]/90'}`}
                           >
                             {isRunning ? (
                               <>
@@ -427,7 +420,7 @@ export function TradingEngine() {
                 </div>
 
                 {/* Right Side: Strategy Parameters & Metrics Configuration */}
-                <div className="bg-white/[0.02] rounded-lg p-3.5 relative overflow-hidden flex flex-col justify-between">
+                <div className="py-3.5 relative overflow-hidden flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-4">
                       <Settings2 className="w-5 h-5 text-[#F9B233]"/>
@@ -445,7 +438,7 @@ export function TradingEngine() {
                             <span className="text-zinc-400 uppercase">{key.replace('_','')}</span>
                             <span className="text-white font-bold">{val}</span>
                           </div>
-                          <div className="w-full bg-white/5 h-1.5 rounded-full relative overflow-hidden">
+                          <div className="w-full bg-white/10 h-1.5 rounded-full relative overflow-hidden">
                             <div className="h-full bg-gradient-to-r from-[#0057FF] to-[#00C853]" style={{ width:'65%'}} />
                           </div>
                         </div>
@@ -454,7 +447,7 @@ export function TradingEngine() {
                   </div>
 
                   <div className="mt-8 pt-6 space-y-4">
-                    <div className="bg-black/40 p-4 rounded-xl space-y-2 font-mono text-[11px] text-zinc-500">
+                    <div className="py-2 space-y-2 font-mono text-[11px] text-zinc-500">
                       <div className="flex justify-between">
                         <span>Engine Version:</span>
                         <span className="text-zinc-300">v2.8.4-stable</span>
@@ -472,7 +465,7 @@ export function TradingEngine() {
                         setLogLines(prev => [...prev.slice(-79),`[${new Date().toISOString()}] [INFO] [nautilus_trader.config] Persisted LTO parameters for ${selectedStrategy.name}.`]);
                         setEngineNotice(`Saved configuration for ${selectedStrategy.name} into Rust LTO cache.`);
                       }}
-                      className="w-full py-3 bg-[#00C853] hover:bg-[#00C853]/90 text-black font-extrabold uppercase tracking-wider text-xs rounded-xl transition-all shadow-lg shadow-[#00C853]/20 flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-[#00C853] hover:bg-[#00C853]/90 text-black font-extrabold uppercase tracking-wider text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <RefreshCw className="w-4 h-4"/>
                       Save Configuration
@@ -483,7 +476,7 @@ export function TradingEngine() {
               </div>
 
               {/* Realtime Terminal Execution Console */}
-              <div className="bg-[#04060C] rounded-lg p-3 relative overflow-hidden flex flex-col h-72">
+              <div className="py-3 relative overflow-hidden flex flex-col h-72">
                 <div className="flex items-center justify-between pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <Terminal className="w-4 h-4 text-[#00C853]"/>
@@ -521,7 +514,7 @@ export function TradingEngine() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
                 
                 {/* Left controls */}
-                <div className="bg-white/[0.02] rounded-lg p-3.5 space-y-3">
+                <div className="py-3.5 space-y-3">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
                       <BarChart3 className="w-5 h-5 text-[#0057FF]"/>
@@ -533,7 +526,7 @@ export function TradingEngine() {
                   <div className="space-y-4 font-mono text-xs">
                     <div className="space-y-2">
                       <span className="text-zinc-500 uppercase block">Selected Strategy</span>
-                      <div className="bg-white/5 px-4 py-3 rounded-xl text-white font-bold flex justify-between items-center">
+                      <div className="py-2 text-white font-bold flex justify-between items-center">
                         <span>{selectedStrategy.name}</span>
                         <Settings2 className="w-4 h-4 text-zinc-400"/>
                       </div>
@@ -544,7 +537,7 @@ export function TradingEngine() {
                       <select
                         value={histAsset}
                         onChange={(e) => setHistAsset(e.target.value)}
-                        className="w-full bg-white/5 px-4 py-3 rounded-xl text-white font-bold focus:outline-none"
+                        className="w-full bg-white/10 px-4 py-3 rounded-xl text-white font-bold focus:outline-none"
                       >
                         <option value="AFQ">AFQ - AfriQuant Holdings</option>
                         <option value="PAYST">PAYST - Paystack Inc.</option>
@@ -558,7 +551,7 @@ export function TradingEngine() {
                       <select
                         value={histRange}
                         onChange={(e) => setHistRange(e.target.value)}
-                        className="w-full bg-white/5 px-4 py-3 rounded-xl text-white font-bold focus:outline-none"
+                        className="w-full bg-white/10 px-4 py-3 rounded-xl text-white font-bold focus:outline-none"
                       >
                         <option value="1M">Past Month (30 Days)</option>
                         <option value="3M">Past Quarter (90 Days)</option>
@@ -568,7 +561,7 @@ export function TradingEngine() {
 
                     <div className="space-y-2">
                       <span className="text-zinc-500 uppercase block">Initial Margin Capital</span>
-                      <div className="bg-white/5 px-4 py-3 rounded-xl text-white font-bold flex items-center justify-between">
+                      <div className="py-2 text-white font-bold flex items-center justify-between">
                         <span>R10,000.00</span>
                         <DollarSign className="w-4 h-4 text-zinc-400"/>
                       </div>
@@ -582,7 +575,7 @@ export function TradingEngine() {
                           <span>Simulating historical ticks...</span>
                           <span className="font-bold text-[#00C853]">{backtestProgress}%</span>
                         </div>
-                        <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                        <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
                           <div 
                             className="bg-gradient-to-r from-[#0057FF] to-[#00C853] h-full transition-all duration-150 ease-out"
                             style={{ width:`${backtestProgress}%`}}
@@ -592,7 +585,7 @@ export function TradingEngine() {
                     ) : (
                       <button
                         onClick={runBacktest}
-                        className="w-full py-4 bg-[#0057FF] hover:bg-[#0057FF]/90 text-white rounded-xl font-black uppercase tracking-wider text-xs transition-all shadow-lg shadow-[#0057FF]/20 flex items-center justify-center gap-2"
+                        className="w-full py-4 bg-[#0057FF] hover:bg-[#0057FF]/90 text-white rounded-xl font-black uppercase tracking-wider text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <PlayCircle className="w-5 h-5 animate-pulse"/>
                         <span>Run Backtesting Suite</span>
@@ -611,26 +604,26 @@ export function TradingEngine() {
                     >
                       {/* Backtesting KPI Metrics Grid */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
+                        <div className="py-2 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Backtest Net Profit</span>
                           <p className="text-xs font-bold text-[#00C853]">{backtestResults.profit}</p>
                         </div>
-                        <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
+                        <div className="py-2 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Sharpe Ratio</span>
                           <p className="text-xs font-bold text-white">{backtestResults.sharpe}</p>
                         </div>
-                        <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
+                        <div className="py-2 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Max Drawdown</span>
                           <p className="text-xs font-bold text-[#FF3B3B]">{backtestResults.drawdown}</p>
                         </div>
-                        <div className="bg-white/[0.02] rounded-lg p-4 space-y-1 font-mono">
+                        <div className="py-2 space-y-1 font-mono">
                           <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Win Rate</span>
                           <p className="text-xs font-bold text-white">{backtestResults.winRate}</p>
                         </div>
                       </div>
 
                       {/* Equity Curve Area Chart */}
-                      <div className="bg-white/[0.02] rounded-lg p-3.5 space-y-4">
+                      <div className="py-3.5 space-y-4">
                         <div className="flex justify-between items-center">
                           <h4 className="text-sm font-bold text-white font-mono uppercase tracking-widest flex items-center gap-2">
                             <TrendingUp className="w-4 h-4 text-[#00C853]"/>
@@ -647,10 +640,9 @@ export function TradingEngine() {
                                   <stop offset="95%" stopColor="#00C853" stopOpacity={0}/>
                                 </linearGradient>
                               </defs>
-                              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
                               <XAxis dataKey="step" stroke="rgba(255,255,255,0.2)" fontSize={10} />
                               <YAxis stroke="rgba(255,255,255,0.2)" fontSize={10} domain={['dataMin - 500', 'dataMax + 500']} />
-                              <Tooltip contentStyle={{ backgroundColor: '#0A0F1C', borderColor: 'transparent' }} />
+                              <Tooltip contentStyle={{ backgroundColor: '#071426', border: 'none' }} />
                               <Area type="monotone" dataKey="value" stroke="#00C853" strokeWidth={2} fillOpacity={1} fill="url(#backtestColor)" />
                             </AreaChart>
                           </ResponsiveContainer>
@@ -658,7 +650,7 @@ export function TradingEngine() {
                       </div>
                     </motion.div>
                   ) : (
-                    <div className="h-full bg-white/[0.01] rounded-lg flex flex-col items-center justify-center p-5 text-center space-y-3 min-h-[350px]">
+                    <div className="h-full flex flex-col items-center justify-center p-5 text-center space-y-3 min-h-[350px]">
                       <BarChart3 className="w-12 h-12 text-zinc-600 animate-pulse"/>
                       <div>
                         <h4 className="text-base font-bold text-zinc-400">Backtesting Not Executed Yet</h4>
@@ -701,9 +693,8 @@ export function TradingEngine() {
                       const solidBgClass = isBuy ?'bg-[#00C896]' : 'bg-[#FF3B3B]';
 
                       return (
-                        <div key={idx} className={`p-3 rounded-lg bg-white/[0.01] ${borderClass} hover:bg-white/[0.03] transition-all relative overflow-hidden group`}>
-                          <div className={`absolute top-0 left-0 w-1.5 h-full ${solidBgClass}`} />
-                          <div className="flex justify-between items-start mb-4 pl-3">
+                        <div key={idx} className="py-3 transition-all relative overflow-hidden group">
+                          <div className="flex justify-between items-start mb-4">
                             <div>
                               <div className="flex items-center gap-2">
                                 <span className={`text-sm font-bold ${colorClass}`}>{trade.action}</span>
@@ -716,10 +707,10 @@ export function TradingEngine() {
                               <div className="text-xs text-zinc-400">{trade.price}</div>
                             </div>
                           </div>
-                          <div className="pl-3 mb-4">
+                          <div className="mb-4">
                             <p className="text-xs text-zinc-300 italic">"{trade.reason}"</p>
                           </div>
-                          <div className="flex items-center justify-between pl-3">
+                          <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1">
                               <ShieldCheck className="w-3.5 h-3.5 text-[#0057FF]"/> AI Confidence: {trade.confidence}
                             </span>
@@ -738,7 +729,7 @@ export function TradingEngine() {
                                 } : prev);
                                 setEngineNotice(`Routed ${trade.action} ${trade.quantity} ${trade.asset} via Smart Order Router.`);
                               }}
-                              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${ routedSignals[idx] ?'bg-emerald-500/20 text-emerald-300': isBuy ?'bg-[#00C896]/20 text-[#00C896] hover:bg-[#00C896]/30' : 'bg-[#FF3B3B]/20 text-[#FF3B3B] hover:bg-[#FF3B3B]/30'}`}
+                              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${ routedSignals[idx] ? 'bg-emerald-500 text-black' : isBuy ? 'bg-[#00C896] text-black hover:bg-[#00C896]/90' : 'bg-[#FF3B3B] text-white hover:bg-[#FF3B3B]/90'}`}
                             >
                               {routedSignals[idx] ? 'Routed ✓' : `One-Click ${trade.action}`}
                             </button>
@@ -749,7 +740,7 @@ export function TradingEngine() {
                   </div>
 
                   {/* Smart Routing logs */}
-                  <div className="p-3.5 rounded-lg bg-black/20">
+                  <div className="py-3.5">
                     <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
                       <Clock className="w-4 h-4 text-zinc-400"/>
                       Smart Router Execution Status
@@ -760,7 +751,7 @@ export function TradingEngine() {
                         const statusColor = isFilled ?'text-[#00C896]' : 'text-[#FFFFFF]';
                         
                         return (
-                          <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.01] hover:bg-white/[0.03] transition-colors">
+                          <div key={idx} className="flex items-center justify-between py-2 transition-colors">
                             <div className="flex items-center gap-4">
                               <span className="text-zinc-500">{exec.time}</span>
                               <div>
@@ -798,14 +789,13 @@ export function TradingEngine() {
               exit={{ opacity: 0, y: -10 }}
               className="space-y-3"
             >
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {[
                   { name:'AfriQuant Clearing (AQX)', type:'Primary Venue', status:'Connected', latency:'410ns', pairs:'14 Active', color:'#00C853'},
                   { name:'Nairobi Stock Exchange (NSE)', type:'Inter-liquidity Bridge', status:'Connected', latency:'38µs', pairs:'8 Active', color:'#0057FF'},
                   { name:'Johannesburg Stock Exchange (JSE)', type:'Inter-liquidity Bridge', status:'Connected', latency:'42µs', pairs:'11 Active', color:'#F9B233'}
                 ].map((venue, idx) => (
-                  <div key={idx} className="bg-white/[0.02] rounded-lg p-3.5 relative overflow-hidden flex flex-col justify-between h-48">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-transparent to-white/[0.02] rounded-full pointer-events-none"/>
+                  <div key={idx} className="py-3.5 relative overflow-hidden flex flex-col justify-between h-40">
                     <div className="space-y-2">
                       <div className="flex justify-between items-start">
                         <span className="text-[10px] font-mono text-zinc-500 uppercase">{venue.type}</span>
@@ -832,7 +822,7 @@ export function TradingEngine() {
               </div>
 
               {/* Security Cache Sync Diagnostics */}
-              <div className="bg-white/[0.02] p-3.5 rounded-lg space-y-4">
+              <div className="py-3.5 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-bold text-white font-mono uppercase tracking-widest flex items-center gap-2">
                     <Database className="w-4 h-4 text-purple-400"/>
@@ -849,7 +839,7 @@ export function TradingEngine() {
                         setEngineNotice(`Security Master cache resynchronized across AQX, NSE & JSE at ${new Date().toLocaleTimeString()}.`);
                       }, 500);
                     }}
-                    className="px-3 py-1 bg-white/5 hover:bg-white/10 text-[10px] font-mono uppercase font-bold text-white rounded-lg flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-3 py-1 bg-white/10 hover:bg-white/20 text-[10px] font-mono uppercase font-bold text-white rounded-lg flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <RefreshCw className={`w-3 h-3 ${isResyncingCache ? 'animate-spin' : ''}`} />
                     {isResyncingCache ? 'Syncing...' : 'Resync Cache'}
@@ -857,19 +847,19 @@ export function TradingEngine() {
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 font-mono text-xs">
-                  <div className="bg-black/30 p-4 rounded-xl space-y-1">
+                  <div className="py-2 space-y-1">
                     <span className="text-[10px] text-zinc-500 block">CACHED SECURITIES</span>
                     <span className="text-lg font-extrabold text-white">2,842</span>
                   </div>
-                  <div className="bg-black/30 p-4 rounded-xl space-y-1">
+                  <div className="py-2 space-y-1">
                     <span className="text-[10px] text-zinc-500 block">ORDERBOOKS IN MEMORY</span>
                     <span className="text-lg font-extrabold text-white">45 LOBs</span>
                   </div>
-                  <div className="bg-black/30 p-4 rounded-xl space-y-1">
+                  <div className="py-2 space-y-1">
                     <span className="text-[10px] text-zinc-500 block">CACHE INTEGRITY</span>
                     <span className="text-lg font-extrabold text-[#00C853]">99.99%</span>
                   </div>
-                  <div className="bg-black/30 p-4 rounded-xl space-y-1">
+                  <div className="py-2 space-y-1">
                     <span className="text-[10px] text-zinc-500 block">GC OVERHEAD</span>
                     <span className="text-lg font-extrabold text-[#00C853]">0.12ms</span>
                   </div>

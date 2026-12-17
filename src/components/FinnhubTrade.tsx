@@ -13,7 +13,6 @@ import {
   Area,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer
 } from 'recharts';
@@ -337,26 +336,25 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
         </div>
 
         {/* Live status panel */}
-        <div className="flex items-center gap-3 bg-white/[0.02] px-4 py-2.5 rounded-lg">
+        <div className="flex items-center gap-4 py-1">
           <div className="flex items-center gap-2">
             <div className={`w-3 h-3 rounded-full animate-pulse ${ streamStatus.mode ==='live'?'bg-[#00FFB2]': streamStatus.mode ==='mock'?'bg-[#FF9100]':'bg-blue-400'}`} />
             <span className="text-xs font-mono font-bold text-white uppercase">
               {streamStatus.mode ==='live'?'FINNHUB PRODUCTION': streamStatus.mode ==='mock'?'SANDBOX STREAM':'ROUTING BRIDGE'}
             </span>
           </div>
-          <div className="h-4 w-px bg-white/10"/>
-          <span className="text-xs font-mono text-zinc-400">Ticks: <span className="text-[#00FFB2] font-semibold">{tickCount}</span></span>
+          <span className="text-xs font-mono text-[#8B98AA]">Ticks: <span className="text-[#00FFB2] font-semibold">{tickCount}</span></span>
         </div>
       </div>
 
       {/* Workspace Area */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left Column Area (Chart, Ticker Horizontal Selector, Stats, Logs) */}
-        <div className="lg:col-span-2 space-y-3">
+        <div className="lg:col-span-2 space-y-6">
           
           {/* Chart Card */}
-          <div className="bg-white/5 rounded-lg p-3.5 backdrop-blur-xl shadow-lg relative overflow-hidden">
+          <div className="py-2 relative overflow-hidden">
             
             {/* Asset Horizontal Scrolling Bar */}
             <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-white/10">
@@ -368,7 +366,7 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
                   <button
                     key={asset.symbol}
                     onClick={() => setSelectedSymbol(asset.symbol)}
-                    className={`px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap bg-white/[0.03] ${ isSelected ?'bg-gradient-to-r from-emerald-500/20 to-blue-500/20 text-white shadow-lg':'bg-white/[0.01] text-zinc-400 hover:text-white'} ${isAssetUp ?'bg-emerald-500/30 text-emerald-200 animate-pulse':''} ${ isAssetDown ?'bg-rose-500/30 text-rose-200 animate-pulse':''}`}
+                    className={`px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap ${ isSelected ?'bg-[#1769FF] text-white':'bg-white/[0.06] text-slate-300 hover:text-white'} ${isAssetUp ?'bg-emerald-500/30 text-emerald-200 animate-pulse':''} ${ isAssetDown ?'bg-rose-500/30 text-rose-200 animate-pulse':''}`}
                   >
                     <span>{asset.symbol}</span>
                     <span className="font-mono font-bold text-[#00FFB2]">${asset.price.toFixed(2)}</span>
@@ -396,41 +394,41 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
               </div>
 
               {/* Data Source Details */}
-              <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-xl text-xs font-mono">
-                <Database className="w-3.5 h-3.5 text-zinc-400"/>
-                <span className="text-zinc-400">Source:</span>
-                <span className={chartSource ==='live'?'text-[#00FFB2] font-extrabold':'text-zinc-500 font-medium'}>
+              <div className="flex items-center gap-2 text-xs font-mono">
+                <Database className="w-3.5 h-3.5 text-[#8B98AA]"/>
+                <span className="text-[#8B98AA]">Source:</span>
+                <span className={chartSource ==='live'?'text-[#00FFB2] font-extrabold':'text-slate-300 font-medium'}>
                   {chartSource === 'live' ? 'Finnhub REST API' : 'Simulated Daily Ticks'}
                 </span>
               </div>
             </div>
 
             {/* Quote details Grid metrics */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-3 bg-white/[0.02] p-4 rounded-xl font-mono text-xs">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 py-2 font-mono text-xs">
               <div>
-                <span className="text-zinc-500 block mb-1">Open Price</span>
+                <span className="text-[#8B98AA] block mb-1">Open Price</span>
                 <span className="text-white font-bold">${quoteDetails.open.toFixed(2)}</span>
               </div>
               <div>
-                <span className="text-zinc-500 block mb-1">Day High</span>
+                <span className="text-[#8B98AA] block mb-1">Day High</span>
                 <span className="text-emerald-400 font-bold">${quoteDetails.high.toFixed(2)}</span>
               </div>
               <div>
-                <span className="text-zinc-500 block mb-1">Day Low</span>
+                <span className="text-[#8B98AA] block mb-1">Day Low</span>
                 <span className="text-rose-400 font-bold">${quoteDetails.low.toFixed(2)}</span>
               </div>
               <div>
-                <span className="text-zinc-500 block mb-1">Prev. Close</span>
+                <span className="text-[#8B98AA] block mb-1">Prev. Close</span>
                 <span className="text-white font-bold">${quoteDetails.previousClose.toFixed(2)}</span>
               </div>
             </div>
 
             {/* Historical Recharts Graph */}
-            <div className="h-72 w-full bg-[#04060C]/60 rounded-xl p-4 relative flex items-center justify-center">
+            <div className="h-72 w-full py-2 relative flex items-center justify-center">
               {chartLoading ? (
                 <div className="flex flex-col items-center gap-2">
                   <Loader2 className="w-8 h-8 text-[#00FFB2] animate-spin" />
-                  <p className="text-xs font-mono text-zinc-500 uppercase">Fetching candlelight data...</p>
+                  <p className="text-xs font-mono text-[#8B98AA] uppercase">Fetching candlelight data...</p>
                 </div>
               ) : chartData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -441,38 +439,39 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
                         <stop offset="95%"stopColor={chartColor} stopOpacity={0}/>
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.02)" vertical={false} />
                     <XAxis 
                       dataKey="time" 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="#8B98AA" 
                       fontSize={10} 
                       tickMargin={10}
                       tickLine={false}
+                      axisLine={false}
                     />
                     <YAxis 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="#8B98AA" 
                       fontSize={10} 
                       domain={['auto', 'auto']}
                       tickLine={false}
+                      axisLine={false}
                       tickFormatter={(val) => `$${val}`}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#04060C', borderColor: 'transparent', borderRadius: '12px' }}
-                      labelStyle={{ color:'#888888', fontFamily:'monospace'}}
+                      contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '12px' }}
+                      labelStyle={{ color:'#8B98AA', fontFamily:'monospace'}}
                       itemStyle={{ color:'#ffffff', fontFamily:'monospace'}}
                     />
                     <Area type="monotone" dataKey="price" stroke={chartColor} strokeWidth={2} fillOpacity={1} fill="url(#colorFinnhub)" />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-xs font-mono text-zinc-500">Candlestick chart data unavailable.</p>
+                <p className="text-xs font-mono text-[#8B98AA]">Candlestick chart data unavailable.</p>
               )}
             </div>
 
           </div>
 
           {/* Interactive logs console */}
-          <div className="bg-[#04060C] rounded-lg p-3 flex flex-col h-60 relative overflow-hidden">
+          <div className="py-2 flex flex-col h-56 relative overflow-hidden">
             <div className="flex items-center justify-between pb-3 mb-3">
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-[#00FFB2]"/>
@@ -503,20 +502,20 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
         <div className="space-y-3">
           
           {/* Order Placement Panel */}
-          <div className="bg-white/5 rounded-lg p-3.5 backdrop-blur-xl shadow-lg flex flex-col justify-between">
-            <div className="space-y-3">
+          <div className="py-2 flex flex-col justify-between">
+            <div className="space-y-4">
               
               {/* Buy / Sell Tabs */}
-              <div className="grid grid-cols-2 gap-2 bg-white/5 p-1 rounded-xl">
+              <div className="grid grid-cols-2 gap-2">
                 <button 
                   onClick={() => setTradeAction('buy')}
-                  className={`py-2 text-sm font-bold rounded-lg transition-colors ${tradeAction ==='buy'?'bg-[#00FFB2] text-[#04060C]':'text-zinc-400 hover:text-white'}`}
+                  className={`py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer ${tradeAction ==='buy'?'bg-[#00FFB2] text-[#04060C]':'bg-white/[0.06] text-slate-300 hover:text-white'}`}
                 >
                   Buy
                 </button>
                 <button 
                   onClick={() => setTradeAction('sell')}
-                  className={`py-2 text-sm font-bold rounded-lg transition-colors ${tradeAction ==='sell'?'bg-rose-500 text-white':'text-zinc-400 hover:text-white'}`}
+                  className={`py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer ${tradeAction ==='sell'?'bg-rose-500 text-white':'bg-white/[0.06] text-slate-300 hover:text-white'}`}
                 >
                   Sell
                 </button>
@@ -524,21 +523,21 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
 
               {/* Order configuration fields */}
               <div className="space-y-4">
-                <div className="flex justify-between items-center text-xs font-mono text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-xs font-mono text-[#8B98AA] uppercase">
                   <span>Finnhub Clearing Order</span>
-                  <span className="text-zinc-300">STP Routed</span>
+                  <span className="text-slate-300">STP Routed</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <button 
                     onClick={() => setOrderType('market')}
-                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase bg-white/[0.03] ${orderType ==='market'?'bg-white/10 text-white':'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase cursor-pointer ${orderType ==='market'?'bg-white/15 text-white':'bg-white/[0.05] text-[#8B98AA] hover:text-white'}`}
                   >
                     Market
                   </button>
                   <button 
                     onClick={() => setOrderType('limit')}
-                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase bg-white/[0.03] ${orderType ==='limit'?'bg-white/10 text-white':'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase cursor-pointer ${orderType ==='limit'?'bg-white/15 text-white':'bg-white/[0.05] text-[#8B98AA] hover:text-white'}`}
                   >
                     Limit
                   </button>
@@ -546,31 +545,30 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
 
                 {/* Amount of Shares input */}
                 <div className="space-y-2">
-                  <label className="text-xs font-mono text-zinc-500 uppercase">Shares Quantity</label>
+                  <label className="text-xs font-mono text-[#8B98AA] uppercase">Shares Quantity</label>
                   <div className="relative">
                     <input 
                       type="number" 
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="e.g. 15"
-                      className="w-full bg-[#0A0F1C]/50 rounded-xl py-3 pl-4 pr-12 text-white font-mono font-bold focus:outline-none transition-colors"
+                      className="w-full bg-white/10 rounded-xl py-3 pl-4 pr-12 text-white font-mono font-bold focus:outline-none transition-colors"
                     />
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-zinc-500 font-mono">QTY</span>
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#8B98AA] font-mono">QTY</span>
                   </div>
                 </div>
 
                 {/* Cost/Pricing Summary details */}
-                <div className="bg-black/40 p-4 rounded-xl space-y-2 font-mono text-xs">
-                  <div className="flex justify-between text-zinc-500">
+                <div className="py-2 space-y-2 font-mono text-xs">
+                  <div className="flex justify-between text-[#8B98AA]">
                     <span>Instrument:</span>
                     <span className="text-white font-bold">{selectedAsset.symbol}</span>
                   </div>
-                  <div className="flex justify-between text-zinc-500">
+                  <div className="flex justify-between text-[#8B98AA]">
                     <span>Tick Price:</span>
                     <span className="text-white">${selectedAsset.price.toFixed(2)}</span>
                   </div>
-                  <div className="h-px bg-white/5 my-1"/>
-                  <div className="flex justify-between text-zinc-400 font-bold">
+                  <div className="flex justify-between text-slate-300 font-bold pt-1">
                     <span>Est. Settle Cost:</span>
                     <span className="text-[#00FFB2]">${((parseFloat(amount) || 15) * selectedAsset.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
@@ -580,27 +578,27 @@ export function FinnhubTrade({ setActiveTab }: FinnhubTradeProps) {
             </div>
 
             {tradeError && (
-              <div role="alert"className="mt-4 p-3 rounded-xl bg-rose-500/10 text-rose-300 text-xs font-mono flex items-center justify-between gap-2">
+              <div role="alert"className="mt-4 py-2 text-rose-300 text-xs font-mono flex items-center justify-between gap-2">
                 <span>{tradeError}</span>
-                <button type="button"onClick={() => setTradeError(null)} className="text-zinc-400 hover:text-white shrink-0">Dismiss</button>
+                <button type="button"onClick={() => setTradeError(null)} className="text-[#8B98AA] hover:text-white shrink-0">Dismiss</button>
               </div>
             )}
 
             <button 
               onClick={handleExecuteTrade}
-              className={`w-full py-4 rounded-xl font-bold mt-6 text-black transition-all shadow-lg cursor-pointer ${ tradeAction ==='buy'?'bg-[#00FFB2] hover:bg-[#00FFB2]/85 shadow-[#00FFB2]/10':'bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/20'}`}
+              className={`w-full py-4 rounded-xl font-bold mt-6 text-black transition-all cursor-pointer ${ tradeAction ==='buy'?'bg-[#00FFB2] hover:bg-[#00FFB2]/85':'bg-rose-500 hover:bg-rose-600 text-white'}`}
             >
               {tradeAction === 'buy' ? 'Execute Buy Order' : 'Execute Sell Order'}
             </button>
           </div>
 
           {/* Secure Clearing Certificate Notice */}
-          <div className="bg-white/[0.02] rounded-lg p-3 relative overflow-hidden space-y-3">
+          <div className="py-2 relative overflow-hidden space-y-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-[#00FFB2]"/>
               <h4 className="font-bold text-xs uppercase tracking-widest text-white font-mono">Finnhub Secure Clearing</h4>
             </div>
-            <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+            <p className="text-xs text-[#8B98AA] font-mono leading-relaxed">
               Automated STP clearing with verified transferable ownership certificates.
             </p>
           </div>

@@ -185,9 +185,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
   return (
     <div className="space-y-3 pb-5">
       {/* Top Banner with Quick Actions */}
-      <div className="bg-gradient-to-r from-neutral-950 via-neutral-900 to-black rounded-xl p-3.5 md:p-4 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none"/>
-        
+      <div className="rounded-xl p-3.5 md:p-4 relative">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 relative z-10">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-14 h-14 rounded-lg bg-white text-black flex items-center justify-center font-bold shrink-0 shadow-xl">
@@ -286,7 +284,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
 
         {/* Integration Notification Banner */}
         {(cloudSyncResult || alertDispatchResult) && (
-          <div className="mt-4 p-3.5 rounded-lg bg-black/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs animate-in fade-in">
+          <div className="mt-4 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs animate-in fade-in">
             {cloudSyncResult && (
               <div className="flex items-center gap-2 text-blue-300">
                 <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0"/>
@@ -320,13 +318,13 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
               <div className="flex gap-2">
                 <button
                   onClick={() => setPdfOptions(opt => ({ ...opt, orientation: 'portrait' }))}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer bg-white/[0.03] ${ pdfOptions.orientation ==='portrait'?'bg-white text-black' : 'bg-black text-zinc-400 hover:text-white'}`}
+                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${ pdfOptions.orientation ==='portrait'?'bg-white text-black' : 'bg-white/10 text-zinc-400 hover:text-white'}`}
                 >
                   Portrait (A4)
                 </button>
                 <button
                   onClick={() => setPdfOptions(opt => ({ ...opt, orientation: 'landscape' }))}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer bg-white/[0.03] ${ pdfOptions.orientation ==='landscape'?'bg-white text-black' : 'bg-black text-zinc-400 hover:text-white'}`}
+                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${ pdfOptions.orientation ==='landscape'?'bg-white text-black' : 'bg-white/10 text-zinc-400 hover:text-white'}`}
                 >
                   Landscape
                 </button>
@@ -337,7 +335,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
               <label className="text-zinc-400 text-[11px] font-bold uppercase tracking-wider block">Executive KPI Strip</label>
               <button
                 onClick={() => setPdfOptions(opt => ({ ...opt, includeExecutiveSummary: !opt.includeExecutiveSummary }))}
-                className={`w-full py-1.5 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-between transition-all cursor-pointer bg-white/[0.03] ${ pdfOptions.includeExecutiveSummary ?'bg-emerald-500/10 text-emerald-400' : 'bg-black text-zinc-500'}`}
+                className={`w-full py-1.5 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-between transition-all cursor-pointer ${ pdfOptions.includeExecutiveSummary ?'bg-emerald-500/15 text-emerald-400' : 'bg-white/10 text-zinc-500'}`}
               >
                 <span>Metric Scorecards</span>
                 <span>{pdfOptions.includeExecutiveSummary ? 'ENABLED' : 'DISABLED'}</span>
@@ -348,7 +346,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
               <label className="text-zinc-400 text-[11px] font-bold uppercase tracking-wider block">Intelligence Commentary</label>
               <button
                 onClick={() => setPdfOptions(opt => ({ ...opt, includeIntelligenceCommentary: !opt.includeIntelligenceCommentary }))}
-                className={`w-full py-1.5 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-between transition-all cursor-pointer bg-white/[0.03] ${ pdfOptions.includeIntelligenceCommentary ?'bg-sky-500/10 text-sky-400' : 'bg-black text-zinc-500'}`}
+                className={`w-full py-1.5 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-between transition-all cursor-pointer ${ pdfOptions.includeIntelligenceCommentary ?'bg-sky-500/15 text-sky-400' : 'bg-white/10 text-zinc-500'}`}
               >
                 <span>AQEI Insights</span>
                 <span>{pdfOptions.includeIntelligenceCommentary ? 'ENABLED' : 'DISABLED'}</span>
@@ -362,7 +360,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                 value={pdfOptions.customSubtitle || ''}
                 onChange={(e) => setPdfOptions(opt => ({ ...opt, customSubtitle: e.target.value }))}
                 placeholder="Custom Header Subtitle..."
-                className="w-full bg-black rounded-lg px-3 py-1.5 text-xs text-white outline-none font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-1.5 text-xs text-white outline-none font-mono"
               />
             </div>
           </div>
@@ -373,7 +371,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 items-start">
         {/* Template Selector & Parameter Sidebar */}
         <div className="lg:col-span-1 space-y-4">
-          <Card className="bg-neutral-950 shadow-xl">
+          <Card className="bg-transparent">
             <CardHeader className="pb-3">
               <CardTitle className="text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
                 <Layers className="w-4 h-4 text-emerald-400"/>
@@ -391,7 +389,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                   <button
                     key={tpl.id}
                     onClick={() => setSelectedTemplate(tpl)}
-                    className={`w-full text-left p-3 rounded-lg transition-all cursor-pointer bg-white/[0.03] ${ isSelected ?'bg-white text-black shadow-xl font-bold' : 'bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white'}`}
+                    className={`w-full text-left p-3 rounded-lg transition-all cursor-pointer ${ isSelected ?'bg-white text-black shadow-xl font-bold' : 'text-zinc-400 hover:bg-white/5 hover:text-white'}`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className={`text-xs font-bold truncate max-w-[150px] ${isSelected ?'text-black font-extrabold' : 'text-white'}`}>
@@ -414,7 +412,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
           </Card>
 
           {/* Parameter Tuning Controls */}
-          <Card className="bg-neutral-950 shadow-xl">
+          <Card className="bg-transparent">
             <CardHeader className="pb-3">
               <CardTitle className="text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
                 <Filter className="w-4 h-4 text-amber-400"/>
@@ -429,10 +427,10 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                     <select
                       value={paramValues[p.key] || p.defaultValue}
                       onChange={(e) => setParamValues({ ...paramValues, [p.key]: e.target.value })}
-                      className="w-full bg-black rounded-xl px-3 py-2 text-white font-mono text-xs outline-none cursor-pointer"
+                      className="w-full bg-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none cursor-pointer"
                     >
                       {p.options?.map((opt) => (
-                        <option key={opt} value={opt} className="bg-neutral-950">{opt}</option>
+                        <option key={opt} value={opt} className="bg-[#0B1A30]">{opt}</option>
                       ))}
                     </select>
                   ) : (
@@ -440,7 +438,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                       type={p.type === 'number' ? 'number' : 'text'}
                       value={paramValues[p.key] || ''}
                       onChange={(e) => setParamValues({ ...paramValues, [p.key]: e.target.value })}
-                      className="w-full bg-black rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
+                      className="w-full bg-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
                     />
                   )}
                 </div>
@@ -453,7 +451,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                     <button
                       key={fmt}
                       onClick={() => setFormat(fmt)}
-                      className={`py-1.5 rounded-lg font-mono text-[10px] uppercase font-bold transition-all cursor-pointer bg-white/[0.03] ${ format === fmt ?'bg-white text-black' : 'bg-black text-zinc-400 hover:text-white'}`}
+                      className={`py-1.5 rounded-lg font-mono text-[10px] uppercase font-bold transition-all cursor-pointer ${ format === fmt ?'bg-white text-black' : 'bg-white/10 text-zinc-400 hover:text-white'}`}
                     >
                       {fmt}
                     </button>
@@ -475,9 +473,9 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
 
         {/* Report Preview Canvas */}
         <div className="lg:col-span-3 space-y-4">
-          <Card className="bg-neutral-950 shadow-2xl overflow-hidden min-h-[650px] flex flex-col justify-between">
+          <Card className="bg-transparent overflow-hidden min-h-[650px] flex flex-col justify-between">
             {/* Header bar */}
-            <div className="p-4 bg-black/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-white font-bold text-base flex items-center gap-2 flex-wrap">
                   {selectedTemplate.title}
@@ -503,7 +501,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                     placeholder="Filter audit records..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-black rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-zinc-600 outline-none"
+                    className="w-full bg-white/10 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-zinc-500 outline-none"
                   />
                 </div>
 
@@ -531,12 +529,12 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                 <>
                   {/* Summary Metric Strip */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-                    <div className="bg-neutral-900/60 rounded-lg p-4">
+                    <div className="rounded-lg p-4">
                       <span className="text-[10px] text-zinc-500 uppercase font-sans font-bold block">Total Volume / AUM</span>
                       <span className="text-white text-base font-bold mt-1 block">{reportResult.dataSummary.totalVolumeUsd}</span>
                     </div>
 
-                    <div className="bg-neutral-900/60 rounded-lg p-4">
+                    <div className="rounded-lg p-4">
                       <span className="text-[10px] text-zinc-500 uppercase font-sans font-bold block">
                         {reportResult.dataSummary.winRate ? 'Win Rate / Profit Factor' : 'Audit Verification'}
                       </span>
@@ -546,7 +544,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                       </span>
                     </div>
 
-                    <div className="bg-neutral-900/60 rounded-lg p-4">
+                    <div className="rounded-lg p-4">
                       <span className="text-[10px] text-zinc-500 uppercase font-sans font-bold block">
                         {reportResult.dataSummary.sharpeRatio ? 'Sharpe Ratio' : 'Settlement Score'}
                       </span>
@@ -555,7 +553,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                       </span>
                     </div>
 
-                    <div className="bg-neutral-900/60 rounded-lg p-4">
+                    <div className="rounded-lg p-4">
                       <span className="text-[10px] text-zinc-500 uppercase font-sans font-bold block">Target Venue</span>
                       <span className="text-amber-400 text-xs font-bold mt-1 block truncate">{reportResult.dataSummary.primaryExchange}</span>
                     </div>
@@ -563,7 +561,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
 
                   {/* Financial Intelligence & Performance Commentary */}
                   {reportResult.commentary && (
-                    <div className="bg-neutral-900/40 rounded-lg p-4 space-y-1.5">
+                    <div className="rounded-lg py-2 space-y-1.5">
                       <div className="flex items-center gap-2 text-xs font-bold text-white uppercase tracking-wider">
                         <Sparkles className="w-4 h-4 text-emerald-400"/>
                         Quantitative Intelligence & Alpha Telemetry
@@ -575,9 +573,9 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                   )}
 
                   {/* Data Table */}
-                  <div className="overflow-x-auto rounded-lg bg-white/[0.03]">
+                  <div className="overflow-x-auto rounded-lg">
                     <table className="w-full text-left font-mono text-xs">
-                      <thead className="bg-white/5 text-zinc-400 text-[10px] uppercase tracking-wider">
+                      <thead className="text-zinc-400 text-[10px] uppercase tracking-wider">
                         <tr>
                           <th className="px-2 py-1.5">{selectedTemplate.category ==='Tax & Regulatory'?'Form / Ref ID' : 'Audit Ref'}</th>
                           <th className="px-2 py-1.5">{selectedTemplate.category ==='Tax & Regulatory'?'Sale Date' : 'Timestamp'}</th>
@@ -629,7 +627,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
             </div>
 
             {/* Footer Pagination & Audit Hash */}
-            <div className="p-4 bg-black/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-400">
+            <div className="p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-400">
               <div className="flex items-center gap-3">
                 <span>Page {activePage} of {reportResult?.pageCount || 1}</span>
                 {reportResult?.auditHash && (
@@ -665,9 +663,9 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
       </div>
 
       {pdfPreviewUrl && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-neutral-950 rounded-lg w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-3.5 bg-white/[0.03]">
+        <div className="fixed inset-0 z-50 bg-[#071426]/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-[#0B1A30] rounded-lg w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-3.5">
               <div className="flex items-center gap-2 text-sm font-bold text-white">
                 <Eye className="w-4 h-4 text-sky-400"/>
                 PDF Report Preview — {reportResult?.title || 'Institutional Report'}
@@ -686,7 +684,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
                   type="button"
                   onClick={handleClosePdfPreview}
                   aria-label="Close PDF preview"
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-400 hover:text-white transition-colors"
                 >
                   <X className="w-4 h-4"/>
                 </button>
@@ -695,7 +693,7 @@ export function ReportViewer({ initialTemplateId, setActiveTab }: ReportViewerPr
             <iframe
               src={pdfPreviewUrl}
               title="PDF Report Preview"
-              className="w-full flex-1 bg-neutral-900"
+              className="w-full flex-1 bg-[#071426]"
             />
           </div>
         </div>

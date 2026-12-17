@@ -52,11 +52,7 @@ export function AfriQuantXInvestmentBankSection({
   ];
 
   return (
-    <section className="w-full py-20 sm:py-24 px-6 sm:px-8 bg-zinc-950 text-white relative overflow-hidden">
-      {/* Background Decorative Glow */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-[500px] h-[300px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-
+    <section className="w-full py-20 sm:py-24 px-6 sm:px-8 text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-12 relative z-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pb-4 relative z-10">
@@ -91,12 +87,12 @@ export function AfriQuantXInvestmentBankSection({
               <motion.div
                 key={idx}
                 whileHover={{ y: -4 }}
-                className="p-6 rounded-2xl bg-zinc-900/80 transition-all space-y-4 relative group overflow-hidden flex flex-col justify-between"
+                className="p-6 rounded-2xl transition-all space-y-4 relative group overflow-hidden flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono font-bold text-blue-400 tracking-wider uppercase">{s.tag}</span>
-                    <div className="p-3 rounded-xl bg-zinc-800 text-white group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <div className="p-3 rounded-xl text-white group-hover:bg-blue-600 group-hover:text-white transition-colors">
                       <IconComponent className="w-5 h-5" />
                     </div>
                   </div>

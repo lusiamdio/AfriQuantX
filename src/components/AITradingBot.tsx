@@ -116,13 +116,12 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
   }
 
   return (
-    <div className="space-y-3 mt-12 bg-white/[0.02] rounded-xl p-3.5 relative overflow-hidden">
+    <div className="space-y-6 mt-12 relative">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          
           <p className="text-zinc-400 mt-1">Automate your trades using OpenRouter AI and real-time market signals.</p>
           {errorMsg && (
-            <div className="mt-4 bg-red-500/10 text-red-400 px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+            <div className="mt-4 text-red-400 text-sm flex items-center gap-2">
               <AlertTriangle className="w-4 h-4"/>
               {errorMsg}
             </div>
@@ -131,12 +130,12 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
         
         <div className="flex items-center gap-3">
           {status.isRunning ? (
-            <div className="px-4 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 font-medium flex items-center gap-2">
+            <div className="text-emerald-400 font-medium flex items-center gap-2 text-sm">
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"/>
               Bot is Running
             </div>
           ) : (
-            <div className="px-4 py-2 rounded-xl bg-zinc-500/10 text-zinc-400 font-medium flex items-center gap-2">
+            <div className="text-zinc-400 font-medium flex items-center gap-2 text-sm">
               <div className="w-2 h-2 rounded-full bg-zinc-500"/>
               Bot is Stopped
             </div>
@@ -144,22 +143,21 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <div className="lg:col-span-2 space-y-3">
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {strategies.map(strategy => (
-              <div key={strategy.id} className={`p-3.5 rounded-lg transition-all bg-white/[0.03] ${status.isRunning && status.strategy?.id === strategy.id ?'bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.15)]' : 'bg-white/5'}`}>
-                <div className="flex justify-between items-start mb-4">
+              <div key={strategy.id} className="py-2 transition-all">
+                <div className="flex justify-between items-start mb-3">
                   <h3 className="text-lg font-bold text-white">{strategy.name}</h3>
-                  <span className={`px-2 py-1 rounded-lg text-xs font-medium uppercase tracking-wider ${ strategy.riskLevel ==='high'?'bg-red-500/10 text-red-400': strategy.riskLevel ==='medium'?'bg-amber-500/10 text-amber-400' : 'bg-emerald-500/10 text-emerald-400'}`}>
+                  <span className={`text-xs font-medium uppercase tracking-wider ${ strategy.riskLevel ==='high'?'text-red-400': strategy.riskLevel ==='medium'?'text-amber-400' : 'text-emerald-400'}`}>
                     {strategy.riskLevel} Risk
                   </span>
                 </div>
                 <p className="text-sm text-zinc-400 mb-3">{strategy.description}</p>
-                <div className="flex flex-wrap gap-2 mb-3">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {strategy.assets.map(asset => (
-                    <span key={asset} className="px-2 py-1 rounded-md bg-black/40 text-xs text-zinc-300">
+                    <span key={asset} className="text-xs text-zinc-300 font-mono">
                       {asset}
                     </span>
                   ))}
@@ -169,7 +167,7 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
                   <button 
                     onClick={handleStop}
                     disabled={actionLoading}
-                    className="w-full py-3 rounded-xl bg-red-500/10 text-red-500 font-bold hover:bg-red-500/20 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     {actionLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Square className="w-5 h-5" />}
                     Stop Trading
@@ -178,7 +176,7 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
                   <button 
                     onClick={() => handleStart(strategy.id)}
                     disabled={status.isRunning || actionLoading}
-                    className="w-full py-3 rounded-xl bg-blue-500 text-white font-bold hover:bg-blue-400 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+                    className="w-full py-3 rounded-xl bg-[#1769FF] text-white font-bold hover:bg-blue-500 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     {actionLoading && status.strategy?.id === strategy.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <Play className="w-5 h-5" />}
                     Start Strategy
@@ -189,8 +187,8 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
           </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="p-3.5 rounded-lg bg-white/5">
+        <div className="space-y-6">
+          <div className="py-2">
             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
               <Activity className="w-5 h-5 text-blue-400"/>
               Live Execution Log
@@ -199,22 +197,22 @@ export function AITradingBot({ setActiveTab }: { setActiveTab: (tab: string) => 
               {status.isRunning ? (
                 <div className="text-sm text-zinc-400">
                   <p className="mb-2">Bot is actively monitoring markets and executing trades based on the <strong className="text-white">{status.strategy?.name}</strong> strategy.</p>
-                  <p>Check the <button onClick={() => setActiveTab('activity')} className="text-blue-400 hover:underline">Activity Center</button> to see live trades as they happen.</p>
+                  <p>Check the <button onClick={() => setActiveTab('activity')} className="text-blue-400 hover:underline cursor-pointer">Activity Center</button> to see live trades as they happen.</p>
                 </div>
               ) : (
-                <div className="text-sm text-zinc-500 text-center py-3.5">
+                <div className="text-sm text-zinc-400 py-2">
                   Bot is currently inactive. Select a strategy and click Start to begin automated trading.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-amber-500/10">
+          <div className="py-2">
             <h3 className="text-lg font-bold text-amber-400 mb-2 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5"/>
               Risk Warning
             </h3>
-            <p className="text-sm text-amber-200/70">Algorithmic trading carries capital risk. Monitor executions continuously.</p>
+            <p className="text-sm text-amber-200/80">Algorithmic trading carries capital risk. Monitor executions continuously.</p>
           </div>
         </div>
       </div>

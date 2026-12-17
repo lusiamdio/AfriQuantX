@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from'motion/react';
 import { 
   CreditCard, Smartphone, ShieldCheck, Settings, Eye, EyeOff, 
-  Snowflake, ArrowRightLeft, Globe, Lock, Zap, ChevronLeft,
+  Snowflake, ArrowRightLeft, Globe, Lock, Zap,
   CheckCircle2, Palette, Sparkles, Fingerprint, CreditCard as CardIcon,
   Image as ImageIcon, Plus, Activity, PieChart, Bitcoin, Type, Trash2
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { WhopCardFundModal } from './WhopCardFundModal';
 import { rwaFetch } from '../lib/rwaApi';
+import { useExecutionPlan, type ExecutionPlanId } from '../lib/executionPlans';
+import { PlanCheckoutModal } from './PlanCheckoutModal';
 
 interface CardSystemProps {
   onBack: () => void;
@@ -18,7 +20,7 @@ const themes = [
   { id:'midnight', name:'Midnight Black', color:'from-zinc-800 to-zinc-950', border:''},
   { id:'ocean', name:'Ocean Blue', color:'from-blue-600 to-blue-900', border:''},
   { id:'gold', name:'Royal Gold', color:'from-amber-500 to-yellow-700', border:''},
-  { id:'neon', name:'Neon AI', color:'from-fuchsia-600 to-purple-900', border:'border-fuchsia-500/50'},
+  { id:'neon', name:'Neon AI', color:'from-fuchsia-600 to-purple-900', border:''},
   { id:'afrotech', name:'AfroTech', color:'from-emerald-600 to-teal-900', border:''},
 ];
 
@@ -198,6 +200,10 @@ export function CardSystem({ onBack }: CardSystemProps) {
   const [issueHolderName, setIssueHolderName] = useState('Alex Thompson');
   const [issueLimitUsd, setIssueLimitUsd] = useState('2500');
   const [visaActionBusy, setVisaActionBusy] = useState(false);
+  const { plan, isUnlocked } = useExecutionPlan();
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
+  const [selectedPhysicalTier, setSelectedPhysicalTier] = useState<'matte' | 'metal' | 'ultra'>('matte');
+  const [disposableNumber, setDisposableNumber] = useState<string | null>(null);
 
   useEffect(() => {
     void rwaFetch<any>('/visa/status')
@@ -448,7 +454,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
 
           {/* Right: Customization Controls */}
           <div className="flex-1 space-y-3">
-            <div className="bg-white/[0.02] rounded-lg p-3.5">
+            <div className="py-3">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <Palette className="w-5 h-5 text-blue-400"/>
                 Customize Card
@@ -464,7 +470,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     onChange={(e) => setNewCardName(e.target.value)}
                     placeholder="YOUR NAME"
                     maxLength={22}
-                    className="w-full bg-black/20 rounded-xl px-4 py-3 text-white focus:outline-none transition-colors uppercase"
+                    className="w-full bg-white/10 rounded-xl px-4 py-3 text-white focus:outline-none transition-colors uppercase"
                   />
                 </div>
 
@@ -498,8 +504,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                         key={g.id}
                         onClick={() => setNewCardGraphic(g.id)}
                         className={cn(
-                          "px-3 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/[0.03]",
-                          newCardGraphic === g.id ? "bg-white/10 text-white" : "bg-black/20 text-zinc-500 hover:text-zinc-300"
+                          "px-3 py-1.5 rounded-lg text-sm font-medium transition-all",
+                          newCardGraphic === g.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                         )}
                       >
                         {g.label}
@@ -523,8 +529,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                         key={tex.id}
                         onClick={() => setNewCardTexture(tex.id)}
                         className={cn(
-                          "px-3 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/[0.03]",
-                          newCardTexture === tex.id ? "bg-white/10 text-white" : "bg-black/20 text-zinc-500 hover:text-zinc-300"
+                          "px-3 py-1.5 rounded-lg text-sm font-medium transition-all",
+                          newCardTexture === tex.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                         )}
                       >
                         {tex.label}
@@ -542,8 +548,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                         key={theme.id}
                         onClick={() => setNewCardColor(theme)}
                         className={cn(
-                          "px-3 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/[0.03]",
-                          newCardColor.id === theme.id ?"bg-white/10 text-white" : "bg-black/20 text-zinc-500 hover:text-zinc-300"
+                          "px-3 py-1.5 rounded-lg text-sm font-medium transition-all",
+                          newCardColor.id === theme.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                         )}
                       >
                         {theme.name}
@@ -565,8 +571,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                         key={color.id}
                         onClick={() => setNewCardTextColor(color.id)}
                         className={cn(
-                          "px-4 py-2 rounded-lg text-sm font-medium transition-all flex-1 bg-white/[0.03]",
-                          newCardTextColor === color.id ?"bg-white/10 text-white" : "bg-black/20 text-zinc-500 hover:text-zinc-300"
+                          "px-4 py-2 rounded-lg text-sm font-medium transition-all flex-1",
+                          newCardTextColor === color.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                         )}
                       >
                         {color.label}
@@ -588,8 +594,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                         key={font.id}
                         onClick={() => setNewCardFont(font.id)}
                         className={cn(
-                          "px-4 py-2 rounded-lg text-sm font-medium transition-all flex-1 bg-white/[0.03]",
-                          newCardFont === font.id ? "bg-white/10 text-white" : "bg-black/20 text-zinc-500 hover:text-zinc-300",
+                          "px-4 py-2 rounded-lg text-sm font-medium transition-all flex-1",
+                          newCardFont === font.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white",
                           font.id
                         )}
                       >
@@ -600,8 +606,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   
                   <div className="flex gap-4">
                     <div className="flex-1">
-                      <label className="text-xs text-zinc-500 mb-2 block">Alignment</label>
-                      <div className="flex gap-1 bg-black/20 p-1 rounded-lg">
+                      <label className="text-xs text-zinc-400 mb-2 block">Alignment</label>
+                      <div className="flex gap-1 p-1">
                         {[
                           { id: 'text-left', label: 'Left' },
                           { id: 'text-center', label: 'Center' },
@@ -612,7 +618,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                             onClick={() => setNewCardAlign(align.id)}
                             className={cn(
                               "px-2 py-1.5 rounded text-xs font-medium transition-all flex-1",
-                              newCardAlign === align.id ? "bg-white/10 text-white" : "text-zinc-500 hover:text-zinc-300"
+                              newCardAlign === align.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                             )}
                           >
                             {align.label}
@@ -621,8 +627,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                       </div>
                     </div>
                     <div className="flex-1">
-                      <label className="text-xs text-zinc-500 mb-2 block">Spacing</label>
-                      <div className="flex gap-1 bg-black/20 p-1 rounded-lg">
+                      <label className="text-xs text-zinc-400 mb-2 block">Spacing</label>
+                      <div className="flex gap-1 p-1">
                         {[
                           { id: 'tracking-tight', label: 'Tight' },
                           { id: 'tracking-normal', label: 'Normal' },
@@ -633,7 +639,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                             onClick={() => setNewCardSpacing(spacing.id)}
                             className={cn(
                               "px-2 py-1.5 rounded text-xs font-medium transition-all flex-1",
-                              newCardSpacing === spacing.id ? "bg-white/10 text-white" : "text-zinc-500 hover:text-zinc-300"
+                              newCardSpacing === spacing.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                             )}
                           >
                             {spacing.label}
@@ -644,8 +650,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   </div>
                   
                   <div className="mt-3">
-                    <label className="text-xs text-zinc-500 mb-2 block">Size</label>
-                    <div className="flex gap-1 bg-black/20 p-1 rounded-lg">
+                    <label className="text-xs text-zinc-400 mb-2 block">Size</label>
+                    <div className="flex gap-1 p-1">
                       {[
                         { id: 'text-xs', label: 'Small' },
                         { id: 'text-sm', label: 'Medium' },
@@ -656,7 +662,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                           onClick={() => setNewCardTextSize(size.id)}
                           className={cn(
                             "px-2 py-1.5 rounded text-xs font-medium transition-all flex-1",
-                            newCardTextSize === size.id ? "bg-white/10 text-white" : "text-zinc-500 hover:text-zinc-300"
+                            newCardTextSize === size.id ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"
                           )}
                         >
                           {size.label}
@@ -668,24 +674,24 @@ export function CardSystem({ onBack }: CardSystemProps) {
               </div>
             </div>
 
-            {/* Action Buttons */}
+                {/* Action Buttons */}
             <div className="flex gap-4">
               <button 
                 onClick={() => setShowDeleteModal(true)}
-                className="p-4 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors"
+                className="p-4 rounded-xl text-red-400 hover:bg-red-500/15 transition-colors"
                 title="Delete/Reset"
               >
                 <Trash2 className="w-5 h-5"/>
               </button>
               <button 
                 onClick={() => setShowCancelModal(true)}
-                className="flex-1 py-4 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors"
+                className="flex-1 py-4 rounded-xl text-white font-medium hover:bg-white/10 transition-colors"
               >
                 Cancel
               </button>
               <button 
                 onClick={() => setCreationStep('success')}
-                className="flex-[2] py-4 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+                className="flex-[2] py-4 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
               >
                 Create Card
               </button>
@@ -1018,15 +1024,43 @@ export function CardSystem({ onBack }: CardSystemProps) {
               />
             ))}
             <button 
-              onClick={() => setIsCreatingCard(true)}
-              className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center ml-2 transition-colors"
+              onClick={() => {
+                if (isUnlocked('plus')) {
+                  setIsCreatingCard(true);
+                } else {
+                  setCheckoutPlanId('plus');
+                }
+              }}
+              title={isUnlocked('plus') ? 'Create Custom Virtual Card' : 'Unlock Custom Virtual Cards (Plus)'}
+              className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center ml-2 transition-colors cursor-pointer"
             >
-              <Plus className="w-3 h-3 text-white"/>
+              {isUnlocked('plus') ? <Plus className="w-3 h-3 text-white"/> : <Lock className="w-3 h-3 text-amber-400"/>}
             </button>
           </div>
           <div>
-            <p className="text-zinc-400 text-sm mb-1">{activeCard.type} Balance</p>
+            <p className="text-zinc-400 text-sm mb-1">
+              {activeCard.type} Balance · <span className="text-[#00B88A] font-mono">{plan.cardTierLabel}</span>
+              {plan.entitlements.cashbackPct > 0 && ` (${plan.entitlements.cashbackPct.toFixed(2)}% Cashback)`}
+            </p>
             <p className="text-base font-bold text-white">{activeCard.balance}</p>
+          </div>
+          <div className="flex items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                if (isUnlocked('plus')) {
+                  const rand4 = Math.floor(1000 + Math.random() * 8999);
+                  setDisposableNumber(`4532 •••• •••• ${rand4}`);
+                  setCardNotice(`Single-use disposable card **** ${rand4} generated for one merchant checkout.`);
+                } else {
+                  setCheckoutPlanId('plus');
+                }
+              }}
+              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer"
+            >
+              {isUnlocked('plus') ? <Sparkles className="w-3.5 h-3.5 text-[#00B88A]"/> : <Lock className="w-3.5 h-3.5 text-amber-400"/>}
+              <span>{disposableNumber ? `Disposable: ${disposableNumber}` : 'Generate Disposable Card (Plus+)'}</span>
+            </button>
           </div>
         </div>
 
@@ -1044,8 +1078,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
             <button 
               onClick={() => setIsFrozen(!isFrozen)}
               className={cn(
-                "flex flex-col items-center justify-center gap-2 p-3 rounded-lg transition-all bg-white/[0.03]",
-                isFrozen ? "bg-blue-500/20 text-blue-400" : "bg-white/5 hover:bg-white/10 text-zinc-400"
+                "flex flex-col items-center justify-center gap-2 p-3 rounded-lg transition-all cursor-pointer",
+                isFrozen ? "bg-blue-500/20 text-blue-400" : "hover:bg-white/5 text-zinc-400 hover:text-white"
               )}
             >
               <Snowflake className="w-5 h-5"/>
@@ -1053,14 +1087,14 @@ export function CardSystem({ onBack }: CardSystemProps) {
             </button>
             <button 
               onClick={() => setShowDetails(!showDetails)}
-              className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 transition-all"
+              className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg hover:bg-white/5 text-zinc-400 hover:text-white transition-all cursor-pointer"
             >
               {showDetails ? <EyeOff className="w-5 h-5"/> : <Eye className="w-5 h-5"/>}
               <span className="text-xs font-medium text-center">{showDetails ?'Hide' : 'Details'}</span>
             </button>
             <button 
               onClick={() => setShowWhopFundModal(true)}
-              className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 transition-all"
+              className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg hover:bg-white/5 text-orange-400 transition-all cursor-pointer"
             >
               <Zap className="w-5 h-5"/>
               <span className="text-xs font-medium text-center">Fund Card</span>
@@ -1072,8 +1106,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 setShowLinkPanel(false);
               }}
               className={cn(
-                "flex flex-col items-center justify-center gap-2 p-3 rounded-lg transition-all cursor-pointer bg-white/[0.03]",
-                showConvertPanel ? "bg-blue-500/20 text-blue-300" : "bg-white/5 hover:bg-white/10 text-zinc-400"
+                "flex flex-col items-center justify-center gap-2 p-3 rounded-lg transition-all cursor-pointer",
+                showConvertPanel ? "bg-blue-500/20 text-blue-300" : "hover:bg-white/5 text-zinc-400 hover:text-white"
               )}
             >
               <ArrowRightLeft className="w-5 h-5"/>
@@ -1086,8 +1120,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 setShowConvertPanel(false);
               }}
               className={cn(
-                "flex flex-col items-center justify-center gap-2 p-3 rounded-lg transition-all cursor-pointer bg-white/[0.03]",
-                showLinkPanel ? "bg-blue-500/20 text-blue-300" : "bg-white/5 hover:bg-white/10 text-zinc-400"
+                "flex flex-col items-center justify-center gap-2 p-3 rounded-lg transition-all cursor-pointer",
+                showLinkPanel ? "bg-blue-500/20 text-blue-300" : "hover:bg-white/5 text-zinc-400 hover:text-white"
               )}
             >
               <CreditCard className="w-5 h-5"/>
@@ -1096,14 +1130,14 @@ export function CardSystem({ onBack }: CardSystemProps) {
           </div>
 
           {cardNotice && (
-            <div role="status" className="p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between">
+            <div role="status" className="py-2 text-emerald-300 text-xs font-mono flex items-center justify-between">
               <span>{cardNotice}</span>
               <button type="button" onClick={() => setCardNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
             </div>
           )}
 
           {showConvertPanel && (
-            <div className="p-4 rounded-lg bg-black/40 space-y-3 text-left">
+            <div className="py-3 space-y-3 text-left">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">Instant ETH → USD Card Top-Up</span>
                 <button type="button" onClick={() => setShowConvertPanel(false)} className="text-xs text-zinc-400 hover:text-white">Close</button>
@@ -1115,7 +1149,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   min="0.1"
                   value={convertAmount}
                   onChange={(e) => setConvertAmount(e.target.value)}
-                  className="flex-1 bg-black/60 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none"
+                  className="flex-1 bg-white/10 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none"
                 />
                 <button
                   type="button"
@@ -1135,7 +1169,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
           )}
 
           {showLinkPanel && (
-            <div className="p-4 rounded-lg bg-black/40 space-y-3 text-left">
+            <div className="py-3 space-y-3 text-left">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">Link Funding Source</span>
                 <button type="button" onClick={() => setShowLinkPanel(false)} className="text-xs text-zinc-400 hover:text-white">Close</button>
@@ -1145,7 +1179,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   type="text"
                   value={linkAccount}
                   onChange={(e) => setLinkAccount(e.target.value)}
-                  className="flex-1 bg-black/60 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="flex-1 bg-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                 />
                 <button
                   type="button"
@@ -1167,7 +1201,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
       {/* Right Column: Controls & Personalisation */}
       <div className="flex-1 space-y-3">
         {/* Personalisation Engine */}
-        <div className="bg-white/[0.02] rounded-lg p-3.5">
+        <div className="py-2">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
             <Palette className="w-5 h-5 text-blue-400"/>
             Card Identity
@@ -1181,10 +1215,10 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     key={theme.id}
                     onClick={() => setSelectedTheme(theme)}
                     className={cn(
-                      "px-3 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/[0.03]",
+                      "px-3 py-1.5 rounded-lg text-sm font-medium transition-all",
                       selectedTheme.id === theme.id 
-                        ? "bg-white/10 text-white" 
-                        : "bg-transparent text-zinc-500 hover:text-zinc-300"
+                        ? "bg-white/15 text-white" 
+                        : "text-zinc-400 hover:text-white"
                     )}
                   >
                     {theme.name}
@@ -1192,61 +1226,69 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 ))}
               </div>
             </div>
-            <div className="pt-4">
+            <div className="pt-2">
               <label className="text-sm text-zinc-400 mb-2 block">Card Finish</label>
               <div className="flex gap-2">
-                {(['Matte', 'Metallic', 'Glass'] as const).map(finish => (
-                  <button
-                    type="button"
-                    key={finish}
-                    onClick={() => {
-                      setSelectedFinish(finish);
-                      setCardNotice(`Applied ${finish} physical/virtual shader finish.`);
-                    }}
-                    className={cn(
-                      "px-3 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer bg-white/[0.03]",
-                      selectedFinish === finish
-                        ? "bg-white/10 text-white"
-                        : "bg-transparent text-zinc-500 hover:text-zinc-300"
-                    )}
-                  >
-                    {finish}
-                  </button>
-                ))}
+                {(['Matte', 'Metallic', 'Glass'] as const).map(finish => {
+                  const locked = finish === 'Metallic' && !isUnlocked('metal');
+                  return (
+                    <button
+                      type="button"
+                      key={finish}
+                      onClick={() => {
+                        if (locked) {
+                          setCheckoutPlanId('metal');
+                          return;
+                        }
+                        setSelectedFinish(finish);
+                        setCardNotice(`Applied ${finish} physical/virtual shader finish.`);
+                      }}
+                      className={cn(
+                        "px-3 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer flex items-center gap-1.5",
+                        selectedFinish === finish
+                          ? "bg-white/15 text-white"
+                          : "text-zinc-400 hover:text-white"
+                      )}
+                    >
+                      {locked && <Lock className="w-3 h-3 text-amber-400" />}
+                      <span>{finish}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-            <div className="pt-4">
+            <div className="pt-2">
               <label className="text-sm text-zinc-400 mb-2 block">Dynamic Features</label>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <button
                   type="button"
                   onClick={() => setReactToPortfolio(prev => !prev)}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 cursor-pointer hover:bg-white/10 transition-colors"
+                  className="w-full flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Sparkles className="w-4 h-4 text-purple-400"/>
                     <span className="text-sm text-zinc-300">React to Portfolio Performance</span>
                   </div>
-                  <div className={cn("w-10 h-5 rounded-full relative transition-colors", reactToPortfolio ?"bg-blue-500" : "bg-zinc-700")}>
+                  <div className={cn("w-10 h-5 rounded-full relative transition-colors", reactToPortfolio ?"bg-blue-500" : "bg-white/15")}>
                     <div className={cn("absolute top-1 w-3 h-3 bg-white rounded-full transition-all", reactToPortfolio ?"right-1" : "left-1")} />
                   </div>
                 </button>
                 <button
                   type="button"
                   onClick={() => setBiometricCvv(prev => !prev)}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 cursor-pointer hover:bg-white/10 transition-colors"
+                  className="w-full flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Fingerprint className="w-4 h-4 text-emerald-400"/>
                     <span className="text-sm text-zinc-300">Biometric CVV Reveal</span>
                   </div>
-                  <div className={cn("w-10 h-5 rounded-full relative transition-colors", biometricCvv ?"bg-blue-500" : "bg-zinc-700")}>
+                  <div className={cn("w-10 h-5 rounded-full relative transition-colors", biometricCvv ?"bg-blue-500" : "bg-white/15")}>
                     <div className={cn("absolute top-1 w-3 h-3 bg-white rounded-full transition-all", biometricCvv ?"right-1" : "left-1")} />
                   </div>
                 </button>
               </div>
             </div>
-            <div className="pt-4">
+            <div className="pt-2">
               <label className="text-sm text-zinc-400 mb-2 block">NFT Integration</label>
               <button
                 type="button"
@@ -1256,10 +1298,10 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   setCardNotice(next ? 'Applied owned AfriQuantX RWA NFT #042 backdrop to active card.' : 'Removed custom NFT backdrop.');
                 }}
                 className={cn(
-"w-full p-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm cursor-pointer bg-white/[0.03]",
+                  "w-full p-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm cursor-pointer",
                   nftBackgroundActive
                     ? "bg-purple-500/20 text-purple-200"
-                    : "bg-white/5 hover:bg-white/10 text-zinc-300"
+                    : "hover:bg-white/[0.05] text-zinc-300"
                 )}
               >
                 <ImageIcon className="w-4 h-4"/>
@@ -1270,13 +1312,13 @@ export function CardSystem({ onBack }: CardSystemProps) {
         </div>
 
         {/* Card Controls */}
-        <div className="bg-white/[0.02] rounded-lg p-3.5">
+        <div className="py-2">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-400"/>
             Security & Controls
           </h3>
           <div className="space-y-4">
-            <div className="space-y-2">
+            <div className="space-y-1">
               {[
                 { key: 'online' as const, icon: Globe, label: 'Online Transactions', active: securityControls.online },
                 { key: 'contactless' as const, icon: Smartphone, label: 'Contactless Payments', active: securityControls.contactless },
@@ -1287,25 +1329,25 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   type="button"
                   key={control.key}
                   onClick={() => setSecurityControls(prev => ({ ...prev, [control.key]: !prev[control.key] }))}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 cursor-pointer hover:bg-white/10 transition-colors"
+                  className="w-full flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <control.icon className="w-4 h-4 text-zinc-400"/>
                     <span className="text-sm text-zinc-300">{control.label}</span>
                   </div>
-                  <div className={cn("w-10 h-5 rounded-full relative transition-colors", control.active ?"bg-blue-500" : "bg-zinc-700")}>
+                  <div className={cn("w-10 h-5 rounded-full relative transition-colors", control.active ?"bg-blue-500" : "bg-white/15")}>
                     <div className={cn("absolute top-1 w-3 h-3 bg-white rounded-full transition-all", control.active ?"right-1" : "left-1")} />
                   </div>
                 </button>
               ))}
             </div>
             
-            <div className="pt-4">
+            <div className="pt-2">
               <div className="flex justify-between items-center mb-2">
                 <label className="text-sm text-zinc-400">Monthly Spending Limit</label>
                 <span className="text-sm text-white font-medium">$5,000 / $10,000</span>
               </div>
-              <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
                 <div className="h-full bg-blue-500 w-1/2 rounded-full"/>
               </div>
             </div>
@@ -1314,7 +1356,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
 
         {/* Smart Insights */}
         <div className="space-y-4">
-          <div className="bg-blue-500/10 rounded-lg p-3.5">
+          <div className="py-2">
             <h3 className="text-sm font-semibold text-blue-400 mb-2 flex items-center gap-2">
               <Sparkles className="w-4 h-4"/>
               AI Spending Insights
@@ -1328,16 +1370,16 @@ export function CardSystem({ onBack }: CardSystemProps) {
               {showDetailedAnalysis ? 'Hide Detailed Analysis' : 'View Detailed Analysis →'}
             </button>
             {showDetailedAnalysis && (
-              <div className="mt-4 pt-3 grid grid-cols-3 gap-2 text-xs font-mono">
-                <div className="p-2 rounded-lg bg-black/30">
+              <div className="mt-4 pt-2 grid grid-cols-3 gap-2 text-xs font-mono">
+                <div className="py-2">
                   <div className="text-zinc-400">Travel & FX</div>
                   <div className="text-white font-bold">$2,140</div>
                 </div>
-                <div className="p-2 rounded-lg bg-black/30">
+                <div className="py-2">
                   <div className="text-zinc-400">SaaS & Cloud</div>
                   <div className="text-white font-bold">$1,680</div>
                 </div>
-                <div className="p-2 rounded-lg bg-black/30">
+                <div className="py-2">
                   <div className="text-zinc-400">FX Fee Saved</div>
                   <div className="text-emerald-400 font-bold">$142.50</div>
                 </div>
@@ -1345,7 +1387,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
             )}
           </div>
 
-          <div className="bg-red-500/10 rounded-lg p-3.5">
+          <div className="py-2">
             <h3 className="text-sm font-semibold text-red-400 mb-2 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4"/>
               Fraud Alert
@@ -1373,7 +1415,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                       setFraudStatus('confirmed');
                       setCardNotice('Transaction marked as authorized by cardholder.');
                     }}
-                    className="px-4 py-2 bg-white/5 text-zinc-300 text-xs font-medium rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                    className="px-4 py-2 text-zinc-300 text-xs font-medium rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     Yes, It Was Me
                   </button>
@@ -1388,7 +1430,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
             )}
           </div>
 
-          <div className="bg-white/[0.02] rounded-lg p-3.5 space-y-3">
+          <div className="py-2 space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-white">Visa Card Verification & Issuing</span>
               <span className={`font-mono text-[11px] ${visaRailStatus?.connected ? 'text-emerald-400' : 'text-amber-300'}`}>
@@ -1406,14 +1448,14 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 value={verifyPan}
                 onChange={(e) => setVerifyPan(e.target.value)}
                 placeholder="Visa PAN"
-                className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+                className="bg-white/10 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-400 focus:outline-none"
               />
               <input
                 type="text"
                 value={verifyExpiry}
                 onChange={(e) => setVerifyExpiry(e.target.value)}
                 placeholder="MM/YY"
-                className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+                className="bg-white/10 rounded-lg px-2.5 py-2 text-white font-mono placeholder:text-zinc-400 focus:outline-none"
               />
               <button
                 type="submit"
@@ -1437,7 +1479,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 value={issueHolderName}
                 onChange={(e) => setIssueHolderName(e.target.value)}
                 placeholder="Cardholder Name"
-                className="bg-white/5 rounded-lg px-2.5 py-2 text-white placeholder:text-zinc-500 focus:outline-none"
+                className="bg-white/10 rounded-lg px-2.5 py-2 text-white placeholder:text-zinc-400 focus:outline-none"
               />
               <input
                 type="number"
@@ -1446,7 +1488,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                 value={issueLimitUsd}
                 onChange={(e) => setIssueLimitUsd(e.target.value)}
                 placeholder="Spend Limit USD"
-                className="bg-white/5 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
+                className="bg-white/10 rounded-lg px-2.5 py-2 text-white font-mono focus:outline-none"
               />
               <button
                 type="submit"
@@ -1464,7 +1506,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                   type="button"
                   disabled={visaActionBusy}
                   onClick={() => void handleVpaAccountStatus(action)}
-                  className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-zinc-200 font-mono cursor-pointer disabled:opacity-50"
+                  className="px-2.5 py-1 rounded-md hover:bg-white/10 text-zinc-200 font-mono cursor-pointer disabled:opacity-50"
                 >
                   {action}
                 </button>
@@ -1502,20 +1544,20 @@ export function CardSystem({ onBack }: CardSystemProps) {
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full mb-5">
-            <div className="bg-white/5 rounded-lg p-3.5">
+            <div className="p-3.5">
               <ShieldCheck className="w-8 h-8 text-emerald-400 mx-auto mb-3"/>
               <h4 className="text-white font-medium mb-1">Secure</h4>
-              <p className="text-xs text-zinc-500">Numberless design, manage via app</p>
+              <p className="text-xs text-zinc-400">Numberless design, manage via app</p>
             </div>
-            <div className="bg-white/5 rounded-lg p-3.5">
+            <div className="p-3.5">
               <Globe className="w-8 h-8 text-blue-400 mx-auto mb-3"/>
               <h4 className="text-white font-medium mb-1">Global</h4>
-              <p className="text-xs text-zinc-500">Accepted worldwide via VISA network</p>
+              <p className="text-xs text-zinc-400">Accepted worldwide via VISA network</p>
             </div>
-            <div className="bg-white/5 rounded-lg p-3.5">
+            <div className="p-3.5">
               <Zap className="w-8 h-8 text-amber-400 mx-auto mb-3"/>
               <h4 className="text-white font-medium mb-1">Smart</h4>
-              <p className="text-xs text-zinc-500">Auto-converts crypto at point of sale</p>
+              <p className="text-xs text-zinc-400">Auto-converts crypto at point of sale</p>
             </div>
           </div>
 
@@ -1535,31 +1577,68 @@ export function CardSystem({ onBack }: CardSystemProps) {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-3">
-              <div className="bg-white/5 rounded-lg p-3.5 cursor-pointer transition-colors relative overflow-hidden">
-                <div className="absolute top-4 right-4 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
-                  <CheckCircle2 className="w-4 h-4 text-white"/>
-                </div>
+              <div
+                onClick={() => setSelectedPhysicalTier('matte')}
+                className={`rounded-lg p-3.5 cursor-pointer transition-colors relative overflow-hidden ${selectedPhysicalTier === 'matte' ? 'bg-white/[0.06]' : ''}`}
+              >
+                {selectedPhysicalTier === 'matte' && (
+                  <div className="absolute top-4 right-4 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
+                    <CheckCircle2 className="w-4 h-4 text-white"/>
+                  </div>
+                )}
                 <h3 className="text-lg font-bold text-white mb-2">Matte Black (Standard)</h3>
-                <p className="text-zinc-400 text-sm mb-4">Premium PVC with a sleek matte finish. Included in the $2.00 order fee.</p>
+                <p className="text-zinc-400 text-sm mb-4">Minimalist NFC matte card. Included with Standard+ execution.</p>
                 <div className="w-full h-32 bg-zinc-900 rounded-xl flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 opacity-50"/>
-                  <span className="text-zinc-600 font-bold tracking-widest text-xs relative z-10">NXG</span>
+                  <img src="/logo.svg" alt="AfriQuantX Logo" className="w-6 h-6 object-contain relative z-10 mr-2" />
+                  <span className="text-zinc-300 font-bold tracking-widest text-xs relative z-10">AfriQuantX</span>
                 </div>
               </div>
 
-              <div className="bg-white/5 rounded-lg p-3.5 cursor-pointer transition-colors relative overflow-hidden opacity-50">
-                <div className="absolute top-4 right-4 bg-amber-500/20 text-amber-500 text-xs font-bold px-2 py-1 rounded">
-                  COMING SOON
+              <div
+                onClick={() => {
+                  if (isUnlocked('metal')) {
+                    setSelectedPhysicalTier('metal');
+                  } else {
+                    setCheckoutPlanId('metal');
+                  }
+                }}
+                className={`rounded-lg p-3.5 cursor-pointer transition-colors relative overflow-hidden ${selectedPhysicalTier === 'metal' ? 'bg-white/[0.06]' : ''}`}
+              >
+                <div className={`absolute top-4 right-4 text-xs font-bold px-2 py-1 rounded ${isUnlocked('metal') ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  {isUnlocked('metal') ? 'UNLOCKED (METAL)' : 'METAL ($34.99/MO)'}
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">Brushed Titanium</h3>
-                <p className="text-zinc-400 text-sm mb-4">Heavyweight metal card with laser-engraved details. +$49.00</p>
+                <h3 className="text-lg font-bold text-white mb-2">18g Solid Brushed Metal</h3>
+                <p className="text-zinc-400 text-sm mb-4">18g stainless brushed steel in Platinum or Black with 1.0% cashback.</p>
                 <div className="w-full h-32 bg-gradient-to-br from-zinc-400 to-zinc-600 rounded-xl flex items-center justify-center relative overflow-hidden">
-                  <span className="text-zinc-800 font-bold tracking-widest text-xs relative z-10">NXG</span>
+                  <img src="/logo.svg" alt="AfriQuantX Logo" className="w-6 h-6 object-contain brightness-0 relative z-10 mr-2" />
+                  <span className="text-zinc-900 font-bold tracking-widest text-xs relative z-10">AfriQuantX METAL</span>
+                </div>
+              </div>
+
+              <div
+                onClick={() => {
+                  if (isUnlocked('ultra')) {
+                    setSelectedPhysicalTier('ultra');
+                  } else {
+                    setCheckoutPlanId('ultra');
+                  }
+                }}
+                className={`rounded-lg p-3.5 cursor-pointer transition-colors relative overflow-hidden ${selectedPhysicalTier === 'ultra' ? 'bg-white/[0.06]' : ''}`}
+              >
+                <div className={`absolute top-4 right-4 text-xs font-bold px-2 py-1 rounded ${isUnlocked('ultra') ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  {isUnlocked('ultra') ? 'UNLOCKED (ULTRA)' : 'ULTRA ($69.99/MO)'}
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">Platinum-Plated Laser-Etched</h3>
+                <p className="text-zinc-400 text-sm mb-4">Unlimited global airport lounges, $5M zero-comm blocks & $250k protection.</p>
+                <div className="w-full h-32 bg-gradient-to-br from-slate-200 via-slate-400 to-slate-600 rounded-xl flex items-center justify-center relative overflow-hidden">
+                  <img src="/logo.svg" alt="AfriQuantX Logo" className="w-6 h-6 object-contain brightness-0 relative z-10 mr-2" />
+                  <span className="text-slate-950 font-bold tracking-widest text-xs relative z-10">AfriQuantX ULTRA</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white/5 rounded-lg p-3.5 flex flex-col justify-between">
+            <div className="py-2 flex flex-col justify-between">
               <div>
                 <h3 className="text-lg font-bold text-white mb-4">Personalisation</h3>
                 <div className="space-y-4">
@@ -1569,7 +1648,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                       type="text"
                       value={physicalCardName}
                       onChange={(e) => setPhysicalCardName(e.target.value)}
-                      className="w-full bg-black/50 rounded-lg px-4 py-3 text-white focus:outline-none"
+                      className="w-full bg-white/10 rounded-lg px-4 py-3 text-white focus:outline-none"
                     />
                     {hidePhysicalName && (
                       <p className="text-[11px] text-blue-400 mt-1.5 font-mono">
@@ -1587,9 +1666,9 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     >
                       <div>
                         <p className="text-white font-medium">Hide Name</p>
-                        <p className="text-xs text-zinc-500">Print only your initials for maximum privacy</p>
+                        <p className="text-xs text-zinc-400">Print only your initials for maximum privacy</p>
                       </div>
-                      <div className={cn("w-10 h-5 rounded-full relative transition-colors", hidePhysicalName ?"bg-blue-500" : "bg-zinc-700")}>
+                      <div className={cn("w-10 h-5 rounded-full relative transition-colors", hidePhysicalName ?"bg-blue-500" : "bg-white/15")}>
                         <div className={cn("absolute top-1 w-3 h-3 bg-white rounded-full transition-all", hidePhysicalName ?"right-1" : "left-1")} />
                       </div>
                     </button>
@@ -1611,40 +1690,40 @@ export function CardSystem({ onBack }: CardSystemProps) {
       return (
         <div className="w-full">
           
-          <div className="space-y-3 bg-white/5 rounded-lg p-3.5">
+          <div className="space-y-3 py-2">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-xs text-zinc-500 mb-1 block">First Name</label>
-                <input type="text" defaultValue="Alex" className="w-full bg-black/50 rounded-lg px-4 py-2 text-white focus:outline-none"/>
+                <label className="text-xs text-zinc-400 mb-1 block">First Name</label>
+                <input type="text" defaultValue="Alex" className="w-full bg-white/10 rounded-lg px-4 py-2 text-white focus:outline-none"/>
               </div>
               <div>
-                <label className="text-xs text-zinc-500 mb-1 block">Last Name</label>
-                <input type="text" defaultValue="Thompson" className="w-full bg-black/50 rounded-lg px-4 py-2 text-white focus:outline-none"/>
+                <label className="text-xs text-zinc-400 mb-1 block">Last Name</label>
+                <input type="text" defaultValue="Thompson" className="w-full bg-white/10 rounded-lg px-4 py-2 text-white focus:outline-none"/>
               </div>
             </div>
             <div>
-              <label className="text-xs text-zinc-500 mb-1 block">Street Address</label>
-              <input type="text" defaultValue="123 Tech Lane, Apt 4B" className="w-full bg-black/50 rounded-lg px-4 py-2 text-white focus:outline-none"/>
+              <label className="text-xs text-zinc-400 mb-1 block">Street Address</label>
+              <input type="text" defaultValue="123 Tech Lane, Apt 4B" className="w-full bg-white/10 rounded-lg px-4 py-2 text-white focus:outline-none"/>
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div className="col-span-1">
-                <label className="text-xs text-zinc-500 mb-1 block">City</label>
-                <input type="text" defaultValue="San Francisco" className="w-full bg-black/50 rounded-lg px-4 py-2 text-white focus:outline-none"/>
+                <label className="text-xs text-zinc-400 mb-1 block">City</label>
+                <input type="text" defaultValue="San Francisco" className="w-full bg-white/10 rounded-lg px-4 py-2 text-white focus:outline-none"/>
               </div>
               <div className="col-span-1">
-                <label className="text-xs text-zinc-500 mb-1 block">State</label>
-                <input type="text" defaultValue="CA" className="w-full bg-black/50 rounded-lg px-4 py-2 text-white focus:outline-none"/>
+                <label className="text-xs text-zinc-400 mb-1 block">State</label>
+                <input type="text" defaultValue="CA" className="w-full bg-white/10 rounded-lg px-4 py-2 text-white focus:outline-none"/>
               </div>
               <div className="col-span-1">
-                <label className="text-xs text-zinc-500 mb-1 block">ZIP Code</label>
-                <input type="text" defaultValue="94105" className="w-full bg-black/50 rounded-lg px-4 py-2 text-white focus:outline-none"/>
+                <label className="text-xs text-zinc-400 mb-1 block">ZIP Code</label>
+                <input type="text" defaultValue="94105" className="w-full bg-white/10 rounded-lg px-4 py-2 text-white focus:outline-none"/>
               </div>
             </div>
             
             <div className="pt-6 flex justify-between items-center">
               <div>
                 <p className="text-white font-medium">Total: $2.00</p>
-                <p className="text-xs text-zinc-500">Will be deducted from your USD Wallet</p>
+                <p className="text-xs text-zinc-400">Will be deducted from your USD Wallet</p>
               </div>
               <div className="flex gap-3">
                 <button onClick={() => setOrderStep(1)} className="px-4 py-2 rounded-lg text-zinc-400 hover:text-white transition-colors">Back</button>
@@ -1710,8 +1789,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
             <p className="text-zinc-400 mb-4 max-w-md mx-auto">
               NXG Physical Card dispatched; delivery in 3-5 business days.
             </p>
-            <button onClick={() => setOrderStep(0)} className="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-colors">
-              Back to Card Settings
+            <button onClick={() => setOrderStep(0)} className="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-colors cursor-pointer">
+              Done
             </button>
           </motion.div>
         </div>
@@ -1721,49 +1800,25 @@ export function CardSystem({ onBack }: CardSystemProps) {
 
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500 relative min-h-screen">
-      {/* Dynamic Background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <motion.div 
-          className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[120px]"
-          animate={{ 
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-            scale: [1, 1.1, 1]
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-purple-500/10 rounded-full blur-[150px]"
-          animate={{ 
-            x: [0, -40, 0],
-            y: [0, -50, 0],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        />
-      </div>
 
       {/* Header */}
-      <div className="flex items-center gap-4">
-        <button 
-          onClick={onBack}
-          className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
-        >
-          <ChevronLeft className="w-5 h-5"/>
-        </button>
-        <div>
-          
-          <p className="text-sm text-zinc-400">Manage your virtual and physical cards</p>
-        </div>
+      <div>
+        <p className="text-sm text-zinc-400">Manage your virtual and physical cards</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 p-1 bg-white/5 rounded-xl w-fit">
+      <div className="flex flex-wrap gap-2 p-1 w-fit">
+        <button
+          onClick={onBack}
+          className="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-400 hover:text-white transition-all cursor-pointer"
+        >
+          Wallet Overview
+        </button>
         <button
           onClick={() => setActiveTab('virtual')}
           className={cn(
-            "px-3.5 py-2 rounded-lg text-sm font-medium transition-all",
-            activeTab === 'virtual' ? "bg-white/10 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-300"
+            "px-3.5 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer",
+            activeTab === 'virtual' ? "bg-white/10 text-white" : "text-zinc-400 hover:text-white"
           )}
         >
           Virtual Card
@@ -1771,8 +1826,8 @@ export function CardSystem({ onBack }: CardSystemProps) {
         <button
           onClick={() => setActiveTab('physical')}
           className={cn(
-            "px-3.5 py-2 rounded-lg text-sm font-medium transition-all",
-            activeTab === 'physical' ? "bg-white/10 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-300"
+            "px-3.5 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer",
+            activeTab === 'physical' ? "bg-white/10 text-white" : "text-zinc-400 hover:text-white"
           )}
         >
           Physical Card
@@ -1791,20 +1846,20 @@ export function CardSystem({ onBack }: CardSystemProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071426]/80 backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-zinc-900 rounded-lg p-3.5 max-w-sm w-full shadow-2xl"
+              className="bg-[#0B1A30] rounded-lg p-5 max-w-sm w-full shadow-2xl"
             >
               <h3 className="text-xs font-bold text-white mb-2">Cancel Customization?</h3>
               <p className="text-zinc-400 mb-3">Are you sure you want to cancel? Your current design will be lost.</p>
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowCancelModal(false)}
-                  className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors"
+                  className="flex-1 py-3 rounded-xl text-white font-medium hover:bg-white/10 transition-colors"
                 >
                   Keep Editing
                 </button>
@@ -1814,7 +1869,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     setIsCreatingCard(false);
                     setCreationStep('customize');
                   }}
-                  className="flex-1 py-3 rounded-xl bg-red-500/10 text-red-500 font-medium hover:bg-red-500/20 transition-colors"
+                  className="flex-1 py-3 rounded-xl bg-red-500/15 text-red-400 font-medium hover:bg-red-500/25 transition-colors"
                 >
                   Discard
                 </button>
@@ -1828,20 +1883,20 @@ export function CardSystem({ onBack }: CardSystemProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071426]/80 backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-zinc-900 rounded-lg p-3.5 max-w-sm w-full shadow-2xl"
+              className="bg-[#0B1A30] rounded-lg p-5 max-w-sm w-full shadow-2xl"
             >
               <h3 className="text-xs font-bold text-white mb-2">Reset Design?</h3>
               <p className="text-zinc-400 mb-3">This will reset all your customizations back to the default style.</p>
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowDeleteModal(false)}
-                  className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors"
+                  className="flex-1 py-3 rounded-xl text-white font-medium hover:bg-white/10 transition-colors"
                 >
                   Cancel
                 </button>
@@ -1859,7 +1914,7 @@ export function CardSystem({ onBack }: CardSystemProps) {
                     setNewCardGraphicOpacity(20);
                     setShowDeleteModal(false);
                   }}
-                  className="flex-1 py-3 rounded-xl bg-red-500/10 text-red-500 font-medium hover:bg-red-500/20 transition-colors"
+                  className="flex-1 py-3 rounded-xl bg-red-500/15 text-red-400 font-medium hover:bg-red-500/25 transition-colors"
                 >
                   Reset
                 </button>
@@ -1872,6 +1927,15 @@ export function CardSystem({ onBack }: CardSystemProps) {
       <WhopCardFundModal
         isOpen={showWhopFundModal}
         onClose={() => setShowWhopFundModal(false)}
+      />
+
+      <PlanCheckoutModal
+        isOpen={Boolean(checkoutPlanId)}
+        initialPlanId={checkoutPlanId || 'plus'}
+        onClose={() => setCheckoutPlanId(null)}
+        onActivated={(activatedId) => {
+          setCardNotice(`Card privileges updated for ${activatedId.toUpperCase()} tier.`);
+        }}
       />
     </div>
   );

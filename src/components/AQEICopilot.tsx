@@ -595,27 +595,21 @@ The African investment landscape is undergoing a structural paradigm shift chara
   };
 
   return (
-    <div className="h-full flex flex-col bg-[#080A0E] rounded-lg overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.6)]">
-      
+    <div className="h-full flex flex-col overflow-hidden">
       {/* 1. TOP ADVISORY DESK SELECTOR & WORKSTATION NAVIGATION */}
-      <div className="px-3.5 py-4 bg-[#0A0D14]/90 backdrop-blur-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 z-20">
+      <div className="py-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 z-20">
         
         {/* Left: Active Desk Branding */}
         <div className="flex items-center gap-3">
           <div 
-            className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg transition-all bg-white/[0.03]"
-            style={{ 
-              backgroundColor:`${activeDesk.color}20`, 
-              borderColor: `${activeDesk.color}50`,
-              color: activeDesk.color 
-            }}
+            className="w-10 h-10 rounded-xl flex items-center justify-center transition-all"
+            style={{ color: activeDesk.color }}
           >
             <activeDesk.icon className="w-5 h-5"/>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300">
+              <span className="text-[10px] font-mono font-bold text-amber-300 uppercase tracking-wider">
                 DESK UNAVAILABLE
               </span>
             </div>
@@ -625,48 +619,48 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
         {/* Right: Desk Quick-Switchers & Interactive Tool Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto scrollbar-none">
-          <div className="flex items-center bg-white/[0.03] p-1 rounded-xl gap-1">
+          <div className="flex items-center gap-1">
             {ADVISOR_DESKS.map(desk => (
               <button
                 key={desk.id}
                 onClick={() => setActiveDesk(desk)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${ activeDesk.id === desk.id ?'bg-white/10 text-white shadow-sm ' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${ activeDesk.id === desk.id ?'bg-[#1769FF] text-white' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
               >
-                <desk.icon className="w-3.5 h-3.5" style={{ color: desk.color }} />
+                <desk.icon className="w-3.5 h-3.5" style={{ color: activeDesk.id === desk.id ? '#FFFFFF' : desk.color }} />
                 <span>{desk.shortName}</span>
               </button>
             ))}
           </div>
 
           {/* Workstation Tool Switcher */}
-          <div className="flex items-center bg-white/5 p-1 rounded-xl gap-1 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => setActiveToolTab('chat')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='chat'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='chat'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
             >
               Advisory Chat
             </button>
             <button
               onClick={() => setActiveToolTab('valuations')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='valuations'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='valuations'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
             >
               DCF Multiples
             </button>
             <button
               onClick={() => setActiveToolTab('sovereign')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='sovereign'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='sovereign'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
             >
               Sovereign Radar
             </button>
             <button
               onClick={() => setActiveToolTab('commodities')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='commodities'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='commodities'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
             >
               Commodities
             </button>
             <button
               onClick={() => setActiveToolTab('scenarios')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='scenarios'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ activeToolTab ==='scenarios'?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
             >
               Shock Simulator
             </button>
@@ -679,7 +673,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
         {/* TAB 1: INTERACTIVE VALUATION & DCF WORKBENCH */}
         {activeToolTab === 'valuations' && (
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div className="flex-1 overflow-y-auto py-3 space-y-6">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -690,21 +684,21 @@ The African investment landscape is undergoing a structural paradigm shift chara
               </div>
               <button
                 onClick={() => setActiveToolTab('chat')}
-                className="text-xs text-[#FFFFFF] font-bold hover:underline"
+                className="text-xs text-[#FFFFFF] font-bold hover:underline cursor-pointer"
               >
                 Return to Chat →
               </button>
             </div>
 
             {/* Presets Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {PRESET_VALUATIONS.map((preset, idx) => (
                 <div 
                   key={idx}
                   onClick={() => handleSelectValuationPreset(preset)}
-                  className={`p-3 rounded-xl transition-all cursor-pointer bg-white/[0.03] ${ valSelectedStock.name === preset.name ?'bg-[#34A87E]/10 shadow-[0_0_15px_rgba(52,168,126,0.2)]' : 'bg-white/[0.02] hover:bg-white/5'}`}
+                  className={`py-2 px-2 rounded-xl transition-all cursor-pointer ${ valSelectedStock.name === preset.name ? 'bg-white/15' : 'hover:bg-white/10'}`}
                 >
-                  <div className="text-[10px] text-zinc-500 font-mono">{preset.currency}</div>
+                  <div className="text-[10px] text-zinc-400 font-mono">{preset.currency}</div>
                   <div className="font-bold text-xs text-white truncate mt-0.5">{preset.name.split('(')[0]}</div>
                   <div className="flex items-baseline justify-between mt-2">
                     <span className="text-sm font-mono font-extrabold text-white">{preset.price.toLocaleString()}</span>
@@ -716,7 +710,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
             </div>
 
             {/* Interactive Calculator Workspace */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-[#0B0E14] rounded-lg p-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-2">
               
               {/* Inputs */}
               <div className="lg:col-span-6 space-y-4">
@@ -729,7 +723,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       type="text" 
                       value={customTicker}
                       onChange={(e) => setCustomTicker(e.target.value)}
-                      className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs text-white font-mono"
+                      className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none"
                     />
                   </div>
                   <div>
@@ -738,7 +732,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       type="number" 
                       value={customPrice}
                       onChange={(e) => setCustomPrice(parseFloat(e.target.value) || 0)}
-                      className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs text-white font-mono"
+                      className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none"
                     />
                   </div>
                 </div>
@@ -750,7 +744,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       type="number" 
                       value={customGrowth}
                       onChange={(e) => setCustomGrowth(parseFloat(e.target.value) || 0)}
-                      className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs text-white font-mono"
+                      className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none"
                     />
                   </div>
                   <div>
@@ -759,30 +753,30 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       type="number" 
                       value={customWacc}
                       onChange={(e) => setCustomWacc(parseFloat(e.target.value) || 0)}
-                      className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs text-white font-mono"
+                      className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="p-3 bg-white/[0.02] rounded-xl text-xs text-zinc-400 leading-relaxed">
+                <div className="py-2 text-xs text-zinc-400 leading-relaxed">
                   <span className="font-bold text-white">Analyst Thesis: </span>
                   {valSelectedStock.verdict}
                 </div>
 
                 <button
                   onClick={handleSendValuationToAI}
-                  className="w-full py-3 bg-gradient-to-r from-[#34A87E] to-[#059669] text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-900/30"
+                  className="w-full py-3 bg-[#34A87E] hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4"/> Run Deep Valuation In AI Advisor Desk
                 </button>
               </div>
 
-              {/* Outputs Summary Card */}
-              <div className="lg:col-span-6 bg-gradient-to-br from-[#121722] to-[#080B10] rounded-xl p-3 flex flex-col justify-between">
+              {/* Outputs Summary */}
+              <div className="lg:col-span-6 py-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3">
                     <span className="text-xs font-mono text-zinc-400">INTRINSIC VALUE (DCF)</span>
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded">
+                    <span className="text-xs font-mono font-bold text-emerald-400">
                       {valSelectedStock.upside} IMPLIED UPSIDE
                     </span>
                   </div>
@@ -796,16 +790,16 @@ The African investment landscape is undergoing a structural paradigm shift chara
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 py-3 text-center font-mono">
-                    <div className="bg-white/5 p-2 rounded-lg">
+                  <div className="grid grid-cols-3 gap-4 py-3 text-center font-mono">
+                    <div className="py-2">
                       <div className="text-[9px] text-zinc-400">BEAR CASE</div>
                       <div className="text-xs font-bold text-zinc-300">{(valSelectedStock.price * 0.9).toFixed(1)}</div>
                     </div>
-                    <div className="bg-white/5 p-2 rounded-lg">
+                    <div className="py-2">
                       <div className="text-[9px] text-zinc-400">BASE CASE</div>
                       <div className="text-xs font-bold text-[#34A87E]">{valSelectedStock.intrinsicValue.toFixed(1)}</div>
                     </div>
-                    <div className="bg-white/5 p-2 rounded-lg">
+                    <div className="py-2">
                       <div className="text-[9px] text-zinc-400">BULL CASE</div>
                       <div className="text-xs font-bold text-amber-400">{(valSelectedStock.intrinsicValue * 1.25).toFixed(1)}</div>
                     </div>
@@ -824,7 +818,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
         {/* TAB 2: SOVEREIGN RISK & CENTRAL BANK RADAR */}
         {activeToolTab === 'sovereign' && (
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div className="flex-1 overflow-y-auto py-3 space-y-6">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -837,50 +831,50 @@ The African investment landscape is undergoing a structural paradigm shift chara
               </div>
               <button
                 onClick={() => setActiveToolTab('chat')}
-                className="text-xs text-[#FFFFFF] font-bold hover:underline"
+                className="text-xs text-[#FFFFFF] font-bold hover:underline cursor-pointer"
               >
                 Return to Chat →
               </button>
             </div>
 
-            <div className="bg-[#0B0E14] rounded-lg overflow-hidden shadow-xl">
+            <div className="overflow-x-auto">
               <table className="w-full text-left font-sans">
                 <thead>
-                  <tr className="bg-white/[0.02] text-[10px] uppercase font-mono tracking-wider text-zinc-400">
-                    <th className="px-2.5 py-1.5">Country / Sovereign</th>
-                    <th className="px-2.5 py-1.5">Policy Rate</th>
-                    <th className="px-2.5 py-1.5">Inflation (CPI)</th>
-                    <th className="px-2.5 py-1.5">EMBI Spread</th>
-                    <th className="px-2.5 py-1.5">Debt / GDP</th>
-                    <th className="px-2.5 py-1.5">1Y FX Vol</th>
-                    <th className="px-2.5 py-1.5">Credit Rating</th>
-                    <th className="px-2.5 py-1.5 text-right">Action</th>
+                  <tr className="text-[10px] uppercase font-mono tracking-wider text-zinc-400">
+                    <th className="px-2.5 py-2">Country / Sovereign</th>
+                    <th className="px-2.5 py-2">Policy Rate</th>
+                    <th className="px-2.5 py-2">Inflation (CPI)</th>
+                    <th className="px-2.5 py-2">EMBI Spread</th>
+                    <th className="px-2.5 py-2">Debt / GDP</th>
+                    <th className="px-2.5 py-2">1Y FX Vol</th>
+                    <th className="px-2.5 py-2">Credit Rating</th>
+                    <th className="px-2.5 py-2 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="text-xs">
                   {SOVEREIGN_MATRIX.map((sov, idx) => (
-                    <tr key={idx} className="hover:bg-white/[0.03] transition-colors group">
-                      <td className="px-2.5 py-1.5 font-bold text-white flex items-center gap-2">
+                    <tr key={idx} className="hover:bg-white/[0.04] transition-colors group">
+                      <td className="px-2.5 py-2 font-bold text-white flex items-center gap-2">
                         <span className="text-base">{sov.flag}</span>
                         <div>
                           <div>{sov.country}</div>
                           <div className="text-[10px] text-zinc-500 font-mono">{sov.code}</div>
                         </div>
                       </td>
-                      <td className="px-2.5 py-1.5 font-mono font-bold text-white">{sov.policyRate}</td>
-                      <td className="px-2.5 py-1.5 font-mono text-zinc-300">{sov.inflation}</td>
-                      <td className="px-2.5 py-1.5 font-mono font-bold text-amber-400">{sov.sovereignSpread}</td>
-                      <td className="px-2.5 py-1.5 font-mono text-zinc-300">{sov.debtToGdp}</td>
-                      <td className="px-2.5 py-1.5 font-mono text-zinc-400">{sov.fxVol1Y}</td>
-                      <td className="px-2.5 py-1.5">
-                        <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-white/5 text-white">
+                      <td className="px-2.5 py-2 font-mono font-bold text-white">{sov.policyRate}</td>
+                      <td className="px-2.5 py-2 font-mono text-zinc-300">{sov.inflation}</td>
+                      <td className="px-2.5 py-2 font-mono font-bold text-amber-400">{sov.sovereignSpread}</td>
+                      <td className="px-2.5 py-2 font-mono text-zinc-300">{sov.debtToGdp}</td>
+                      <td className="px-2.5 py-2 font-mono text-zinc-400">{sov.fxVol1Y}</td>
+                      <td className="px-2.5 py-2">
+                        <span className="font-mono text-[10px] font-bold text-white">
                           {sov.creditRating}
                         </span>
                       </td>
-                      <td className="px-2.5 py-1.5 text-right">
+                      <td className="px-2.5 py-2 text-right">
                         <button
                           onClick={() => handleSendSovereignToAI(sov)}
-                          className="px-3 py-1 bg-[#0666EB]/20 hover:bg-[#0666EB]/40 text-[#0666EB] font-bold rounded-lg text-[11px] transition-all cursor-pointer"
+                          className="px-3 py-1 bg-[#1769FF] hover:bg-blue-500 text-white font-bold rounded-lg text-[11px] transition-all cursor-pointer"
                         >
                           Analyze Risk
                         </button>
@@ -895,7 +889,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
         {/* TAB 3: COMMODITIES & CRITICAL MINERALS */}
         {activeToolTab === 'commodities' && (
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div className="flex-1 overflow-y-auto py-3 space-y-6">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -908,21 +902,21 @@ The African investment landscape is undergoing a structural paradigm shift chara
               </div>
               <button
                 onClick={() => setActiveToolTab('chat')}
-                className="text-xs text-[#FFFFFF] font-bold hover:underline"
+                className="text-xs text-[#FFFFFF] font-bold hover:underline cursor-pointer"
               >
                 Return to Chat →
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {COMMODITIES_MATRIX.map((comm, idx) => (
                 <div 
                   key={idx}
-                  className="p-4 bg-[#0B0E14] rounded-lg transition-all flex flex-col justify-between group"
+                  className="py-2 transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-zinc-400">
+                      <span className="text-[10px] font-mono text-zinc-400">
                         {comm.category}
                       </span>
                       <span className={`text-xs font-mono font-bold flex items-center gap-0.5 ${ comm.up ?'text-emerald-400' : 'text-red-400'}`}>
@@ -939,7 +933,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       {comm.price}
                     </div>
 
-                    <div className="mt-3 p-2 rounded-lg bg-white/[0.02] text-[11px] text-zinc-300 space-y-1">
+                    <div className="mt-3 text-[11px] text-zinc-300 space-y-1">
                       <div className="text-[#F59E0B] font-bold font-mono text-[10px]">{comm.africaShare}</div>
                       <div className="text-zinc-400 text-[10px]">Producers: {comm.primaryProducers}</div>
                       <div className="text-[10px] text-zinc-500 line-clamp-2 mt-1">{comm.strategicSignificance}</div>
@@ -948,7 +942,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
                   <button
                     onClick={() => handleSendCommodityToAI(comm)}
-                    className="w-full mt-4 py-2 bg-[#F59E0B]/10 hover:bg-[#F59E0B]/20 text-[#F59E0B] text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full mt-4 py-2 bg-white/10 hover:bg-white/15 text-[#F59E0B] text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5"/> Analyze Super-Cycle
                   </button>
@@ -960,7 +954,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
         {/* TAB 4: SHOCK SCENARIO SIMULATOR */}
         {activeToolTab === 'scenarios' && (
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div className="flex-1 overflow-y-auto py-3 space-y-6">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -973,31 +967,31 @@ The African investment landscape is undergoing a structural paradigm shift chara
               </div>
               <button
                 onClick={() => setActiveToolTab('chat')}
-                className="text-xs text-[#FFFFFF] font-bold hover:underline"
+                className="text-xs text-[#FFFFFF] font-bold hover:underline cursor-pointer"
               >
                 Return to Chat →
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-6">
               {MACRO_SCENARIOS.map((scenario) => (
                 <div 
                   key={scenario.id}
-                  className="p-3 bg-[#0B0E14] rounded-lg space-y-4"
+                  className="py-3 space-y-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <h4 className="text-base font-bold text-white">{scenario.title}</h4>
                       <p className="text-xs text-zinc-400 mt-1">{scenario.description}</p>
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-red-500/10 text-red-400 shrink-0">
+                    <span className="text-xs font-mono font-bold text-red-400 shrink-0">
                       {scenario.vulnerabilityIndex}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                     {scenario.impacts.map((imp, i) => (
-                      <div key={i} className="p-2.5 bg-white/[0.02] rounded-xl text-xs">
+                      <div key={i} className="py-1 text-xs">
                         <div className="text-[10px] text-zinc-500 font-mono uppercase">{imp.assetClass}</div>
                         <div className="font-semibold text-white mt-1 text-[11px]">{imp.impact}</div>
                       </div>
@@ -1007,7 +1001,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                   <div className="flex justify-end pt-2">
                     <button
                       onClick={() => handleSendScenarioToAI(scenario)}
-                      className="px-4 py-2 bg-gradient-to-r from-red-600 to-rose-700 text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-red-900/30"
+                      className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer"
                     >
                       <Zap className="w-3.5 h-3.5"/> Execute Stress Test In AI Desk
                     </button>
@@ -1023,7 +1017,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
           <div className="flex-1 flex flex-col overflow-hidden">
             
             {/* Messages Scroll Area */}
-            <div className="flex-1 p-3.5 overflow-y-auto space-y-3">
+            <div className="flex-1 py-4 overflow-y-auto space-y-6">
               <AnimatePresence initial={false}>
                 {messages.map((msg) => (
                   <motion.div 
@@ -1035,22 +1029,18 @@ The African investment landscape is undergoing a structural paradigm shift chara
                   >
                     {msg.role === 'model' && (
                       <div 
-                        className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-1 shadow-lg bg-white/[0.03]"
-                        style={{ 
-                          backgroundColor:`${activeDesk.color}20`,
-                          borderColor: `${activeDesk.color}40`,
-                          color: activeDesk.color 
-                        }}
+                        className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-1"
+                        style={{ color: activeDesk.color }}
                       >
                         <BrainCircuit className="w-4 h-4"/>
                       </div>
                     )}
                     
-                    <div className={`max-w-[90%] lg:max-w-[82%] ${ msg.role ==='user'?'bg-gradient-to-r from-[#0666EB] to-[#0048B5] text-white rounded-2xl rounded-tr-none p-4 shadow-xl ' : 'bg-[#0B0E14] rounded-2xl rounded-tl-none p-6 shadow-2xl space-y-3'}`}>
+                    <div className={`max-w-[90%] lg:max-w-[82%] ${ msg.role ==='user'?'bg-[#1769FF] text-white rounded-2xl rounded-tr-none p-4' : 'py-2 space-y-3'}`}>
                       
                       {/* Message Header (Model) */}
                       {msg.role === 'model' && (
-                        <div className="flex items-center justify-between pb-3 text-xs">
+                        <div className="flex items-center justify-between pb-2 text-xs">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-white font-mono text-[11px]">
                               AFRIQUANTX CAPITAL ADVISORY
@@ -1087,7 +1077,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
 
                       {/* Model Institutional Footer */}
                       {msg.role === 'model' && (
-                        <div className="pt-3 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                        <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-zinc-500">
                           <span className="flex items-center gap-1.5 text-zinc-400">
                             <AlertTriangle className="w-3.5 h-3.5 text-amber-300"/>
                             AI analysis unavailable
@@ -1112,16 +1102,12 @@ The African investment landscape is undergoing a structural paradigm shift chara
                   className="flex gap-4 items-center"
                 >
                   <div 
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg bg-white/[0.03]"
-                    style={{ 
-                      backgroundColor:`${activeDesk.color}20`,
-                      borderColor: `${activeDesk.color}40`,
-                      color: activeDesk.color 
-                    }}
+                    className="w-9 h-9 rounded-xl flex items-center justify-center"
+                    style={{ color: activeDesk.color }}
                   >
                     <BrainCircuit className="w-4 h-4 animate-spin" />
                   </div>
-                  <div className="bg-[#0B0E14] rounded-lg rounded-tl-none px-5 py-3.5 flex items-center gap-3 shadow-xl">
+                  <div className="py-2 flex items-center gap-3">
                     <span className="text-xs font-mono text-zinc-400">Synthesizing cross-border bourses & macro telemetry...</span>
                     <div className="flex gap-1">
                       <div className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay:'0ms'}} />
@@ -1135,7 +1121,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
             </div>
 
             {/* Prompt Templates Library Pills */}
-            <div className="px-3.5 py-2 bg-[#090C12] overflow-x-auto scrollbar-none flex gap-2 shrink-0">
+            <div className="py-2 overflow-x-auto scrollbar-none flex gap-2 shrink-0">
               <span className="text-[10px] font-mono uppercase text-zinc-500 font-bold self-center shrink-0 flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-white"/> Prompts:
               </span>
@@ -1143,7 +1129,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
                 <button 
                   key={i}
                   onClick={() => handleSend(prompt)}
-                  className="whitespace-nowrap px-3 py-1 rounded-lg bg-white/[0.03] text-[11px] font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer"
+                  className="whitespace-nowrap px-3 py-1 rounded-lg bg-white/10 text-[11px] font-medium text-zinc-300 hover:text-white hover:bg-white/15 transition-all shrink-0 cursor-pointer"
                 >
                   {prompt.length > 55 ? prompt.slice(0, 55) + '...' : prompt}
                 </button>
@@ -1151,7 +1137,7 @@ The African investment landscape is undergoing a structural paradigm shift chara
             </div>
 
             {/* Input Bar */}
-            <div className="p-4 bg-[#0A0D14]/90 backdrop-blur-md z-10">
+            <div className="py-3 z-10">
               <div className="relative flex items-center gap-3">
                 <div className="relative flex-1">
                   <input 
@@ -1162,14 +1148,14 @@ The African investment landscape is undergoing a structural paradigm shift chara
                       if (e.key === 'Enter') handleSend();
                     }}
                     placeholder={`Ask ${activeDesk.shortName} (e.g. valuation of Safaricom, DRC Cobalt outlook, NGN/ZAR carry-trade)...`} 
-                    className="w-full bg-white/[0.04] rounded-xl pl-4 pr-12 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:bg-white/[0.07] transition-all font-sans"
+                    className="w-full bg-white/10 rounded-xl pl-4 pr-12 py-3.5 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-all font-sans"
                   />
                 </div>
                 
                 <button 
                   onClick={() => handleSend()}
                   disabled={!inputValue.trim() || isTyping}
-                  className="px-5 py-3.5 bg-white text-black font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-zinc-200 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(255,255,255,0.2)] flex items-center gap-2 cursor-pointer shrink-0"
+                  className="px-5 py-3.5 bg-white text-black font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-zinc-200 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer shrink-0"
                 >
                   <span>Inquire</span>
                   <Send className="w-4 h-4"/>

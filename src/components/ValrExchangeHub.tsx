@@ -208,7 +208,7 @@ export function ValrExchangeHub() {
   return (
     <div className="space-y-3 text-white">
       {/* Status Strip */}
-      <div className="bg-neutral-950 rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="py-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 text-xs">
           <span
             className={`inline-flex items-center gap-1.5 font-mono font-semibold ${
@@ -232,7 +232,7 @@ export function ValrExchangeHub() {
           type="button"
           onClick={() => void loadAll()}
           disabled={loading}
-          className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+          className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           Sync VALR
@@ -242,8 +242,8 @@ export function ValrExchangeHub() {
       {notice && (
         <div
           role="status"
-          className={`p-3 rounded-lg text-xs font-mono flex items-center justify-between ${
-            notice.type === 'ok' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-red-500/10 text-red-300'
+          className={`py-2 text-xs font-mono flex items-center justify-between ${
+            notice.type === 'ok' ? 'text-emerald-300' : 'text-red-300'
           }`}
         >
           <span className="inline-flex items-center gap-2">
@@ -257,7 +257,7 @@ export function ValrExchangeHub() {
       )}
 
       {/* Pair selector + live market prices */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {markets.slice(0, 8).map((mk) => {
           const selected = mk.currencyPair === selectedPair;
           const chg = Number(mk.changeFromPrevious || 0);
@@ -269,18 +269,18 @@ export function ValrExchangeHub() {
                 setSelectedPair(mk.currencyPair);
                 setPrice(mk.lastTradedPrice);
               }}
-              className={`p-3 rounded-lg text-left transition-colors cursor-pointer ${
-                selected ? 'bg-white text-black' : 'bg-neutral-950 hover:bg-white/[0.06] text-white'
+              className={`p-2.5 rounded-lg text-left transition-colors cursor-pointer ${
+                selected ? 'bg-white/15 text-white' : 'hover:bg-white/5 text-white'
               }`}
             >
               <div className="flex items-center justify-between text-xs font-bold">
                 <span>{mk.currencyPair}</span>
-                <span className={chg >= 0 ? (selected ? 'text-emerald-700' : 'text-emerald-400') : 'text-red-400'}>
+                <span className={chg >= 0 ? 'text-emerald-400' : 'text-red-400'}>
                   {chg >= 0 ? `+${chg.toFixed(2)}%` : `${chg.toFixed(2)}%`}
                 </span>
               </div>
               <div className="text-sm font-mono font-bold mt-1">{mk.lastTradedPrice}</div>
-              <div className={`text-[10px] font-mono ${selected ? 'text-zinc-700' : 'text-zinc-500'}`}>
+              <div className="text-[10px] font-mono text-zinc-400">
                 Bid {mk.bidPrice} · Ask {mk.askPrice}
               </div>
             </button>
@@ -289,15 +289,15 @@ export function ValrExchangeHub() {
       </div>
 
       {/* Main Grid: Spot Trade Ticket + Live Orderbook + Balances & Internal Transfer */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Order Ticket */}
-        <form onSubmit={handlePlaceOrder} className="lg:col-span-4 bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <form onSubmit={handlePlaceOrder} className="lg:col-span-4 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-white inline-flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-emerald-400" />
               {selectedPair} Spot Order
             </span>
-            <div className="flex gap-1 bg-white/5 p-0.5 rounded-md">
+            <div className="flex gap-1">
               {(['LIMIT', 'MARKET'] as const).map((t) => (
                 <button
                   key={t}
@@ -313,7 +313,7 @@ export function ValrExchangeHub() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5 bg-white/5 p-1 rounded-lg">
+          <div className="grid grid-cols-2 gap-1.5">
             {(['BUY', 'SELL'] as const).map((s) => (
               <button
                 key={s}
@@ -324,7 +324,7 @@ export function ValrExchangeHub() {
                     ? s === 'BUY'
                       ? 'bg-emerald-500 text-black'
                       : 'bg-red-500 text-white'
-                    : 'text-zinc-400 hover:text-white'
+                    : 'bg-white/10 text-zinc-300 hover:text-white'
                 }`}
               >
                 {s}
@@ -340,7 +340,7 @@ export function ValrExchangeHub() {
                   type="text"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none"
                 />
               </div>
               <div>
@@ -349,7 +349,7 @@ export function ValrExchangeHub() {
                   type="text"
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
-                  className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none"
                 />
               </div>
             </>
@@ -362,7 +362,7 @@ export function ValrExchangeHub() {
                 type="text"
                 value={side === 'BUY' ? quoteAmount : quantity}
                 onChange={(e) => (side === 'BUY' ? setQuoteAmount(e.target.value) : setQuantity(e.target.value))}
-                className="w-full bg-white/5 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none"
               />
             </div>
           )}
@@ -377,7 +377,7 @@ export function ValrExchangeHub() {
         </form>
 
         {/* Live Order Book */}
-        <div className="lg:col-span-4 bg-neutral-950 rounded-lg p-3.5 space-y-2">
+        <div className="lg:col-span-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-white">{selectedPair} Order Book</span>
             <span className="text-[11px] font-mono text-zinc-400">Top Levels</span>
@@ -411,7 +411,7 @@ export function ValrExchangeHub() {
         </div>
 
         {/* Internal Subaccount Transfer */}
-        <form onSubmit={handleInternalTransfer} className="lg:col-span-4 bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <form onSubmit={handleInternalTransfer} className="lg:col-span-4 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-white inline-flex items-center gap-1.5">
               <ArrowRightLeft className="w-4 h-4 text-sky-400" />
@@ -427,7 +427,7 @@ export function ValrExchangeHub() {
                 value={fromId}
                 onChange={(e) => setFromId(e.target.value)}
                 placeholder="0 (Primary)"
-                className="w-full bg-white/5 rounded-lg px-2.5 py-2 font-mono text-white focus:outline-none"
+                className="w-full bg-white/10 rounded-lg px-2.5 py-2 font-mono text-white focus:outline-none"
               />
             </div>
             <div>
@@ -437,7 +437,7 @@ export function ValrExchangeHub() {
                 value={toId}
                 onChange={(e) => setToId(e.target.value)}
                 placeholder="Subaccount ID"
-                className="w-full bg-white/5 rounded-lg px-2.5 py-2 font-mono text-white focus:outline-none"
+                className="w-full bg-white/10 rounded-lg px-2.5 py-2 font-mono text-white focus:outline-none"
               />
             </div>
           </div>
@@ -448,7 +448,7 @@ export function ValrExchangeHub() {
                 type="text"
                 value={transferCurrency}
                 onChange={(e) => setTransferCurrency(e.target.value)}
-                className="w-full bg-white/5 rounded-lg px-2.5 py-2 font-mono text-white uppercase focus:outline-none"
+                className="w-full bg-white/10 rounded-lg px-2.5 py-2 font-mono text-white uppercase focus:outline-none"
               />
             </div>
             <div>
@@ -457,14 +457,14 @@ export function ValrExchangeHub() {
                 type="text"
                 value={transferAmount}
                 onChange={(e) => setTransferAmount(e.target.value)}
-                className="w-full bg-white/5 rounded-lg px-2.5 py-2 font-mono text-white focus:outline-none"
+                className="w-full bg-white/10 rounded-lg px-2.5 py-2 font-mono text-white focus:outline-none"
               />
             </div>
           </div>
           <button
             type="submit"
             disabled={busy || !status?.connected || !toId.trim()}
-            className="w-full py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 rounded-lg bg-white/15 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
           >
             Execute Internal Transfer
           </button>
@@ -472,8 +472,8 @@ export function ValrExchangeHub() {
       </div>
 
       {/* Account Balances & Open Orders */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div className="lg:col-span-6 bg-neutral-950 rounded-lg p-3.5 overflow-x-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-6 overflow-x-auto">
           <div className="text-xs font-semibold text-white mb-2">VALR Account Balances</div>
           <table className="w-full text-left text-xs font-mono">
             <thead className="text-zinc-500">
@@ -497,7 +497,7 @@ export function ValrExchangeHub() {
           </table>
         </div>
 
-        <div className="lg:col-span-6 bg-neutral-950 rounded-lg p-3.5 overflow-x-auto">
+        <div className="lg:col-span-6 overflow-x-auto">
           <div className="text-xs font-semibold text-white mb-2">Open VALR Orders ({openOrders.length})</div>
           {openOrders.length === 0 ? (
             <p className="text-xs text-zinc-500 py-3">No open spot orders on this account.</p>

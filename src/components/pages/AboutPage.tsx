@@ -39,10 +39,10 @@ export function AboutPage({ onNavigatePage, onNavigateToAuth }: AboutPageProps) 
   const [activeOffice, setActiveOffice] = useState(0);
 
   return (
-    <div className="min-h-screen bg-white text-[#0D0F13] font-sans selection:bg-[#D9A94E] selection:text-[#0D0F13] overflow-x-hidden">
+    <div className="min-h-screen bg-[#071426] text-white font-sans selection:bg-[#D9A94E] selection:text-[#0D0F13] overflow-x-hidden">
       
       {/* 1. FULL-BLEED HERO SECTION WITH 3D MOTION GRAPHICS & FINANCIAL REFLECTIONS VIDEO */}
-      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex items-center justify-center bg-[#0D0F13] text-[#F4F1E8] px-6 sm:px-8 overflow-hidden">
+      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex items-center justify-center text-[#F4F1E8] px-6 sm:px-8 overflow-hidden">
         
         {/* Full-bleed Auto-playing Muted Video of Financial Markets & Reflections */}
         <HeroVideoBackground 
@@ -78,10 +78,10 @@ export function AboutPage({ onNavigatePage, onNavigateToAuth }: AboutPageProps) 
       </section>
 
       {/* 2. MISSION STATEMENT */}
-      <section className="py-20 sm:py-28 bg-[#F5F5F7] px-6 sm:px-8 text-center">
+      <section className="py-20 sm:py-28 px-6 sm:px-8 text-center">
         <div className="max-w-5xl mx-auto space-y-4">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">OUR CORE PURPOSE</span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0D0F13] leading-tight tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
             &ldquo;To remove friction, FX barriers, and opacity from African capital markets.&rdquo;
           </h2>
         </div>
@@ -91,17 +91,17 @@ export function AboutPage({ onNavigatePage, onNavigateToAuth }: AboutPageProps) 
       <section className="py-20 sm:py-28 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#34A87E]">OUR MILESTONES</span>
-          <h2 className="text-3xl lg:text-5xl font-extrabold text-[#0D0F13] tracking-tight">
+          <h2 className="text-3xl lg:text-5xl font-extrabold text-white tracking-tight">
             From vision to $42B+ AUM infrastructure.
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {TIMELINE_EVENTS.map((event, idx) => (
-            <div key={idx} className="bg-[#F5F5F7] rounded-2xl p-6 space-y-3 relative">
+            <div key={idx} className="rounded-2xl p-6 space-y-3 relative">
               <span className="text-base font-extrabold font-mono text-[#D9A94E] block">{event.year}</span>
-              <h3 className="text-base font-bold text-[#0D0F13] tracking-tight">{event.title}</h3>
-              <p className="text-sm text-[#6E737B] leading-relaxed">{event.desc}</p>
+              <h3 className="text-base font-bold text-white tracking-tight">{event.title}</h3>
+              <p className="text-sm text-[#8B98AA] leading-relaxed">{event.desc}</p>
             </div>
           ))}
         </div>
@@ -111,26 +111,26 @@ export function AboutPage({ onNavigatePage, onNavigateToAuth }: AboutPageProps) 
       <AfriQuantXInvestmentBankSection onNavigateToAuth={onNavigateToAuth} />
 
       {/* 4. LEADERSHIP */}
-      <section className="py-20 sm:py-28 bg-[#0D0F13] text-[#F4F1E8] px-6 sm:px-8">
+      <section className="py-20 sm:py-28 text-white px-6 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D9A94E]">EXECUTIVE LEADERSHIP</span>
-            <h2 className="text-3xl lg:text-5xl font-extrabold text-[#F4F1E8] tracking-tight">
+            <h2 className="text-3xl lg:text-5xl font-extrabold text-white tracking-tight">
               Backed by industry pioneers.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {LEADERSHIP.map((leader, idx) => (
-              <div key={idx} className="bg-[#14171F] rounded-2xl p-6 space-y-4 transition-all">
-                <div className="w-14 h-14 rounded-xl bg-[#191D27] flex items-center justify-center font-mono font-bold text-lg text-[#F4F1E8]">
+              <div key={idx} className="rounded-2xl p-6 space-y-4 transition-all">
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center font-mono font-bold text-lg text-[#1769FF]">
                   {leader.initials}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#F4F1E8] tracking-tight">{leader.name}</h3>
+                  <h3 className="text-lg font-bold text-white tracking-tight">{leader.name}</h3>
                   <span className="text-xs font-mono text-[#34A87E] font-bold block mt-1">{leader.role}</span>
                 </div>
-                <p className="text-sm text-[#F4F1E8]/60 leading-relaxed pt-2">{leader.bio}</p>
+                <p className="text-sm text-[#8B98AA] leading-relaxed pt-2">{leader.bio}</p>
               </div>
             ))}
           </div>
@@ -140,8 +140,8 @@ export function AboutPage({ onNavigatePage, onNavigateToAuth }: AboutPageProps) 
       {/* 5. INTERACTIVE OFFICE LOCATIONS */}
       <section className="py-20 sm:py-28 px-6 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#6E737B]">GLOBAL PRESENCE</span>
-          <h2 className="text-3xl lg:text-5xl font-extrabold text-[#0D0F13] tracking-tight">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">GLOBAL PRESENCE</span>
+          <h2 className="text-3xl lg:text-5xl font-extrabold text-white tracking-tight">
             Our Regional Hubs.
           </h2>
         </div>
@@ -151,12 +151,12 @@ export function AboutPage({ onNavigatePage, onNavigateToAuth }: AboutPageProps) 
             <div 
               key={idx}
               onClick={() => setActiveOffice(idx)}
-              className={`p-5 rounded-2xl cursor-pointer transition-all space-y-3 ${ activeOffice === idx ? 'bg-[#0D0F13] text-[#F4F1E8] shadow-xl' : 'bg-[#F5F5F7] text-[#0D0F13]' }`}
+              className={`p-5 rounded-2xl cursor-pointer transition-all space-y-3 ${ activeOffice === idx ? 'bg-[#1769FF]/20 text-white' : 'text-slate-200 hover:bg-white/5' }`}
             >
               <MapPin className={`w-5 h-5 ${activeOffice === idx ? 'text-[#D9A94E]' : 'text-[#34A87E]'}`} />
-              <h4 className="font-bold text-base tracking-tight">{off.city}</h4>
-              <p className={`text-xs ${activeOffice === idx ? 'text-[#F4F1E8]/60' : 'text-[#6E737B]'}`}>{off.address}</p>
-              <p className={`text-xs font-mono ${activeOffice === idx ? 'text-[#34A87E]' : 'text-[#0D0F13]'}`}>{off.phone}</p>
+              <h4 className="font-bold text-base tracking-tight text-white">{off.city}</h4>
+              <p className="text-xs text-[#8B98AA]">{off.address}</p>
+              <p className={`text-xs font-mono ${activeOffice === idx ? 'text-[#34A87E]' : 'text-slate-300'}`}>{off.phone}</p>
             </div>
           ))}
         </div>

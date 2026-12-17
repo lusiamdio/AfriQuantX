@@ -131,16 +131,11 @@ export default function App() {
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(initialLocation.companyId);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [navHistory, setNavHistory] = useState<{ stack: NavEntry[]; index: number }>({
-    stack: [
-      {
-        tab: resolvedInitialTab,
-        landingPage: initialLocation.landingPage,
-        companyId: initialLocation.companyId,
-        path: initialPath,
-      },
-    ],
-    index: 0,
+  const lastNavRef = useRef<NavEntry>({
+    tab: resolvedInitialTab,
+    landingPage: initialLocation.landingPage,
+    companyId: initialLocation.companyId,
+    path: initialPath,
   });
 
   const [userRole, setUserRole] = useState<WorkspaceRole>('investor');
@@ -159,7 +154,6 @@ export default function App() {
       window.history.replaceState(
         {
           aqx: true,
-          idx: 0,
           tab: resolvedInitialTab,
           landingPage: initialLocation.landingPage,
           companyId: initialLocation.companyId,
@@ -213,43 +207,32 @@ export default function App() {
         setSelectedCompanyId(nextCompanyId);
       }
 
-      setNavHistory((prev) => {
-        const current = prev.stack[prev.index];
-        if (
-          !opts?.replace &&
-          current &&
-          current.tab === normalizedTab &&
-          current.landingPage === nextLandingPage &&
-          current.companyId === nextCompanyId &&
-          current.path === nextPath
-        ) {
-          return prev;
-        }
+      const prev = lastNavRef.current;
+      if (
+        !opts?.replace &&
+        prev.tab === normalizedTab &&
+        prev.landingPage === nextLandingPage &&
+        prev.companyId === nextCompanyId &&
+        prev.path === nextPath
+      ) {
+        return;
+      }
 
-        const entry: NavEntry = {
-          tab: normalizedTab,
-          landingPage: nextLandingPage,
-          companyId: nextCompanyId,
-          path: nextPath,
-        };
+      const entry: NavEntry = {
+        tab: normalizedTab,
+        landingPage: nextLandingPage,
+        companyId: nextCompanyId,
+        path: nextPath,
+      };
+      lastNavRef.current = entry;
 
+      if (typeof window !== 'undefined') {
         if (opts?.replace) {
-          const updated = [...prev.stack];
-          updated[prev.index] = entry;
-          if (typeof window !== 'undefined') {
-            window.history.replaceState({ aqx: true, idx: prev.index, ...entry }, '', nextPath);
-          }
-          return { stack: updated, index: prev.index };
+          window.history.replaceState({ aqx: true, ...entry }, '', nextPath);
+        } else {
+          window.history.pushState({ aqx: true, ...entry }, '', nextPath);
         }
-
-        const sliced = prev.stack.slice(0, prev.index + 1);
-        const nextStack = [...sliced, entry];
-        const nextIdx = nextStack.length - 1;
-        if (typeof window !== 'undefined') {
-          window.history.pushState({ aqx: true, idx: nextIdx, ...entry }, '', nextPath);
-        }
-        return { stack: nextStack, index: nextIdx };
-      });
+      }
     },
     [landingPage, selectedCompanyId]
   );
@@ -259,17 +242,17 @@ export default function App() {
     const handlePopState = (event: PopStateEvent) => {
       const state = event.state;
       if (state?.aqx && typeof state.tab === 'string') {
+        const nextLanding = state.landingPage || 'home';
+        const nextCompany = state.companyId ?? null;
         setActiveTabState(state.tab);
-        setLandingPage(state.landingPage || 'home');
-        setSelectedCompanyId(state.companyId ?? null);
-        if (typeof state.idx === 'number') {
-          setNavHistory((prev) => {
-            if (state.idx >= 0 && state.idx < prev.stack.length) {
-              return { ...prev, index: state.idx };
-            }
-            return prev;
-          });
-        }
+        setLandingPage(nextLanding);
+        setSelectedCompanyId(nextCompany);
+        lastNavRef.current = {
+          tab: state.tab,
+          landingPage: nextLanding,
+          companyId: nextCompany,
+          path: state.path || window.location.pathname,
+        };
         return;
       }
 
@@ -280,28 +263,17 @@ export default function App() {
       setActiveTabState(resolved.tab);
       setLandingPage(resolved.landingPage);
       setSelectedCompanyId(resolved.companyId);
+      lastNavRef.current = {
+        tab: resolved.tab,
+        landingPage: resolved.landingPage,
+        companyId: resolved.companyId,
+        path: window.location.pathname,
+      };
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
-
-  const canGoBack = navHistory.index > 0;
-  const canGoForward = navHistory.index < navHistory.stack.length - 1;
-
-  const handleGoBack = useCallback(() => {
-    if (!canGoBack) return;
-    if (typeof window !== 'undefined') {
-      window.history.back();
-    }
-  }, [canGoBack]);
-
-  const handleGoForward = useCallback(() => {
-    if (!canGoForward) return;
-    if (typeof window !== 'undefined') {
-      window.history.forward();
-    }
-  }, [canGoForward]);
 
   const syncFromStorage = () => {
     const identity = getStoredWorkspaceIdentity();
@@ -581,11 +553,6 @@ export default function App() {
   const isPublicExchangePage =
     PUBLIC_TABS.has(activeTab) && activeTab !== 'auth' && activeTab !== 'aqei';
 
-  const currentPath = getPathForTab(activeTab, {
-    companyId: selectedCompanyId,
-    landingPage,
-  });
-
   const renderContent = () => {
     if (!isUserOnboarded) {
       if (isPublicExchangePage) {
@@ -598,10 +565,6 @@ export default function App() {
             onNavigatePage={handleLandingPageChange}
             onNavigateToCompany={handleNavigateToCompany}
             onComplete={handleIntroComplete}
-            canGoBack={canGoBack}
-            canGoForward={canGoForward}
-            onGoBack={handleGoBack}
-            onGoForward={handleGoForward}
           />
         );
       }
@@ -644,86 +607,62 @@ export default function App() {
             onNavigateToDashboard={() => navigateTo('dashboard')}
             onNavigateToAQEI={() => navigateTo('aqei')}
             isAuthenticated={isUserOnboarded}
-            canGoBack={canGoBack}
-            canGoForward={canGoForward}
-            onGoBack={handleGoBack}
-            onGoForward={handleGoForward}
           />
         );
       case 'markets':
         return (
-          <div className="bg-slate-50 rounded-xl">
-            <ExchangeMarketsHub
-              initialMode="markets"
-              onNavigateTab={navigateTo}
-              onSelectCompany={handleNavigateToCompany}
-            />
-          </div>
+          <ExchangeMarketsHub
+            initialMode="markets"
+            onNavigateTab={navigateTo}
+            onSelectCompany={handleNavigateToCompany}
+          />
         );
       case 'trading':
         return (
-          <div className="bg-slate-50 rounded-xl">
-            <ExchangeMarketsHub
-              initialMode="trading"
-              onNavigateTab={navigateTo}
-              onSelectCompany={handleNavigateToCompany}
-            />
-          </div>
+          <ExchangeMarketsHub
+            initialMode="trading"
+            onNavigateTab={navigateTo}
+            onSelectCompany={handleNavigateToCompany}
+          />
         );
       case 'companies':
         return (
-          <div className="bg-slate-50 rounded-xl">
-            <ListedCompaniesDirectory
-              onSelectCompany={handleNavigateToCompany}
-              onNavigateTab={navigateTo}
-            />
-          </div>
+          <ListedCompaniesDirectory
+            onSelectCompany={handleNavigateToCompany}
+            onNavigateTab={navigateTo}
+          />
         );
       case 'ipo-listings':
         return <IPOLaunchHub setActiveTab={navigateTo} />;
       case 'brokers':
-        return (
-          <div className="bg-slate-50 rounded-xl">
-            <BrokerPortal onNavigateTab={navigateTo} />
-          </div>
-        );
+        return <BrokerPortal onNavigateTab={navigateTo} />;
       case 'news':
         return (
-          <div className="bg-slate-50 rounded-xl">
-            <ExchangeNewsAnnouncements
-              setActiveTab={navigateTo}
-              onSelectCompany={handleNavigateToCompany}
-            />
-          </div>
+          <ExchangeNewsAnnouncements
+            setActiveTab={navigateTo}
+            onSelectCompany={handleNavigateToCompany}
+          />
         );
       case 'regulation':
         return (
-          <div className="bg-slate-50 rounded-xl">
-            <ExchangeRegulationHub
-              setActiveTab={navigateTo}
-              onSelectCompany={handleNavigateToCompany}
-            />
-          </div>
+          <ExchangeRegulationHub
+            setActiveTab={navigateTo}
+            onSelectCompany={handleNavigateToCompany}
+          />
         );
       case 'education':
-        return (
-          <div className="bg-slate-50 rounded-xl">
-            <InvestorEducationCenter setActiveTab={navigateTo} />
-          </div>
-        );
+        return <InvestorEducationCenter setActiveTab={navigateTo} />;
       case 'investors':
       case 'esg':
       case 'developers':
       case 'contact':
         return (
-          <div className="bg-slate-50 rounded-xl">
-            <ExchangePortalsHub
-              view={effectiveTab}
-              isAuthenticated={isUserOnboarded}
-              setActiveTab={navigateTo}
-              onSelectCompany={handleNavigateToCompany}
-            />
-          </div>
+          <ExchangePortalsHub
+            view={effectiveTab}
+            isAuthenticated={isUserOnboarded}
+            setActiveTab={navigateTo}
+            onSelectCompany={handleNavigateToCompany}
+          />
         );
       case 'dashboard':
         return (
@@ -787,14 +726,14 @@ export default function App() {
         return (
           <CompanyProfile
             companyId={selectedCompanyId}
-            onBack={canGoBack ? handleGoBack : () => navigateTo('marketplace')}
+            onBack={() => navigateTo('marketplace')}
             setActiveTab={navigateTo}
           />
         );
       case 'company-onboarding':
         return (
           <CompanyOnboarding
-            onBack={canGoBack ? handleGoBack : () => navigateTo('marketplace')}
+            onBack={() => navigateTo('marketplace')}
             setActiveTab={navigateTo}
           />
         );
@@ -886,7 +825,7 @@ export default function App() {
       );
     }
     if (activeTab === 'admin' && isUserOnboarded && userRole === 'admin') {
-      return <AdminPanel onExit={canGoBack ? handleGoBack : () => navigateTo('dashboard')} />;
+      return <AdminPanel onExit={() => navigateTo('dashboard')} />;
     }
 
     if (isLandingRoute || (!isUserOnboarded && isPublicExchangePage)) {
@@ -904,11 +843,6 @@ export default function App() {
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         isAuthenticated={isUserOnboarded}
-        currentPath={currentPath}
-        canGoBack={canGoBack}
-        canGoForward={canGoForward}
-        onGoBack={handleGoBack}
-        onGoForward={handleGoForward}
       >
         {renderContent()}
       </Layout>

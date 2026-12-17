@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { BiometricAuthModal } from './BiometricAuthModal';
 import { CORPORATE_ACTIONS_CALENDAR, LISTED_SECURITIES, type ListingSegment } from '../lib/exchangeData';
+import { useExecutionPlan, type ExecutionPlanId } from '../lib/executionPlans';
+import { PlanCheckoutModal } from './PlanCheckoutModal';
 
 const LISTING_SEGMENTS: Array<{
   segment: ListingSegment;
@@ -202,6 +204,8 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
   const [isSubmittingBid, setIsSubmittingBid] = useState(false);
   const [bidReceipt, setBidReceipt] = useState<any>(null);
   const [isBioModalOpen, setIsBioModalOpen] = useState(false);
+  const { plan, isUnlocked } = useExecutionPlan();
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
   const [allotmentNotice, setAllotmentNotice] = useState<string | null>(null);
   const [vdrNotice, setVdrNotice] = useState<string | null>(null);
 
@@ -228,7 +232,13 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
   const totalBidValue = bidPrice * bidShares;
 
+  const isPriorityTranche = selectedTranche !== 'Retail Public Tranche';
+
   const handlePlaceBid = () => {
+    if (isPriorityTranche && !isUnlocked('plus')) {
+      setCheckoutPlanId('plus');
+      return;
+    }
     setIsBioModalOpen(true);
   };
 
@@ -269,28 +279,40 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
   return (
     <div className="space-y-3 pb-5">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 p-3.5 rounded-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFFFFF]/5 blur-[90px] pointer-events-none"/>
-        
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3.5 relative overflow-hidden">
         <div className="space-y-2 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFFFFF]/10 rounded-full text-xs font-mono text-[#FFFFFF]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#00B88A]">
             <Rocket className="w-3.5 h-3.5"/>
-            <span>Primary Capital Markets & IPO Bookbuilding</span>
+            <span>
+              Primary Capital Markets &amp; IPO Bookbuilding · {plan.name} Execution (
+              {isUnlocked('plus') ? 'Pre-IPO Seed Priority Unlocked' : 'Retail Public Tranche Only'}
+              )
+            </span>
           </div>
           
-          <p className="text-sm text-zinc-400 w-full">
+          <p className="text-sm text-zinc-300 w-full">
             Syndication, price discovery, tranche allotment, and DvP clearing across African exchanges.
           </p>
         </div>
 
         {/* Global IPO KPI Block */}
-        <div className="flex items-center gap-3 relative z-10">
-          <div className="bg-black/60 rounded-lg p-3.5 text-center min-w-[120px]">
-            <span className="text-[10px] font-mono text-zinc-500 uppercase block">Active Bookbuilds</span>
+        <div className="flex items-center gap-4 relative z-10">
+          {!isUnlocked('plus') && (
+            <button
+              type="button"
+              onClick={() => setCheckoutPlanId('plus')}
+              className="text-xs font-semibold text-amber-400 hover:text-white flex items-center gap-1 cursor-pointer"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              Unlock Pre-IPO Seed Access (Plus)
+            </button>
+          )}
+          <div className="p-2 text-center min-w-[110px]">
+            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Active Bookbuilds</span>
             <span className="text-lg font-mono font-black text-[#FFFFFF]">3 Live</span>
           </div>
-          <div className="bg-black/60 rounded-lg p-3.5 text-center min-w-[130px]">
-            <span className="text-[10px] font-mono text-zinc-500 uppercase block">Pipeline Capital</span>
+          <div className="p-2 text-center min-w-[120px]">
+            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Pipeline Capital</span>
             <span className="text-lg font-mono font-black text-white">ZAR 12.4B</span>
           </div>
         </div>
@@ -304,14 +326,11 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             <div
               key={deal.id}
               onClick={() => { setSelectedIpo(deal); setBidReceipt(null); }}
-              className={`p-3 rounded-lg transition-all cursor-pointer relative overflow-hidden group bg-white/[0.03] ${ isSelected ?'bg-neutral-950 shadow-[0_0_30px_rgba(212,175,55,0.15)]' : 'bg-black'}`}
+              className={`p-3 rounded-lg transition-all cursor-pointer relative overflow-hidden group ${ isSelected ? 'bg-white/10' : 'hover:bg-white/5'}`}
             >
-              {isSelected && (
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFFFFF]/10 blur-[30px]"/>
-              )}
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/5 text-zinc-300">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded text-zinc-300">
                     {deal.exchange}
                   </span>
                   <h3 className="text-base font-bold text-white mt-1.5 group-hover:text-[#FFFFFF] transition-colors">
@@ -320,7 +339,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   <span className="text-xs font-mono text-[#FFFFFF]">{deal.ticker}</span>
                 </div>
                 <div className="text-right">
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${ deal.status ==='active_bookbuild'?'bg-emerald-500/10 text-emerald-400 ': deal.status ==='allotment_pending'?'bg-amber-500/10 text-amber-400 ' : 'bg-white/5 text-zinc-400'}`}>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${ deal.status ==='active_bookbuild'?'text-emerald-400': deal.status ==='allotment_pending'?'text-amber-400' : 'text-zinc-400'}`}>
                     {deal.status.replace('_','')}
                   </span>
                   <div className="text-xs font-mono text-zinc-400 mt-1 flex items-center justify-end gap-1">
@@ -339,7 +358,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   <span className="text-zinc-500">Total Bids in Book</span>
                   <span className="text-[#FFFFFF] font-extrabold">{deal.oversubscriptionRatio}x ({((deal.totalBidsValue)/1000000000).toFixed(2)}B)</span>
                 </div>
-                <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                   <div 
                     className="bg-[#FFFFFF] h-full rounded-full transition-all duration-500"
                     style={{ width:`${Math.min(100, (deal.oversubscriptionRatio / 5) * 100)}%`}}
@@ -365,8 +384,8 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
               transition={{ duration: 0.2 }}
               className="w-full lg:w-64 shrink-0 overflow-hidden"
             >
-              <div className="bg-neutral-900/80 rounded-lg p-3 space-y-3 shadow-xl backdrop-blur-md">
-                <div className="flex items-center justify-between px-2 py-1.5 pb-2.5 bg-white/[0.03]">
+              <div className="p-3 space-y-3">
+                <div className="flex items-center justify-between px-2 py-1.5 pb-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"/>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">
@@ -375,7 +394,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   </div>
                   <button
                     onClick={() => setIsSubMenuOpen(false)}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-300 hover:text-white transition-colors cursor-pointer"
                     title="Hide Sub-Menu"
                     aria-label="Hide Sub-Menu"
                   >
@@ -398,7 +417,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                       <button
                         key={tab.id}
                         onClick={() => setActiveInternalTab(tab.id as any)}
-                        className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer ${ isActive ?'bg-white text-black shadow-lg shadow-white/10' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                        className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer ${ isActive ?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
                       >
                         <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${isActive ?'text-black' : 'text-zinc-400'}`} />
                         <div className="min-w-0 flex-1">
@@ -414,7 +433,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   })}
                 </nav>
 
-                <div className="pt-2.5 px-2 bg-white/[0.03]">
+                <div className="pt-2.5 px-2">
                   <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
                     <span className="flex items-center gap-1.5 text-emerald-400">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"/>
@@ -434,7 +453,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             >
               <button
                 onClick={() => setIsSubMenuOpen(true)}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-neutral-900/80 text-zinc-300 hover:text-white hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-all shadow-xl cursor-pointer group"
+                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 text-zinc-200 hover:text-white hover:bg-white/15 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer group"
                 title="Show Sub-Menu"
               >
                 <PanelLeftOpen className="w-4 h-4 text-emerald-400 group-hover:text-white transition-colors"/>
@@ -452,7 +471,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
           {/* Left 2 Cols: Live Demand Discovery Curve & Tranche Stats */}
           <div className="lg:col-span-2 space-y-3">
             {/* Price Discovery Curve Table */}
-            <div className="bg-neutral-950 rounded-lg p-3 space-y-4">
+            <div className="p-3 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -489,13 +508,13 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                       return (
                         <tr 
                           key={idx}
-                          className={`hover:bg-white/[0.02] transition-colors cursor-pointer ${ isSelectedPrice ?'bg-[#FFFFFF]/10' : ''}`}
+                          className={`hover:bg-white/[0.02] transition-colors cursor-pointer ${ isSelectedPrice ?'bg-white/10' : ''}`}
                           onClick={() => setBidPrice(step.price)}
                         >
                           <td className="py-1.5 px-3 font-bold text-white">
                             {selectedIpo.priceRange.currency} {step.price.toFixed(2)}
                             {step.price === selectedIpo.priceRange.max && (
-                              <span className="ml-2 text-[9px] bg-emerald-500/10 text-emerald-400 px-1.5 py-0.5 rounded">
+                              <span className="ml-2 text-[9px] text-emerald-400 px-1.5 py-0.5">
                                 Strike Top
                               </span>
                             )}
@@ -520,7 +539,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                           <td className="py-1.5 px-3 text-right">
                             <button
                               onClick={() => setBidPrice(step.price)}
-                              className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase transition-all ${ isSelectedPrice ?'bg-[#FFFFFF] text-black font-black' : 'bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white'}`}
+                              className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase transition-all ${ isSelectedPrice ?'bg-[#FFFFFF] text-black font-black' : 'bg-white/10 text-zinc-200 hover:bg-white/15 hover:text-white'}`}
                             >
                               {isSelectedPrice ? 'Selected' : 'Bid at Price'}
                             </button>
@@ -535,7 +554,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
             {/* Tranche Allocation & Anchor Investors Breakdown */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-neutral-950 rounded-lg p-3 space-y-3">
+              <div className="p-3 space-y-3">
                 <h4 className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-2">
                   <Layers className="w-3.5 h-3.5 text-[#FFFFFF]"/> Tranche Distribution
                 </h4>
@@ -546,7 +565,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                         <span className="text-white font-medium">{tranche.name}</span>
                         <span className="text-[#FFFFFF] font-mono font-bold">{tranche.coverage}x ({tranche.targetPercent}%)</span>
                       </div>
-                      <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                         <div 
                           className="bg-[#FFFFFF] h-full rounded-full"
                           style={{ width:`${Math.min(100, (tranche.coverage / 5) * 100)}%`}}
@@ -557,7 +576,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 </div>
               </div>
 
-              <div className="bg-neutral-950 rounded-lg p-3 space-y-3">
+              <div className="p-3 space-y-3">
                 <h4 className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400"/> Confirmed Anchor Investors
                 </h4>
@@ -575,15 +594,14 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
           {/* Right Col: Interactive Institutional Bid Ticket */}
           <div className="space-y-3">
-            <div className="bg-neutral-950 rounded-lg p-3.5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFFFFF]/10 blur-[40px] pointer-events-none"/>
+            <div className="p-3.5 relative overflow-hidden">
 
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <Send className="w-4 h-4 text-[#FFFFFF]"/>
                   Institutional Bid Entry
                 </h3>
-                <span className="text-[10px] font-mono bg-white/5 px-2 py-0.5 rounded text-zinc-400">
+                <span className="text-[10px] font-mono text-zinc-400">
                   {selectedIpo.ticker}
                 </span>
               </div>
@@ -596,10 +614,10 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   <select
                     value={selectedTranche}
                     onChange={(e) => setSelectedTranche(e.target.value)}
-                    className="w-full bg-black rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none"
                   >
                     {selectedIpo.tranches.map((t, idx) => (
-                      <option key={idx} value={t.name}>{t.name} ({t.targetPercent}%)</option>
+                      <option key={idx} value={t.name} className="bg-[#0B1A30]">{t.name} ({t.targetPercent}%)</option>
                     ))}
                   </select>
                 </div>
@@ -608,13 +626,13 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => { setBidType('limit'); setBidPrice(selectedIpo.priceRange.max); }}
-                    className={`py-2 rounded-xl text-xs font-mono uppercase transition-all ${ bidType ==='limit'?'bg-[#FFFFFF] text-black font-bold' : 'bg-black text-zinc-400'}`}
+                    className={`py-2 rounded-xl text-xs font-mono uppercase transition-all ${ bidType ==='limit'?'bg-[#FFFFFF] text-black font-bold' : 'bg-white/10 text-zinc-300'}`}
                   >
                     Limit Price
                   </button>
                   <button
                     onClick={() => { setBidType('market_strike'); setBidPrice(selectedIpo.priceRange.max); }}
-                    className={`py-2 rounded-xl text-xs font-mono uppercase transition-all ${ bidType ==='market_strike'?'bg-[#FFFFFF] text-black font-bold' : 'bg-black text-zinc-400'}`}
+                    className={`py-2 rounded-xl text-xs font-mono uppercase transition-all ${ bidType ==='market_strike'?'bg-[#FFFFFF] text-black font-bold' : 'bg-white/10 text-zinc-300'}`}
                   >
                     Strike Cut-Off
                   </button>
@@ -634,7 +652,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                     value={bidPrice}
                     onChange={(e) => setBidPrice(parseFloat(e.target.value) || selectedIpo.priceRange.min)}
                     disabled={bidType === 'market_strike'}
-                    className="w-full bg-black rounded-xl px-3 py-2.5 text-sm font-mono font-bold text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2.5 text-sm font-mono font-bold text-white focus:outline-none"
                   />
                 </div>
 
@@ -650,12 +668,12 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                     min="1000"
                     value={bidShares}
                     onChange={(e) => setBidShares(parseInt(e.target.value) || 1000)}
-                    className="w-full bg-black rounded-xl px-3 py-2.5 text-sm font-mono font-bold text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2.5 text-sm font-mono font-bold text-white focus:outline-none"
                   />
                 </div>
 
                 {/* Total Bid Commitment Summary */}
-                <div className="bg-black/60 rounded-xl p-3.5 space-y-2">
+                <div className="p-3.5 space-y-2">
                   <div className="flex justify-between text-xs font-mono">
                     <span className="text-zinc-400">Total Commitment:</span>
                     <span className="text-white font-bold">{selectedIpo.priceRange.currency} {totalBidValue.toLocaleString()}</span>
@@ -674,10 +692,14 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 <button
                   onClick={handlePlaceBid}
                   disabled={isSubmittingBid}
-                  className="w-full py-3.5 bg-[#FFFFFF] text-black font-extrabold text-xs uppercase tracking-widest rounded-xl hover:bg-[#E4E4E7] transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(212,175,55,0.3)] cursor-pointer"
+                  className="w-full py-3.5 bg-[#FFFFFF] text-black font-extrabold text-xs uppercase tracking-widest rounded-xl hover:bg-[#E4E4E7] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Lock className="w-4 h-4"/>
-                  <span>Sign & Submit Institutional Bid</span>
+                  <span>
+                    {isPriorityTranche && !isUnlocked('plus')
+                      ? 'Unlock Priority Seed & QIB Tranches (Plus)'
+                      : 'Sign & Submit Institutional Bid'}
+                  </span>
                 </button>
               </div>
 
@@ -686,7 +708,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 p-4 rounded-xl bg-emerald-500/10 text-left space-y-1.5"
+                  className="mt-4 p-4 text-left space-y-1.5"
                 >
                   <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-bold font-mono uppercase">
                     <CheckCircle2 className="w-4 h-4"/> Bid Booked Successfully
@@ -706,7 +728,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
       {/* Tab 2: Algorithmic Allotment & DvP Engine */}
       {activeTab === 'allotment' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <div className="p-3.5 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -731,7 +753,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   } : d));
                   setAllotmentNotice(`Pro-rata allotment & DvP escrow netting recalculated at ${ts}.`);
                 }}
-                className="px-4 py-2 bg-white/5 text-white text-xs font-mono uppercase rounded-xl transition-all cursor-pointer"
+                className="px-4 py-2 bg-white/10 text-white text-xs font-mono uppercase rounded-xl transition-all cursor-pointer hover:bg-white/15"
               >
                 Recalculate Allocation
               </button>
@@ -739,32 +761,32 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
           </div>
 
           {allotmentNotice && (
-            <div role="status" className="p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between">
+            <div role="status" className="p-3 text-emerald-300 text-xs font-mono flex items-center justify-between">
               <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4"/> {allotmentNotice}</span>
               <button type="button" onClick={() => setAllotmentNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
             </div>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Total Issue Size</span>
               <div className="text-base font-mono font-bold text-white mt-1">
                 {(selectedIpo.targetRaiseNum / selectedIpo.priceRange.max).toLocaleString()} Shares
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Cut-Off Strike Price</span>
               <div className="text-base font-mono font-bold text-[#FFFFFF] mt-1">
                 {selectedIpo.priceRange.currency} {selectedIpo.priceRange.max.toFixed(2)}
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Allotment Ratio</span>
               <div className="text-base font-mono font-bold text-emerald-400 mt-1">
                 {(100 / selectedIpo.oversubscriptionRatio).toFixed(1)}% Pro-Rata
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Clearing Cycle</span>
               <div className="text-base font-mono font-bold text-white mt-1">
                 T+2 Atomic DvP
@@ -773,9 +795,9 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
           </div>
 
           {/* Allotment Preview Table */}
-          <div className="rounded-xl overflow-hidden bg-white/[0.03]">
+          <div className="overflow-hidden">
             <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-black text-zinc-400 uppercase text-[10px]">
+              <thead className="text-zinc-400 uppercase text-[10px]">
                 <tr>
                   <th className="px-2 py-1.5">Subscriber Category</th>
                   <th className="px-2 py-1.5">Total Bid Value</th>
@@ -785,7 +807,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   <th className="px-2 py-1.5 text-right">CSD Status</th>
                 </tr>
               </thead>
-              <tbody className="bg-neutral-950">
+              <tbody>
                 {selectedIpo.tranches.map((tranche, idx) => (
                   <tr key={idx}>
                     <td className="px-2 py-1.5 font-bold text-white">{tranche.name}</td>
@@ -794,7 +816,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                     <td className="px-2 py-1.5 text-white font-bold">{Math.round(tranche.allocatedValue / selectedIpo.priceRange.max).toLocaleString()}</td>
                     <td className="px-2 py-1.5 text-zinc-400">{selectedIpo.priceRange.currency} {(tranche.subscribedValue - tranche.allocatedValue).toLocaleString()}</td>
                     <td className="px-2 py-1.5 text-right">
-                      <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold">
+                      <span className="text-[10px] text-emerald-400 font-bold">
                         DvP Match Ready
                       </span>
                     </td>
@@ -809,7 +831,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
       {/* Tab 3: Virtual Data Room & Prospectus */}
       {activeTab === 'vdr' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <div className="lg:col-span-2 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="lg:col-span-2 p-3.5 space-y-4">
             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <FileText className="w-5 h-5 text-[#FFFFFF]"/>
               Regulatory Prospectus & Financial VDR
@@ -825,7 +847,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 { title: 'Independent Competent Persons Valuation Report', size: '22.1 MB', pages: '140 Pages', date: 'July 2026' },
                 { title: 'Board Governance, ESG & AfCFTA Trade Impact Assessment', size: '5.4 MB', pages: '48 Pages', date: 'June 2026' }
               ].map((doc, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3.5 bg-black rounded-xl transition-all">
+                <div key={idx} className="flex items-center justify-between p-3.5 transition-all">
                   <div className="flex items-center gap-3">
                     <FileText className="w-5 h-5 text-[#FFFFFF]"/>
                     <div>
@@ -855,7 +877,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                       URL.revokeObjectURL(url);
                       setVdrNotice(`Downloaded verified copy: ${doc.title}`);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 text-white rounded-lg text-xs font-mono cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/15 text-white rounded-lg text-xs font-mono cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5"/>
                     <span>Download</span>
@@ -865,14 +887,14 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             </div>
 
             {vdrNotice && (
-              <div role="status" className="p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between">
+              <div role="status" className="p-3 text-emerald-300 text-xs font-mono flex items-center justify-between">
                 <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4"/> {vdrNotice}</span>
                 <button type="button" onClick={() => setVdrNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
               </div>
             )}
           </div>
 
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="p-3.5 space-y-4">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400"/>
               Cryptographic VDR Access Audit
@@ -880,7 +902,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             <p className="text-xs text-zinc-400">
               Every document view is digitally watermarked with your session ID.
             </p>
-            <div className="bg-black p-3.5 rounded-xl space-y-2 text-[11px] font-mono">
+            <div className="p-3.5 space-y-2 text-[11px] font-mono">
               <div className="text-zinc-400">Watermark: <span className="text-white">Alex Investor (alex.investor@afriquantx.com)</span></div>
               <div className="text-zinc-400">IP Node: <span className="text-white">102.182.44.12 (Johannesburg)</span></div>
               <div className="text-zinc-400">Digital Seal: <span className="text-[#FFFFFF]">SHA256-VDR-788092B</span></div>
@@ -891,7 +913,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
       {/* Tab 4: Syndicate Underwriting Console */}
       {activeTab === 'pipeline' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <div className="p-3.5 space-y-3">
           <div>
             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <Landmark className="w-5 h-5 text-[#FFFFFF]"/>
@@ -904,7 +926,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {selectedIpo.leadUnderwriters.map((bank, idx) => (
-              <div key={idx} className="bg-black rounded-xl p-4 space-y-2">
+              <div key={idx} className="p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-[#FFFFFF] uppercase">{idx === 0 ?'Lead Left Global Coordinator' : 'Joint Bookrunner'}</span>
                   <Award className="w-4 h-4 text-[#FFFFFF]"/>
@@ -922,7 +944,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
       {/* Tab 5: 6 Exchange Listing Segments, Eligibility & Fee Estimator */}
       {activeTab === 'segments' && (
         <div className="space-y-4">
-          <div className="bg-neutral-950 rounded-lg p-4 space-y-4">
+          <div className="p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-bold text-white">Six Regulated Exchange Listing Segments</h3>
@@ -936,7 +958,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   type="button"
                   onClick={() => setSelectedSegmentTab(seg.segment)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                    selectedSegmentTab === seg.segment ? 'bg-white text-black' : 'bg-white/5 text-zinc-300 hover:bg-white/10'
+                    selectedSegmentTab === seg.segment ? 'bg-white text-black' : 'bg-white/10 text-zinc-300 hover:bg-white/15'
                   }`}
                 >
                   {seg.segment}
@@ -947,7 +969,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
               const activeSeg = LISTING_SEGMENTS.find((s) => s.segment === selectedSegmentTab) || LISTING_SEGMENTS[0];
               const segIssuers = LISTED_SECURITIES.filter((sec) => sec.segment === activeSeg.segment);
               return (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-black rounded-xl p-4 text-xs">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 text-xs">
                   <div className="space-y-2">
                     <div className="text-sm font-bold text-white">{activeSeg.segment}</div>
                     <p className="text-zinc-400">{activeSeg.highlight}</p>
@@ -980,23 +1002,23 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             })()}
           </div>
 
-          <div className="bg-neutral-950 rounded-lg p-4 space-y-3">
+          <div className="p-4 space-y-3">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider">Company Listing Eligibility Assessment</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
                 <label className="text-zinc-400 block mb-1">Estimated Market Cap / Size ($M)</label>
-                <input type="number" value={eligMarketCapM} onChange={(e) => setEligMarketCapM(Number(e.target.value) || 0)} className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono" />
+                <input type="number" value={eligMarketCapM} onChange={(e) => setEligMarketCapM(Number(e.target.value) || 0)} className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none" />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Audited Financial Years</label>
-                <input type="number" value={eligYearsAudited} onChange={(e) => setEligYearsAudited(Number(e.target.value) || 0)} className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono" />
+                <input type="number" value={eligYearsAudited} onChange={(e) => setEligYearsAudited(Number(e.target.value) || 0)} className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none" />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Planned Public Free Float (%)</label>
-                <input type="number" value={eligFloatPct} onChange={(e) => setEligFloatPct(Number(e.target.value) || 0)} className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono" />
+                <input type="number" value={eligFloatPct} onChange={(e) => setEligFloatPct(Number(e.target.value) || 0)} className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none" />
               </div>
             </div>
-            <div className="rounded-lg bg-emerald-500/10 p-3 text-xs text-emerald-300 font-mono">
+            <div className="p-3 text-xs text-emerald-300 font-mono">
               Recommended Track:{' '}
               <strong className="text-white">
                 {eligMarketCapM >= 50 && eligYearsAudited >= 3 && eligFloatPct >= 20
@@ -1032,7 +1054,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
               ]);
               setNewListingForm({ company: '', segment: 'SME Growth Market', targetUsdM: '15', sponsor: 'Standard Bank Securities & CIB' });
             }}
-            className="bg-neutral-950 rounded-lg p-4 space-y-3 text-xs"
+            className="p-4 space-y-3 text-xs"
           >
             <h3 className="text-base font-bold text-white">Submit New Listing / IPO Application</h3>
             <div>
@@ -1043,7 +1065,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 value={newListingForm.company}
                 onChange={(e) => setNewListingForm((f) => ({ ...f, company: e.target.value }))}
                 placeholder="e.g. Rift Valley Clean Power Plc"
-                className="w-full bg-black rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -1052,10 +1074,10 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 <select
                   value={newListingForm.segment}
                   onChange={(e) => setNewListingForm((f) => ({ ...f, segment: e.target.value as ListingSegment }))}
-                  className="w-full bg-black rounded-lg px-3 py-2 text-white"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 >
                   {LISTING_SEGMENTS.map((s) => (
-                    <option key={s.segment} value={s.segment}>{s.segment}</option>
+                    <option key={s.segment} value={s.segment} className="bg-[#0B1A30]">{s.segment}</option>
                   ))}
                 </select>
               </div>
@@ -1065,7 +1087,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                   type="number"
                   value={newListingForm.targetUsdM}
                   onChange={(e) => setNewListingForm((f) => ({ ...f, targetUsdM: e.target.value }))}
-                  className="w-full bg-black rounded-lg px-3 py-2 text-white font-mono"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
                 />
               </div>
             </div>
@@ -1075,7 +1097,7 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
                 type="text"
                 value={newListingForm.sponsor}
                 onChange={(e) => setNewListingForm((f) => ({ ...f, sponsor: e.target.value }))}
-                className="w-full bg-black rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
             </div>
             <button type="submit" className="w-full py-2.5 rounded-lg bg-white text-black font-bold uppercase tracking-wider cursor-pointer">
@@ -1083,21 +1105,21 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
             </button>
           </form>
 
-          <div className="bg-neutral-950 rounded-lg p-4 space-y-3 text-xs">
+          <div className="p-4 space-y-3 text-xs">
             <h3 className="text-base font-bold text-white">Listing Application Tracker & Upcoming Calendar</h3>
             <div className="space-y-2">
               {listingApplications.map((app) => (
-                <div key={app.id} className="bg-black rounded-lg p-3 flex items-center justify-between">
+                <div key={app.id} className="p-3 flex items-center justify-between">
                   <div>
                     <div className="font-mono text-zinc-400">{app.id} · {app.submitted}</div>
                     <div className="font-bold text-white mt-0.5">{app.company}</div>
                     <div className="text-zinc-400">{app.segment} · ${app.targetUsdM}M Target</div>
                   </div>
-                  <span className="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 font-semibold">{app.status}</span>
+                  <span className="text-emerald-400 font-semibold">{app.status}</span>
                 </div>
               ))}
             </div>
-            <div className="pt-2 border-t border-white/10 space-y-1.5">
+            <div className="pt-2 space-y-1.5">
               <div className="font-semibold text-zinc-400">Upcoming IPO & Listing Dates</div>
               {CORPORATE_ACTIONS_CALENDAR.slice(0, 3).map((ev) => (
                 <div key={ev.id} className="flex justify-between text-zinc-300">
@@ -1124,6 +1146,15 @@ export function IPOLaunchHub({ setActiveTab }: { setActiveTab?: (tab: string) =>
           executeConfirmedBid();
         }}
         onCancel={() => setIsBioModalOpen(false)}
+      />
+
+      <PlanCheckoutModal
+        isOpen={Boolean(checkoutPlanId)}
+        initialPlanId={checkoutPlanId || 'plus'}
+        onClose={() => setCheckoutPlanId(null)}
+        onActivated={() => {
+          setIsBioModalOpen(true);
+        }}
       />
     </div>
   );

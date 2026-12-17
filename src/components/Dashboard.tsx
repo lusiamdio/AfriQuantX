@@ -18,13 +18,14 @@ import {
   Rocket,
   ShieldCheck,
   Calculator,
+  Lock,
+  Sparkles,
 } from 'lucide-react';
 import {
   AreaChart,
   Area,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
@@ -36,6 +37,8 @@ import {
   type InvestorIdentity,
   type WorkspaceRole,
 } from '../lib/roleAccess';
+import { useExecutionPlan, type ExecutionPlanId } from '../lib/executionPlans';
+import { PlanCheckoutModal } from './PlanCheckoutModal';
 
 interface DashboardProps {
   setActiveTab: (tab: string) => void;
@@ -89,6 +92,9 @@ export function Dashboard({
     insiderActivity: true,
   });
   const [totalBalance, setTotalBalance] = useState(124500);
+  const { plan, isUnlocked } = useExecutionPlan();
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
+  const [planServiceNotice, setPlanServiceNotice] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchMarketData = async () => {
@@ -171,11 +177,37 @@ export function Dashboard({
     const posMeta = getCompanyPositionMeta(companyPosition);
     const isHedgeFund = posMeta.id === 'HEDGE_FUND';
 
+    const activeServices: Array<{
+      id: string;
+      label: string;
+      detail: string;
+      requiredPlan: ExecutionPlanId;
+      targetTab: string;
+    }> = [
+      { id: 'fx', label: `FX Execution (${plan.entitlements.fxLabel})`, detail: 'Cross-border settlement', requiredPlan: 'standard', targetTab: 'market-forex' },
+      { id: 'cards', label: 'Disposable & Custom Cards', detail: 'Plus+ · Single-use numbers', requiredPlan: 'plus', targetTab: 'wallet' },
+      { id: 'preipo', label: 'Pre-IPO Seed Priority', detail: 'Plus+ · Early bookbuilding', requiredPlan: 'plus', targetTab: 'ipo-launch' },
+      { id: 'algo', label: 'AI Quant & Algorithmic Desk', detail: 'Premium+ · Smart routing', requiredPlan: 'premium', targetTab: 'algo-trading' },
+      { id: 'metal', label: '18g Metal Card & 1.0% Cashback', detail: 'Metal+ · Corporate card & broker routing', requiredPlan: 'metal', targetTab: 'brokers' },
+      { id: 'ultra', label: 'Ultra Platinum, Lounge & $250k Shield', detail: 'Ultra · Institutional treasury syndicates', requiredPlan: 'ultra', targetTab: 'issuer-dashboard' },
+    ];
+
     return (
-      <div className="space-y-3 text-slate-100 w-full">
+      <div className="space-y-4 text-slate-100 w-full">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] text-sky-400 font-medium">{posMeta.label}</span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-[11px] text-sky-400 font-medium">{posMeta.label}</span>
+            <span className="text-[11px] font-mono text-[#00B88A]">
+              Execution Tier: {plan.name} ({plan.priceLabel}/mo) · Block Limit ${(plan.entitlements.maxBlockTradeZeroCommUsd / 1000000 >= 1 ? `${(plan.entitlements.maxBlockTradeZeroCommUsd / 1000000).toFixed(1)}M` : `${(plan.entitlements.maxBlockTradeZeroCommUsd / 1000).toFixed(0)}k`)}
+            </span>
+          </div>
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => setCheckoutPlanId(plan.id)}
+              className="px-3 py-1.5 rounded-lg text-sky-400 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Change Plan
+            </button>
             <button
               onClick={() => setActiveTab('tokenisation-hub')}
               className="px-3 py-1.5 rounded-lg bg-white text-slate-950 text-xs font-semibold hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -184,31 +216,64 @@ export function Dashboard({
             </button>
             <button
               onClick={() => setActiveTab('issuer-dashboard')}
-              className="px-3 py-1.5 rounded-lg bg-[#121723] text-white text-xs font-semibold hover:bg-[#192030] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#1769FF] text-white text-xs font-semibold hover:bg-[#2a77ff] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isHedgeFund ? 'Open Fund Console' : 'Open Issuer Console'}
             </button>
           </div>
         </div>
 
+        {/* Execution Tier Privileges Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 py-2">
+          {activeServices.map((svc) => {
+            const unlocked = isUnlocked(svc.requiredPlan);
+            return (
+              <button
+                key={svc.id}
+                type="button"
+                onClick={() => {
+                  if (unlocked) {
+                    setActiveTab(svc.targetTab);
+                  } else {
+                    setCheckoutPlanId(svc.requiredPlan);
+                  }
+                }}
+                className="p-2.5 rounded-lg hover:bg-white/[0.03] transition-colors text-left cursor-pointer flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <p className={`text-xs font-semibold truncate ${unlocked ? 'text-white' : 'text-slate-400'}`}>{svc.label}</p>
+                  <p className="text-[11px] text-[#8B98AA] truncate">{svc.detail}</p>
+                </div>
+                {unlocked ? (
+                  <CheckCircle2 className="w-4 h-4 text-[#00B88A] shrink-0" />
+                ) : (
+                  <span className="text-[10px] font-mono text-amber-400 flex items-center gap-1 shrink-0">
+                    <Lock className="w-3 h-3" /> Unlock
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Key Institutional Metrics Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-lg bg-[#0D111A] p-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-2">
+          <div className="py-2">
             <p className="text-[11px] text-slate-400">{isHedgeFund ?'Fund AUM Committed (DEMO)':'Capital Raised (DEMO)'}</p>
             <p className="text-lg font-bold font-mono text-white tabular-nums mt-1">$2,450,000</p>
             <p className="text-[11px] text-emerald-400 mt-1 font-mono tabular-nums">98.0% of target mandate</p>
           </div>
-          <div className="rounded-lg bg-[#0D111A] p-3.5">
+          <div className="py-2">
             <p className="text-[11px] text-slate-400">{isHedgeFund ?'Verified LP Allocators':'Allowlisted Investors'}</p>
             <p className="text-lg font-bold font-mono text-white tabular-nums mt-1">48</p>
             <p className="text-[11px] text-slate-400 mt-1">KYC Tier 2 & Institutional KYB</p>
           </div>
-          <div className="rounded-lg bg-[#0D111A] p-3.5">
+          <div className="py-2">
             <p className="text-[11px] text-slate-400">Compliance Readiness</p>
             <p className="text-lg font-bold font-mono text-emerald-400 tabular-nums mt-1">92%</p>
             <p className="text-[11px] text-slate-400 mt-1">SPV Deed · UBO Registry Verified</p>
           </div>
-          <div className="rounded-lg bg-[#0D111A] p-3.5">
+          <div className="py-2">
             <p className="text-[11px] text-slate-400">Next Payout Cycle</p>
             <p className="text-lg font-bold font-mono text-white tabular-nums mt-1">$84,200</p>
             <p className="text-[11px] text-slate-400 mt-1">Quarterly Pro-Rata Scheduled</p>
@@ -216,10 +281,10 @@ export function Dashboard({
         </div>
 
         {/* Company Quick Workflows */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-2">
           <button
             onClick={() => setActiveTab('tokenisation-hub')}
-            className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors text-left cursor-pointer group"
+            className="py-2 text-left cursor-pointer group transition-opacity hover:opacity-80"
           >
             <Layers className="w-4 h-4 text-sky-400 mb-2"/>
             <p className="text-xs font-semibold text-white group-hover:text-sky-300 transition-colors">Tokenisation Hub</p>
@@ -227,7 +292,7 @@ export function Dashboard({
           </button>
           <button
             onClick={() => setActiveTab('ipo-launch')}
-            className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors text-left cursor-pointer group"
+            className="py-2 text-left cursor-pointer group transition-opacity hover:opacity-80"
           >
             <Rocket className="w-4 h-4 text-emerald-400 mb-2"/>
             <p className="text-xs font-semibold text-white group-hover:text-emerald-300 transition-colors">
@@ -237,7 +302,7 @@ export function Dashboard({
           </button>
           <button
             onClick={() => setActiveTab('kyc-kyb')}
-            className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors text-left cursor-pointer group"
+            className="py-2 text-left cursor-pointer group transition-opacity hover:opacity-80"
           >
             <ShieldCheck className="w-4 h-4 text-amber-400 mb-2"/>
             <p className="text-xs font-semibold text-white group-hover:text-amber-300 transition-colors">Corporate KYB Center</p>
@@ -245,7 +310,7 @@ export function Dashboard({
           </button>
           <button
             onClick={() => setActiveTab('valuation-workbench')}
-            className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors text-left cursor-pointer group"
+            className="py-2 text-left cursor-pointer group transition-opacity hover:opacity-80"
           >
             <Calculator className="w-4 h-4 text-slate-300 mb-2"/>
             <p className="text-xs font-semibold text-white group-hover:text-white transition-colors">Valuation Models</p>
@@ -255,7 +320,7 @@ export function Dashboard({
 
         {/* Capital Trajectory Chart + Recent Issuance Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-          <div className="lg:col-span-2 rounded-lg bg-[#0D111A] p-3">
+          <div className="lg:col-span-2 p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-white">
                 {isHedgeFund ? 'Fund Commitment Curve' : 'Capital Raised vs. Target'}
@@ -276,11 +341,10 @@ export function Dashboard({
                       <stop offset="95%"stopColor="#38BDF8"stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
                   <XAxis dataKey="name" stroke="#94A3B8" fontSize={10} tickLine={false} axisLine={false} />
                   <YAxis stroke="#94A3B8" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v) => `$${(v / 1000000).toFixed(1)}M`} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#0D111A', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
+                    contentStyle={{ backgroundColor: '#071426', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
                   />
                   <Area type="monotone" dataKey="target" stroke="rgba(255,255,255,0.35)" strokeWidth={1.5} strokeDasharray="4 4" fillOpacity={0} />
                   <Area type="monotone" dataKey="raised" stroke="#38BDF8" strokeWidth={2} fillOpacity={1} fill="url(#compRaised)" />
@@ -289,25 +353,24 @@ export function Dashboard({
             </div>
           </div>
 
-          <div className="rounded-lg bg-[#0D111A] p-3.5 flex flex-col justify-between">
+          <div className="py-3 flex flex-col justify-between">
             <div>
-              
-              <div className="space-y-2.5">
-                <div className="flex items-start gap-2.5 p-2 rounded-md bg-[#121723]">
+              <div className="space-y-3">
+                <div className="flex items-start gap-2.5 py-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"/>
                   <div>
                     <p className="text-xs font-semibold text-white">SPV Legal Entity & Deed Linked</p>
                     <p className="text-[11px] text-slate-400 mt-0.5">Passport metadata verified in vault</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 p-2 rounded-md bg-[#121723]">
+                <div className="flex items-start gap-2.5 py-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"/>
                   <div>
                     <p className="text-xs font-semibold text-white">Corporate KYB & UBO Registry</p>
                     <p className="text-[11px] text-slate-400 mt-0.5">All beneficial owners &gt;25% screened</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 p-2 rounded-md bg-[#121723]">
+                <div className="flex items-start gap-2.5 py-1.5">
                   <Building2 className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5"/>
                   <div>
                     <p className="text-xs font-semibold text-white">Q4 Pro-Rata Payout Ready</p>
@@ -319,12 +382,20 @@ export function Dashboard({
 
             <button
               onClick={() => setActiveTab('reports')}
-              className="mt-3 w-full py-2 px-3 rounded-lg bg-[#121723] hover:bg-[#192030] text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="mt-3 w-full py-2 px-3 rounded-lg bg-white text-slate-950 hover:bg-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
               View Regulatory & Audit Reports
             </button>
           </div>
         </div>
+        <PlanCheckoutModal
+          isOpen={Boolean(checkoutPlanId)}
+          initialPlanId={checkoutPlanId || plan.id}
+          onClose={() => setCheckoutPlanId(null)}
+          onActivated={(activatedId) => {
+            setPlanServiceNotice(`Execution tier updated to ${activatedId.toUpperCase()} — company privileges refreshed.`);
+          }}
+        />
       </div>
     );
   }
@@ -333,12 +404,41 @@ export function Dashboard({
   // INVESTOR WORKSPACE DASHBOARD (Equity Funder / VC / Private Investor)
   // =========================================================================
   const invMeta = getInvestorIdentityMeta(investorIdentity);
+  const investorPrivileges: Array<{
+    id: string;
+    label: string;
+    detail: string;
+    requiredPlan: ExecutionPlanId;
+    targetTab: string;
+  }> = [
+    { id: 'fx', label: `FX (${plan.entitlements.fxLabel})`, detail: `Daily limit $${plan.entitlements.dailyWithdrawalLimitUsd.toLocaleString()}`, requiredPlan: 'standard', targetTab: 'market-forex' },
+    { id: 'cards', label: 'Disposable Virtual Cards', detail: 'Plus+ · Single-use numbers', requiredPlan: 'plus', targetTab: 'wallet' },
+    { id: 'preipo', label: 'Pre-IPO Seed Priority', detail: 'Plus+ · Early tranche access', requiredPlan: 'plus', targetTab: 'ipo-listings' },
+    { id: 'drip', label: 'Auto-Dividend DRIP', detail: 'Plus+ · Automated compounding', requiredPlan: 'plus', targetTab: 'payouts' },
+    { id: 'algo', label: 'AI Quant Rebalance', detail: 'Premium+ · Smart Algo Desk', requiredPlan: 'premium', targetTab: 'algo-trading' },
+    { id: 'insurance', label: 'Medical & Purchase Cover', detail: 'Premium+ · Global protection', requiredPlan: 'premium', targetTab: 'settings' },
+    { id: 'metal', label: '18g Metal Card · 1.0% Cashback', detail: 'Metal+ · Unicorns & Eurobonds', requiredPlan: 'metal', targetTab: 'market-secondary' },
+    { id: 'concierge', label: '24/7 Wealth Advisory', detail: 'Metal+ · Private desk', requiredPlan: 'metal', targetTab: 'settings' },
+    { id: 'ultra', label: 'Ultra Platinum · Lounge & VC', detail: 'Ultra · $250k Loss Shield', requiredPlan: 'ultra', targetTab: 'marketplace' },
+  ];
 
   return (
-    <div className="space-y-3 text-slate-100 w-full">
+    <div className="space-y-4 text-slate-100 w-full">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] text-emerald-400 font-medium">{invMeta.label}</span>
+        <div className="flex items-center gap-3 flex-wrap">
+          <span className="text-[11px] text-emerald-400 font-medium">{invMeta.label}</span>
+          <span className="text-[11px] font-mono text-white">
+            Active Tier: <strong className="text-[#00B88A]">{plan.name}</strong> ({plan.priceLabel}/mo) · Cashback {plan.entitlements.cashbackPct.toFixed(2)}%
+            {plan.entitlements.capitalLossProtectionUsd > 0 && ` · Loss Shield $${plan.entitlements.capitalLossProtectionUsd.toLocaleString()}`}
+          </span>
+        </div>
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={() => setCheckoutPlanId(plan.id)}
+            className="px-3 py-1.5 rounded-lg text-[#1769FF] hover:text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Manage Plan
+          </button>
           <button
             onClick={() => setActiveTab('marketplace')}
             className="px-3 py-1.5 rounded-lg bg-white text-slate-950 text-xs font-semibold hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -347,16 +447,57 @@ export function Dashboard({
           </button>
           <button
             onClick={() => setActiveTab('portfolio')}
-            className="px-3 py-1.5 rounded-lg bg-[#121723] text-white text-xs font-semibold hover:bg-[#192030] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#1769FF] text-white text-xs font-semibold hover:bg-[#2a77ff] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Holdings
           </button>
         </div>
       </div>
 
+      {planServiceNotice && (
+        <p role="status" className="text-xs text-[#00B88A] font-medium">
+          {planServiceNotice}
+        </p>
+      )}
+
+      {/* Account Execution Privileges Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 py-1">
+        {investorPrivileges.map((priv) => {
+          const unlocked = isUnlocked(priv.requiredPlan);
+          return (
+            <button
+              key={priv.id}
+              type="button"
+              onClick={() => {
+                if (unlocked) {
+                  setActiveTab(priv.targetTab);
+                } else {
+                  setCheckoutPlanId(priv.requiredPlan);
+                }
+              }}
+              className="p-2.5 rounded-lg hover:bg-white/[0.03] transition-colors text-left cursor-pointer flex items-center justify-between gap-2"
+            >
+              <div className="min-w-0">
+                <p className={`text-xs font-semibold truncate ${unlocked ? 'text-white' : 'text-slate-400'}`}>
+                  {priv.label}
+                </p>
+                <p className="text-[11px] text-[#8B98AA] truncate">{priv.detail}</p>
+              </div>
+              {unlocked ? (
+                <CheckCircle2 className="w-4 h-4 text-[#00B88A] shrink-0" />
+              ) : (
+                <span className="text-[10px] font-mono text-amber-400 flex items-center gap-1 shrink-0">
+                  <Lock className="w-3 h-3" /> {priv.requiredPlan.toUpperCase()}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Top Row: Portfolio Summary & Intelligence */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <div className="lg:col-span-1 rounded-lg bg-[#0D111A] p-3 flex flex-col justify-between gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 py-2">
+        <div className="lg:col-span-1 py-2 flex flex-col justify-between gap-3">
           <div>
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span className="flex items-center gap-1.5 font-medium">
@@ -370,7 +511,7 @@ export function Dashboard({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 pt-2.5 bg-[#121723] rounded-md p-2.5">
+          <div className="grid grid-cols-2 gap-3 pt-2">
             <div>
               <p className="text-[11px] text-slate-400">Active Positions</p>
               <p className="text-base font-bold font-mono text-white tabular-nums mt-0.5">5</p>
@@ -383,7 +524,7 @@ export function Dashboard({
         </div>
 
         {/* Portfolio Intelligence Panel */}
-        <div className="lg:col-span-2 rounded-lg bg-[#0D111A] p-3.5 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-2 py-2 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-white">
               <span>AQX Intelligence Brief</span>
@@ -391,7 +532,7 @@ export function Dashboard({
               <span className="text-slate-400 font-normal">Low Portfolio Concentration Risk</span>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#121723] p-0.5 rounded-md">
+            <div className="flex items-center gap-1 p-0.5 rounded-md">
               <button
                 onClick={() => setAiTone('formal')}
                 className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer ${ aiTone ==='formal'?'bg-white text-slate-950':'text-slate-400 hover:text-white'}`}
@@ -421,7 +562,7 @@ export function Dashboard({
                 onChange={(e) => setAskAi(e.target.value)}
                 onFocus={() => setActiveTab('intelligence-ngx-assistant')}
                 placeholder="Ask portfolio research assistant..."
-                className="w-full bg-[#121723] rounded-lg pl-3 pr-9 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="w-full bg-white/10 rounded-lg pl-3 pr-9 py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 onClick={() => setActiveTab('intelligence-ngx-assistant')}
@@ -442,13 +583,13 @@ export function Dashboard({
       </div>
 
       {/* Quick Actions (Strictly Investor Features) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-2">
         <button
           onClick={() => setActiveTab('marketplace')}
-          className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors flex items-center gap-2.5 text-left cursor-pointer group"
+          className="py-2 flex items-center gap-2.5 text-left cursor-pointer group hover:opacity-80 transition-opacity"
         >
-          <div className="w-8 h-8 rounded-md bg-[#141A26] flex items-center justify-center shrink-0 text-emerald-400">
-            <Store className="w-3.5 h-3.5"/>
+          <div className="w-8 h-8 flex items-center justify-center shrink-0 text-emerald-400">
+            <Store className="w-4 h-4"/>
           </div>
           <div>
             <p className="text-xs font-semibold text-white">RWA Marketplace</p>
@@ -458,10 +599,10 @@ export function Dashboard({
 
         <button
           onClick={() => setActiveTab('market-secondary')}
-          className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors flex items-center gap-2.5 text-left cursor-pointer group"
+          className="py-2 flex items-center gap-2.5 text-left cursor-pointer group hover:opacity-80 transition-opacity"
         >
-          <div className="w-8 h-8 rounded-md bg-[#141A26] flex items-center justify-center shrink-0 text-sky-400">
-            <ArrowRightLeft className="w-3.5 h-3.5"/>
+          <div className="w-8 h-8 flex items-center justify-center shrink-0 text-sky-400">
+            <ArrowRightLeft className="w-4 h-4"/>
           </div>
           <div>
             <p className="text-xs font-semibold text-white">Secondary Desk</p>
@@ -471,10 +612,10 @@ export function Dashboard({
 
         <button
           onClick={() => setActiveTab('index')}
-          className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors flex items-center gap-2.5 text-left cursor-pointer group"
+          className="py-2 flex items-center gap-2.5 text-left cursor-pointer group hover:opacity-80 transition-opacity"
         >
-          <div className="w-8 h-8 rounded-md bg-[#141A26] flex items-center justify-center shrink-0 text-amber-400">
-            <BarChart3 className="w-3.5 h-3.5"/>
+          <div className="w-8 h-8 flex items-center justify-center shrink-0 text-amber-400">
+            <BarChart3 className="w-4 h-4"/>
           </div>
           <div>
             <p className="text-xs font-semibold text-white">AQX RWA100</p>
@@ -484,10 +625,10 @@ export function Dashboard({
 
         <button
           onClick={() => setActiveTab('payouts')}
-          className="p-3 rounded-lg bg-[#0D111A] hover:bg-[#121723] transition-colors flex items-center gap-2.5 text-left cursor-pointer group"
+          className="py-2 flex items-center gap-2.5 text-left cursor-pointer group hover:opacity-80 transition-opacity"
         >
-          <div className="w-8 h-8 rounded-md bg-[#141A26] flex items-center justify-center shrink-0 text-slate-200">
-            <Briefcase className="w-3.5 h-3.5"/>
+          <div className="w-8 h-8 flex items-center justify-center shrink-0 text-slate-200">
+            <Briefcase className="w-4 h-4"/>
           </div>
           <div>
             <p className="text-xs font-semibold text-white">Distributions</p>
@@ -498,14 +639,13 @@ export function Dashboard({
 
       {/* Live Global Markets Strip if available */}
       {marketIndices.length > 0 && (
-        <div className="rounded-lg bg-[#0D111A] p-3.5">
+        <div className="py-2">
           <div className="flex justify-between items-center mb-2.5">
-            
             <span className="text-[11px] text-slate-400">Market Snapshot</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {marketIndices.map((idxItem) => (
-              <div key={idxItem.id} className="p-2.5 rounded-md bg-[#121723] flex justify-between items-center">
+              <div key={idxItem.id} className="py-2 flex justify-between items-center">
                 <div>
                   <p className="text-[11px] text-slate-400">{idxItem.name}</p>
                   <p className="text-sm font-bold font-mono text-white tabular-nums mt-0.5">
@@ -520,10 +660,10 @@ export function Dashboard({
       )}
 
       {/* Performance Chart */}
-      <div className="rounded-lg bg-[#0D111A] p-3">
+      <div className="p-3">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-2">
           <span className="text-xs font-semibold text-white">Valuation vs. Capital Deployed (USD)</span>
-          <div className="flex bg-[#121723] p-0.5 rounded-md">
+          <div className="flex p-0.5 rounded-md">
             {(['1M', '3M', '6M', '1Y', 'ALL'] as const).map((period) => (
               <button
                 key={period}
@@ -545,11 +685,10 @@ export function Dashboard({
                   <stop offset="95%"stopColor="#10B981"stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
               <XAxis dataKey="name" stroke="#94A3B8" fontSize={10} tickLine={false} axisLine={false} />
               <YAxis stroke="#94A3B8" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
               <Tooltip
-                contentStyle={{ backgroundColor: '#0D111A', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
+                contentStyle={{ backgroundColor: '#071426', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
               />
               <Area type="monotone" dataKey="investment" stroke="rgba(255,255,255,0.35)" strokeWidth={1.5} strokeDasharray="4 4" fillOpacity={0} />
               <Area type="monotone" dataKey="value" stroke="#10B981" strokeWidth={2} fillOpacity={1} fill="url(#colorValue)" />
@@ -559,10 +698,9 @@ export function Dashboard({
       </div>
 
       {/* Bottom Grid: Activity & Upcoming Payouts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-        <div className="rounded-lg bg-[#0D111A] p-3.5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 py-2">
+        <div className="py-2">
           <div className="flex justify-between items-center mb-2.5">
-            
             <div className="flex items-center gap-2.5">
               <button
                 onClick={() => setShowCustomizeAlerts(true)}
@@ -579,11 +717,11 @@ export function Dashboard({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {recentActivity.map((activity) => (
-              <div key={activity.id} className="p-2 rounded-md bg-[#121723]/60 hover:bg-[#121723] transition-colors flex items-center justify-between gap-3">
+              <div key={activity.id} className="py-1.5 transition-opacity hover:opacity-80 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-md bg-[#141A26] flex items-center justify-center shrink-0 text-slate-300">
+                  <div className="w-7 h-7 flex items-center justify-center shrink-0 text-slate-300">
                     {activity.type === 'buy' ? (
                       <Store className="w-3.5 h-3.5 text-emerald-400"/>
                     ) : activity.type === 'dividend' ? (
@@ -607,10 +745,9 @@ export function Dashboard({
           </div>
         </div>
 
-        <div className="rounded-lg bg-[#0D111A] p-3.5 flex flex-col justify-between">
+        <div className="py-2 flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center mb-2.5">
-              
               <button
                 onClick={() => setActiveTab('payouts')}
                 className="text-[11px] font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5 cursor-pointer"
@@ -619,7 +756,7 @@ export function Dashboard({
               </button>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#121723] mb-2.5">
+            <div className="py-2 mb-2.5">
               <p className="text-[11px] text-slate-400">Estimated Q4 Cash Entitlement (Illustrative)</p>
               <p className="text-xs font-bold font-mono text-white tabular-nums mt-1">$450.00</p>
               <div className="w-full bg-white/10 rounded-full h-1.5 my-2 overflow-hidden">
@@ -631,7 +768,7 @@ export function Dashboard({
 
           <div
             onClick={() => setActiveTab('payouts-q3')}
-            className="p-2.5 rounded-lg bg-[#121723] hover:bg-[#171E2E] transition-colors cursor-pointer flex items-center justify-between"
+            className="py-2 transition-opacity hover:opacity-80 cursor-pointer flex items-center justify-between"
           >
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0"/>
@@ -647,8 +784,8 @@ export function Dashboard({
 
       {/* Customize Alerts Modal */}
       {showCustomizeAlerts && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#0D111A] rounded-xl p-4 w-full max-w-sm shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-[#071426]/80 backdrop-blur-md">
+          <div className="bg-[#0B1A30] rounded-xl p-4 w-full max-w-sm shadow-2xl">
             <div className="flex justify-between items-center mb-3 pb-1">
               <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
                 <Bell className="w-3.5 h-3.5 text-emerald-400"/>
@@ -680,7 +817,7 @@ export function Dashboard({
                 <select
                   value={alertSettings.newsSentiment}
                   onChange={(e) => setAlertSettings({ ...alertSettings, newsSentiment: e.target.value })}
-                  className="w-full bg-[#121723] rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
+                  className="w-full bg-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
                 >
                   <option value="all">All Material Filings</option>
                   <option value="medium">Medium & High Impact</option>
@@ -698,6 +835,14 @@ export function Dashboard({
           </div>
         </div>
       )}
+      <PlanCheckoutModal
+        isOpen={Boolean(checkoutPlanId)}
+        initialPlanId={checkoutPlanId || plan.id}
+        onClose={() => setCheckoutPlanId(null)}
+        onActivated={(activatedId) => {
+          setPlanServiceNotice(`Execution tier updated to ${activatedId.toUpperCase()} — all workspace benefits unlocked.`);
+        }}
+      />
     </div>
   );
 }

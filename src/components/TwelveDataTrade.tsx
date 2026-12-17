@@ -13,7 +13,6 @@ import {
   Area,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer
 } from 'recharts';
@@ -305,26 +304,25 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
         </div>
 
         {/* Live Stream Telemetry Indicator */}
-        <div className="flex items-center gap-3 bg-white/[0.02] px-4 py-2.5 rounded-lg">
+        <div className="flex items-center gap-4 py-1">
           <div className="flex items-center gap-2">
             <div className={`w-3 h-3 rounded-full animate-pulse ${ streamStatus.mode === 'live' ? 'bg-[#00C853]' : streamStatus.mode === 'mock' ? 'bg-[#F9B233]' : 'bg-blue-400' }`} />
             <span className="text-xs font-mono font-semibold text-white">
               {streamStatus.mode === 'live' ? 'Twelve Data Live Feed' : streamStatus.mode === 'mock' ? 'High-Fi Sandbox Simulation' : 'Bridge Connecting...'}
             </span>
           </div>
-          <div className="h-4 w-px bg-white/10" />
-          <span className="text-xs font-mono text-zinc-400">{streamStatus.message}</span>
+          <span className="text-xs font-mono text-[#8B98AA]">{streamStatus.message}</span>
         </div>
       </div>
 
       {/* Main Grid Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left/Middle Column: Asset Selector, Historical Chart & Live Stream logs */}
-        <div className="lg:col-span-2 space-y-3">
+        <div className="lg:col-span-2 space-y-6">
           
           {/* Chart Header & Workspace Selection */}
-          <div className="bg-white/5 rounded-lg p-3.5 backdrop-blur-xl shadow-lg relative overflow-hidden">
+          <div className="py-2 relative overflow-hidden">
             
             {/* Asset Selection Horizontal Scroll */}
             <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-white/10">
@@ -336,7 +334,7 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
                   <button
                     key={asset.symbol}
                     onClick={() => setSelectedSymbol(asset.symbol)}
-                    className={`px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap bg-white/[0.03] ${ isSelected ? 'bg-white/10 border-white/20 text-white shadow-lg shadow-black/25' : 'bg-white/[0.01] border-white/5 text-zinc-400 hover:text-white hover:border-white/10' } ${isAssetUp ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300' : ''} ${ isAssetDown ? 'bg-rose-500/20 border-rose-500/30 text-rose-300' : '' }`}
+                    className={`px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${ isSelected ? 'bg-[#1769FF] text-white' : 'bg-white/[0.06] text-slate-300 hover:text-white' } ${isAssetUp ? 'bg-emerald-500/20 text-emerald-300' : ''} ${ isAssetDown ? 'bg-rose-500/20 text-rose-300' : '' }`}
                   >
                     <span>{asset.symbol}</span>
                     <span className="font-mono font-medium opacity-80">${asset.price.toFixed(asset.type === 'Crypto' ? 2 : 4)}</span>
@@ -348,7 +346,7 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
             {/* Selected Asset Information */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mt-6 mb-3">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#0057FF] to-[#00C853] flex items-center justify-center font-bold text-white text-lg shadow-xl shadow-[#0057FF]/20">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#0057FF] to-[#00C853] flex items-center justify-center font-bold text-white text-lg">
                   {selectedAsset.symbol[0]}
                 </div>
                 <div>
@@ -364,21 +362,21 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
               </div>
 
               {/* Chart Source Badge */}
-              <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-xl text-xs font-mono">
-                <Database className="w-3.5 h-3.5 text-zinc-400" />
-                <span className="text-zinc-400">Source:</span>
-                <span className={chartSource === 'live' ? 'text-[#00C853] font-bold' : 'text-zinc-400 font-medium'}>
+              <div className="flex items-center gap-2 text-xs font-mono">
+                <Database className="w-3.5 h-3.5 text-[#8B98AA]" />
+                <span className="text-[#8B98AA]">Source:</span>
+                <span className={chartSource === 'live' ? 'text-[#00C853] font-bold' : 'text-slate-300 font-medium'}>
                   {chartSource === 'live' ? 'Twelve Data REST API' : 'Simulated Historical Ticks'}
                 </span>
               </div>
             </div>
 
             {/* Historical Recharts AreaChart */}
-            <div className="h-72 w-full bg-[#04060C]/50 rounded-xl p-4 relative flex items-center justify-center">
+            <div className="h-72 w-full py-2 relative flex items-center justify-center">
               {chartLoading ? (
                 <div className="flex flex-col items-center gap-2">
                   <Loader2 className="w-8 h-8 text-[#0057FF] animate-spin" />
-                  <p className="text-xs font-mono text-zinc-500 uppercase">Fetching historical values...</p>
+                  <p className="text-xs font-mono text-[#8B98AA] uppercase">Fetching historical values...</p>
                 </div>
               ) : chartData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -389,49 +387,50 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
                         <stop offset="95%" stopColor={chartColor} stopOpacity={0}/>
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.03)" vertical={false} />
                     <XAxis 
                       dataKey="time" 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="#8B98AA" 
                       fontSize={10} 
                       tickMargin={10}
                       tickLine={false}
+                      axisLine={false}
                     />
                     <YAxis 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="#8B98AA" 
                       fontSize={10} 
                       domain={['auto', 'auto']}
                       tickLine={false}
+                      axisLine={false}
                       tickFormatter={(val) => `$${val}`}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#0A0F1C', borderColor: 'transparent', borderRadius: '12px' }}
-                      labelStyle={{ color: '#888888', fontFamily: 'monospace' }}
+                      contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '12px' }}
+                      labelStyle={{ color: '#8B98AA', fontFamily: 'monospace' }}
                       itemStyle={{ color: '#ffffff', fontFamily: 'monospace' }}
                     />
                     <Area type="monotone" dataKey="price" stroke={chartColor} strokeWidth={2} fillOpacity={1} fill="url(#colorTwelveData)" />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-xs font-mono text-zinc-500">Historical chart data unavailable.</p>
+                <p className="text-xs font-mono text-[#8B98AA]">Historical chart data unavailable.</p>
               )}
             </div>
 
           </div>
 
           {/* Real-time Streaming Tick Console */}
-          <div className="bg-[#04060C] rounded-lg p-3 flex flex-col h-60 relative overflow-hidden">
-            <div className="flex items-center justify-between pb-3 mb-3">
+          <div className="py-2 flex flex-col h-56 relative overflow-hidden">
+            <div className="flex items-center justify-between pb-3 mb-2">
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-[#00C853]" />
                 <span className="text-xs font-bold text-white font-mono uppercase tracking-widest">WebSocket Streaming Terminal Logs</span>
               </div>
-              <span className="text-[10px] font-mono text-zinc-500">Auto-scrolling stream active</span>
+              <span className="text-[10px] font-mono text-[#8B98AA]">Auto-scrolling stream active</span>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-1 font-mono text-xs select-text text-zinc-400">
+            <div className="flex-1 overflow-y-auto space-y-1 font-mono text-xs select-text text-[#8B98AA]">
               {tickLogs.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-zinc-600 italic">
+                <div className="h-full flex items-center justify-center text-[#8B98AA] italic">
                   Waiting for incoming socket frames...
                 </div>
               ) : (
@@ -448,23 +447,23 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
         </div>
 
         {/* Right Column: Execution Form / Trade Settings */}
-        <div className="space-y-3">
+        <div className="space-y-6">
           
           {/* Order Placement Panel */}
-          <div className="bg-white/5 rounded-lg p-3.5 backdrop-blur-xl shadow-lg flex flex-col justify-between">
-            <div className="space-y-3">
+          <div className="py-2 flex flex-col justify-between">
+            <div className="space-y-4">
               
               {/* Buy / Sell Selection Tabs */}
-              <div className="grid grid-cols-2 gap-2 bg-white/5 p-1 rounded-xl">
+              <div className="grid grid-cols-2 gap-2">
                 <button 
                   onClick={() => setTradeAction('buy')}
-                  className={`py-2 text-sm font-bold rounded-lg transition-colors ${tradeAction === 'buy' ? 'bg-[#00C896] text-black' : 'text-zinc-400 hover:text-white'}`}
+                  className={`py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer ${tradeAction === 'buy' ? 'bg-[#00C896] text-black' : 'bg-white/[0.06] text-slate-300 hover:text-white'}`}
                 >
                   Buy
                 </button>
                 <button 
                   onClick={() => setTradeAction('sell')}
-                  className={`py-2 text-sm font-bold rounded-lg transition-colors ${tradeAction === 'sell' ? 'bg-rose-500 text-white' : 'text-zinc-400 hover:text-white'}`}
+                  className={`py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer ${tradeAction === 'sell' ? 'bg-rose-500 text-white' : 'bg-white/[0.06] text-slate-300 hover:text-white'}`}
                 >
                   Sell
                 </button>
@@ -472,21 +471,21 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
 
               {/* Order Settings Section */}
               <div className="space-y-4">
-                <div className="flex justify-between items-center text-xs font-mono text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-xs font-mono text-[#8B98AA] uppercase">
                   <span>Order Parameters</span>
-                  <span className="text-zinc-300">Default Execution</span>
+                  <span className="text-slate-300">Default Execution</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <button 
                     onClick={() => setOrderType('market')}
-                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase bg-white/[0.03] ${orderType === 'market' ? 'bg-white/10 border-white/20 text-white' : 'border-transparent text-zinc-500 hover:text-zinc-300'}`}
+                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase cursor-pointer ${orderType === 'market' ? 'bg-white/15 text-white' : 'bg-white/[0.05] text-[#8B98AA] hover:text-white'}`}
                   >
                     Market
                   </button>
                   <button 
                     onClick={() => setOrderType('limit')}
-                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase bg-white/[0.03] ${orderType === 'limit' ? 'bg-white/10 border-white/20 text-white' : 'border-transparent text-zinc-500 hover:text-zinc-300'}`}
+                    className={`py-2 text-xs font-bold rounded-lg font-mono uppercase cursor-pointer ${orderType === 'limit' ? 'bg-white/15 text-white' : 'bg-white/[0.05] text-[#8B98AA] hover:text-white'}`}
                   >
                     Limit
                   </button>
@@ -494,33 +493,32 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
 
                 {/* Amount Inputs */}
                 <div className="space-y-2">
-                  <label className="text-xs font-mono text-zinc-500 uppercase">Amount of Shares / Contracts</label>
+                  <label className="text-xs font-mono text-[#8B98AA] uppercase">Amount of Shares / Contracts</label>
                   <div className="relative">
                     <input 
                       type="number" 
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="e.g. 10"
-                      className="w-full bg-[#0A0F1C]/50 rounded-xl py-3 pl-4 pr-12 text-white font-mono font-bold focus:outline-none transition-colors"
+                      className="w-full bg-white/10 rounded-xl py-3 pl-4 pr-12 text-white font-mono font-bold focus:outline-none transition-colors"
                     />
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-zinc-500 font-mono">QTY</span>
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#8B98AA] font-mono">QTY</span>
                   </div>
                 </div>
 
                 {/* Estimated Order Summary */}
-                <div className="bg-black/40 p-4 rounded-xl space-y-2 font-mono text-xs">
-                  <div className="flex justify-between text-zinc-500">
+                <div className="py-2 space-y-2 font-mono text-xs">
+                  <div className="flex justify-between text-[#8B98AA]">
                     <span>Selected Asset:</span>
                     <span className="text-white font-bold">{selectedAsset.symbol}</span>
                   </div>
-                  <div className="flex justify-between text-zinc-500">
+                  <div className="flex justify-between text-[#8B98AA]">
                     <span>Execution Price:</span>
                     <span className="text-white">${selectedAsset.price.toFixed(selectedAsset.type === 'Crypto' ? 2 : 4)}</span>
                   </div>
-                  <div className="h-px bg-white/5 my-1" />
-                  <div className="flex justify-between text-zinc-400 font-bold">
+                  <div className="flex justify-between text-slate-300 font-bold pt-1">
                     <span>Est. Total Cost:</span>
-                    <span className="text-[#0057FF]">${((parseFloat(amount) || 10) * selectedAsset.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}</span>
+                    <span className="text-[#00B88A]">${((parseFloat(amount) || 10) * selectedAsset.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}</span>
                   </div>
                 </div>
               </div>
@@ -528,27 +526,27 @@ export function TwelveDataTrade({ setActiveTab }: TwelveDataTradeProps) {
             </div>
 
             {tradeError && (
-              <div role="alert" className="mt-4 p-3 rounded-xl bg-rose-500/10 text-rose-300 text-xs font-mono flex items-center justify-between gap-2">
+              <div role="alert" className="mt-4 py-2 text-rose-300 text-xs font-mono flex items-center justify-between gap-2">
                 <span>{tradeError}</span>
-                <button type="button" onClick={() => setTradeError(null)} className="text-zinc-400 hover:text-white shrink-0">Dismiss</button>
+                <button type="button" onClick={() => setTradeError(null)} className="text-[#8B98AA] hover:text-white shrink-0">Dismiss</button>
               </div>
             )}
 
             <button 
               onClick={handleExecuteTrade}
-              className={`w-full py-4 rounded-xl font-bold mt-6 text-black transition-all shadow-lg cursor-pointer ${ tradeAction === 'buy' ? 'bg-[#00C896] hover:bg-[#00C896]/80 shadow-[#00C896]/20' : 'bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/20' }`}
+              className={`w-full py-4 rounded-xl font-bold mt-6 text-black transition-all cursor-pointer ${ tradeAction === 'buy' ? 'bg-[#00C896] hover:bg-[#00C896]/80' : 'bg-rose-500 hover:bg-rose-600 text-white' }`}
             >
               {tradeAction === 'buy' ? 'Execute Buy Order' : 'Execute Sell Order'}
             </button>
           </div>
 
           {/* Institutional Compliance Card */}
-          <div className="bg-white/[0.02] rounded-lg p-3 relative overflow-hidden space-y-3">
+          <div className="py-2 relative overflow-hidden space-y-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-[#00C853]" />
               <h4 className="font-bold text-xs uppercase tracking-widest text-white font-mono">Securitized & Cleared</h4>
             </div>
-            <p className="text-xs text-zinc-400 font-mono leading-relaxed">Twelve Data trades settle via automated clearing and digital verification.</p>
+            <p className="text-xs text-[#8B98AA] font-mono leading-relaxed">Twelve Data trades settle via automated clearing and digital verification.</p>
           </div>
 
         </div>

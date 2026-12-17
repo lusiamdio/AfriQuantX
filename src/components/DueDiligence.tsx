@@ -74,13 +74,12 @@ export function DueDiligence() {
   };
 
   return (
-    <div className="flex-1 bg-white/[0.02] rounded-xl flex flex-col overflow-hidden relative backdrop-blur-xl shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="flex-1 flex flex-col overflow-hidden relative animate-in fade-in slide-in-from-bottom-4 duration-500">
       {aiUnavailable && <p role="status"className="p-4 text-sm text-amber-300">{aiUnavailable}</p>}
-      <div className="absolute top-0 inset-x-0 h-1 bg-[#00C896]"/>
       
-      <div className="p-3.5 bg-white/[0.01] flex items-center justify-between relative z-10">
+      <div className="p-3.5 flex items-center justify-between relative z-10">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-lg bg-[#00C896]/20 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg flex items-center justify-center">
             <FolderKanban className="w-6 h-6 text-[#00C896]"/>
           </div>
           <div>
@@ -89,7 +88,7 @@ export function DueDiligence() {
           </div>
         </div>
         <div className="flex gap-2">
-          <label className="px-4 py-2 bg-[#00C896] hover:bg-[#00C896]/80 text-black rounded-xl text-sm font-bold transition-colors shadow-[0_0_15px_rgba(0,200,150,0.3)] flex items-center gap-2 cursor-pointer">
+          <label className="px-4 py-2 bg-[#00C896] hover:bg-[#00C896]/80 text-black rounded-xl text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer">
             {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
             {isUploading ? 'Uploading...' : 'Upload Documents'}
             <input 
@@ -117,18 +116,18 @@ export function DueDiligence() {
               <div 
                 key={idx} 
                 onClick={() => setActiveProject(room.name)}
-                className={`p-3 rounded-lg bg-white/5 ${activeProject === room.name ?'':''} hover:bg-white/10 transition-colors cursor-pointer group`}
+                className="p-3 hover:bg-white/5 transition-colors cursor-pointer group rounded-lg"
               >
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h4 className="text-white font-bold text-lg group-hover:text-[#00C896] transition-colors">{room.name}</h4>
                     <p className="text-xs text-zinc-500 mt-1">{room.docs} documents uploaded</p>
                   </div>
-                  <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-white/[0.03] ${ room.status ==='Complete'?'bg-[#00C896]/10 text-[#00C896]':'bg-[#0066FF]/10 text-[#0066FF]'}`}>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider ${ room.status ==='Complete'?'text-[#00C896]':'text-[#0066FF]'}`}>
                     {room.status}
                   </span>
                 </div>
-                <div className="w-full bg-black/40 rounded-full h-2 overflow-hidden">
+                <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                   <motion.div 
                     initial={{ width: 0 }}
                     animate={{ width: `${room.progress}%` }}
@@ -144,7 +143,7 @@ export function DueDiligence() {
         </div>
 
         {/* AI Analysis Results */}
-        <div className="p-3.5 rounded-lg bg-[#00C896]/5 relative overflow-hidden">
+        <div className="p-3.5 relative overflow-hidden">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2 relative z-10">
             <Search className="w-4 h-4 text-[#00C896]"/>
             AI Analysis: {activeProject}
@@ -157,21 +156,21 @@ export function DueDiligence() {
               </div>
             ) : report ? (
               <>
-                <div className="p-4 rounded-xl bg-black/20 flex items-start gap-3">
+                <div className="p-4 flex items-start gap-3">
                   {renderStatusIcon(report.financials.status)}
                   <div>
                     <h4 className="text-sm font-bold text-white">{report.financials.title}</h4>
                     <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{report.financials.description}</p>
                   </div>
                 </div>
-                <div className="p-4 rounded-xl bg-black/20 flex items-start gap-3">
+                <div className="p-4 flex items-start gap-3">
                   {renderStatusIcon(report.legal.status)}
                   <div>
                     <h4 className="text-sm font-bold text-white">{report.legal.title}</h4>
                     <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{report.legal.description}</p>
                   </div>
                 </div>
-                <div className="p-4 rounded-xl bg-black/20 flex items-start gap-3">
+                <div className="p-4 flex items-start gap-3">
                   {renderStatusIcon(report.market.status)}
                   <div>
                     <h4 className="text-sm font-bold text-white">{report.market.title}</h4>
@@ -193,10 +192,10 @@ export function DueDiligence() {
             <FileText className="w-4 h-4 text-zinc-400"/>
             Uploaded Documents ({activeProject})
           </h3>
-          <div className="bg-black/20 rounded-lg overflow-hidden">
+          <div className="overflow-hidden">
             <table className="w-full text-left">
               <thead>
-                <tr className="bg-white/5">
+                <tr>
                   <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Document Name</th>
                   <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Type</th>
                   <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Upload Date</th>
@@ -215,7 +214,7 @@ export function DueDiligence() {
                     <td className="px-2.5 py-1.5 text-xs text-zinc-400">{doc.type}</td>
                     <td className="px-2.5 py-1.5 text-xs text-zinc-500">{doc.date}</td>
                     <td className="px-2.5 py-1.5">
-                      <span className={`inline-flex items-center px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white/[0.03] ${ doc.status ==='Analyzed'?'bg-[#00C896]/10 text-[#00C896]': doc.status ==='Analyzing'?'bg-[#0066FF]/10 text-[#0066FF] animate-pulse':'bg-[#FFFFFF]/10 text-[#FFFFFF]'}`}>
+                      <span className={`inline-flex items-center px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${ doc.status ==='Analyzed'?'text-[#00C896]': doc.status ==='Analyzing'?'text-[#0066FF] animate-pulse':'text-[#FFFFFF]'}`}>
                         {doc.status === 'Analyzing' && <Loader2 className="w-3 h-3 mr-1 animate-spin inline" />}
                         {doc.status}
                       </span>

@@ -169,9 +169,7 @@ export function TaxComplianceModule({
   return (
     <div className="space-y-3 pb-16">
       {/* Hero Header: Tax & Compliance + TaxBit Enterprise Status */}
-      <div className="bg-gradient-to-r from-neutral-950 via-neutral-900 to-black rounded-xl p-3.5 md:p-4 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-3xl rounded-full pointer-events-none" />
-        
+      <div className="rounded-xl p-3.5 md:p-4 relative">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 relative z-10">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-14 h-14 rounded-lg bg-white text-black flex items-center justify-center font-bold shrink-0 shadow-xl">
@@ -232,7 +230,7 @@ export function TaxComplianceModule({
 
         {/* Live Sync Confirmation Toast Banner */}
         {syncFeedback && (
-          <div className="mt-4 p-3.5 rounded-lg bg-emerald-950/60 flex items-center justify-between text-xs text-emerald-300 animate-in fade-in">
+          <div className="mt-4 p-3.5 rounded-lg bg-emerald-500/15 flex items-center justify-between text-xs text-emerald-300 animate-in fade-in">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>{syncFeedback}</span>
@@ -248,12 +246,12 @@ export function TaxComplianceModule({
       </div>
 
       {/* Interactive Methodology & Jurisdiction Controls Bar */}
-      <div className="p-4 rounded-lg bg-neutral-950/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="py-3 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 flex-wrap">
           {/* Tax Year Selector */}
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Tax Year:</span>
-            <div className="flex bg-black rounded-xl p-0.5">
+            <div className="flex bg-white/10 rounded-xl p-0.5">
               {(['2026', '2025', '2024'] as TaxYear[]).map((yr) => (
                 <button
                   key={yr}
@@ -269,7 +267,7 @@ export function TaxComplianceModule({
           {/* Accounting Methodology Selector */}
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Accounting Method:</span>
-            <div className="flex bg-black rounded-xl p-0.5">
+            <div className="flex bg-white/10 rounded-xl p-0.5">
               {(['HIFO', 'FIFO', 'LIFO', 'SPEC_ID'] as AccountingMethod[]).map((m) => (
                 <button
                   key={m}
@@ -293,23 +291,23 @@ export function TaxComplianceModule({
             <select
               value={jurisdiction}
               onChange={(e) => setJurisdiction(e.target.value as TaxJurisdiction)}
-              className="bg-black rounded-xl px-3 py-1.5 text-xs text-white outline-none font-mono cursor-pointer"
+              className="bg-white/10 rounded-xl px-3 py-1.5 text-xs text-white outline-none font-mono cursor-pointer"
             >
-              <option value="US_IRS">United States (IRS 8949 / 1099-DA)</option>
-              <option value="ZA_SARS">South Africa (SARS CGT / ITR12)</option>
-              <option value="NG_FIRS">Nigeria (FIRS CIT / Capital Gains)</option>
-              <option value="KE_KRA">Kenya (KRA Withholding & CGT)</option>
-              <option value="UK_HMRC">United Kingdom (HMRC Self Assessment)</option>
-              <option value="OECD_CRS">OECD CRS International Treaty</option>
+              <option value="US_IRS" className="bg-[#0B1A30]">United States (IRS 8949 / 1099-DA)</option>
+              <option value="ZA_SARS" className="bg-[#0B1A30]">South Africa (SARS CGT / ITR12)</option>
+              <option value="NG_FIRS" className="bg-[#0B1A30]">Nigeria (FIRS CIT / Capital Gains)</option>
+              <option value="KE_KRA" className="bg-[#0B1A30]">Kenya (KRA Withholding & CGT)</option>
+              <option value="UK_HMRC" className="bg-[#0B1A30]">United Kingdom (HMRC Self Assessment)</option>
+              <option value="OECD_CRS" className="bg-[#0B1A30]">OECD CRS International Treaty</option>
             </select>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-zinc-400 bg-white/5 font-mono text-[10px]">
+          <Badge variant="outline" className="text-zinc-400 bg-white/10 font-mono text-[10px]">
             Method: <strong className="text-emerald-400 ml-1">{accountingMethod}</strong>
           </Badge>
-          <Badge variant="outline" className="text-zinc-400 bg-white/5 font-mono text-[10px]">
+          <Badge variant="outline" className="text-zinc-400 bg-white/10 font-mono text-[10px]">
             Tax Rate: <strong className="text-white ml-1">{metrics.effectiveTaxRatePct}%</strong>
           </Badge>
         </div>
@@ -318,7 +316,7 @@ export function TaxComplianceModule({
       {/* 5-Column Core Tax Telemetry KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Card 1: Net Realized Capital Gains */}
-        <Card className="bg-neutral-950 relative overflow-hidden shadow-xl">
+        <Card className="bg-transparent relative overflow-hidden">
           <CardHeader className="pb-1">
             <CardDescription className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
               <span>Net Capital Gain</span>
@@ -337,7 +335,7 @@ export function TaxComplianceModule({
         </Card>
 
         {/* Card 2: Total Proceeds vs Cost Basis */}
-        <Card className="bg-neutral-950 shadow-xl">
+        <Card className="bg-transparent">
           <CardHeader className="pb-1">
             <CardDescription className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
               <span>Gross Proceeds</span>
@@ -356,7 +354,7 @@ export function TaxComplianceModule({
         </Card>
 
         {/* Card 3: Estimated Tax Liability */}
-        <Card className="bg-neutral-950 shadow-xl">
+        <Card className="bg-transparent">
           <CardHeader className="pb-1">
             <CardDescription className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
               <span>Est. Tax Liability</span>
@@ -375,7 +373,7 @@ export function TaxComplianceModule({
         </Card>
 
         {/* Card 4: Tax-Loss Harvesting Opportunity */}
-        <Card className="bg-neutral-950 shadow-xl">
+        <Card className="bg-transparent">
           <CardHeader className="pb-1">
             <CardDescription className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
               <span>TLH Potential Savings</span>
@@ -394,7 +392,7 @@ export function TaxComplianceModule({
         </Card>
 
         {/* Card 5: TaxBit Verification Status */}
-        <Card className="bg-neutral-950 shadow-xl bg-gradient-to-b from-emerald-950/20 to-transparent">
+        <Card className="bg-transparent">
           <CardHeader className="pb-1">
             <CardDescription className="text-emerald-400 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
               <span>TaxBit Audit Proof</span>
@@ -415,7 +413,7 @@ export function TaxComplianceModule({
 
       {/* Main Tabbed Interface */}
       <Tabs defaultValue="schedules" className="w-full">
-        <TabsList className="bg-neutral-950 p-1 rounded-lg w-full justify-start overflow-x-auto flex-nowrap">
+        <TabsList className="bg-transparent p-1 rounded-lg w-full justify-start overflow-x-auto flex-nowrap">
           <TabsTrigger value="schedules" className="rounded-xl text-xs font-bold py-2 px-4 data-[state=active]:bg-white data-[state=active]:text-black">
             <FileText className="w-3.5 h-3.5 mr-1.5" />
             Tax Readiness & Dispositions
@@ -439,7 +437,7 @@ export function TaxComplianceModule({
           {/* Statutory Tax Schedules Status Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {formList.slice(0, 3).map((form) => (
-              <Card key={form.formId} className="bg-neutral-950/80 shadow-lg">
+              <Card key={form.formId} className="bg-transparent">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
                     <Badge variant="outline" className="text-emerald-400 bg-emerald-500/10 text-[9px] font-mono uppercase">
@@ -472,7 +470,7 @@ export function TaxComplianceModule({
           </div>
 
           {/* Capital Gains Dispositions Table */}
-          <Card className="bg-neutral-950 shadow-xl overflow-hidden">
+          <Card className="bg-transparent overflow-hidden">
             <CardHeader className="pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <CardTitle className="text-base font-bold text-white flex items-center gap-2">
@@ -486,7 +484,7 @@ export function TaxComplianceModule({
 
               <div className="flex items-center gap-2 flex-wrap">
                 {/* Term classification filter */}
-                <div className="flex bg-black rounded-xl p-0.5 text-xs">
+                <div className="flex bg-white/10 rounded-xl p-0.5 text-xs">
                   <button
                     onClick={() => setDispositionFilter('ALL')}
                     className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${ dispositionFilter === 'ALL' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white' }`}
@@ -512,14 +510,14 @@ export function TaxComplianceModule({
                   placeholder="Filter by asset / ticker..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-black rounded-xl px-3 py-1.5 text-xs text-white outline-none font-mono w-44"
+                  className="bg-white/10 rounded-xl px-3 py-1.5 text-xs text-white outline-none font-mono w-44"
                 />
               </div>
             </CardHeader>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white/[0.02] text-zinc-400 font-mono uppercase text-[10px]">
+                <thead className="text-zinc-400 font-mono uppercase text-[10px]">
                   <tr>
                     <th className="px-2 py-1.5 pl-4">Lot ID</th>
                     <th className="px-2 py-1.5">Asset & Exchange</th>
@@ -557,7 +555,7 @@ export function TaxComplianceModule({
                         <td className="px-2 py-1.5 text-center">
                           <Badge 
                             variant="outline" 
-                            className={`text-[9px] uppercase font-mono ${ row.term === 'LONG_TERM' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-amber-400 border-amber-500/30 bg-amber-500/10' }`}
+                            className={`text-[9px] uppercase font-mono ${ row.term === 'LONG_TERM' ? 'text-emerald-400 bg-emerald-500/10' : 'text-amber-400 bg-amber-500/10' }`}
                           >
                             {row.term.replace('_', ' ')}
                           </Badge>
@@ -575,7 +573,7 @@ export function TaxComplianceModule({
               </table>
             </div>
 
-            <div className="p-3 bg-neutral-950/60 flex items-center justify-between text-xs text-zinc-500">
+            <div className="p-3 flex items-center justify-between text-xs text-zinc-500">
               <span>Showing {filteredDispositions.length} of {dispositions.length} verified dispositions</span>
               <Button
                 onClick={() => handleLaunchReportViewer('irs_form_8949_schedule_d')}
@@ -593,7 +591,7 @@ export function TaxComplianceModule({
         <TabsContent value="taxbit_proof" className="space-y-3 mt-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
             {/* Left 2 Cols: Cryptographic Proof Dossier */}
-            <Card className="lg:col-span-2 bg-neutral-950 shadow-xl">
+            <Card className="lg:col-span-2 bg-transparent">
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between">
                   <Badge variant="outline" className="text-emerald-400 bg-emerald-500/10 font-mono text-[10px] uppercase">
@@ -611,7 +609,7 @@ export function TaxComplianceModule({
               </CardHeader>
 
               <CardContent className="space-y-4 pt-5">
-                <div className="p-4 rounded-lg bg-black font-mono text-xs space-y-3">
+                <div className="py-2 font-mono text-xs space-y-3">
                   <div>
                     <span className="text-zinc-500 text-[10px] uppercase block font-bold">Merkle Audit Root Hash</span>
                     <span className="text-emerald-400 font-bold break-all">{syncStatus.merkleRoot}</span>
@@ -636,7 +634,7 @@ export function TaxComplianceModule({
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg bg-emerald-950/20 flex items-start gap-3">
+                <div className="py-3 flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-sm font-bold text-white">Big-4 & Revenue Authority Audit Compliant</h4>
@@ -659,7 +657,7 @@ export function TaxComplianceModule({
                   <Button
                     onClick={handleDownloadTaxBitJson}
                     variant="outline"
-                    className="bg-white/5 text-zinc-300 hover:text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center gap-2 cursor-pointer"
+                    className="bg-white/10 text-zinc-300 hover:text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center gap-2 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Export Full Audit Payload
@@ -669,7 +667,7 @@ export function TaxComplianceModule({
             </Card>
 
             {/* Right Col: Integration Node Health */}
-            <Card className="bg-neutral-950 shadow-xl">
+            <Card className="bg-transparent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-bold text-white flex items-center gap-2">
                   <Cpu className="w-4 h-4 text-emerald-400" />
@@ -703,7 +701,7 @@ export function TaxComplianceModule({
                   <span className="text-white font-mono font-bold">4 Active (JSE, NGX, NSE, EGX)</span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/5 text-[11px] text-zinc-400 mt-4">
+                <div className="py-2 text-[11px] text-zinc-400 mt-4">
                   Taxpayer Identity: <strong>{syncStatus.taxpayerIdMasked}</strong>
                   <br />
                   Auditor Signer: <strong>TaxBit Big-4 Compliance Authority</strong>
@@ -715,8 +713,8 @@ export function TaxComplianceModule({
 
         {/* ================= TAB 3: TAX-LOSS HARVESTING RADAR ================= */}
         <TabsContent value="harvesting" className="space-y-3 mt-6">
-          <Card className="bg-neutral-950 shadow-xl overflow-hidden">
-            <CardHeader className="bg-gradient-to-r from-purple-950/30 via-neutral-950 to-neutral-950 pb-4">
+          <Card className="bg-transparent overflow-hidden">
+            <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
                 <Badge variant="outline" className="text-purple-400 bg-purple-500/10 font-mono text-[10px] uppercase">
                   AUTOMATED TAX-LOSS HARVESTING ENGINE
@@ -739,7 +737,7 @@ export function TaxComplianceModule({
                 {harvestOpportunities.map((opp) => (
                   <div 
                     key={opp.id}
-                    className="p-4 rounded-lg bg-black transition-all space-y-3 relative overflow-hidden group"
+                    className="p-4 rounded-lg transition-all space-y-3 relative overflow-hidden group"
                   >
                     <div className="flex items-start justify-between">
                       <div>
@@ -749,13 +747,13 @@ export function TaxComplianceModule({
                       </div>
                       <Badge 
                         variant="outline" 
-                        className={`text-[9px] font-mono ${ opp.washSaleRisk ? 'text-amber-400 border-amber-500/30 bg-amber-500/10' : 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' }`}
+                        className={`text-[9px] font-mono ${ opp.washSaleRisk ? 'text-amber-400 bg-amber-500/10' : 'text-emerald-400 bg-emerald-500/10' }`}
                       >
                         {opp.washSaleRisk ? `Wash Window (${opp.washSaleDaysRemaining}d)` : 'Safe to Harvest'}
                       </Badge>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-white/[0.03] space-y-1.5 font-mono text-xs">
+                    <div className="py-2 space-y-1.5 font-mono text-xs">
                       <div className="flex justify-between">
                         <span className="text-zinc-500 text-[11px]">Unrealized Loss:</span>
                         <span className="text-rose-400 font-bold">-${opp.unrealizedLossUsd.toLocaleString()}</span>
@@ -797,7 +795,7 @@ export function TaxComplianceModule({
         <TabsContent value="automated_reports" className="space-y-3 mt-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Report 1: TaxBit Master Audit Summary */}
-            <Card className="bg-neutral-950 shadow-xl flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between mb-1">
                   <Badge variant="outline" className="text-emerald-400 bg-emerald-500/10 font-mono text-[9px] uppercase">
@@ -813,7 +811,7 @@ export function TaxComplianceModule({
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 pt-0">
-                <div className="p-3 rounded-xl bg-black text-xs text-zinc-400 space-y-1 font-mono">
+                <div className="py-2 text-xs text-zinc-400 space-y-1 font-mono">
                   <div>• Parameters: Tax Year {taxYear} | Method: {accountingMethod}</div>
                   <div>• CSD Clearing Hash: {syncStatus.auditProofHash.substring(0, 16)}...</div>
                   <div>• Output: Formatted multi-page vector PDF with executive KPI strip</div>
@@ -841,7 +839,7 @@ export function TaxComplianceModule({
             </Card>
 
             {/* Report 2: IRS Form 8949 & 1099-DA Schedule */}
-            <Card className="bg-neutral-950 shadow-xl flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between mb-1">
                   <Badge variant="outline" className="text-blue-400 bg-blue-500/10 font-mono text-[9px] uppercase">
@@ -857,7 +855,7 @@ export function TaxComplianceModule({
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 pt-0">
-                <div className="p-3 rounded-xl bg-black text-xs text-zinc-400 space-y-1 font-mono">
+                <div className="py-2 text-xs text-zinc-400 space-y-1 font-mono">
                   <div>• Includes Part I (Short-Term) and Part II (Long-Term) tables</div>
                   <div>• Reconciled Proceeds: ${metrics.totalProceedsUsd.toLocaleString()}</div>
                   <div>• 0 Unreported or unmatched transaction lots</div>
@@ -885,7 +883,7 @@ export function TaxComplianceModule({
             </Card>
 
             {/* Report 3: Pan-African Withholding & Dividend Tax Proof */}
-            <Card className="bg-neutral-950 shadow-xl flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between mb-1">
                   <Badge variant="outline" className="text-amber-400 bg-amber-500/10 font-mono text-[9px] uppercase">
@@ -901,7 +899,7 @@ export function TaxComplianceModule({
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 pt-0">
-                <div className="p-3 rounded-xl bg-black text-xs text-zinc-400 space-y-1 font-mono">
+                <div className="py-2 text-xs text-zinc-400 space-y-1 font-mono">
                   <div>• Withholding Tax Reconciled: ${Math.round(metrics.withholdingTaxPaidUsd).toLocaleString()}</div>
                   <div>• Dividend Income: ${Math.round(metrics.dividendIncomeUsd).toLocaleString()}</div>
                   <div>• Dual tax jurisdiction credit compliance certificate</div>
@@ -929,7 +927,7 @@ export function TaxComplianceModule({
             </Card>
 
             {/* Report 4: Wash-Sale & Harvesting Audit */}
-            <Card className="bg-neutral-950 shadow-xl flex flex-col justify-between">
+            <Card className="bg-transparent flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between mb-1">
                   <Badge variant="outline" className="text-purple-400 bg-purple-500/10 font-mono text-[9px] uppercase">
@@ -945,7 +943,7 @@ export function TaxComplianceModule({
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 pt-0">
-                <div className="p-3 rounded-xl bg-black text-xs text-zinc-400 space-y-1 font-mono">
+                <div className="py-2 text-xs text-zinc-400 space-y-1 font-mono">
                   <div>• Wash-Sale Disallowance: ${metrics.washSaleDisallowedUsd.toLocaleString()}</div>
                   <div>• Tax-Loss Harvesting Potential: ${metrics.potentialHarvestingSavingsUsd.toLocaleString()}</div>
                   <div>• Replacement asset correlations verified under 0.85</div>

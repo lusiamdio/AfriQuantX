@@ -110,20 +110,20 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1A1A1A] font-sans selection:bg-[#D5FF2F]">
+    <div className="min-h-screen bg-[#071426] text-white font-sans selection:bg-[#D5FF2F] selection:text-[#071426]">
       
       {/* 1. HERO SECTION WITH YOUTUBE VIDEO BACKGROUND */}
       <section className="relative pt-32 pb-24 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
-        <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} />
+        <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} darkMode={true} />
 
         
 
-        <p className="text-xs text-gray-500 w-full leading-relaxed">Access secondary shares in leading African tech companies pre-IPO.</p>
+        <p className="text-xs text-[#8B98AA] w-full leading-relaxed">Access secondary shares in leading African tech companies pre-IPO.</p>
 
         <div className="pt-4 flex justify-center gap-4">
           <button 
             onClick={onNavigateToAuth}
-            className="h-[52px] px-9 rounded-full bg-black text-white hover:bg-[#D5FF2F] hover:text-black font-semibold text-base transition-all shadow-lg flex items-center gap-2"
+            className="h-[52px] px-9 rounded-full bg-white text-[#071426] hover:bg-[#D5FF2F] hover:text-black font-semibold text-base transition-all flex items-center gap-2"
           >
             <span>Apply for Access</span>
             <ArrowRight className="w-4 h-4"/>
@@ -132,10 +132,10 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       </section>
 
       {/* 2. WHY PRE-IPO TIMELINE */}
-      <section className="py-7 bg-[#F5F5F7] px-3.5 lg:px-5">
+      <section className="py-7 px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
           <div className="text-center w-full space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">THE VENTURE CYCLE</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">THE VENTURE CYCLE</span>
             
           </div>
 
@@ -143,13 +143,13 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
             {TIMELINE_STAGES.map((t, idx) => (
               <div 
                 key={idx}
-                className={`p-3.5 rounded-lg transition-all bg-white/[0.03] ${t.active ?'bg-black text-white shadow-xl scale-105' : 'bg-white text-black'}`}
+                className="p-3.5 rounded-lg transition-all text-white"
               >
-                <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full ${t.active ?'bg-[#D5FF2F] text-black' : 'bg-gray-100 text-gray-600'}`}>
+                <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full ${t.active ?'bg-[#D5FF2F] text-black' : 'text-[#8B98AA]'}`}>
                   {t.status}
                 </span>
-                <h4 className="text-lg font-bold mt-4 mb-1">{t.stage}</h4>
-                <p className={`text-xs ${t.active ?'text-gray-400' : 'text-gray-500'}`}>{t.desc}</p>
+                <h4 className="text-lg font-bold mt-4 mb-1 text-white">{t.stage}</h4>
+                <p className="text-xs text-[#8B98AA]">{t.desc}</p>
               </div>
             ))}
           </div>
@@ -159,7 +159,7 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       {/* 3. AVAILABLE OPPORTUNITIES GRID */}
       <section className="py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
         <div className="text-center w-full space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">VERIFIED SECONDARY OFFERINGS</span>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">VERIFIED SECONDARY OFFERINGS</span>
           
         </div>
 
@@ -167,43 +167,43 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
           {PRE_IPO_COMPANIES.map((company) => (
             <div 
               key={company.id}
-              className="bg-white rounded-xl p-4 shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 space-y-3 flex flex-col justify-between"
+              className="rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-sm">{company.logo}</span>
                     <div>
-                      <h3 className="text-xs font-bold text-black">{company.name}</h3>
-                      <span className="text-xs font-mono text-gray-400">{company.ticker} • {company.industry}</span>
+                      <h3 className="text-xs font-bold text-white">{company.name}</h3>
+                      <span className="text-xs font-mono text-[#8B98AA]">{company.ticker} • {company.industry}</span>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#00C805] font-mono font-bold text-xs">
+                  <span className="px-3 py-1 rounded-full text-[#00C805] font-mono font-bold text-xs">
                     {company.gainTarget} Target Upside
                   </span>
                 </div>
 
-                <p className="text-sm text-gray-500 leading-relaxed">{company.desc}</p>
+                <p className="text-sm text-[#8B98AA] leading-relaxed">{company.desc}</p>
               </div>
 
               <div className="grid grid-cols-3 gap-4 pt-4 text-center font-mono text-xs">
-                <div className="bg-[#F5F5F7] p-3 rounded-xl">
-                  <span className="text-gray-400 block text-[10px]">VALUATION</span>
-                  <span className="font-bold text-black">{company.valuation}</span>
+                <div className="p-3 rounded-xl">
+                  <span className="text-[#8B98AA] block text-[10px]">VALUATION</span>
+                  <span className="font-bold text-white">{company.valuation}</span>
                 </div>
-                <div className="bg-[#F5F5F7] p-3 rounded-xl">
-                  <span className="text-gray-400 block text-[10px]">MIN INVEST</span>
-                  <span className="font-bold text-black">{company.minInvestment}</span>
+                <div className="p-3 rounded-xl">
+                  <span className="text-[#8B98AA] block text-[10px]">MIN INVEST</span>
+                  <span className="font-bold text-white">{company.minInvestment}</span>
                 </div>
-                <div className="bg-[#F5F5F7] p-3 rounded-xl">
-                  <span className="text-gray-400 block text-[10px]">STAGE</span>
-                  <span className="font-bold text-black">{company.stage}</span>
+                <div className="p-3 rounded-xl">
+                  <span className="text-[#8B98AA] block text-[10px]">STAGE</span>
+                  <span className="font-bold text-white">{company.stage}</span>
                 </div>
               </div>
 
               <button 
                 onClick={onNavigateToAuth}
-                className="w-full py-3.5 rounded-full bg-black text-white hover:bg-[#D5FF2F] hover:text-black font-bold text-xs uppercase tracking-wider transition-all"
+                className="w-full py-3.5 rounded-full bg-white text-[#071426] hover:bg-[#D5FF2F] hover:text-black font-bold text-xs uppercase tracking-wider transition-all"
               >
                 Request Share Certificate Allocation
               </button>
@@ -215,16 +215,16 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
 
 
       {/* 4. DUE DILIGENCE CHECKLIST */}
-      <section className="py-7 bg-black text-white px-3.5 lg:px-5">
+      <section className="py-7 text-white px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           
           <div className="lg:col-span-6 space-y-3">
             <span className="text-xs font-mono font-bold text-[#D5FF2F] uppercase tracking-widest">INSTITUTIONAL GRADE SECURITY</span>
             
-            <p className="text-gray-400 text-sm leading-relaxed">All Pre-IPO listings clear 4-step compliance and cap-table verification.</p>
+            <p className="text-[#8B98AA] text-sm leading-relaxed">All Pre-IPO listings clear 4-step compliance and cap-table verification.</p>
           </div>
 
-          <div className="lg:col-span-6 bg-zinc-900 rounded-xl p-4 space-y-4">
+          <div className="lg:col-span-6 rounded-xl p-4 space-y-4">
             {[
               'Independent Tier-1 Law Firm Cap Table Verification',
               'Audited Financial Statements & 3-Year Revenue Verification',
@@ -236,9 +236,9 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
                 <div 
                   key={idx} 
                   onClick={() => toggleCheck(idx)}
-                  className={`p-4 rounded-xl cursor-pointer transition-all flex items-center gap-4 bg-white/[0.03] ${isChecked ?'bg-zinc-800/80 text-white' : 'bg-zinc-950 text-gray-500'}`}
+                  className={`p-4 rounded-xl cursor-pointer transition-all flex items-center gap-4 ${isChecked ? 'text-white' : 'text-[#8B98AA]'}`}
                 >
-                  <div className={`w-5 h-5 rounded flex items-center justify-center font-bold text-xs ${isChecked ?'bg-[#00C805] text-black' : ''}`}>
+                  <div className={`w-5 h-5 rounded flex items-center justify-center font-bold text-xs ${isChecked ? 'bg-[#00C805] text-black' : 'bg-white/10 text-[#8B98AA]'}`}>
                     {isChecked && '✓'}
                   </div>
                   <span className="text-sm font-medium">{item}</span>
@@ -253,11 +253,12 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       {/* 4.5 VENTURE CAPITAL & FOUNDER ANIMATED QUOTES */}
       <section className="py-7 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-4">
         <div className="text-center w-full space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">FOUNDER & INVESTOR INSIGHTS</span>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">FOUNDER & INVESTOR INSIGHTS</span>
           
         </div>
 
         <AnimatedQuoteCarousel 
+          darkTheme={true}
           quotes={[
             {
               author: 'Shola Akinlade',
@@ -291,7 +292,7 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
       {/* 5. FAQ ACCORDION */}
       <section className="py-8 px-3.5 lg:px-5 max-w-[960px] mx-auto space-y-4">
         <div className="text-center space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">FREQUENTLY ASKED QUESTIONS</span>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">FREQUENTLY ASKED QUESTIONS</span>
           
         </div>
 
@@ -302,14 +303,14 @@ export function PreIPOsPage({ onNavigatePage, onNavigateToAuth }: PreIPOsPagePro
               <div 
                 key={idx}
                 onClick={() => setOpenFaq(isOpen ? null : idx)}
-                className="bg-white rounded-lg p-3.5 cursor-pointer shadow-sm transition-colors space-y-3"
+                className="rounded-lg p-3.5 cursor-pointer transition-colors space-y-3"
               >
-                <div className="flex items-center justify-between font-bold text-base text-black">
+                <div className="flex items-center justify-between font-bold text-base text-white">
                   <span>{faq.q}</span>
-                  {isOpen ? <ChevronUp className="w-5 h-5 text-[#00C805]"/> : <ChevronDown className="w-5 h-5 text-gray-400"/>}
+                  {isOpen ? <ChevronUp className="w-5 h-5 text-[#00C805]"/> : <ChevronDown className="w-5 h-5 text-[#8B98AA]"/>}
                 </div>
                 {isOpen && (
-                  <p className="text-xs text-gray-500 leading-relaxed pt-2">
+                  <p className="text-xs text-[#8B98AA] leading-relaxed pt-2">
                     {faq.a}
                   </p>
                 )}

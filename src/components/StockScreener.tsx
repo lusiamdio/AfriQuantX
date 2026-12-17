@@ -49,11 +49,10 @@ export function StockScreener() {
   };
 
   return (
-    <div className="flex-1 bg-white/[0.02] rounded-xl flex flex-col overflow-hidden relative backdrop-blur-xl shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="flex-1 flex flex-col overflow-hidden relative animate-in fade-in slide-in-from-bottom-4 duration-500">
       {aiUnavailable && <p role="status" className="p-4 text-sm text-amber-300">{aiUnavailable}</p>}
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0066FF] via-[#FFFFFF] to-[#00C896]" />
       
-      <div className="p-3.5 bg-white/[0.01] flex flex-col gap-4 relative z-10">
+      <div className="p-3.5 flex flex-col gap-4 relative z-10">
         <div>
           
           <p className="text-sm text-zinc-400 mt-1">Query the market using plain English to find investment opportunities.</p>
@@ -65,7 +64,7 @@ export function StockScreener() {
           </div>
           <input
             type="text"
-            className="w-full bg-black/40 rounded-xl pl-12 pr-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#0066FF]/50 transition-all duration-300 backdrop-blur-md"
+            className="w-full bg-white/10 rounded-xl pl-12 pr-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#0066FF]/50 transition-all duration-300"
             placeholder="e.g., 'Show me undervalued AI companies with >20% revenue growth'"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -75,7 +74,7 @@ export function StockScreener() {
             <button 
               onClick={handleSearch}
               disabled={isLoading}
-              className="p-2 bg-[#0066FF]/20 text-[#0066FF] rounded-lg hover:bg-[#0066FF]/30 transition-colors disabled:opacity-50"
+              className="p-2 bg-[#1769FF] text-white rounded-lg hover:bg-[#1769FF]/90 transition-colors disabled:opacity-50"
             >
               {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             </button>
@@ -87,7 +86,7 @@ export function StockScreener() {
                 handleSearch();
               }}
               title="Apply Screener Filter"
-              className="p-2 bg-[#0066FF]/20 text-[#0066FF] rounded-lg hover:bg-[#0066FF]/30 transition-colors cursor-pointer"
+              className="p-2 bg-white/10 text-white rounded-lg hover:bg-white/15 transition-colors cursor-pointer"
             >
               <Filter className="w-4 h-4" />
             </button>
@@ -99,7 +98,7 @@ export function StockScreener() {
             <span 
               key={tag} 
               onClick={() => { setQuery(tag); handleSearch(); }}
-              className="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/5 text-xs font-medium text-zinc-300 cursor-pointer hover:bg-white/10 transition-colors"
+              className="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium text-zinc-200 cursor-pointer hover:bg-white/15 transition-colors"
             >
               {tag}
             </span>
@@ -108,10 +107,10 @@ export function StockScreener() {
       </div>
 
       <div className="flex-1 overflow-auto p-3.5 relative z-10">
-        <div className="bg-black/20 rounded-lg overflow-hidden">
+        <div className="overflow-hidden">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-white/5">
+              <tr>
                 <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Company</th>
                 <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Sector</th>
                 <th className="px-2.5 py-1.5 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Price</th>
@@ -172,7 +171,7 @@ export function StockScreener() {
                       </span>
                     </td>
                     <td className="px-2.5 py-1.5">
-                      <span className={`inline-flex items-center px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white/[0.03] ${ stock.matchScore > 80 ? 'bg-[#00C896]/10 text-[#00C896] border-[#00C896]/20' : stock.matchScore > 50 ? 'bg-[#FFFFFF]/10 text-[#FFFFFF] border-[#FFFFFF]/20' : 'bg-[#FF3B3B]/10 text-[#FF3B3B] border-[#FF3B3B]/20' }`}>
+                      <span className={`inline-flex items-center px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${ stock.matchScore > 80 ? 'text-[#00C896]' : stock.matchScore > 50 ? 'text-[#FFFFFF]' : 'text-[#FF3B3B]' }`}>
                         {stock.matchScore > 80 ? 'Strong Match' : stock.matchScore > 50 ? 'Good Match' : 'Weak Match'}
                       </span>
                     </td>

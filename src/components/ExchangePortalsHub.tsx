@@ -99,17 +99,17 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
   if (view === 'investors') {
     const watchedSecurities = LISTED_SECURITIES.filter((s) => watchlist.includes(s.ticker));
     return (
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
-        <header className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+        <header className="rounded-xl p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+              <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
                 Investor Portal & Wealth Infrastructure
               </div>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Personal Portfolio Tracking, Watchlists, Dividend Projections & Tax Reporting
               </h1>
-              <p className="mt-2 max-w-3xl text-sm text-slate-600">
+              <p className="mt-2 max-w-3xl text-sm text-[#8B98AA]">
                 Consolidate listed Pan-African equity holdings, broker account links, price alerts, dividend income schedules, and downloadable tax/investment statements in one investor portal.
               </p>
             </div>
@@ -117,14 +117,14 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab(isAuthenticated ? 'portfolio' : 'auth')}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#071426] hover:bg-slate-200"
               >
                 {isAuthenticated ? 'Open Live Portfolio' : 'Open Investor Account'} <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab(isAuthenticated ? 'tax-compliance' : 'brokers')}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-lg bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15"
               >
                 {isAuthenticated ? 'Tax & Statements' : 'Link a Licensed Broker'}
               </button>
@@ -133,22 +133,22 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
         </header>
 
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
+          <section className="rounded-xl p-5 lg:col-span-7">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-                <Star className="h-4 w-4 text-amber-500" /> Personalized Securities Watchlist
+              <h2 className="flex items-center gap-2 text-base font-bold text-white">
+                <Star className="h-4 w-4 text-amber-400" /> Personalized Securities Watchlist
               </h2>
               <button
                 type="button"
                 onClick={() => setActiveTab('companies')}
-                className="text-xs font-semibold text-amber-700 hover:underline"
+                className="text-xs font-semibold text-amber-400 hover:underline"
               >
                 Browse All Listed Issuers
               </button>
             </div>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 text-slate-500">
+                <thead className="text-[#8B98AA]">
                   <tr>
                     <th className="py-2 pr-3 font-semibold">Ticker</th>
                     <th className="py-2 px-3 font-semibold">Segment</th>
@@ -158,7 +158,7 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                     <th className="py-2 pl-3 text-right font-semibold">Watch</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody>
                   {watchedSecurities.map((s) => (
                     <tr key={s.id}>
                       <td className="py-2.5 pr-3">
@@ -169,27 +169,27 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                               ? onSelectCompany(s.id)
                               : setActiveTab('company-profile', { companyId: s.id })
                           }
-                          className="font-mono font-bold text-slate-950 hover:text-amber-700"
+                          className="font-mono font-bold text-white hover:text-amber-400"
                         >
                           {s.ticker}
                         </button>
                       </td>
-                      <td className="py-2.5 px-3 text-slate-600">{s.segment}</td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums">${s.price.toFixed(2)}</td>
+                      <td className="py-2.5 px-3 text-[#8B98AA]">{s.segment}</td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-white">${s.price.toFixed(2)}</td>
                       <td
                         className={`py-2.5 px-3 text-right font-mono font-semibold tabular-nums ${
-                          s.changePct >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                          s.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
                         }`}
                       >
                         {s.changePct >= 0 ? '+' : ''}
                         {s.changePct.toFixed(2)}%
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums">{s.dividendYieldPct.toFixed(2)}%</td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-300">{s.dividendYieldPct.toFixed(2)}%</td>
                       <td className="py-2.5 pl-3 text-right">
                         <button
                           type="button"
                           onClick={() => handleToggleWatch(s.ticker)}
-                          className="text-xs font-semibold text-rose-600 hover:underline"
+                          className="text-xs font-semibold text-rose-400 hover:underline"
                         >
                           Remove
                         </button>
@@ -199,8 +199,8 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                 </tbody>
               </table>
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
-              <span className="text-xs font-medium text-slate-500">Quick-Add:</span>
+            <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-3">
+              <span className="text-xs font-medium text-[#8B98AA]">Quick-Add:</span>
               {LISTED_SECURITIES.filter((s) => !watchlist.includes(s.ticker))
                 .slice(0, 5)
                 .map((s) => (
@@ -208,7 +208,7 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                     key={s.id}
                     type="button"
                     onClick={() => handleToggleWatch(s.ticker)}
-                    className="rounded border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="rounded px-2 py-1 font-mono text-xs font-semibold text-slate-300 hover:text-white"
                   >
                     + {s.ticker}
                   </button>
@@ -217,34 +217,37 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
           </section>
 
           <section className="space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-                <TrendingUp className="h-4 w-4 text-emerald-600" /> Projected H1 2027 Dividend Income
+            <div className="rounded-xl p-5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-white">
+                <TrendingUp className="h-4 w-4 text-emerald-400" /> Projected H1 2027 Dividend Income
               </h2>
               <div className="mt-3 h-44 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={DIVIDEND_PROJECTION}>
-                    <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} width={35} />
-                    <Tooltip formatter={(val: number) => [`$${val}`, 'Est. Dividend']} />
-                    <Bar dataKey="usd" fill="#0f172a" radius={[4, 4, 0, 0]} />
+                    <XAxis dataKey="month" stroke="#8B98AA" tick={{ fontSize: 11, fill: '#8B98AA' }} />
+                    <YAxis stroke="#8B98AA" tick={{ fontSize: 11, fill: '#8B98AA' }} width={35} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: '#071426', borderRadius: '8px', color: '#fff' }}
+                      formatter={(val: number) => [`$${val}`, 'Est. Dividend']}
+                    />
+                    <Bar dataKey="usd" fill="#00B88A" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-                <Bell className="h-4 w-4 text-amber-600" /> Stock Price Alerts
+            <div className="rounded-xl p-5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-white">
+                <Bell className="h-4 w-4 text-amber-400" /> Stock Price Alerts
               </h2>
               <form onSubmit={handleAddAlertRule} className="mt-3 flex gap-2">
                 <select
                   value={newAlertTicker}
                   onChange={(e) => setNewAlertTicker(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-bold"
+                  className="rounded-lg bg-white/10 px-2.5 py-1.5 font-mono text-xs font-bold text-white"
                 >
                   {LISTED_SECURITIES.map((s) => (
-                    <option key={s.id} value={s.ticker}>
+                    <option key={s.id} value={s.ticker} className="bg-[#071426]">
                       {s.ticker}
                     </option>
                   ))}
@@ -253,19 +256,19 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                   type="text"
                   value={newAlertCond}
                   onChange={(e) => setNewAlertCond(e.target.value)}
-                  className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs"
+                  className="flex-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs text-white"
                 />
-                <button type="submit" className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">
+                <button type="submit" className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#071426]">
                   Add
                 </button>
               </form>
               <div className="mt-3 space-y-1.5 text-xs">
                 {alertRules.map((r) => (
-                  <div key={r.id} className="flex items-center justify-between rounded bg-slate-50 px-3 py-2">
-                    <span>
-                      <strong className="font-mono">{r.ticker}</strong> · {r.condition}
+                  <div key={r.id} className="flex items-center justify-between rounded px-3 py-2">
+                    <span className="text-slate-200">
+                      <strong className="font-mono text-white">{r.ticker}</strong> · {r.condition}
                     </span>
-                    <span className="font-semibold text-emerald-700">Armed</span>
+                    <span className="font-semibold text-emerald-400">Armed</span>
                   </div>
                 ))}
               </div>
@@ -284,13 +287,13 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
               key={card.title}
               type="button"
               onClick={() => setActiveTab(card.action)}
-              className="rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-slate-300"
+              className="rounded-xl p-5 text-left transition hover:opacity-80"
             >
-              <div className="flex items-center justify-between text-sm font-bold text-slate-950">
+              <div className="flex items-center justify-between text-sm font-bold text-white">
                 <span>{card.title}</span>
-                <PieIcon className="h-4 w-4 text-amber-600" />
+                <PieIcon className="h-4 w-4 text-amber-400" />
               </div>
-              <p className="mt-1.5 text-xs text-slate-600">{card.desc}</p>
+              <p className="mt-1.5 text-xs text-[#8B98AA]">{card.desc}</p>
             </button>
           ))}
         </section>
@@ -301,35 +304,35 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
   if (view === 'esg') {
     const esgIndex = MARKET_INDICES.find((i) => i.symbol === 'AQX-ESG') || MARKET_INDICES[0];
     return (
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
-        <header className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+        <header className="rounded-xl p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
                 ESG & Sustainable Capital Markets Centre
               </div>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Green Bonds, Sustainability Indexes & Issuer ESG Ratings
               </h1>
-              <p className="mt-2 max-w-3xl text-sm text-slate-600">
+              <p className="mt-2 max-w-3xl text-sm text-[#8B98AA]">
                 Dedicated sustainable finance segment supporting ICMA Green Bonds, Clean Energy AIM listings, and transparent IFRS S1/S2 climate disclosures across Africa.
               </p>
             </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-right">
-              <div className="text-xs font-semibold text-emerald-800">{esgIndex.name}</div>
-              <div className="font-mono text-xl font-bold tabular-nums text-emerald-950">
-                {esgIndex.value.toFixed(2)} <span className="text-sm text-emerald-700">+{esgIndex.changePct}%</span>
+            <div className="rounded-xl px-4 py-3 text-right">
+              <div className="text-xs font-semibold text-emerald-400">{esgIndex.name}</div>
+              <div className="font-mono text-xl font-bold tabular-nums text-white">
+                {esgIndex.value.toFixed(2)} <span className="text-sm text-emerald-400">+{esgIndex.changePct}%</span>
               </div>
             </div>
           </div>
         </header>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-slate-950">
-            <Leaf className="h-4 w-4 text-emerald-600" /> Listed Issuer Sustainability Scorecard
+        <div className="overflow-x-auto rounded-xl p-5">
+          <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-white">
+            <Leaf className="h-4 w-4 text-emerald-400" /> Listed Issuer Sustainability Scorecard
           </h2>
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 text-slate-500">
+            <thead className="text-[#8B98AA]">
               <tr>
                 <th className="py-2 pr-3 font-semibold">Issuer</th>
                 <th className="py-2 px-3 font-semibold">Segment</th>
@@ -338,15 +341,15 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                 <th className="py-2 pl-3 text-right font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {LISTED_SECURITIES.map((sec) => (
                 <tr key={sec.id}>
-                  <td className="py-2.5 pr-3 font-semibold text-slate-950">
-                    <span className="font-mono font-bold text-emerald-700">{sec.ticker}</span> · {sec.name}
+                  <td className="py-2.5 pr-3 font-semibold text-white">
+                    <span className="font-mono font-bold text-emerald-400">{sec.ticker}</span> · {sec.name}
                   </td>
-                  <td className="py-2.5 px-3 text-slate-600">{sec.segment}</td>
-                  <td className="py-2.5 px-3 text-right font-mono font-bold tabular-nums">{sec.esgScore}/100</td>
-                  <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">{sec.esgGrade}</td>
+                  <td className="py-2.5 px-3 text-[#8B98AA]">{sec.segment}</td>
+                  <td className="py-2.5 px-3 text-right font-mono font-bold tabular-nums text-white">{sec.esgScore}/100</td>
+                  <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-400">{sec.esgGrade}</td>
                   <td className="py-2.5 pl-3 text-right">
                     <button
                       type="button"
@@ -355,7 +358,7 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                           ? onSelectCompany(sec.id)
                           : setActiveTab('company-profile', { companyId: sec.id })
                       }
-                      className="font-semibold text-slate-900 hover:underline"
+                      className="font-semibold text-white hover:underline"
                     >
                       Inspect Profile
                     </button>
@@ -371,23 +374,23 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
 
   if (view === 'developers') {
     return (
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
-        <header className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+        <header className="rounded-xl p-6">
+          <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
             Open Market Data API & Security Architecture
           </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Exchange Market Data APIs, Brokerage Feeds & Enterprise Security Controls
           </h1>
-          <p className="mt-2 max-w-3xl text-sm text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm text-[#8B98AA]">
             Programmatic JSON & WebSocket access to AfriQuantX prices, indices, corporate filings, and Visa/VALR settlement infrastructure backed by defense-in-depth controls.
           </p>
         </header>
 
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-              <Code2 className="h-4 w-4 text-amber-600" /> Live Market Data API Explorer
+          <section className="rounded-xl p-5 lg:col-span-7">
+            <h2 className="flex items-center gap-2 text-base font-bold text-white">
+              <Code2 className="h-4 w-4 text-amber-400" /> Live Market Data API Explorer
             </h2>
             <div className="mt-3 space-y-2.5">
               {API_ENDPOINTS.map((ep) => (
@@ -395,17 +398,17 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                   key={ep.path}
                   type="button"
                   onClick={() => setSelectedEndpoint(ep.path)}
-                  className={`flex w-full items-start justify-between rounded-lg border p-3 text-left text-xs transition ${
+                  className={`flex w-full items-start justify-between rounded-lg p-3 text-left text-xs transition ${
                     selectedEndpoint === ep.path
-                      ? 'border-slate-900 bg-slate-950 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'
+                      ? 'bg-white/10 text-white'
+                      : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   <div>
                     <div className="font-mono font-bold">
                       <span className="text-emerald-400">{ep.method}</span> {ep.path}
                     </div>
-                    <div className={`mt-1 ${selectedEndpoint === ep.path ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <div className={`mt-1 ${selectedEndpoint === ep.path ? 'text-slate-200' : 'text-[#8B98AA]'}`}>
                       {ep.desc}
                     </div>
                   </div>
@@ -421,19 +424,19 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
               >
                 <Play className="h-3.5 w-3.5" /> {apiLoading ? 'Executing...' : 'Send Live GET Request'}
               </button>
-              <span className="font-mono text-xs text-slate-500">Target: {selectedEndpoint}</span>
+              <span className="font-mono text-xs text-[#8B98AA]">Target: {selectedEndpoint}</span>
             </div>
             {apiResponse && (
-              <pre className="mt-3 max-h-64 overflow-auto rounded-lg bg-slate-950 p-4 font-mono text-[11px] text-emerald-300">
+              <pre className="mt-3 max-h-64 overflow-auto rounded-lg p-4 font-mono text-[11px] text-emerald-300">
                 {apiResponse}
               </pre>
             )}
           </section>
 
           <aside className="space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" /> Security, Resilience & Trust Stack
+            <div className="rounded-xl p-5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-white">
+                <ShieldCheck className="h-4 w-4 text-emerald-400" /> Security, Resilience & Trust Stack
               </h2>
               <div className="mt-3 space-y-3 text-xs">
                 {[
@@ -442,11 +445,11 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
                   { icon: Activity, title: 'DDoS & High-Availability Failover', desc: 'Redis-accelerated caching, multi-zone failover, and automated point-in-time backups.' },
                   { icon: Building2, title: 'KYC/AML & Sanctions Screening', desc: 'Automated counterparty screening aligned with FATF, SEC, FSCA, and CMA standards.' },
                 ].map((item) => (
-                  <div key={item.title} className="flex gap-3 rounded-lg bg-slate-50 p-3">
-                    <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-800" />
+                  <div key={item.title} className="flex gap-3 rounded-lg p-3">
+                    <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" />
                     <div>
-                      <div className="font-bold text-slate-950">{item.title}</div>
-                      <div className="mt-0.5 text-slate-600">{item.desc}</div>
+                      <div className="font-bold text-white">{item.title}</div>
+                      <div className="mt-0.5 text-[#8B98AA]">{item.desc}</div>
                     </div>
                   </div>
                 ))}
@@ -460,12 +463,12 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
 
   // contact view
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+      <header className="rounded-xl p-6">
+        <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
           AfriQuantX Regional Exchange Desks
         </div>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
           Contact Listings, Market Operations & Institutional Support
         </h1>
       </header>
@@ -478,35 +481,35 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
             { city: 'Nairobi', addr: '55 Westlands Road, Nairobi', phone: '+254 20 283 1000', email: 'nse-desk@afriquantx.com' },
             { city: 'London', addr: '10 Paternoster Square, London EC4M 7LS', phone: '+44 20 7797 1000', email: 'london@afriquantx.com' },
           ].map((office) => (
-            <div key={office.city} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm text-xs">
-              <div className="flex items-center gap-2 text-sm font-bold text-slate-950">
-                <Globe className="h-4 w-4 text-amber-600" /> {office.city} Exchange Office
+            <div key={office.city} className="rounded-xl p-4 text-xs">
+              <div className="flex items-center gap-2 text-sm font-bold text-white">
+                <Globe className="h-4 w-4 text-amber-400" /> {office.city} Exchange Office
               </div>
-              <div className="mt-2 flex items-center gap-2 text-slate-600">
+              <div className="mt-2 flex items-center gap-2 text-[#8B98AA]">
                 <MapPin className="h-3.5 w-3.5" /> {office.addr}
               </div>
-              <div className="mt-1 flex items-center gap-2 text-slate-600">
+              <div className="mt-1 flex items-center gap-2 text-[#8B98AA]">
                 <Phone className="h-3.5 w-3.5" /> {office.phone}
               </div>
-              <div className="mt-1 flex items-center gap-2 text-slate-600">
+              <div className="mt-1 flex items-center gap-2 text-[#8B98AA]">
                 <Mail className="h-3.5 w-3.5" /> {office.email}
               </div>
             </div>
           ))}
         </div>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
-          <h2 className="text-lg font-bold text-slate-950">Direct Institutional Inquiry</h2>
+        <section className="rounded-xl p-6 lg:col-span-7">
+          <h2 className="text-lg font-bold text-white">Direct Institutional Inquiry</h2>
           {contactSent ? (
-            <div className="mt-4 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-950">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />
+            <div className="mt-4 flex items-start gap-3 rounded-xl p-5 text-sm text-emerald-300">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-400" />
               <div>
                 <div className="font-bold">Inquiry Logged with {contactForm.desk}</div>
                 <p className="mt-1 text-xs">Our regional exchange officer will respond within one business session.</p>
                 <button
                   type="button"
                   onClick={() => setContactSent(false)}
-                  className="mt-3 text-xs font-bold text-emerald-900 underline"
+                  className="mt-3 text-xs font-bold text-emerald-400 underline"
                 >
                   Submit Another Request
                 </button>
@@ -522,55 +525,55 @@ export const ExchangePortalsHub: React.FC<ExchangePortalsHubProps> = ({
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="font-semibold text-slate-700">Full Name / Institution</label>
+                  <label className="font-semibold text-slate-300">Full Name / Institution</label>
                   <input
                     required
                     type="text"
                     value={contactForm.name}
                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-900"
+                    className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2.5 text-white placeholder-[#8B98AA]"
                     placeholder="e.g. Folake Adeyemi · Meridian Capital"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-slate-700">Work Email</label>
+                  <label className="font-semibold text-slate-300">Work Email</label>
                   <input
                     required
                     type="email"
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-900"
+                    className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2.5 text-white placeholder-[#8B98AA]"
                     placeholder="name@institution.com"
                   />
                 </div>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Department Desk</label>
+                <label className="font-semibold text-slate-300">Department Desk</label>
                 <select
                   value={contactForm.desk}
                   onChange={(e) => setContactForm({ ...contactForm, desk: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-900"
+                  className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2.5 text-white"
                 >
-                  <option>Listings & IPOs</option>
-                  <option>Broker & Trading Member Admission</option>
-                  <option>Market Data API & Connectivity</option>
-                  <option>Regulatory Surveillance & Disclosures</option>
+                  <option className="bg-[#071426]">Listings & IPOs</option>
+                  <option className="bg-[#071426]">Broker & Trading Member Admission</option>
+                  <option className="bg-[#071426]">Market Data API & Connectivity</option>
+                  <option className="bg-[#071426]">Regulatory Surveillance & Disclosures</option>
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Message</label>
+                <label className="font-semibold text-slate-300">Message</label>
                 <textarea
                   required
                   rows={4}
                   value={contactForm.message}
                   onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-900"
+                  className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2.5 text-white placeholder-[#8B98AA]"
                   placeholder="Provide details on your listing enquiry, membership application, or API integration..."
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-lg bg-slate-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+                className="rounded-lg bg-white px-5 py-2.5 text-xs font-bold text-[#071426] hover:bg-slate-200"
               >
                 Dispatch to Exchange Desk
               </button>

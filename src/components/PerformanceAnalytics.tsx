@@ -17,10 +17,8 @@ import {
   Area, 
   XAxis, 
   YAxis, 
-  CartesianGrid, 
   Tooltip, 
   ResponsiveContainer,
-  ReferenceLine,
   ReferenceDot
 } from 'recharts';
 
@@ -103,7 +101,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-[#0A0A0A]/90 backdrop-blur-xl p-4 rounded-lg shadow-2xl min-w-[200px]">
+        <div className="bg-[#0B1A30]/95 backdrop-blur-xl p-4 rounded-lg shadow-2xl min-w-[200px]">
           <p className="text-zinc-400 text-xs font-bold uppercase tracking-wider mb-3">{payload[0].payload.date}</p>
           <div className="space-y-2">
             <div className="flex justify-between items-center">
@@ -134,29 +132,29 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
   };
 
   return (
-    <div className="p-3.5 md:p-4 w-full space-y-4">
+    <div className="p-2 md:p-4 w-full space-y-6">
       {/* Header & Sticky Time Filters */}
-      <div className="sticky top-0 z-40 bg-[#050505]/80 backdrop-blur-xl pt-4 pb-6 -mx-6 px-3.5 md:-mx-8 md:px-4">
+      <div className="sticky top-0 z-40 bg-[#071426] pt-2 pb-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => setActiveTab('dashboard')}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
               
-              <p className="text-zinc-400 text-sm">Total Value vs Net Investment across time and market conditions</p>
+              <p className="text-[#8B98AA] text-sm">Total Value vs Net Investment across time and market conditions</p>
             </div>
           </div>
 
-          <div className="flex bg-[#0A0A0A] p-1.5 rounded-lg shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center gap-1">
             {['1M', '3M', '6M', '1Y', 'ALL'].map((period) => (
               <button 
                 key={period}
                 onClick={() => handleRangeChange(period)}
-                className={`px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${ range === period ? 'bg-white/10 text-white shadow-sm scale-105' : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5' }`}
+                className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${ range === period ? 'bg-white text-[#071426]' : 'text-[#8B98AA] hover:text-white' }`}
               >
                 {period}
               </button>
@@ -166,68 +164,66 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
       </div>
 
       {/* Core Metrics Overlay */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-[#0A0A0A] rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
-          <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-2">Total Value</p>
-          <h3 className="text-sm font-bold text-white">${metrics.currentValue.toLocaleString()}</h3>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="py-2">
+          <p className="text-[#8B98AA] text-[10px] font-bold uppercase tracking-wider mb-1">Total Value</p>
+          <h3 className="text-lg font-bold text-white">${metrics.currentValue.toLocaleString()}</h3>
         </div>
-        <div className="bg-[#0A0A0A] rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
-          <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-2">Net Investment</p>
-          <h3 className="text-sm font-bold text-zinc-300">${metrics.netInvestment.toLocaleString()}</h3>
+        <div className="py-2">
+          <p className="text-[#8B98AA] text-[10px] font-bold uppercase tracking-wider mb-1">Net Investment</p>
+          <h3 className="text-lg font-bold text-slate-200">${metrics.netInvestment.toLocaleString()}</h3>
         </div>
-        <div className={`bg-gradient-to-br ${metrics.isPositive ? 'from-[#00C896]/10 to-[#0A0A0A]' : 'from-[#FF3B3B]/10 to-[#0A0A0A]'} ${metrics.isPositive ? 'border-[#00C896]/20' : 'border-[#FF3B3B]/20'} rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]`}>
-          <p className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${metrics.isPositive ? 'text-[#00C896]/70' : 'text-[#FF3B3B]/70'}`}>Profit / Loss</p>
-          <div className="flex items-end gap-3">
-            <h3 className={`text-sm font-bold ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
+        <div className="py-2">
+          <p className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>Profit / Loss</p>
+          <div className="flex items-end gap-2">
+            <h3 className={`text-lg font-bold ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
               {metrics.isPositive ? '+' : '-'}${Math.abs(metrics.profitLoss).toLocaleString()}
             </h3>
-            <span className={`text-sm font-bold mb-1 ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
+            <span className={`text-xs font-bold mb-0.5 ${metrics.isPositive ? 'text-[#00C896]' : 'text-[#FF3B3B]'}`}>
               ({metrics.roi.toFixed(2)}%)
             </span>
           </div>
         </div>
-        <div className="bg-[#0A0A0A] rounded-xl p-3.5 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
-          <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-2">Volatility Index</p>
+        <div className="py-2">
+          <p className="text-[#8B98AA] text-[10px] font-bold uppercase tracking-wider mb-1">Volatility Index</p>
           <div className="flex items-center gap-2">
             <Activity className="w-5 h-5 text-[#FFFFFF]" />
-            <h3 className="text-sm font-bold text-white">{metrics.volatility}</h3>
+            <h3 className="text-lg font-bold text-white">{metrics.volatility}</h3>
           </div>
         </div>
       </div>
 
       {/* Main Chart Section */}
-      <div className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden">
+      <div className="py-2 relative overflow-hidden">
         {/* AI Insight Layer */}
-        <div className="absolute top-6 left-6 right-6 md:right-auto md:max-w-md z-10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-gradient-to-r from-[#0066FF]/20 to-[#FFFFFF]/10 backdrop-blur-md rounded-lg p-4 shadow-[0_0_20px_rgba(0,102,255,0.15)]"
+            className="max-w-md"
           >
             <div className="flex items-start gap-3">
               <Sparkles className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm text-[#0066FF]/90 leading-relaxed font-medium">
+                <p className="text-sm text-slate-200 leading-relaxed font-medium">
                   {metrics.isPositive 
                     ? `Your portfolio outperformed your net investment by ${metrics.roi.toFixed(1)}% over ${range}.`
                     : `Drawdown detected in the selected period due to broader market volatility.`}
                 </p>
                 <button
                   onClick={() => setActiveTab('intelligence-ngx')}
-                  className="text-[10px] font-bold uppercase tracking-wider text-[#0066FF] hover:text-[#0044AA] mt-2 transition-colors cursor-pointer"
+                  className="text-[10px] font-bold uppercase tracking-wider text-[#00B88A] hover:underline mt-1 transition-colors cursor-pointer"
                 >
                   Analyze Drivers
                 </button>
               </div>
             </div>
           </motion.div>
-        </div>
 
-        {/* Benchmark Toggle */}
-        <div className="absolute top-6 right-6 z-10 hidden md:block">
+          {/* Benchmark Toggle */}
           <button 
             onClick={() => setShowBenchmark(!showBenchmark)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors bg-white/[0.03] ${ showBenchmark ? 'bg-white/10 border-white/20 text-white' : 'bg-black/40 border-white/10 text-zinc-500 hover:text-white' }`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${ showBenchmark ? 'bg-[#1769FF] text-white' : 'bg-white/10 text-slate-300 hover:text-white' }`}
           >
             <Target className="w-4 h-4" />
             AQX Tech Index
@@ -235,18 +231,18 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
         </div>
 
         {/* Chart Area */}
-        <div className="h-[500px] w-full mt-24 md:mt-16 relative">
+        <div className="h-[460px] w-full relative">
           <AnimatePresence>
             {isLoading && (
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 z-20 flex items-center justify-center bg-[#0A0A0A]/80 backdrop-blur-sm"
+                className="absolute inset-0 z-20 flex items-center justify-center bg-[#071426]/80 backdrop-blur-sm"
               >
                 <div className="flex flex-col items-center gap-4">
-                  <div className="w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full animate-spin" />
-                  <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider animate-pulse">Recalculating...</p>
+                  <div className="w-8 h-8 rounded-full animate-pulse bg-[#1769FF]/40" />
+                  <p className="text-[#8B98AA] text-xs font-bold uppercase tracking-wider animate-pulse">Recalculating...</p>
                 </div>
               </motion.div>
             )}
@@ -272,10 +268,9 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
                   <stop offset="95%" stopColor="#0066FF" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
               <XAxis 
                 dataKey="date" 
-                stroke="#ffffff40" 
+                stroke="#8B98AA" 
                 fontSize={10} 
                 tickLine={false} 
                 axisLine={false} 
@@ -284,7 +279,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
                 className="font-mono" 
               />
               <YAxis 
-                stroke="#ffffff40" 
+                stroke="#8B98AA" 
                 fontSize={10} 
                 tickLine={false} 
                 axisLine={false} 
@@ -336,7 +331,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
                     x={point.date} 
                     y={point.value} 
                     r={4} 
-                    fill="#0A0A0A" 
+                    fill="#071426" 
                     stroke="#fff" 
                     strokeWidth={2} 
                   />
@@ -354,7 +349,7 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
             initial={{ opacity: 0, height: 0, y: 20 }}
             animate={{ opacity: 1, height: 'auto', y: 0 }}
             exit={{ opacity: 0, height: 0, y: 20 }}
-            className="bg-gradient-to-br from-[#111] to-[#0A0A0A] rounded-xl p-3.5 md:p-4 shadow-[0_0_30px_rgba(0,0,0,0.5)] overflow-hidden"
+            className="py-4 overflow-hidden"
           >
             <div className="flex justify-between items-center mb-3">
               <h3 className="text-lg font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -363,44 +358,44 @@ export function PerformanceAnalytics({ setActiveTab, initialRange = '6M' }: Perf
               </h3>
               <button 
                 onClick={() => setSelectedPoint(null)}
-                className="text-zinc-500 hover:text-white transition-colors"
+                className="text-[#8B98AA] hover:text-white transition-colors cursor-pointer"
               >
                 Close
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="space-y-4">
-                <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider">Composition</p>
+                <p className="text-[#8B98AA] text-xs font-bold uppercase tracking-wider">Composition</p>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-white">Naspers</span>
                     <span className="text-sm font-bold text-[#00FFB2]">42%</span>
                   </div>
-                  <div className="w-full bg-white/5 rounded-full h-1.5"><div className="bg-[#00FFB2] h-full rounded-full w-[42%]" /></div>
+                  <div className="w-full bg-white/10 rounded-full h-1.5"><div className="bg-[#00FFB2] h-full rounded-full w-[42%]" /></div>
                   
                   <div className="flex justify-between items-center pt-2">
                     <span className="text-sm text-white">Standard Bank</span>
                     <span className="text-sm font-bold text-[#0066FF]">35%</span>
                   </div>
-                  <div className="w-full bg-white/5 rounded-full h-1.5"><div className="bg-[#0066FF] h-full rounded-full w-[35%]" /></div>
+                  <div className="w-full bg-white/10 rounded-full h-1.5"><div className="bg-[#0066FF] h-full rounded-full w-[35%]" /></div>
                   
                   <div className="flex justify-between items-center pt-2">
                     <span className="text-sm text-white">Cash</span>
-                    <span className="text-sm font-bold text-zinc-400">23%</span>
+                    <span className="text-sm font-bold text-[#8B98AA]">23%</span>
                   </div>
-                  <div className="w-full bg-white/5 rounded-full h-1.5"><div className="bg-zinc-500 h-full rounded-full w-[23%]" /></div>
+                  <div className="w-full bg-white/10 rounded-full h-1.5"><div className="bg-slate-400 h-full rounded-full w-[23%]" /></div>
                 </div>
               </div>
 
               <div className="md:col-span-2 space-y-4">
-                <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider">Movement Drivers</p>
-                <div className="bg-white/5 rounded-lg p-3">
+                <p className="text-[#8B98AA] text-xs font-bold uppercase tracking-wider">Movement Drivers</p>
+                <div className="py-2">
                   <div className="flex items-start gap-3">
                     <Info className="w-5 h-5 text-[#FFFFFF] shrink-0 mt-0.5" />
                     <div>
                       <h4 className="text-sm font-bold text-white mb-2">Capital Efficiency Improved</h4>
-                      <p className="text-sm text-zinc-400 leading-relaxed">
+                      <p className="text-sm text-[#8B98AA] leading-relaxed">
                         Capital efficiency rose 22% via Tech allocation and FLW exits.
                       </p>
                     </div>

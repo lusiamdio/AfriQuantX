@@ -165,10 +165,9 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
       case 'research':
       default:
         return (
-          <div className="flex-1 bg-white/[0.02] rounded-xl p-3.5 overflow-y-auto backdrop-blur-xl shadow-2xl space-y-3">
+          <div className="flex-1 py-2 overflow-y-auto space-y-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                
                 <p className="text-zinc-400 text-sm mt-1">Overview of market signals and company intelligence.</p>
               </div>
               <div className="flex gap-2">
@@ -199,42 +198,40 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                     URL.revokeObjectURL(url);
                     setAdvisorNotice('Research briefing exported as Markdown.');
                   }}
-                  className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-medium text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-xl text-sm font-medium text-white transition-colors cursor-pointer"
                 >
                   Export Report
                 </button>
               </div>
             </div>
             {advisorNotice && (
-              <div role="status" className="p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between">
+              <div role="status" className="py-2 text-emerald-400 text-xs font-mono flex items-center justify-between">
                 <span>{advisorNotice}</span>
-                <button type="button" onClick={() => setAdvisorNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
+                <button type="button" onClick={() => setAdvisorNotice(null)} className="text-zinc-400 hover:text-white cursor-pointer">Dismiss</button>
               </div>
             )}
 
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
               {/* Company Profile Builder Snippet */}
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="bg-white/5 rounded-xl p-3.5 relative overflow-hidden group"
+                className="py-2 relative group"
               >
                 <h3 className="text-white font-bold mb-3 flex items-center gap-3 tracking-tight relative z-10 text-lg">
-                  <div className="p-2 bg-blue-500/10 rounded-xl">
-                    <Building2 className="w-5 h-5 text-blue-400"/>
-                  </div>
+                  <Building2 className="w-5 h-5 text-blue-400"/>
                   Company Intelligence
                 </h3>
                 <div className="space-y-4 relative z-10">
                   <div className="relative">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"/>
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400"/>
                     <input 
                       type="text" 
                       value={companyFilter}
                       onChange={(e) => setCompanyFilter(e.target.value)}
                       placeholder="Search company or ticker..." 
-                      className="w-full bg-black/20 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                      className="w-full bg-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none"
                     />
                   </div>
                   <div className="flex flex-wrap gap-2 pt-2">
@@ -248,7 +245,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                           setInput(`Provide an institutional equity & liquidity profile for ${company}.`);
                           setActiveSpace('profiles');
                         }}
-                        className="text-xs px-3 py-1.5 rounded-lg bg-white/5 text-zinc-300 cursor-pointer hover:bg-white/10 hover:text-white transition-colors"
+                        className="text-xs px-3 py-1.5 rounded-lg bg-white/10 text-zinc-200 cursor-pointer hover:bg-white/15 hover:text-white transition-colors"
                       >
                         {company}
                       </button>
@@ -262,12 +259,10 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="bg-white/5 rounded-xl p-3.5 relative overflow-hidden group"
+                className="py-2 relative group"
               >
                 <h3 className="text-white font-bold mb-3 flex items-center gap-3 tracking-tight relative z-10 text-lg">
-                  <div className="p-2 bg-emerald-500/10 rounded-xl">
-                    <LineChart className="w-5 h-5 text-emerald-400"/>
-                  </div>
+                  <LineChart className="w-5 h-5 text-emerald-400"/>
                   Market Signals
                 </h3>
                 <div className="space-y-3 relative z-10">
@@ -276,7 +271,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                     { label:'Fintech Volatility', value:'High', trend:'Watch', color:'text-amber-400'},
                     { label:'Technology Growth', value:'Steady', trend:'+5%', color:'text-blue-400'}
                   ].map((signal, idx) => (
-                    <div key={idx} className="p-4 rounded-xl bg-black/20 hover:bg-white/5 transition-colors flex justify-between items-center">
+                    <div key={idx} className="py-2.5 flex justify-between items-center">
                       <span className="text-sm font-medium text-zinc-300">{signal.label}</span>
                       <div className="text-right">
                         <div className={cn("text-sm font-bold", signal.color)}>{signal.value}</div>
@@ -287,7 +282,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                   
                   <button 
                     onClick={() => setActiveSpace('screener')}
-                    className="w-full py-3 mt-4 rounded-xl bg-white/5 text-sm font-medium text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-3 mt-4 rounded-xl bg-white/10 text-sm font-medium text-white hover:bg-white/15 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Activity className="w-4 h-4"/>
                     View Full Screener
@@ -301,16 +296,13 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
   };
 
   return (
-    <div className="h-[calc(100vh-8rem)] flex flex-col lg:flex-row gap-3 relative animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="h-[calc(100vh-8rem)] flex flex-col lg:flex-row gap-6 relative animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Sidebar - Spaces & Workflows */}
       <div className="w-full lg:w-64 flex flex-col gap-4 shrink-0">
-        <div className="bg-white/[0.02] rounded-xl p-4 backdrop-blur-xl shadow-2xl flex-1 flex flex-col">
+        <div className="py-2 flex-1 flex flex-col">
           <div className="flex items-center gap-3 mb-3 px-2">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-              <Terminal className="w-5 h-5 text-blue-400"/>
-            </div>
+            <Terminal className="w-5 h-5 text-blue-400"/>
             <div>
-              
               <p className="text-[10px] text-emerald-400 font-medium tracking-wide uppercase flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/>
                 System Online
@@ -325,17 +317,17 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                 key={space.id}
                 onClick={() => setActiveSpace(space.id)}
                 className={cn(
-                  "w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-200 group",
+                  "w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-200 group cursor-pointer",
                   activeSpace === space.id 
-                    ? "bg-white/10 text-white shadow-sm" 
-                    : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
+                    ? "bg-[#1769FF] text-white" 
+                    : "text-zinc-400 hover:bg-white/10 hover:text-zinc-200"
                 )}
               >
                 <div className="flex items-center gap-3">
-                  <space.icon className={cn("w-4 h-4", activeSpace === space.id ?"text-blue-400" : "text-zinc-500 group-hover:text-zinc-400")} />
+                  <space.icon className={cn("w-4 h-4", activeSpace === space.id ? "text-white" : "text-zinc-500 group-hover:text-zinc-300")} />
                   <span className="text-sm font-medium">{space.name}</span>
                 </div>
-                <span className="text-xs font-medium bg-black/30 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-medium text-zinc-300">
                   {space.count}
                 </span>
               </button>
@@ -350,7 +342,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                   value={newWorkspaceName}
                   onChange={(e) => setNewWorkspaceName(e.target.value)}
                   placeholder="Workspace name..."
-                  className="w-full bg-black/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                 />
                 <div className="flex gap-2">
                   <button
@@ -372,7 +364,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                   <button
                     type="button"
                     onClick={() => setShowNewWorkspace(false)}
-                    className="px-3 py-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white text-xs cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-white/10 text-zinc-300 hover:text-white text-xs cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -382,7 +374,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
               <button
                 type="button"
                 onClick={() => setShowNewWorkspace(true)}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-400 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer"
               >
                 <Plus className="w-4 h-4"/>
                 <span className="text-sm font-medium">New Workspace</span>
@@ -398,22 +390,15 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
       </div>
 
       {/* Persistent AI Chat Panel */}
-      <div className="w-full lg:w-[400px] flex flex-col bg-white/[0.02] rounded-xl overflow-hidden relative backdrop-blur-xl shadow-2xl shrink-0">
-        <div className="absolute top-0 inset-x-0 h-1 bg-blue-500"/>
-        
+      <div className="w-full lg:w-[400px] flex flex-col overflow-hidden relative shrink-0">
         {/* Chat Header */}
-        <div className="p-3 bg-white/[0.01] flex items-center justify-between relative z-10">
-          <div className="flex items-center gap-4">
-            <div className="relative">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.2)]">
-                <BrainCircuit className="w-5 h-5 text-blue-400"/>
-              </div>
-            </div>
+        <div className="py-2 flex items-center justify-between relative z-10">
+          <div className="flex items-center gap-3">
+            <BrainCircuit className="w-5 h-5 text-blue-400"/>
             <div>
-              
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-[10px] text-zinc-400">Context:</span>
-                <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded text-zinc-300 capitalize">
+                <span className="text-[10px] text-zinc-200 capitalize font-medium">
                   {activeSpace === 'dataroom' ? 'Due Diligence' : activeSpace}
                 </span>
               </div>
@@ -436,7 +421,7 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
         </div>
 
         {/* Chat Messages */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-3 scrollbar-hide relative z-10">
+        <div className="flex-1 overflow-y-auto py-3 space-y-4 scrollbar-hide relative z-10">
           <AnimatePresence initial={false}>
             {messages.map((msg) => (
               <motion.div
@@ -446,18 +431,18 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                 key={msg.id}
                 className={`flex gap-3 max-w-[90%] ${msg.role ==='user'?'ml-auto flex-row-reverse' : ''}`}
               >
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-lg ${ msg.role ==='user'?'bg-emerald-500 text-black' : 'bg-blue-500/30 text-blue-300 backdrop-blur-md'}`}>
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${ msg.role ==='user'?'bg-emerald-500 text-black' : 'bg-blue-500/20 text-blue-300'}`}>
                   {msg.role ==='user'? <User className="w-4 h-4"/> : <Bot className="w-4 h-4"/>}
                 </div>
                 <div className={`flex flex-col ${msg.role ==='user'?'items-end' : 'items-start'}`}>
-                  <div className={`px-4 py-3 rounded-lg text-[13px] leading-relaxed shadow-lg ${ msg.role ==='user'?'bg-emerald-500 text-black rounded-tr-sm font-medium' : 'bg-white/5 text-zinc-200 rounded-tl-sm backdrop-blur-md'}`}>
+                  <div className={`px-3.5 py-2.5 rounded-lg text-[13px] leading-relaxed ${ msg.role ==='user'?'bg-emerald-500 text-black rounded-tr-sm font-medium' : 'text-zinc-200'}`}>
                     <div className="whitespace-pre-wrap"><ReactMarkdown>{msg.content}</ReactMarkdown></div>
 
                     {/* Citations */}
                     {msg.citations && msg.citations.length > 0 && (
                       <div className="mt-3 pt-2 flex flex-wrap gap-1.5">
                         {msg.citations.map((citation, idx) => (
-                          <div key={idx} className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/30 text-[10px] text-zinc-400 hover:text-blue-400 cursor-pointer transition-colors">
+                          <div key={idx} className="flex items-center gap-1 text-[10px] text-zinc-400 hover:text-blue-400 cursor-pointer transition-colors">
                             <FileText className="w-2.5 h-2.5"/>
                             {citation}
                           </div>
@@ -476,10 +461,10 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="flex gap-3 max-w-[90%]"
               >
-                <div className="w-8 h-8 rounded-xl bg-blue-500/30 text-blue-300 backdrop-blur-md flex items-center justify-center shrink-0 shadow-lg">
+                <div className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
                   <Bot className="w-4 h-4"/>
                 </div>
-                <div className="px-4 py-3 rounded-lg bg-white/5 rounded-tl-sm backdrop-blur-md flex flex-col gap-2 shadow-lg min-w-[150px]">
+                <div className="px-3 py-2 flex flex-col gap-2 min-w-[150px]">
                   <div className="flex items-center gap-2 text-[11px] text-blue-400 font-medium">
                     <Loader2 className="w-3 h-3 animate-spin" />
                     Analyzing...
@@ -492,17 +477,16 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
         </div>
 
         {/* Input Area */}
-        <div className="p-4 bg-white/[0.01] relative z-10">
+        <div className="py-3 relative z-10">
           {activeSpace === 'dataroom' && (
             <div className="mb-3">
-               <span className="text-[10px] text-emerald-400 font-medium px-2 py-1 rounded bg-emerald-500/10 flex items-center gap-1.5 w-fit">
+               <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1.5 w-fit">
                  <Info className="w-3 h-3"/>
                  Due Diligence Mode: Upload documents for instant AI analysis
                </span>
             </div>
           )}
           <form onSubmit={handleSend} className="relative flex items-center group">
-            
             <div className="absolute left-3 flex items-center gap-1.5 z-20">
               <label className="p-1.5 text-zinc-400 hover:text-white transition-colors rounded-lg hover:bg-white/10 cursor-pointer">
                 <Paperclip className="w-4 h-4"/>
@@ -514,7 +498,6 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
                   accept=".pdf,.doc,.docx,.xls,.xlsx,.csv"
                 />
               </label>
-              <div className="w-px h-4 bg-white/10"/>
             </div>
             
             <input
@@ -522,12 +505,12 @@ export function AIAdvisor({ setActiveTab }: { setActiveTab: (tab: string) => voi
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={activeSpace === 'dataroom' ? "Ask a question or upload a document..." : "Ask your financial copilot..."}
-              className="w-full bg-black/40 rounded-xl pl-12 pr-12 py-3 text-[13px] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-all duration-300 relative z-10 backdrop-blur-md"
+              className="w-full bg-white/10 rounded-xl pl-12 pr-12 py-3 text-[13px] text-white placeholder:text-zinc-400 focus:outline-none transition-all duration-300 relative z-10"
             />
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
-              className="absolute right-1.5 p-2 bg-blue-500 hover:bg-blue-400 disabled:bg-white/5 disabled:text-zinc-500 text-white rounded-lg transition-all duration-300 relative z-20 shadow-[0_0_10px_rgba(59,130,246,0.3)] disabled:shadow-none"
+              className="absolute right-1.5 p-2 bg-blue-500 hover:bg-blue-400 disabled:bg-white/10 disabled:text-zinc-500 text-white rounded-lg transition-all duration-300 relative z-20 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5"/>
             </button>

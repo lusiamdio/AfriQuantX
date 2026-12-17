@@ -159,22 +159,7 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
   const activeFeedList = activeTab === 'investors' ? investorFeed : companyFeed;
 
   return (
-    <section className="relative py-20 sm:py-28 bg-[#0D0F13] text-[#F4F1E8] overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
-      
-      {/* Background Dot Texture */}
-      <div 
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(244,241,232,0.05) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
-          maskImage: 'radial-gradient(ellipse 1100px 700px at 50% 30%, #000 40%, transparent 85%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 1100px 700px at 50% 30%, #000 40%, transparent 85%)',
-        }}
-      />
-
-      {/* Ambient Gradient Backlight */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[360px] bg-gradient-to-r from-[#D9A94E]/10 via-[#34A87E]/10 to-[#0666EB]/10 rounded-full blur-[150px] pointer-events-none" />
-
+    <section className="relative py-20 sm:py-28 text-[#F4F1E8] overflow-hidden selection:bg-[#D9A94E] selection:text-[#0D0F13]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
         
         {/* Header Section */}
@@ -202,7 +187,7 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="flex justify-center"
         >
-          <div className="inline-flex bg-[#191D27] p-1.5 rounded-full shadow-inner">
+          <div className="inline-flex p-1.5 rounded-full">
             <button
               onClick={() => setActiveTab('investors')}
               className={`px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all duration-300 ${ activeTab === 'investors' ? 'bg-[#D9A94E] text-[#0D0F13] shadow-md' : 'text-[#F4F1E8]/60 hover:text-[#F4F1E8]' }`}
@@ -236,7 +221,7 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
               transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
               transformStyle: 'preserve-3d',
             }}
-            className="relative rounded-xl bg-gradient-to-br from-[#14171F] to-[#191D27] p-3.5 sm:p-4 shadow-[0_40px_100px_rgba(0,0,0,0.65),0_0_0_1px_rgba(217,169,78,0.06)]"
+            className="relative rounded-xl p-3.5 sm:p-4"
           >
             {/* Top Bar: Live Status + UTC Clock */}
             <div className="flex items-center justify-between pb-5 mb-7">
@@ -253,14 +238,14 @@ export function RealTimePortfolioCommand({ onNavigateToAuth }: RealTimePortfolio
             </div>
 
             {/* KPI Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#F4F1E8]/10 rounded-lg overflow-hidden mb-7">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-lg overflow-hidden mb-7">
               {activeKPIList.map((item) => {
                 const currentVal = kpis[item.id] !== undefined ? kpis[item.id] : item.value;
                 const isFlashing = flashingKey === item.id;
                 return (
                   <div
                     key={item.id}
-                    className={`bg-[#14171F] p-3 transition-colors duration-500 ${ isFlashing ? 'bg-[#D9A94E]/15' : '' }`}
+                    className={`p-3 rounded-lg transition-colors duration-500 ${ isFlashing ? 'bg-[#D9A94E]/15' : '' }`}
                   >
                     <div className="font-mono text-[10px] uppercase tracking-wider text-[#F4F1E8]/50 mb-2">
                       {item.label}

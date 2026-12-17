@@ -12,7 +12,8 @@ import {
   Sparkles,
   PieChart,
   ShieldAlert,
-  ChevronRight
+  ChevronRight,
+  Loader2
 } from 'lucide-react';
 
 interface GlobalSearchProps {
@@ -110,7 +111,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
             <button 
               key={asset.id}
               onClick={() => { setSearchQuery(''); setActiveTab('trade'); }}
-              className="w-full text-left p-4 rounded-lg bg-black hover:bg-white/5 transition-all group"
+              className="w-full text-left p-4 rounded-lg hover:bg-white/5 transition-all group"
             >
               <div className="flex justify-between items-center mb-1">
                 <span className="font-bold text-white group-hover:text-[#FFFFFF] transition-colors">{asset.name}</span>
@@ -135,11 +136,11 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
             <button 
               key={company.id}
               onClick={() => { setSearchQuery(''); onNavigateToCompany(company.id); }}
-              className="w-full text-left p-4 rounded-lg bg-black hover:bg-white/5 transition-all group"
+              className="w-full text-left p-4 rounded-lg hover:bg-white/5 transition-all group"
             >
               <div className="flex justify-between items-center mb-1">
                 <span className="font-bold text-white group-hover:text-[#FFFFFF] transition-colors">{company.name}</span>
-                <span className="text-xs bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[#FFFFFF] font-bold">{company.rating}</span>
+                <span className="text-xs bg-white/10 px-2 py-0.5 rounded text-[#FFFFFF] font-bold">{company.rating}</span>
               </div>
               <span className="text-xs text-zinc-400">{company.sector}</span>
             </button>
@@ -157,7 +158,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
             <button 
               key={insight.id}
               onClick={() => { setSearchQuery(''); setActiveTab('intelligence-ngx'); }}
-              className="w-full text-left p-4 rounded-lg bg-black hover:bg-white/5 transition-all group"
+              className="w-full text-left p-4 rounded-lg hover:bg-white/5 transition-all group"
             >
               <p className="font-bold text-white text-sm mb-2 group-hover:text-[#FFFFFF] transition-colors line-clamp-2">{insight.title}</p>
               <span className="text-[10px] text-[#FFFFFF] uppercase tracking-wider font-bold">{insight.type}</span>
@@ -176,7 +177,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
             <button 
               key={i}
               onClick={() => setSearchQuery(search)}
-              className="px-4 py-2 rounded-xl bg-black hover:text-white text-sm text-zinc-300 font-medium transition-colors"
+              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 hover:text-white text-sm text-zinc-300 font-medium transition-colors"
             >
               {search}
             </button>
@@ -227,7 +228,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
                 <button 
                   key={result.id}
                   onClick={() => handleRedirect(result)}
-                  className="w-full flex items-center justify-between p-4 rounded-lg bg-black hover:bg-white/5 transition-all group"
+                  className="w-full flex items-center justify-between p-4 rounded-lg hover:bg-white/5 transition-all group"
                 >
                   <div className="text-left">
                     <p className="font-bold text-white group-hover:text-[#FFFFFF] transition-colors">{result.name}</p>
@@ -245,7 +246,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
 
   const renderAiSearch = () => (
     <div className="mt-8 space-y-4">
-      <div className="bg-black rounded-xl p-4 relative overflow-hidden shadow-2xl">
+      <div className="rounded-xl p-4 relative overflow-hidden">
         
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-3">
@@ -261,11 +262,11 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
           {isAnalyzing ? (
             <div className="space-y-4 py-3.5">
               <div className="flex items-center gap-4 text-zinc-400">
-                <div className="w-4 h-4 border-2 border-[#FFFFFF] border-t-transparent rounded-full animate-spin" />
+                <Loader2 className="w-4 h-4 text-white animate-spin" />
                 <span className="text-sm font-bold uppercase tracking-wider animate-pulse">Scanning market conditions...</span>
               </div>
               <div className="flex items-center gap-4 text-zinc-400">
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <Loader2 className="w-4 h-4 text-white animate-spin" />
                 <span className="text-sm font-bold uppercase tracking-wider animate-pulse">Evaluating risk profiles...</span>
               </div>
             </div>
@@ -279,7 +280,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
               <div className="space-y-4">
                 <h3 className="text-lg font-bold text-white uppercase tracking-wider">Recommended Allocation</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-black rounded-lg p-3 transition-colors">
+                  <div className="rounded-lg p-3 transition-colors">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <p className="text-sm font-bold text-white">Technology Growth Fund</p>
@@ -293,7 +294,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
                     </p>
                   </div>
                   
-                  <div className="bg-black rounded-lg p-3 transition-colors">
+                  <div className="rounded-lg p-3 transition-colors">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <p className="text-sm font-bold text-white">Standard Bank Bonds</p>
@@ -307,7 +308,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
                     </p>
                   </div>
 
-                  <div className="bg-black rounded-lg p-3 transition-colors">
+                  <div className="rounded-lg p-3 transition-colors">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <p className="text-sm font-bold text-white">Dangote Cement Equity</p>
@@ -324,7 +325,7 @@ export function GlobalSearch({ setActiveTab, searchQuery, setSearchQuery, onNavi
               </div>
 
               {/* Risk Analysis */}
-              <div className="flex gap-3 p-3 bg-black rounded-lg">
+              <div className="flex gap-3 py-3 rounded-lg">
                 <ShieldAlert className="w-8 h-8 text-[#FFFFFF] shrink-0"/>
                 <div>
                   <h4 className="text-sm font-bold text-white mb-1 uppercase tracking-wider">Risk Analysis</h4>

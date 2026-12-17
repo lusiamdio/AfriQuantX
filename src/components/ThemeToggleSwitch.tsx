@@ -67,7 +67,7 @@ export function ThemeToggleSwitch({
       type="button"
       id={id}
       onClick={handleToggle}
-      className={`relative p-2 rounded-xl bg-transparent border-0 border-none text-zinc-400 hover:text-white transition-all cursor-pointer flex items-center justify-center focus:outline-none focus:ring-0 shadow-none ${className}`}
+      className={`relative p-2 rounded-xl bg-transparent text-zinc-400 hover:text-white transition-all cursor-pointer flex items-center justify-center focus:outline-none focus:ring-0 shadow-none ${className}`}
       title={isChecked ? "Switch to Dark Theme" : "Switch to Light Theme"}
       aria-label="Toggle Dark/Light Mode"
     >

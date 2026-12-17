@@ -159,7 +159,7 @@ export function ComplianceGovernanceHub() {
   };
 
   return (
-    <div className="space-y-3 bg-black text-white">
+    <div className="space-y-3 text-white">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5">
         <div>
           <p className="text-xs font-medium text-zinc-400">
@@ -178,7 +178,7 @@ export function ComplianceGovernanceHub() {
             <button
               key={tab.id}
               onClick={() => setSubTab(tab.id as typeof subTab)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap ${ subTab === tab.id ?'bg-white text-black' : 'bg-neutral-900 text-zinc-300 hover:text-white'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap ${ subTab === tab.id ?'bg-white text-black' : 'bg-white/10 text-zinc-300 hover:text-white'}`}
             >
               {tab.label}
             </button>
@@ -188,33 +188,33 @@ export function ComplianceGovernanceHub() {
 
       {/* Tokenisation Command Center KPI Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4 rounded-xl">
           <span className="text-xs text-zinc-400 block">Registered RWA Assets</span>
           <span className="text-xs font-bold font-mono tabular-nums text-white">{assets.length} (DEMO)</span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4 rounded-xl">
           <span className="text-xs text-zinc-400 block">Active Offerings</span>
           <span className="text-xs font-bold font-mono tabular-nums text-emerald-400">
             {assets.filter((a) => a.passport.offeringStatus ==='ACTIVE'|| a.passport.offeringStatus ==='PRIMARY_OFFERING').length}
           </span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4 rounded-xl">
           <span className="text-xs text-zinc-400 block">Open Compliance Cases</span>
           <span className="text-xs font-bold font-mono tabular-nums text-amber-300">
             {cases.filter((c) => c.status ==='OPEN'|| c.status ==='ENHANCED_REVIEW').length}
           </span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4 rounded-xl">
           <span className="text-xs text-zinc-400 block">Pending Checker Votes</span>
           <span className="text-xs font-bold font-mono tabular-nums text-white">
             {proposals.filter((p) => p.status ==='PENDING_CHECKER').length}
           </span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4 rounded-xl">
           <span className="text-xs text-zinc-400 block">Immutable Audit Events</span>
           <span className="text-xs font-bold font-mono tabular-nums text-white">{auditLogs.length}</span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4 rounded-xl">
           <span className="text-xs text-zinc-400 block">RPO / RTO Target</span>
           <span className="text-xs font-bold font-mono tabular-nums text-white">
             {health?.rpoMinutes ?? 15}m / {health?.rtoMinutes ?? 60}m
@@ -225,7 +225,7 @@ export function ComplianceGovernanceHub() {
       {statusMsg && (
         <div
           role="status"
-          className={`p-3.5 rounded-xl text-xs flex items-center gap-2 bg-white/[0.03] ${ statusMsg.type ==='ok'?'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'}`}
+          className={`p-3.5 rounded-xl text-xs flex items-center gap-2 ${ statusMsg.type ==='ok'?'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'}`}
         >
           {statusMsg.type ==='ok'? <CheckCircle2 className="w-4 h-4 shrink-0"/> : <AlertTriangle className="w-4 h-4 shrink-0"/>}
           <span>{statusMsg.text}</span>
@@ -234,12 +234,12 @@ export function ComplianceGovernanceHub() {
 
       {/* COMPLIANCE CASES */}
       {subTab === 'compliance' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+        <div className="rounded-lg p-3.5 space-y-4">
           
 
           <div className="space-y-3">
             {cases.map((c) => (
-              <div key={c.id} className="p-4 rounded-xl bg-neutral-900/60 space-y-3 text-xs">
+              <div key={c.id} className="p-4 rounded-xl space-y-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="font-bold text-white">{c.subject}</span>
@@ -298,7 +298,7 @@ export function ComplianceGovernanceHub() {
       {/* MAKER / CHECKER GOVERNANCE */}
       {subTab === 'governance' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <form onSubmit={handleCreateProposal} className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-4 text-xs">
+          <form onSubmit={handleCreateProposal} className="lg:col-span-5 rounded-lg p-3.5 space-y-4 text-xs">
             
             <p className="text-zinc-400">
               Maker-checker enforcement: administrators cannot self-approve critical actions.
@@ -308,14 +308,14 @@ export function ComplianceGovernanceHub() {
               <select
                 value={propCategory}
                 onChange={(e) => setPropCategory(e.target.value as GovernanceProposal['category'])}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               >
-                <option value="POLICY_RULE">Compliance / Policy Version</option>
-                <option value="TOKEN_MINT">Unit Issuance / Allowlist Rule</option>
-                <option value="FEE_SCHEDULE">Fee Schedule Update</option>
-                <option value="TREASURY_DISTRIBUTION">Large Treasury Distribution</option>
-                <option value="CONTRACT_UPGRADE">Registry Contract Governance</option>
-                <option value="AI_MODEL_GOVERNANCE">AI Model Version Sign-off</option>
+                <option value="POLICY_RULE" className="bg-[#0B1A30]">Compliance / Policy Version</option>
+                <option value="TOKEN_MINT" className="bg-[#0B1A30]">Unit Issuance / Allowlist Rule</option>
+                <option value="FEE_SCHEDULE" className="bg-[#0B1A30]">Fee Schedule Update</option>
+                <option value="TREASURY_DISTRIBUTION" className="bg-[#0B1A30]">Large Treasury Distribution</option>
+                <option value="CONTRACT_UPGRADE" className="bg-[#0B1A30]">Registry Contract Governance</option>
+                <option value="AI_MODEL_GOVERNANCE" className="bg-[#0B1A30]">AI Model Version Sign-off</option>
               </select>
             </div>
             <div>
@@ -324,7 +324,7 @@ export function ComplianceGovernanceHub() {
                 value={propTitle}
                 onChange={(e) => setPropTitle(e.target.value)}
                 placeholder="e.g., Enable Q1 Redistribution Reserve Cap"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
                 required
               />
             </div>
@@ -334,7 +334,7 @@ export function ComplianceGovernanceHub() {
                 rows={3}
                 value={propDesc}
                 onChange={(e) => setPropDesc(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <button type="submit" className="w-full py-2.5 rounded-lg bg-white text-black font-bold flex items-center justify-center gap-1.5 cursor-pointer">
@@ -343,11 +343,11 @@ export function ComplianceGovernanceHub() {
             </button>
           </form>
 
-          <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="lg:col-span-7 rounded-lg p-3.5 space-y-4">
             
             <div className="space-y-3">
               {proposals.map((prop) => (
-                <div key={prop.id} className="p-4 rounded-xl bg-neutral-900/60 space-y-2 text-xs">
+                <div key={prop.id} className="p-4 rounded-xl space-y-2 text-xs">
                   <div className="flex flex-wrap justify-between items-center gap-2">
                     <span className="font-bold text-white">{prop.title}</span>
                     <span
@@ -380,7 +380,7 @@ export function ComplianceGovernanceHub() {
 
       {/* CONFIGURABLE FEE ENGINE */}
       {subTab === 'fees' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+        <div className="rounded-lg p-3.5 space-y-4">
           
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -405,13 +405,13 @@ export function ComplianceGovernanceHub() {
                     <td className="py-1.5 px-3 text-right space-x-2">
                       <button
                         onClick={() => void handleUpdateFeeBps(r, -5)}
-                        className="px-2 py-1 rounded bg-neutral-900 hover:bg-white/10 cursor-pointer"
+                        className="px-2 py-1 rounded bg-white/10 hover:bg-white/15 cursor-pointer"
                       >
                         -5 bps
                       </button>
                       <button
                         onClick={() => void handleUpdateFeeBps(r, 5)}
-                        className="px-2 py-1 rounded bg-neutral-900 hover:bg-white/10 cursor-pointer"
+                        className="px-2 py-1 rounded bg-white/10 hover:bg-white/15 cursor-pointer"
                       >
                         +5 bps
                       </button>
@@ -427,7 +427,7 @@ export function ComplianceGovernanceHub() {
       {/* SYSTEM HEALTH & IMMUTABLE AUDIT TRAIL */}
       {subTab === 'health' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <div className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-3">
+          <div className="lg:col-span-5 rounded-lg p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               
               <button
@@ -440,14 +440,14 @@ export function ComplianceGovernanceHub() {
                     // Ignore transient refresh failure
                   }
                 }}
-                className="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.1] text-[11px] font-medium text-zinc-200 cursor-pointer"
+                className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/15 text-[11px] font-medium text-zinc-200 cursor-pointer"
               >
                 Probe Live
               </button>
             </div>
             {health?.infra && (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-[11px]">
-                <div className="p-2.5 rounded-lg bg-neutral-900/70">
+                <div className="p-2.5 rounded-lg">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-zinc-400">Redis Store</span>
                     <button
@@ -481,7 +481,7 @@ export function ComplianceGovernanceHub() {
                     {health.infra.redis?.endpoint || 'Set REDIS_URL in secrets'}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-neutral-900/70">
+                <div className="p-2.5 rounded-lg">
                   <div className="text-zinc-400">Multichain RPC</div>
                   <div className="font-mono font-semibold text-white mt-0.5">
                     {health.infra.multichainRpc?.connected ? 'Connected' : health.infra.multichainRpc?.configured ? 'Degraded' : 'Unconfigured'}
@@ -490,7 +490,7 @@ export function ComplianceGovernanceHub() {
                     {health.infra.multichainRpc?.host || 'Set BLOCKCHAIN_RPC_URL'}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-neutral-900/70">
+                <div className="p-2.5 rounded-lg">
                   <div className="text-zinc-400">Visa Two-Way SSL</div>
                   <div className="font-mono font-semibold text-white mt-0.5">
                     {health.infra.visa?.connected
@@ -503,7 +503,7 @@ export function ComplianceGovernanceHub() {
                     {health.infra.visa?.host || 'sandbox.api.visa.com'}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-neutral-900/70">
+                <div className="p-2.5 rounded-lg">
                   <div className="text-zinc-400">VALR Exchange</div>
                   <div className="font-mono font-semibold text-white mt-0.5">
                     {health.infra.valr?.connected
@@ -520,7 +520,7 @@ export function ComplianceGovernanceHub() {
             )}
             <div className="space-y-2 text-xs">
               {(health?.services || []).map((svc: any) => (
-                <div key={svc.name} className="p-2.5 rounded-lg bg-neutral-900/60 flex items-center justify-between gap-2">
+                <div key={svc.name} className="p-2.5 rounded-lg flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-semibold text-white truncate">{svc.name}</div>
                     <div className="text-[11px] font-mono text-zinc-400 truncate">{svc.mode}</div>
@@ -531,14 +531,14 @@ export function ComplianceGovernanceHub() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="lg:col-span-7 rounded-lg p-3.5 space-y-4">
             <div className="flex items-center justify-between">
               
               <span className="text-xs text-zinc-400">Delete prohibited by architecture</span>
             </div>
             <div className="space-y-2.5 max-h-[460px] overflow-y-auto text-xs font-mono">
               {auditLogs.map((ev) => (
-                <div key={ev.id} className="p-3 rounded-xl bg-neutral-900/60 space-y-1">
+                <div key={ev.id} className="p-3 rounded-xl space-y-1">
                   <div className="flex justify-between gap-2">
                     <span className="font-bold text-white">{ev.event}</span>
                     <span className="text-emerald-400">{ev.result}</span>

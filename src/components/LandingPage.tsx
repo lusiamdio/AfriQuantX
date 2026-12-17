@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
-  ArrowLeft,
   ChevronDown,
   Menu,
   X,
@@ -30,10 +29,6 @@ interface LandingPageProps {
   onNavigateToDashboard?: () => void;
   onNavigateToAQEI?: () => void;
   isAuthenticated?: boolean;
-  canGoBack?: boolean;
-  canGoForward?: boolean;
-  onGoBack?: () => void;
-  onGoForward?: () => void;
 }
 
 const EXCHANGE_MORE_MENU = [
@@ -59,18 +54,21 @@ export function LandingPage({
   onNavigateToDashboard,
   onNavigateToAQEI,
   isAuthenticated = false,
-  canGoBack = false,
-  canGoForward = false,
-  onGoBack,
-  onGoForward,
 }: LandingPageProps) {
   const [internalPage, setInternalPage] = useState<string>('home');
   const currentPage = controlledPage ?? internalPage;
   const [isScrolled, setIsScrolled] = useState(false);
   const [showStickyCTA, setShowStickyCTA] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobilePortalsOpen, setMobilePortalsOpen] = useState(false);
   const [exchangeMenuOpen, setExchangeMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (EXCHANGE_MORE_MENU.some((item) => item.id === currentPage)) {
+      setMobilePortalsOpen(true);
+    }
+  }, [currentPage]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -170,13 +168,13 @@ export function LandingPage({
         return (
           <CompanyProfile
             companyId={selectedCompanyId}
-            onBack={canGoBack && onGoBack ? onGoBack : () => handleNavigatePage('companies')}
+            onBack={() => handleNavigatePage('companies')}
             setActiveTab={(tab) => handleNavigatePage(tab)}
           />
         );
       case 'ipo-listings':
         return (
-          <div className="bg-[#07090E] min-h-[calc(100vh-76px)] px-4 py-6 sm:px-6 lg:px-8">
+          <div className="min-h-[calc(100vh-76px)] px-4 py-6 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <IPOLaunchHub setActiveTab={handleNavigatePage} />
             </div>
@@ -245,43 +243,18 @@ export function LandingPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#191C1F] font-sans selection:bg-[#0666EB] selection:text-white relative">
+    <div className="min-h-screen bg-[#071426] text-white font-sans selection:bg-[#0666EB] selection:text-white relative">
       {/* GLOBAL HEADER NAVBAR */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 h-[76px] transition-all duration-200 flex items-center ${
           solidHeader
-            ? 'bg-[#071426]/92 backdrop-blur-md shadow-[inset_0_-1px_0_rgba(255,255,255,0.08),0_10px_30px_rgba(3,10,22,0.45)]'
-            : 'bg-[#071426]/55 backdrop-blur-sm'
+            ? 'bg-[#071426]/95 backdrop-blur-md'
+            : 'bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex items-center justify-between gap-3">
-          {/* Left: Back/Forward Controls + Brand Logo */}
+          {/* Left: Brand Logo */}
           <div className="flex items-center gap-2.5 shrink-0">
-            {(canGoBack || canGoForward) && (
-              <div className="hidden sm:flex items-center gap-1 mr-1">
-                <button
-                  type="button"
-                  onClick={onGoBack}
-                  disabled={!canGoBack}
-                  aria-label="Go back"
-                  title="Go back"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onGoForward}
-                  disabled={!canGoForward}
-                  aria-label="Go forward"
-                  title="Go forward"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
             <a
               href="/"
               onClick={(e) => {
@@ -340,7 +313,7 @@ export function LandingPage({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
                     transition={{ duration: 0.16 }}
-                    className="absolute right-0 top-10 w-64 rounded-xl bg-[#0B1A30]/98 backdrop-blur-md hairline-dark p-2 shadow-2xl z-50"
+                    className="absolute right-0 top-10 w-64 rounded-xl bg-[#0B1A30] p-2 shadow-2xl z-50"
                   >
                     {EXCHANGE_MORE_MENU.map((sub) => (
                       <a
@@ -426,39 +399,10 @@ export function LandingPage({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-x-0 top-[76px] z-40 max-h-[80vh] overflow-y-auto bg-[#0A0A0A] text-white p-4 shadow-2xl lg:hidden space-y-4"
+            className="fixed inset-x-0 top-[76px] z-40 max-h-[80vh] overflow-y-auto bg-[#071426] text-white p-4 shadow-2xl lg:hidden space-y-4"
           >
-            {(canGoBack || canGoForward) && (
-              <div className="flex items-center gap-2 pb-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onGoBack?.();
-                    setMobileMenuOpen(false);
-                  }}
-                  disabled={!canGoBack}
-                  className="flex-1 py-2 px-3 rounded-xl bg-white/10 disabled:opacity-30 text-xs font-semibold flex items-center justify-center gap-1.5"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onGoForward?.();
-                    setMobileMenuOpen(false);
-                  }}
-                  disabled={!canGoForward}
-                  className="flex-1 py-2 px-3 rounded-xl bg-white/10 disabled:opacity-30 text-xs font-semibold flex items-center justify-center gap-1.5"
-                >
-                  <span>Forward</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
-
-            <div className="flex flex-col gap-1.5 font-semibold text-sm">
-              {[...navItems, ...EXCHANGE_MORE_MENU].map((item) => (
+            <div className="flex flex-col gap-1 font-semibold text-sm">
+              {navItems.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
@@ -468,13 +412,66 @@ export function LandingPage({
                   }}
                   className={`py-2.5 px-4 rounded-xl cursor-pointer transition-all ${
                     currentPage === item.id
-                      ? 'bg-[#D9A94E] text-[#0D0F13] font-bold'
-                      : 'text-zinc-300 hover:bg-white/5'
+                      ? 'bg-[#1769FF] text-white font-bold'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   {item.label}
                 </a>
               ))}
+
+              {/* Collapsible Portals & Tools Submenu */}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setMobilePortalsOpen((prev) => !prev)}
+                  aria-expanded={mobilePortalsOpen}
+                  className={`w-full flex items-center justify-between py-2.5 px-4 rounded-xl cursor-pointer transition-all ${
+                    EXCHANGE_MORE_MENU.some((m) => m.id === currentPage)
+                      ? 'bg-white/10 text-white font-bold'
+                      : 'text-slate-200 hover:bg-white/5'
+                  }`}
+                >
+                  <span>Portals & Tools</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-slate-400 transition-transform duration-150 ${
+                      mobilePortalsOpen ? 'rotate-180 text-white' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {mobilePortalsOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="ml-4 pl-3 mt-1 space-y-1">
+                        {EXCHANGE_MORE_MENU.map((sub) => (
+                          <a
+                            key={sub.id}
+                            href={sub.href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleNavigatePage(sub.id);
+                            }}
+                            className={`block py-2 px-3 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                              currentPage === sub.id
+                                ? 'bg-[#1769FF] text-white font-bold'
+                                : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                            }`}
+                          >
+                            {sub.label}
+                          </a>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
 
             <div className="pt-2">
@@ -520,7 +517,7 @@ export function LandingPage({
       </AnimatePresence>
 
       {/* RENDER ACTIVE PAGE CONTENT WITH FAST TRANSITION */}
-      <main className={`relative z-10 ${isHeroPage ? '' : 'pt-[76px] bg-slate-50 min-h-screen'}`}>
+      <main className={`relative z-10 ${isHeroPage ? '' : 'pt-[76px] bg-[#071426] min-h-screen'}`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={`${currentPage}:${selectedCompanyId ?? ''}`}

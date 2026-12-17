@@ -73,10 +73,10 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full bg-neutral-950 rounded-lg shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071426]/80 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-[#0B1A30] rounded-lg shadow-2xl overflow-hidden my-8">
         {/* Header */}
-        <div className="p-3.5 flex flex-wrap items-start justify-between gap-4 bg-white/[0.03]">
+        <div className="p-3.5 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs text-zinc-400 font-mono">
               {asset.passport.passportId} · {asset.passport.assetClass} · {asset.passport.country}
@@ -95,7 +95,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
         </div>
 
         {/* Navigation Tabs */}
-        <div className="px-3.5 py-3 flex flex-wrap items-center justify-between gap-3 bg-black/40">
+        <div className="px-3.5 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'overview', label: 'Overview & Thesis' },
@@ -106,7 +106,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
               <button
                 key={t.id}
                 onClick={() => setActiveSection(t.id as typeof activeSection)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap ${ activeSection === t.id ?'bg-white text-black' : 'bg-neutral-900 text-zinc-300 hover:text-white'}`}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap ${ activeSection === t.id ?'bg-white text-black' : 'bg-white/10 text-zinc-300 hover:text-white'}`}
               >
                 {t.label}
               </button>
@@ -123,25 +123,25 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
           {activeSection === 'overview' && (
             <div className="space-y-2.5">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-3.5 rounded-xl bg-neutral-900/60">
+                <div className="p-3.5 rounded-xl">
                   <span className="text-zinc-400 block">Unit Value</span>
                   <span className="text-base font-bold font-mono tabular-nums text-white">
                     {formatCurrencyFromMinorUnits(asset.token.unitValueMinorUnits, asset.passport.currency)}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/60">
+                <div className="p-3.5 rounded-xl">
                   <span className="text-zinc-400 block">Minimum Investment</span>
                   <span className="text-base font-bold font-mono tabular-nums text-white">
                     {formatCurrencyFromMinorUnits(asset.token.minInvestmentMinorUnits, asset.passport.currency)}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/60">
+                <div className="p-3.5 rounded-xl">
                   <span className="text-zinc-400 block">Target / Funded</span>
                   <span className="text-base font-bold font-mono tabular-nums text-white">
                     {Math.round((asset.passport.fundedAmountMinorUnits / Math.max(1, asset.passport.targetRaiseMinorUnits)) * 100)}%
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/60">
+                <div className="p-3.5 rounded-xl">
                   <span className="text-zinc-400 block">Liquidity Profile</span>
                   <span className="text-sm font-semibold text-white">
                     {asset.passport.liquidityClassification.replace(/_/g,'')}
@@ -155,12 +155,12 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-neutral-900/60 space-y-1.5">
+                <div className="p-4 rounded-xl space-y-1.5">
                   <h4 className="font-bold text-white">Distribution Schedule & Illustrative Yield</h4>
                   <p className="text-zinc-300">{asset.passport.distributionSchedule}</p>
                   <p className="text-zinc-400">{asset.passport.expectedYieldLabel}</p>
                 </div>
-                <div className="p-4 rounded-xl bg-neutral-900/60 space-y-1.5">
+                <div className="p-4 rounded-xl space-y-1.5">
                   <h4 className="font-bold text-white">Ownership & Governance</h4>
                   <p className="text-zinc-300">Issuer: {asset.passport.issuer}</p>
                   <p className="text-zinc-400">{asset.token.votingRights}</p>
@@ -171,7 +171,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
                 <div className="space-y-2 pt-2">
                   <h3 className="text-sm font-bold text-white">Frequently Asked Questions</h3>
                   {asset.faqs.map((faq, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-neutral-900/40">
+                    <div key={idx} className="p-3 rounded-lg">
                       <p className="font-semibold text-white">{faq.question}</p>
                       <p className="text-zinc-400 mt-1">{faq.answer}</p>
                     </div>
@@ -193,7 +193,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
           {activeSection === 'financials' && (
             <div className="space-y-2.5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-neutral-900/60 space-y-2">
+                <div className="p-4 rounded-xl space-y-2">
                   <h3 className="text-sm font-bold text-white">Financials & Valuation Snapshot</h3>
                   <div className="flex justify-between">
                     <span className="text-zinc-400">Annual Revenue</span>
@@ -216,7 +216,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-neutral-900/60 space-y-2">
+                <div className="p-4 rounded-xl space-y-2">
                   <div className="flex justify-between items-center">
                     <h3 className="text-sm font-bold text-white">AQX Asset Intelligence</h3>
                     <span className="font-mono font-bold text-base text-white">{asset.aqxScore.overall}/100</span>
@@ -236,7 +236,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
 
           {activeSection === 'legal' && (
             <div className="space-y-2.5">
-              <div className="p-4 rounded-xl bg-neutral-900/60 space-y-2">
+              <div className="p-4 rounded-xl space-y-2">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400"/>
                   Legal Structure, Eligibility & Regulatory Disclosures
@@ -261,7 +261,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
                   Verified Offering & Legal Documents
                 </h3>
                 {asset.documents.map((doc) => (
-                  <div key={doc.id} className="p-3 rounded-lg bg-neutral-900/50 flex items-center justify-between gap-3">
+                  <div key={doc.id} className="p-3 rounded-lg flex items-center justify-between gap-3">
                     <div>
                       <p className="font-semibold text-white">{doc.title}</p>
                       <p className="text-zinc-400 font-mono text-[11px]">
@@ -282,7 +282,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
                   <span>Technical Details (Digital Asset Account & Unit Registry)</span>
                 </button>
                 {showTechDetails && (
-                  <div className="mt-2 p-3.5 rounded-xl bg-neutral-900/70 font-mono text-[11px] space-y-1">
+                  <div className="mt-2 p-3.5 rounded-xl font-mono text-[11px] space-y-1">
                     <div>Registry Standard: {asset.token.tokenStandard}</div>
                     <div>
                       Ledger Adapter:{' '}
@@ -354,13 +354,13 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
                         min={asset.token.minInvestmentMinorUnits / 100}
                         value={amountInput}
                         onChange={(e) => setAmountInput(e.target.value)}
-                        className="w-full bg-neutral-900 rounded-lg px-3 py-2.5 text-base font-mono text-white"
+                        className="w-full bg-white/10 rounded-lg px-3 py-2.5 text-base font-mono text-white"
                         required
                       />
                     </div>
 
                     {breakdown && (
-                      <div className="p-3.5 rounded-xl bg-neutral-900/70 space-y-1.5 font-mono tabular-nums">
+                      <div className="p-3.5 rounded-xl space-y-1.5 font-mono tabular-nums">
                         <div className="flex justify-between">
                           <span className="text-zinc-400 font-sans">Investment Units Allocated</span>
                           <span className="text-white font-bold">{breakdown.unitsAllocatedDisplay} units</span>
@@ -384,7 +384,7 @@ export function AssetDetailModal({ asset, onClose, onInvestmentSuccess }: AssetD
                       type="checkbox"
                       checked={disclosuresAccepted}
                       onChange={(e) => setDisclosuresAccepted(e.target.checked)}
-                      className="mt-0.5 rounded bg-neutral-900"
+                      className="mt-0.5 rounded bg-white/10"
                     />
                     <span>
                       I confirm my KYC/KYB eligibility and accept the Risk Warning, Liquidity Warning, Fee Schedule,

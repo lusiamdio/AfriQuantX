@@ -252,7 +252,7 @@ export function StockPurchaseConfirmation({
       const canvas = await html2canvas(certificateRef.current, {
         useCORS: true,
         allowTaint: true,
-        backgroundColor: '#090B10',
+        backgroundColor: '#071426',
         scale: 2 // Premium high definition print quality
       });
       const link = document.createElement('a');
@@ -290,10 +290,9 @@ export function StockPurchaseConfirmation({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#090B10]/95 backdrop-blur-[30px] flex items-center justify-center p-4 sm:p-3.5 font-sans select-none text-white">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#071426]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-3.5 font-sans select-none text-white">
       {/* Dynamic Animated Particle Overlay */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#090B10] to-[#090B10]" />
         
         {/* Confetti Particles */}
         {phase === 'success' && particles.map(p => (
@@ -332,9 +331,7 @@ export function StockPurchaseConfirmation({
                 <circle cx="50" cy="50" r="45" stroke="rgba(255,255,255,0.05)" strokeWidth="2" fill="none" />
                 <circle cx="50" cy="50" r="45" stroke="#0057FF" strokeWidth="3" fill="none" strokeDasharray="100 200" />
               </svg>
-              {/* Inner gathering particles */}
-              <div className="absolute inset-2 border-2 border-dashed border-[#00C853]/30 rounded-full animate-spin duration-[15s]" />
-              <div className="absolute inset-6 bg-white/[0.03] rounded-full flex items-center justify-center backdrop-blur-md">
+              <div className="absolute inset-6 rounded-full flex items-center justify-center">
                 <Loader2 className="w-8 h-8 text-[#00C853] animate-spin" />
               </div>
             </div>
@@ -344,7 +341,7 @@ export function StockPurchaseConfirmation({
             </div>
             
             {/* Realtime progress tracker */}
-            <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+            <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden">
               <div 
                 className="bg-gradient-to-r from-[#0057FF] to-[#00C853] h-full transition-all duration-100 ease-out"
                 style={{ width: `${progress}%` }}
@@ -377,13 +374,7 @@ export function StockPurchaseConfirmation({
                 transition={{ duration: 1, delay: 0.3, repeat: Infinity, ease: 'easeOut' }}
                 className="absolute w-20 h-20 rounded-full bg-[#0057FF]/10"
               />
-              <div className="w-24 h-24 rounded-xl bg-[#090B10] flex items-center justify-center shadow-2xl relative z-10 group p-4">
-                {/* Glowing AfriQuantX logo mark */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-2 rounded-lg bg-white/[0.03]"
-                />
+              <div className="w-24 h-24 rounded-xl bg-[#0B1A30] flex items-center justify-center shadow-2xl relative z-10 group p-4">
                 <img src="/logo.svg" alt="AfriQuantX Logo" className="w-12 h-12 object-contain" />
               </div>
             </div>
@@ -427,16 +418,11 @@ export function StockPurchaseConfirmation({
                 transition={{ type: 'spring', damping: 15, stiffness: 60 }}
                 className="w-full"
               >
-                {/* Certificate Container with premium light reflecting shimmer effect */}
+                {/* Certificate Container */}
                 <div 
                   ref={certificateRef}
-                  className="relative bg-[#090B10] rounded-xl p-3.5 sm:p-4 shadow-2xl overflow-hidden group select-none text-left"
-                  style={{
-                    backgroundImage: 'radial-gradient(ellipse at top left, rgba(249,178,51,0.06), transparent 70%), radial-gradient(ellipse at bottom right, rgba(0,87,255,0.08), transparent 70%)'
-                  }}
+                  className="relative bg-[#0B1A30] rounded-xl p-3.5 sm:p-4 shadow-2xl overflow-hidden group select-none text-left"
                 >
-                  {/* Subtle golden moving shimmer */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[3s] pointer-events-none" />
 
                   {/* Top Header Row of Certificate */}
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6">
@@ -450,7 +436,7 @@ export function StockPurchaseConfirmation({
                       </div>
                     </div>
                     
-                    <div className="bg-white/5 px-4 py-2 rounded-xl flex items-center gap-2">
+                    <div className="px-4 py-2 rounded-xl flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-[#00C853] animate-pulse" />
                       <span className="text-[10px] font-bold text-zinc-400 font-mono tracking-wider">SEC APPROVED</span>
                     </div>
@@ -523,13 +509,7 @@ export function StockPurchaseConfirmation({
                       </div>
                       
                       {/* Auto-signing animation element */}
-                      <div className="relative h-10 w-44 bg-white/[0.01] rounded-lg flex items-center justify-center overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: '100%' }}
-                          transition={{ delay: 0.8, duration: 1.5, ease: 'easeInOut' }}
-                          className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-transparent via-[#0057FF]/10 to-transparent pointer-events-none"
-                        />
+                      <div className="relative h-10 w-44 rounded-lg flex items-center justify-center overflow-hidden">
                         <motion.span
                           initial={{ opacity: 0, y: 5 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -550,7 +530,7 @@ export function StockPurchaseConfirmation({
                           transition={{ delay: 1.6, type: 'spring', damping: 10, stiffness: 100 }}
                           className="w-full h-full rounded-full bg-gradient-to-tr from-[#8A7322] to-[#F9B233] p-1 shadow-lg flex items-center justify-center text-center relative overflow-hidden"
                         >
-                          <div className="absolute inset-0.5 rounded-full bg-[#090B10] flex flex-col items-center justify-center">
+                          <div className="absolute inset-0.5 rounded-full bg-[#071426] flex flex-col items-center justify-center">
                             <span className="text-[6px] text-[#F9B233] font-bold font-mono tracking-tighter">OFFICIAL</span>
                             <Award className="w-5 h-5 text-[#F9B233] my-0.5" />
                             <span className="text-[5px] text-[#F9B233] font-mono leading-none">AQX SEAL</span>
@@ -629,14 +609,14 @@ export function StockPurchaseConfirmation({
 
               <button
                 onClick={onViewPortfolio}
-                className="w-full sm:flex-1 py-4 bg-white/5 hover:bg-white/10 text-white rounded-lg font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 hover:scale-[1.02] transition-all"
+                className="w-full sm:flex-1 py-4 bg-white/10 hover:bg-white/15 text-white rounded-lg font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 hover:scale-[1.02] transition-all"
               >
                 <span>View Portfolio</span>
               </button>
 
               <button
                 onClick={handleShare}
-                className="w-full sm:w-auto p-4 bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white rounded-lg transition-all flex items-center justify-center"
+                className="w-full sm:w-auto p-4 bg-white/10 hover:bg-white/15 text-zinc-400 hover:text-white rounded-lg transition-all flex items-center justify-center"
                 title="Share Certificate"
               >
                 {copied ? <span className="text-xs text-[#00C853] font-bold">COPIED URL!</span> : <Share2 className="w-5 h-5" />}

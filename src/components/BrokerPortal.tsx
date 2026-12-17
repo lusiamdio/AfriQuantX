@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Building2,
   CheckCircle2,
@@ -14,6 +14,24 @@ import { INITIAL_BROKERS, type BrokerMember, type ListingSegment } from '../lib/
 interface BrokerPortalProps {
   onNavigateTab?: (tab: string) => void;
 }
+
+const BROKERS_STORAGE_KEY = 'aqx_broker_members_v1';
+const BROKER_MESSAGES_STORAGE_KEY = 'aqx_broker_messages_v1';
+
+const DEFAULT_BROKER_MESSAGES = [
+  {
+    id: 'msg-1',
+    sender: 'Exchange Clearing Operations',
+    time: '10:05 UTC',
+    body: 'FIX 4.4 Drop-Copy and T+0 settlement reconciliation report for December 12 is published.',
+  },
+  {
+    id: 'msg-2',
+    sender: 'Market Surveillance Desk',
+    time: '11:32 UTC',
+    body: 'Reminder: Updated intraday order-to-trade threshold telemetry takes effect next Monday.',
+  },
+];
 
 const ADMISSION_STEPS = [
   {
@@ -35,7 +53,18 @@ const ADMISSION_STEPS = [
 ];
 
 export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
-  const [brokers, setBrokers] = useState<BrokerMember[]>(INITIAL_BROKERS);
+  const [brokers, setBrokers] = useState<BrokerMember[]>(() => {
+    try {
+      const saved = localStorage.getItem(BROKERS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return INITIAL_BROKERS;
+  });
   const [activeTab, setActiveTab] = useState<'directory' | 'workspace' | 'admission' | 'messages'>('directory');
 
   // Broker onboarding application form
@@ -48,20 +77,34 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
 
   // Admin communication thread
   const [messageText, setMessageText] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      id: 'msg-1',
-      sender: 'Exchange Clearing Operations',
-      time: '10:05 UTC',
-      body: 'FIX 4.4 Drop-Copy and T+0 settlement reconciliation report for December 12 is published.',
-    },
-    {
-      id: 'msg-2',
-      sender: 'Market Surveillance Desk',
-      time: '11:32 UTC',
-      body: 'Reminder: Updated intraday order-to-trade threshold telemetry takes effect next Monday.',
-    },
-  ]);
+  const [messages, setMessages] = useState(() => {
+    try {
+      const saved = localStorage.getItem(BROKER_MESSAGES_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return DEFAULT_BROKER_MESSAGES;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(BROKERS_STORAGE_KEY, JSON.stringify(brokers));
+    } catch {
+      // ignore storage errors
+    }
+  }, [brokers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(BROKER_MESSAGES_STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      // ignore storage errors
+    }
+  }, [messages]);
 
   const handleSubmitBrokerApp = (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,10 +148,10 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#071426] text-slate-100 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4">
           <div className="space-y-1.5">
             <p className="text-xs font-mono text-emerald-400">
               Authorised Trading Members, Investment Firms & Clearing Brokers
@@ -116,7 +159,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Broker & Trading Member Portal
             </h1>
-            <p className="text-sm text-slate-400 max-w-2xl">
+            <p className="text-sm text-[#8B98AA] max-w-2xl">
               Licensed member verification, client execution supervision, T+0/T+2 settlement reporting, and transparent admission onboarding.
             </p>
           </div>
@@ -124,7 +167,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
             <button
               type="button"
               onClick={() => onNavigateTab?.('trading')}
-              className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-white cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer"
             >
               Order Execution Desk
             </button>
@@ -139,7 +182,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-1.5 p-1 bg-[#0D111A] border border-white/[0.06] rounded-lg w-fit">
+        <div className="flex flex-wrap gap-1.5 p-1 rounded-lg w-fit">
           {[
             { id: 'directory', label: 'Licensed Broker Directory' },
             { id: 'workspace', label: 'Member Dashboard, Settlement & Fees' },
@@ -151,7 +194,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
               type="button"
               onClick={() => setActiveTab(item.id as typeof activeTab)}
               className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                activeTab === item.id ? 'bg-white text-slate-950' : 'text-slate-400 hover:text-white'
+                activeTab === item.id ? 'bg-white text-slate-950' : 'text-[#8B98AA] hover:text-white'
               }`}
             >
               {item.label}
@@ -162,7 +205,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
         {appNotice && (
           <div
             role="status"
-            className="p-3 rounded-lg bg-emerald-500/10 text-emerald-300 text-xs flex items-center gap-2"
+            className="p-3 rounded-lg text-emerald-300 text-xs flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{appNotice}</span>
@@ -175,15 +218,15 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
             {brokers.map((broker) => (
               <div
                 key={broker.id}
-                className="rounded-xl bg-[#0D111A] border border-white/[0.07] p-5 space-y-4"
+                className="rounded-xl p-5 space-y-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-xs font-mono text-slate-400">
+                    <div className="text-xs font-mono text-[#8B98AA]">
                       {broker.firmCode} · {broker.licenseNumber}
                     </div>
                     <h2 className="text-base font-bold text-white mt-0.5">{broker.name}</h2>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#8B98AA]">
                       {broker.tier} · {broker.jurisdiction}
                     </p>
                   </div>
@@ -196,22 +239,22 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/[0.06] text-xs font-mono tabular-nums">
+                <div className="grid grid-cols-3 gap-3 pt-3 text-xs font-mono tabular-nums">
                   <div>
-                    <span className="font-sans text-slate-500 block">Monthly Volume</span>
+                    <span className="font-sans text-[#8B98AA] block">Monthly Volume</span>
                     <span className="font-bold text-white">${broker.monthlyVolumeUsdM.toFixed(1)}M</span>
                   </div>
                   <div>
-                    <span className="font-sans text-slate-500 block">Settlement Rate</span>
+                    <span className="font-sans text-[#8B98AA] block">Settlement Rate</span>
                     <span className="font-bold text-emerald-400">{broker.settlementRatePct}%</span>
                   </div>
                   <div>
-                    <span className="font-sans text-slate-500 block">Compliance Score</span>
+                    <span className="font-sans text-[#8B98AA] block">Compliance Score</span>
                     <span className="font-bold text-white">{broker.complianceScore}/100</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] text-xs text-slate-400">
+                <div className="flex items-center justify-between pt-2 text-xs text-[#8B98AA]">
                   <span className="truncate">{broker.segments.join(' · ')}</span>
                   <span className="font-mono text-slate-300 shrink-0">{broker.activeClients} clients</span>
                 </div>
@@ -232,9 +275,9 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
               ].map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-lg bg-[#0D111A] border border-white/[0.06] p-4 space-y-1"
+                  className="rounded-lg p-4 space-y-1"
                 >
-                  <span className="text-xs text-slate-400 block">{m.label}</span>
+                  <span className="text-xs text-[#8B98AA] block">{m.label}</span>
                   <span className="text-xl font-bold font-mono tabular-nums text-white block">
                     {m.value}
                   </span>
@@ -244,12 +287,12 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <div className="rounded-xl p-5 space-y-3">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
                   <FileCheck2 className="w-4 h-4 text-emerald-400" />
                   Settlement & Commission Statements
                 </h2>
-                <div className="divide-y divide-white/[0.05] text-xs font-mono tabular-nums">
+                <div className="text-xs font-mono tabular-nums">
                   {[
                     { id: 'STL-2026-12A', period: 'Dec 01 – Dec 12', volume: '$1,420.5M', fee: '$426,150', status: 'Settled' },
                     { id: 'STL-2026-11B', period: 'Nov 16 – Nov 30', volume: '$1,310.2M', fee: '$393,060', status: 'Settled' },
@@ -258,7 +301,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
                     <div key={s.id} className="py-3 flex items-center justify-between gap-2">
                       <div>
                         <div className="font-bold text-white">{s.id}</div>
-                        <div className="text-slate-400">{s.period}</div>
+                        <div className="text-[#8B98AA]">{s.period}</div>
                       </div>
                       <div className="text-right">
                         <div className="text-white">{s.volume}</div>
@@ -269,12 +312,12 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-3">
+              <div className="rounded-xl p-5 space-y-3">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#D9A94E]" />
                   Regulatory Compliance Submissions
                 </h2>
-                <div className="divide-y divide-white/[0.05] text-xs">
+                <div className="text-xs">
                   {[
                     { name: 'Monthly Capital Adequacy & Net Liquid Assets', due: '2026-12-31', state: 'Submitted & Verified' },
                     { id: '2', name: 'Client Money Segregation Reconciliation', due: '2026-12-15', state: 'Passed Daily Check' },
@@ -283,7 +326,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
                     <div key={item.name} className="py-3 flex items-center justify-between gap-2">
                       <div>
                         <div className="font-semibold text-white">{item.name}</div>
-                        <div className="text-slate-400 font-mono">Due {item.due}</div>
+                        <div className="text-[#8B98AA] font-mono">Due {item.due}</div>
                       </div>
                       <span className="font-mono text-emerald-400 shrink-0">{item.state}</span>
                     </div>
@@ -297,13 +340,13 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
         {/* Member Admission & Application */}
         {activeTab === 'admission' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-4">
+            <div className="lg:col-span-6 rounded-xl p-5 space-y-4">
               <h2 className="text-base font-bold text-white">
                 Trading Member Admission Process
               </h2>
               <div className="space-y-4">
                 {ADMISSION_STEPS.map((s) => (
-                  <div key={s.step} className="p-3.5 rounded-lg bg-black/30 border border-white/[0.05] space-y-1">
+                  <div key={s.step} className="p-3.5 rounded-lg space-y-1">
                     <h3 className="text-xs font-bold text-[#D9A94E]">{s.step}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed">{s.desc}</p>
                   </div>
@@ -313,7 +356,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
 
             <form
               onSubmit={handleSubmitBrokerApp}
-              className="lg:col-span-6 rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-4"
+              className="lg:col-span-6 rounded-xl p-5 space-y-4"
             >
               <h2 className="text-base font-bold text-white">
                 Broker Registration & Licensing Application
@@ -321,56 +364,56 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="text-slate-400 mb-1 block">Brokerage / Investment Firm Name</label>
+                  <label className="text-[#8B98AA] mb-1 block">Brokerage / Investment Firm Name</label>
                   <input
                     required
                     value={firmName}
                     onChange={(e) => setFirmName(e.target.value)}
                     placeholder="e.g. Horizon Pan-African Securities Ltd"
-                    className="w-full bg-black/40 border border-white/10 rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:border-[#D9A94E]"
+                    className="w-full bg-white/10 rounded-lg px-3.5 py-2.5 text-white placeholder-[#8B98AA] focus:outline-none focus:ring-2 focus:ring-[#D9A94E]"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400 mb-1 block">Primary Regulator License Number</label>
+                  <label className="text-[#8B98AA] mb-1 block">Primary Regulator License Number</label>
                   <input
                     required
                     value={licenseId}
                     onChange={(e) => setLicenseId(e.target.value)}
                     placeholder="e.g. SEC-NG-BD-2026-081 / FSCA-FSP-9910"
-                    className="w-full bg-black/40 border border-white/10 rounded-lg px-3.5 py-2.5 text-white font-mono focus:outline-none focus:border-[#D9A94E]"
+                    className="w-full bg-white/10 rounded-lg px-3.5 py-2.5 text-white placeholder-[#8B98AA] font-mono focus:outline-none focus:ring-2 focus:ring-[#D9A94E]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-400 mb-1 block">Jurisdiction</label>
+                    <label className="text-[#8B98AA] mb-1 block">Jurisdiction</label>
                     <input
                       value={jurisdiction}
                       onChange={(e) => setJurisdiction(e.target.value)}
-                      className="w-full bg-black/40 border border-white/10 rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:border-[#D9A94E]"
+                      className="w-full bg-white/10 rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-[#D9A94E]"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 mb-1 block">Membership Tier</label>
+                    <label className="text-[#8B98AA] mb-1 block">Membership Tier</label>
                     <select
                       value={tier}
                       onChange={(e) => setTier(e.target.value as BrokerMember['tier'])}
-                      className="w-full bg-black/40 border border-white/10 rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:border-[#D9A94E]"
+                      className="w-full bg-white/10 rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-[#D9A94E]"
                     >
-                      <option value="Broker-Dealer" className="bg-[#0D111A]">Broker-Dealer</option>
-                      <option value="Clearing & Execution Member" className="bg-[#0D111A]">Clearing & Execution Member</option>
-                      <option value="Institutional Liquidity Provider" className="bg-[#0D111A]">Institutional Liquidity Provider</option>
+                      <option value="Broker-Dealer" className="bg-[#071426]">Broker-Dealer</option>
+                      <option value="Clearing & Execution Member" className="bg-[#071426]">Clearing & Execution Member</option>
+                      <option value="Institutional Liquidity Provider" className="bg-[#071426]">Institutional Liquidity Provider</option>
                     </select>
                   </div>
                 </div>
                 <div>
-                  <label className="text-slate-400 mb-1 block">Compliance Officer Email</label>
+                  <label className="text-[#8B98AA] mb-1 block">Compliance Officer Email</label>
                   <input
                     required
                     type="email"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="compliance@brokerage-firm.com"
-                    className="w-full bg-black/40 border border-white/10 rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:border-[#D9A94E]"
+                    className="w-full bg-white/10 rounded-lg px-3.5 py-2.5 text-white placeholder-[#8B98AA] focus:outline-none focus:ring-2 focus:ring-[#D9A94E]"
                   />
                 </div>
               </div>
@@ -387,7 +430,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
 
         {/* Secure Communication with Exchange Administrators */}
         {activeTab === 'messages' && (
-          <div className="rounded-xl bg-[#0D111A] border border-white/[0.06] p-5 space-y-4">
+          <div className="rounded-xl p-5 space-y-4">
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-[#D9A94E]" />
               Secure Dispatch with Exchange Admissions & Clearing Administrators
@@ -398,7 +441,7 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
                 placeholder="Send settlement query, fee schedule question, or compliance update..."
-                className="flex-1 bg-black/40 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#D9A94E]"
+                className="flex-1 bg-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-[#8B98AA] focus:outline-none focus:ring-2 focus:ring-[#D9A94E]"
               />
               <button
                 type="submit"
@@ -411,8 +454,8 @@ export function BrokerPortal({ onNavigateTab }: BrokerPortalProps) {
 
             <div className="space-y-2">
               {messages.map((m) => (
-                <div key={m.id} className="p-3 rounded-lg bg-black/30 border border-white/[0.05] text-xs space-y-1">
-                  <div className="flex justify-between font-mono text-[11px] text-slate-400">
+                <div key={m.id} className="p-3 rounded-lg text-xs space-y-1">
+                  <div className="flex justify-between font-mono text-[11px] text-[#8B98AA]">
                     <span className="text-white font-semibold">{m.sender}</span>
                     <span>{m.time}</span>
                   </div>

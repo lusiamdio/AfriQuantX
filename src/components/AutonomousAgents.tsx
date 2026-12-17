@@ -93,25 +93,21 @@ export function AutonomousAgents() {
   };
 
   return (
-    <div className="flex-1 bg-white/[0.02] rounded-xl flex flex-col overflow-hidden relative backdrop-blur-xl shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {aiUnavailable && <p role="status" className="p-4 text-sm text-amber-300">{aiUnavailable}</p>}
-      <div className="absolute top-0 inset-x-0 h-1 bg-purple-500"/>
+    <div className="flex-1 flex flex-col overflow-hidden relative animate-in fade-in slide-in-from-bottom-4 duration-500">
+      {aiUnavailable && <p role="status" className="py-2 text-sm text-amber-300">{aiUnavailable}</p>}
       
-      <div className="p-3.5 bg-white/[0.01] flex items-center justify-between relative z-10">
+      <div className="py-3 flex items-center justify-between relative z-10">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
-            <Cpu className="w-6 h-6 text-purple-400"/>
-          </div>
+          <Cpu className="w-6 h-6 text-purple-400"/>
           <div>
-            
-            <p className="text-sm text-zinc-400 mt-1">Manage AI agents executing background financial workflows.</p>
+            <p className="text-sm text-zinc-400">Manage AI agents executing background financial workflows.</p>
           </div>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setShowDeployModal(true)}
-            className="px-4 py-2 bg-purple-500 hover:bg-purple-400 text-white rounded-xl text-sm font-bold transition-colors shadow-[0_0_15px_rgba(168,85,247,0.3)] flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Zap className="w-4 h-4"/>
             Deploy New Agent
@@ -120,18 +116,18 @@ export function AutonomousAgents() {
       </div>
 
       {agentNotice && (
-        <div role="status" className="mx-6 mt-4 p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between relative z-10">
+        <div role="status" className="py-2 text-emerald-300 text-xs font-mono flex items-center justify-between relative z-10">
           <span>{agentNotice}</span>
-          <button type="button" onClick={() => setAgentNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
+          <button type="button" onClick={() => setAgentNotice(null)} className="text-zinc-400 hover:text-white cursor-pointer">Dismiss</button>
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-3 relative z-10">
+      <div className="flex-1 overflow-y-auto py-3 space-y-6 relative z-10">
         {/* Active Agents Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {agents.map((agent, idx) => (
-            <div key={idx} className="p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors group cursor-pointer" onClick={() => setSelectedAgent(agent)}>
-              <div className="flex justify-between items-start mb-4">
+            <div key={idx} className="py-2 transition-colors group cursor-pointer" onClick={() => setSelectedAgent(agent)}>
+              <div className="flex justify-between items-start mb-3">
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-xl ${agent.bg} flex items-center justify-center`}>
                     {React.createElement(agent.icon as any, { className:`w-5 h-5 ${agent.color}`})}
@@ -146,7 +142,7 @@ export function AutonomousAgents() {
                     type="button"
                     onClick={() => setSelectedAgent(agent)}
                     title="Configure Agent Tasks"
-                    className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-1.5 bg-white/10 hover:bg-white/15 rounded-lg text-zinc-300 hover:text-white transition-colors cursor-pointer"
                   >
                     <Settings className="w-4 h-4"/>
                   </button>
@@ -164,7 +160,7 @@ export function AutonomousAgents() {
                   </button>
                 </div>
               </div>
-              <div className="flex items-center justify-between mt-4 p-3 bg-black/20 rounded-xl">
+              <div className="flex items-center justify-between mt-3">
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${ agent.status ==='Running'?'bg-emerald-500 animate-pulse': agent.status ==='Paused'?'bg-amber-500' : 'bg-blue-500'}`} />
                   <span className="text-xs font-medium text-zinc-300">{agent.status}</span>
@@ -176,27 +172,27 @@ export function AutonomousAgents() {
         </div>
 
         {/* Agent Orchestration Log */}
-        <div className="p-3.5 rounded-lg bg-purple-500/5 relative overflow-hidden">
+        <div className="py-2 relative">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2 relative z-10">
             <Activity className="w-4 h-4 text-purple-400"/>
             Orchestration Log (Live)
           </h3>
           <div className="space-y-3 relative z-10 font-mono text-xs">
             {isLoading ? (
-              <div className="flex items-center gap-2 text-zinc-400 p-2">
+              <div className="flex items-center gap-2 text-zinc-400 py-2">
                 <Loader2 className="w-4 h-4 animate-spin text-purple-500" />
                 Agents are analyzing current market conditions...
               </div>
             ) : (
               <>
                 {logs.map((log, idx) => (
-                  <div key={idx} className="flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors">
+                  <div key={idx} className="flex items-start gap-3 py-1.5 rounded-lg hover:bg-white/5 transition-colors">
                     <span className="text-zinc-500 shrink-0">[{log.time}]</span>
                     <span className={`font-bold shrink-0 w-48 ${log.color}`}>{log.agent}:</span>
                     <span className="text-zinc-300">{log.action}</span>
                   </div>
                 ))}
-                <div className="flex items-center gap-2 text-zinc-500 p-2">
+                <div className="flex items-center gap-2 text-zinc-500 py-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"/>
                   Awaiting next event...
                 </div>
@@ -217,42 +213,40 @@ export function AutonomousAgents() {
           >
             <div 
               onClick={() => setSelectedAgent(null)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#071426]/80 backdrop-blur-md"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full bg-[#0a0a0f] rounded-xl shadow-2xl p-3.5 overflow-hidden flex flex-col max-h-[80vh]"
+              className="relative w-full max-w-lg bg-[#0B1A30] rounded-xl shadow-2xl p-6 overflow-hidden flex flex-col max-h-[80vh]"
             >
-              <div className="absolute top-0 inset-x-0 h-1 bg-purple-500"/>
-              
-              <div className="flex justify-between items-start mb-3">
+              <div className="flex justify-between items-start mb-4">
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-xl ${selectedAgent.bg} flex items-center justify-center`}>
                     {React.createElement(selectedAgent.icon as any, { className:`w-6 h-6 ${selectedAgent.color}`})}
                   </div>
                   <div>
-                    
+                    <h3 className="text-base font-bold text-white">{selectedAgent.name}</h3>
                     <p className="text-sm text-zinc-400">Task Management</p>
                   </div>
                 </div>
-                <button onClick={() => setSelectedAgent(null)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
+                <button onClick={() => setSelectedAgent(null)} className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer">
                   <X className="w-5 h-5"/>
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto space-y-4 pr-2">
+              <div className="flex-1 overflow-y-auto space-y-3 pr-2">
                 {selectedAgent.tasks.length === 0 ? (
-                  <div className="text-center py-3.5 text-zinc-500">
+                  <div className="text-center py-6 text-zinc-500">
                     No tasks assigned to this agent yet.
                   </div>
                 ) : (
                   selectedAgent.tasks.map(task => (
-                    <div key={task.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 group">
+                    <div key={task.id} className="flex items-center gap-3 py-2 group">
                       <button 
                         onClick={() => handleToggleTask(task.id)}
-                        className={`shrink-0 transition-colors ${task.completed ?'text-emerald-400' : 'text-zinc-500 hover:text-zinc-300'}`}
+                        className={`shrink-0 transition-colors cursor-pointer ${task.completed ?'text-emerald-400' : 'text-zinc-500 hover:text-zinc-300'}`}
                       >
                         {task.completed ? <CheckCircle2 className="w-5 h-5"/> : <Circle className="w-5 h-5"/>}
                       </button>
@@ -272,12 +266,12 @@ export function AutonomousAgents() {
                     onChange={(e) => setNewTaskTitle(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleAddTask()}
                     placeholder="Assign a new task..."
-                    className="flex-1 bg-black/40 rounded-xl px-4 py-2.5 text-white text-sm outline-none transition-colors"
+                    className="flex-1 bg-white/10 rounded-xl px-4 py-2.5 text-white text-sm outline-none transition-colors"
                   />
                   <button 
                     onClick={handleAddTask}
                     disabled={!newTaskTitle.trim()}
-                    className="px-4 py-2.5 bg-purple-500 hover:bg-purple-400 disabled:bg-purple-500/50 disabled:cursor-not-allowed text-white rounded-xl text-sm font-bold transition-colors flex items-center gap-2"
+                    className="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-600/50 disabled:cursor-not-allowed text-white rounded-xl text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer"
                   >
                     <Plus className="w-4 h-4"/>
                     Add
@@ -298,16 +292,16 @@ export function AutonomousAgents() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
-            <div onClick={() => setShowDeployModal(false)} className="absolute inset-0 bg-black/60 backdrop-blur-sm"/>
+            <div onClick={() => setShowDeployModal(false)} className="absolute inset-0 bg-[#071426]/80 backdrop-blur-md"/>
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-md bg-[#0a0a0f] rounded-xl shadow-2xl p-3.5 space-y-4"
+              className="relative w-full max-w-md bg-[#0B1A30] rounded-xl shadow-2xl p-6 space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold text-white">Deploy New Autonomous Agent</h3>
-                <button type="button" onClick={() => setShowDeployModal(false)} className="p-1.5 text-zinc-400 hover:text-white rounded-full hover:bg-white/10">
+                <button type="button" onClick={() => setShowDeployModal(false)} className="p-1.5 text-zinc-400 hover:text-white rounded-full hover:bg-white/10 cursor-pointer">
                   <X className="w-4 h-4"/>
                 </button>
               </div>
@@ -319,7 +313,7 @@ export function AutonomousAgents() {
                     value={newAgentName}
                     onChange={(e) => setNewAgentName(e.target.value)}
                     placeholder="e.g. PAPSS Liquidity Sentinel"
-                    className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
                   />
                 </div>
                 <div>
@@ -327,17 +321,17 @@ export function AutonomousAgents() {
                   <select
                     value={newAgentType}
                     onChange={(e) => setNewAgentType(e.target.value)}
-                    className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
                   >
-                    <option value="Risk Monitoring">Risk Monitoring</option>
-                    <option value="News Tracking">News Tracking</option>
-                    <option value="Data Extraction">Data Extraction</option>
-                    <option value="Arbitrage Execution">Arbitrage Execution</option>
+                    <option value="Risk Monitoring" className="bg-[#0B1A30]">Risk Monitoring</option>
+                    <option value="News Tracking" className="bg-[#0B1A30]">News Tracking</option>
+                    <option value="Data Extraction" className="bg-[#0B1A30]">Data Extraction</option>
+                    <option value="Arbitrage Execution" className="bg-[#0B1A30]">Arbitrage Execution</option>
                   </select>
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowDeployModal(false)} className="px-4 py-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white text-xs font-bold">
+                <button type="button" onClick={() => setShowDeployModal(false)} className="px-4 py-2 rounded-xl bg-white/10 text-zinc-300 hover:text-white text-xs font-bold cursor-pointer">
                   Cancel
                 </button>
                 <button
@@ -361,7 +355,7 @@ export function AutonomousAgents() {
                     setNewAgentName('');
                     setShowDeployModal(false);
                   }}
-                  className="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer"
                 >
                   Deploy Agent
                 </button>

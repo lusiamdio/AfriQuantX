@@ -19,7 +19,7 @@ export function LiveTicker() {
       <div className="flex whitespace-nowrap animate-[ticker_30s_linear_infinite] hover:[animation-play-state:paused]">
         {/* Double the data to create a seamless loop */}
         {[...tickerData, ...tickerData].map((item, index) => (
-          <div key={index} className="flex items-center gap-3 px-4 bg-white/[0.03]">
+          <div key={index} className="flex items-center gap-3 px-4">
             <span className="font-mono text-xs font-bold text-white/90">{item.symbol}</span>
             <span className="font-mono text-xs text-white">{item.price}</span>
             <span className="flex items-center gap-1 font-mono text-xs text-[#FFFFFF]">

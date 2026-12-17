@@ -74,7 +74,7 @@ const riskData = [
 const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-black p-3 rounded-xl shadow-2xl">
+      <div className="bg-[#0B1A30] p-3 rounded-xl shadow-2xl">
         <p className="text-white font-bold text-sm">{payload[0].name}</p>
         <p className="text-[#FFFFFF] text-xs font-mono mt-1">
           {payload[0].name.includes('Risk') || payload[0].name.includes('Tech') || payload[0].name === 'Manufacturing' 
@@ -105,11 +105,11 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
   };
 
   return (
-    <div className="space-y-3 relative bg-black text-white w-full">
+    <div className="space-y-5 relative text-white w-full">
       <div className="flex justify-end">
         <button
           onClick={() => setActiveTab('reports')}
-          className="bg-[#FFFFFF] text-black font-semibold text-xs px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 hover:bg-white cursor-pointer"
+          className="bg-white text-black font-semibold text-xs px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 hover:bg-slate-200 cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           Export Report
@@ -117,21 +117,21 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-black rounded-lg p-3 relative overflow-hidden group transition-colors"
+          className="py-2 relative overflow-hidden group transition-colors"
         >
           <div className="flex items-center gap-2 mb-1.5 relative z-10">
-            <Briefcase className="w-4 h-4 text-[#FFFFFF]" />
+            <Briefcase className="w-4 h-4 text-white" />
             <span className="text-zinc-400 font-semibold text-xs">Portfolio Value</span>
           </div>
           <p className="text-lg font-bold font-mono text-white mb-1.5 tracking-tight relative z-10">$124,500.00</p>
           <div className="flex items-center gap-2 text-xs font-medium relative z-10">
-            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[11px] font-bold font-mono">
-              <ArrowUpRight className="w-3 h-3 text-[#FFFFFF]" />
+            <span className="flex items-center gap-1 text-emerald-400 text-[11px] font-bold font-mono">
+              <ArrowUpRight className="w-3 h-3" />
               +12.5%
             </span>
             <span className="text-zinc-500 text-[11px]">All Time</span>
@@ -142,15 +142,15 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-black rounded-lg p-3 relative overflow-hidden group transition-colors"
+          className="py-2 relative overflow-hidden group transition-colors"
         >
           <div className="flex items-center gap-2 mb-1.5 relative z-10">
-            <Activity className="w-4 h-4 text-[#FFFFFF]" />
+            <Activity className="w-4 h-4 text-white" />
             <span className="text-zinc-400 font-semibold text-xs">Active Positions</span>
           </div>
           <p className="text-lg font-bold font-mono text-white mb-1.5 tracking-tight relative z-10">3 Companies</p>
           <div className="flex items-center gap-2 text-xs font-medium relative z-10">
-            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[11px] font-bold">
+            <span className="flex items-center gap-1 text-white text-[11px] font-bold">
               <TrendingUp className="w-3 h-3" />
               Diversified
             </span>
@@ -162,15 +162,15 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-black rounded-lg p-3 relative overflow-hidden group transition-colors"
+          className="py-2 relative overflow-hidden group transition-colors"
         >
           <div className="flex items-center gap-2 mb-1.5 relative z-10">
-            <ShieldCheck className="w-4 h-4 text-[#FFFFFF]" />
+            <ShieldCheck className="w-4 h-4 text-white" />
             <span className="text-zinc-400 font-semibold text-xs">Risk Profile</span>
           </div>
           <p className="text-lg font-bold text-white mb-1.5 tracking-tight relative z-10">Low-to-Medium</p>
           <div className="flex items-center gap-2 text-xs font-medium relative z-10">
-            <span className="flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2 py-0.5 rounded text-[11px] font-bold">
+            <span className="flex items-center gap-1 text-white text-[11px] font-bold">
               <Lock className="w-3 h-3" />
               Optimized
             </span>
@@ -180,12 +180,12 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
       </div>
 
       {/* Allocation Charts */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="bg-black rounded-xl p-3.5 shadow-2xl flex flex-col"
+          className="py-3 flex flex-col"
         >
           <h3 className="text-lg font-bold text-white mb-3 uppercase tracking-wider">Company Allocation</h3>
           <div className="h-48 w-full relative">
@@ -230,7 +230,7 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-black rounded-xl p-3.5 shadow-2xl flex flex-col"
+          className="py-3 flex flex-col"
         >
           <h3 className="text-lg font-bold text-white mb-3 uppercase tracking-wider">Sector Exposure</h3>
           <div className="h-48 w-full relative">
@@ -275,7 +275,7 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
-          className="bg-black rounded-xl p-3.5 shadow-2xl flex flex-col"
+          className="py-3 flex flex-col"
         >
           <h3 className="text-lg font-bold text-white mb-3 uppercase tracking-wider">Risk Profile</h3>
           <div className="h-48 w-full relative">
@@ -299,8 +299,8 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
-              <ShieldCheck className="w-8 h-8 text-[#FFFFFF] mb-1" />
-              <span className="text-xs text-[#FFFFFF] font-bold uppercase tracking-wider">Healthy</span>
+              <ShieldCheck className="w-8 h-8 text-white mb-1" />
+              <span className="text-xs text-white font-bold uppercase tracking-wider">Healthy</span>
             </div>
           </div>
           <div className="mt-4 space-y-2">
@@ -317,48 +317,46 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Holdings Table */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="lg:col-span-2 bg-black rounded-xl overflow-hidden flex flex-col shadow-2xl"
+          className="lg:col-span-2 overflow-hidden flex flex-col"
         >
           
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="text-xs uppercase tracking-wider text-zinc-400 bg-white/[0.02]">
-                  <th className="p-3.5 font-bold">Company</th>
-                  <th className="p-3.5 font-bold">Type</th>
-                  <th className="p-3.5 font-bold">Shares / %</th>
-                  <th className="p-3.5 font-bold">Value</th>
-                  <th className="p-3.5 font-bold text-right">Change</th>
+                <tr className="text-xs uppercase tracking-wider text-zinc-400">
+                  <th className="py-3 font-bold">Company</th>
+                  <th className="py-3 font-bold">Type</th>
+                  <th className="py-3 font-bold">Shares / %</th>
+                  <th className="py-3 font-bold">Value</th>
+                  <th className="py-3 font-bold text-right">Change</th>
                 </tr>
               </thead>
               <tbody className="text-sm">
                 {holdings.map((holding) => (
-                  <tr key={holding.id} className="hover:bg-white/[0.02] transition-colors group">
-                    <td className="p-3.5 font-bold text-white flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#FFFFFF]/10 flex items-center justify-center text-[#FFFFFF] font-bold text-xs">
-                        {holding.asset.charAt(0)}
-                      </div>
+                  <tr key={holding.id} className="transition-opacity hover:opacity-80 group">
+                    <td className="py-3 font-bold text-white flex items-center gap-3">
+                      <span className="text-white font-bold text-xs">{holding.asset.charAt(0)}</span>
                       {holding.asset}
                     </td>
-                    <td className="p-3.5 text-zinc-400">
-                      <span className="bg-white/5 px-2.5 py-1 rounded-lg text-xs font-medium">
+                    <td className="py-3 text-zinc-400">
+                      <span className="text-xs font-medium">
                         {holding.type}
                       </span>
                     </td>
-                    <td className="p-3.5 text-zinc-300 font-mono">
+                    <td className="py-3 text-zinc-300 font-mono">
                       {holding.shares !== '-' ? holding.shares : holding.percentage}
                       {holding.shares !== '-' && <span className="text-zinc-500 ml-2">({holding.percentage})</span>}
                     </td>
-                    <td className="p-3.5 font-bold font-mono text-white tracking-tight">{holding.value}</td>
-                    <td className="p-3.5 text-right">
-                      <span className="inline-flex items-center gap-1 text-[#FFFFFF] bg-[#FFFFFF]/10 px-2.5 py-1 rounded-lg text-xs font-bold font-mono">
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#FFFFFF]" />
+                    <td className="py-3 font-bold font-mono text-white tracking-tight">{holding.value}</td>
+                    <td className="py-3 text-right">
+                      <span className="inline-flex items-center gap-1 text-emerald-400 text-xs font-bold font-mono">
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                         {holding.change}
                       </span>
                     </td>
@@ -374,13 +372,10 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="bg-black rounded-xl p-3.5 flex flex-col shadow-2xl relative overflow-hidden"
+          className="py-3 flex flex-col relative overflow-hidden"
         >
-          <div className="absolute top-0 inset-x-0 h-1 bg-[#FFFFFF]" />
-          
           <div className="flex justify-between items-center mb-3">
-            
-            <button onClick={() => setActiveTab('company-profile')} className="text-[#FFFFFF] hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1 transition-colors">
+            <button onClick={() => setActiveTab('reports')} className="text-white hover:text-slate-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer">
               View All <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -391,36 +386,36 @@ export function Portfolio({ setActiveTab }: { setActiveTab: (tab: string) => voi
                 type="button"
                 key={doc.id}
                 onClick={() => handleDownloadDoc(doc)}
-                className="w-full text-left flex items-center justify-between p-4 rounded-lg bg-white/[0.01] transition-all duration-300 group cursor-pointer"
+                className="w-full text-left flex items-center justify-between py-2 transition-all duration-300 group cursor-pointer"
               >
                 <div className="flex items-center gap-4">
-                  <div className="p-2.5 bg-white/5 rounded-xl text-zinc-400 group-hover:text-[#FFFFFF] group-hover:bg-[#FFFFFF]/10 transition-colors">
+                  <div className="text-zinc-400 group-hover:text-white transition-colors">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-white group-hover:text-[#FFFFFF] transition-colors">{doc.name}</p>
+                    <p className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">{doc.name}</p>
                     <p className="text-xs text-zinc-500 mt-0.5">{doc.date} • {doc.size}</p>
                   </div>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
+                <div className="flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
                   <Download className="w-4 h-4 text-white" />
                 </div>
               </button>
             ))}
             {downloadedDocNotice && (
-              <p role="status" className="text-xs text-emerald-400 bg-emerald-500/10 rounded-xl px-3.5 py-2">
+              <p role="status" className="text-xs text-emerald-400 py-1">
                 {downloadedDocNotice}
               </p>
             )}
           </div>
           
           <div className="mt-auto pt-4">
-            <div className="bg-[#FFFFFF]/5 rounded-lg p-3 flex items-start gap-4 relative overflow-hidden">
-              <div className="p-2 bg-[#FFFFFF]/10 rounded-xl shrink-0">
-                <ShieldCheck className="w-5 h-5 text-[#FFFFFF]" />
+            <div className="py-2 flex items-start gap-4 relative overflow-hidden">
+              <div className="shrink-0">
+                <ShieldCheck className="w-5 h-5 text-white" />
               </div>
               <div className="relative z-10">
-                <p className="text-sm font-bold text-[#FFFFFF] mb-1 uppercase tracking-wider">Smart Contracts Active</p>
+                <p className="text-sm font-bold text-white mb-1 uppercase tracking-wider">Smart Contracts Active</p>
                 <p className="text-xs text-zinc-400 leading-relaxed font-medium">
                   Your equity and revenue share agreements are secured and automated via smart contracts.
                 </p>

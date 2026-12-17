@@ -151,22 +151,22 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
               <button
                 key={stage.id}
                 onClick={() => setActiveStageId(stage.id)}
-                className={`text-left p-4 lg:p-3 transition-all duration-300 group ${ isActive ? 'border-b-2 lg:border-b-0 border-[#D9A94E]' : 'opacity-60 hover:opacity-100' }`}
+                className={`text-left p-4 lg:p-3 transition-all duration-300 group ${isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 ${ isActive ? 'bg-[#0D0F13] text-[#D9A94E] ring-4 ring-[#D9A94E]/20 shadow-md' : isCompleted ? 'bg-[#34A87E] text-white' : 'bg-black/[0.06] text-[#0D0F13]' }`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 ${isActive ? 'bg-[#D9A94E] text-[#071426]' : isCompleted ? 'bg-[#34A87E] text-white' : 'bg-white/10 text-white'}`}>
                     {isCompleted ? (
                       <CheckCircle2 className="w-4 h-4" />
                     ) : (
                       <span>0{idx + 1}</span>
                     )}
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#6E737B] hidden sm:inline">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#8B98AA] hidden sm:inline">
                     {stage.step}
                   </span>
                 </div>
 
-                <div className={`text-sm lg:text-base font-bold tracking-tight line-clamp-1 transition-colors ${ isActive ? 'text-[#0D0F13]' : 'text-[#6E737B] group-hover:text-[#0D0F13]' }`}>
+                <div className={`text-sm lg:text-base font-bold tracking-tight line-clamp-1 transition-colors ${isActive ? 'text-white' : 'text-[#8B98AA] group-hover:text-white'}`}>
                   {stage.title.split('&')[0]}
                 </div>
                 <div className="text-xs font-mono text-[#D9A94E] font-medium mt-1">
@@ -178,7 +178,7 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
         </div>
       </div>
 
-      {/* Main Interactive Stage Display (Fluid, Minimalist, Non-Boxed Layout) */}
+      {/* Main Interactive Stage Display */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeStage.id}
@@ -191,7 +191,7 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
           {/* Left Column: Stage Overview & Key Telemetry */}
           <div className="lg:col-span-6 space-y-3">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest px-3 py-1 bg-black/[0.05] rounded-full text-[#0D0F13]">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D9A94E]">
                 {activeStage.step}
               </span>
               <span className="font-mono text-xs font-bold text-[#34A87E] flex items-center gap-1.5">
@@ -200,11 +200,11 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
               </span>
             </div>
 
-            <h3 className="text-sm font-extrabold text-[#0D0F13] tracking-tight leading-tight">
+            <h3 className="text-sm font-extrabold text-white tracking-tight leading-tight">
               {activeStage.title}
             </h3>
 
-            <p className="text-base sm:text-lg text-[#6E737B] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#8B98AA] leading-relaxed">
               {activeStage.shortDesc}
             </p>
 
@@ -212,10 +212,10 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
             <div className="grid grid-cols-2 gap-4 pt-4">
               {activeStage.metrics.map((m, i) => (
                 <div key={i} className="space-y-1">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#6E737B]">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#8B98AA]">
                     {m.label}
                   </div>
-                  <div className="text-sm font-extrabold text-[#0D0F13] font-mono tracking-tight">
+                  <div className="text-sm font-extrabold text-white font-mono tracking-tight">
                     {m.value}
                   </div>
                 </div>
@@ -225,13 +225,13 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
             <div className="pt-4 flex items-center gap-4">
               <button
                 onClick={onNavigateToAuth}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0D0F13] text-white hover:bg-[#D9A94E] hover:text-[#0D0F13] font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#071426] hover:bg-[#D9A94E] hover:text-[#071426] font-bold text-xs uppercase tracking-wider transition-all duration-200"
               >
                 <span>Initiate Pipeline Diagnostic</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               
-              <div className="text-xs font-mono text-[#6E737B] flex items-center gap-1.5">
+              <div className="text-xs font-mono text-[#8B98AA] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 <span>Estimated duration: {activeStage.timeline}</span>
               </div>
@@ -240,7 +240,7 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
 
           {/* Right Column: Key Deliverables & Underwriting Standards */}
           <div className="lg:col-span-6 space-y-3 lg:pl-8">
-            <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0D0F13]">
+            <div className="text-xs font-mono font-bold uppercase tracking-wider text-white">
               Institutional Execution Standards &amp; Deliverables
             </div>
 
@@ -253,11 +253,11 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
                   transition={{ duration: 0.3, delay: idx * 0.08 }}
                   className="flex items-start gap-4 py-3"
                 >
-                  <div className="w-5 h-5 rounded-full bg-[#34A87E]/10 text-[#34A87E] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-full text-[#34A87E] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[#0D0F13] leading-snug">
+                    <p className="text-sm font-semibold text-white leading-snug">
                       {item}
                     </p>
                   </div>
@@ -267,11 +267,11 @@ export function CapitalAccessPipeline({ onNavigateToAuth }: CapitalAccessPipelin
 
             {/* Quick Next Stage Preview */}
             {activeIndex < PIPELINE_STAGES.length - 1 && (
-              <div className="pt-4 flex items-center justify-between text-xs font-mono text-[#6E737B]">
+              <div className="pt-4 flex items-center justify-between text-xs font-mono text-[#8B98AA]">
                 <span>Next sequence:</span>
                 <button
                   onClick={() => setActiveStageId(PIPELINE_STAGES[activeIndex + 1].id)}
-                  className="text-[#0D0F13] font-bold hover:text-[#D9A94E] inline-flex items-center gap-1 transition-colors"
+                  className="text-white font-bold hover:text-[#D9A94E] inline-flex items-center gap-1 transition-colors"
                 >
                   <span>{PIPELINE_STAGES[activeIndex + 1].title.split('&')[0]}</span>
                   <ChevronRight className="w-3.5 h-3.5" />

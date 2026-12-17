@@ -68,7 +68,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
   };
 
   return (
-    <div className="space-y-3 bg-black text-white">
+    <div className="space-y-3 text-white">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5">
         <div>
           <p className="text-xs text-zinc-400">
@@ -80,10 +80,10 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
           <select
             value={selectedAsset.id}
             onChange={(e) => setSelectedAssetId(e.target.value)}
-            className="bg-neutral-900 rounded-lg px-3 py-2 text-xs font-semibold text-white"
+            className="bg-white/10 rounded-lg px-3 py-2 text-xs font-semibold text-white focus:outline-none"
           >
             {assets.map((a) => (
-              <option key={a.id} value={a.id}>
+              <option key={a.id} value={a.id} className="bg-[#0B1A30]">
                 {a.name} ({a.passport.passportId})
               </option>
             ))}
@@ -101,23 +101,23 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
 
       {/* Issuer KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4">
           <span className="text-xs text-zinc-400 block">Total Capital Raised</span>
           <span className="text-lg font-bold font-mono tabular-nums text-white mt-1 block">
             {formatCurrencyFromMinorUnits(selectedAsset.passport.fundedAmountMinorUnits, selectedAsset.passport.currency)}
           </span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4">
           <span className="text-xs text-zinc-400 block">Active Investors</span>
           <span className="text-lg font-bold font-mono tabular-nums text-white mt-1 block">1,284</span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4">
           <span className="text-xs text-zinc-400 block">Outstanding Units</span>
           <span className="text-lg font-bold font-mono tabular-nums text-white mt-1 block">
             {selectedAsset.token.totalSupplyDisplay}
           </span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4">
           <span className="text-xs text-zinc-400 block">Distributions Issued</span>
           <span className="text-lg font-bold font-mono tabular-nums text-white mt-1 block">
             {distributions.length > 0
@@ -125,11 +125,11 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
               : 'R 420,000.00'}
           </span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4">
           <span className="text-xs text-zinc-400 block">Compliance Readiness</span>
           <span className="text-lg font-bold font-mono tabular-nums text-emerald-400 mt-1 block">98%</span>
         </div>
-        <div className="p-4 rounded-xl bg-neutral-950">
+        <div className="p-4">
           <span className="text-xs text-zinc-400 block">Asset Status</span>
           <span className="text-sm font-bold font-mono text-emerald-400 mt-1.5 block">
             {selectedAsset.passport.offeringStatus}
@@ -138,7 +138,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
       </div>
 
       {statusMsg && (
-        <div role="status"className="p-3.5 rounded-xl bg-emerald-500/10 text-xs text-emerald-300 flex items-center gap-2">
+        <div role="status" className="p-3.5 text-xs text-emerald-300 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0"/>
           <span>{statusMsg}</span>
         </div>
@@ -146,7 +146,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
 
       {/* Distribution Engine + History */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <form onSubmit={handleIssueDistribution} className="lg:col-span-5 bg-neutral-950 rounded-lg p-3.5 space-y-4 text-xs">
+        <form onSubmit={handleIssueDistribution} className="lg:col-span-5 p-3.5 space-y-4 text-xs">
           
           <p className="text-zinc-400">Computes exact holder entitlements and automated withholding tax.</p>
 
@@ -155,13 +155,13 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
             <select
               value={distType}
               onChange={(e) => setDistType(e.target.value as DistributionBatchRecord['distributionType'])}
-              className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+              className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
             >
-              <option value="RENTAL">Rental Distribution</option>
-              <option value="DIVIDEND">Corporate Dividend</option>
-              <option value="INTEREST">Coupon / Interest</option>
-              <option value="PROJECT_PROCEEDS">Infrastructure Project Proceeds</option>
-              <option value="REDEMPTION">Principal Redemption</option>
+              <option value="RENTAL" className="bg-[#0B1A30]">Rental Distribution</option>
+              <option value="DIVIDEND" className="bg-[#0B1A30]">Corporate Dividend</option>
+              <option value="INTEREST" className="bg-[#0B1A30]">Coupon / Interest</option>
+              <option value="PROJECT_PROCEEDS" className="bg-[#0B1A30]">Infrastructure Project Proceeds</option>
+              <option value="REDEMPTION" className="bg-[#0B1A30]">Principal Redemption</option>
             </select>
           </div>
 
@@ -172,7 +172,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
                 type="number"
                 value={distAmount}
                 onChange={(e) => setDistAmount(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
                 required
               />
             </div>
@@ -182,7 +182,7 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
                 type="number"
                 value={withholdingBps}
                 onChange={(e) => setWithholdingBps(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
               />
             </div>
           </div>
@@ -196,17 +196,17 @@ export function IssuerDashboard({ setActiveTab }: { setActiveTab?: (tab: string)
           </button>
         </form>
 
-        <div className="lg:col-span-7 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+        <div className="lg:col-span-7 p-3.5 space-y-4">
           
           {distributions.length === 0 ? (
-            <div className="p-4 text-center rounded-xl text-xs text-zinc-400 bg-white/[0.03]">
+            <div className="p-4 text-center text-xs text-zinc-400">
               No distribution batches executed in this session yet. Declare a distribution to compute and inspect pro-rata
               entitlement statements.
             </div>
           ) : (
             <div className="space-y-4">
               {distributions.map((batch) => (
-                <div key={batch.id} className="p-4 rounded-xl bg-neutral-900/60 space-y-3 text-xs">
+                <div key={batch.id} className="p-4 space-y-3 text-xs">
                   <div className="flex flex-wrap justify-between items-center gap-2">
                     <div>
                       <span className="font-bold text-white">{batch.id}</span>

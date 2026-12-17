@@ -65,9 +65,9 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
   return (
     <div className="space-y-3 pb-5">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 p-3.5 rounded-xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3.5 relative overflow-hidden">
         <div className="space-y-2 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFFFFF]/10 rounded-full text-xs font-mono text-[#FFFFFF]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FFFFFF]">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Investment Banking & Corporate Finance Advisory</span>
           </div>
@@ -77,11 +77,11 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
 
         {/* Global Implied Target KPI */}
         <div className="flex items-center gap-3 relative z-10">
-          <div className="bg-black/60 rounded-lg p-3.5 text-center min-w-[140px]">
+          <div className="p-3.5 text-center min-w-[140px]">
             <span className="text-[10px] font-mono text-zinc-500 uppercase block">Implied Share Price</span>
             <span className="text-lg font-mono font-black text-[#FFFFFF]">ZAR {impliedSharePrice.toFixed(2)}</span>
           </div>
-          <div className="bg-black/60 rounded-lg p-3.5 text-center min-w-[130px]">
+          <div className="p-3.5 text-center min-w-[130px]">
             <span className="text-[10px] font-mono text-zinc-500 uppercase block">Enterprise Value</span>
             <span className="text-lg font-mono font-black text-white">ZAR {(enterpriseValue / 1000).toFixed(2)}B</span>
           </div>
@@ -102,8 +102,8 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
               transition={{ duration: 0.2 }}
               className="w-full lg:w-64 shrink-0 overflow-hidden"
             >
-              <div className="bg-neutral-900/80 rounded-lg p-3 space-y-3 shadow-xl backdrop-blur-md">
-                <div className="flex items-center justify-between px-2 py-1.5 pb-2.5 bg-white/[0.03]">
+              <div className="p-3 space-y-3">
+                <div className="flex items-center justify-between px-2 py-1.5 pb-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">
@@ -112,7 +112,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
                   </div>
                   <button
                     onClick={() => setIsSubMenuOpen(false)}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-300 hover:text-white transition-colors cursor-pointer"
                     title="Hide Sub-Menu"
                     aria-label="Hide Sub-Menu"
                   >
@@ -133,7 +133,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
                       <button
                         key={tab.id}
                         onClick={() => setActiveSubTab(tab.id as any)}
-                        className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer ${ isActive ? 'bg-white text-black shadow-lg shadow-white/10' : 'text-zinc-400 hover:text-white hover:bg-white/5' }`}
+                        className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer ${ isActive ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5' }`}
                       >
                         <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${isActive ? 'text-black' : 'text-zinc-400'}`} />
                         <div className="min-w-0 flex-1">
@@ -149,7 +149,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
                   })}
                 </nav>
 
-                <div className="pt-2.5 px-2 bg-white/[0.03]">
+                <div className="pt-2.5 px-2">
                   <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
                     <span className="flex items-center gap-1.5 text-emerald-400">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -169,7 +169,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
             >
               <button
                 onClick={() => setIsSubMenuOpen(true)}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-neutral-900/80 text-zinc-300 hover:text-white hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-all shadow-xl cursor-pointer group"
+                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 text-zinc-200 hover:text-white hover:bg-white/15 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer group"
                 title="Show Sub-Menu"
               >
                 <PanelLeftOpen className="w-4 h-4 text-emerald-400 group-hover:text-white transition-colors" />
@@ -185,7 +185,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
           {activeSubTab === 'dcf' && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           {/* Left Col: Parameter Sliders */}
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-2.5">
+          <div className="p-3.5 space-y-2.5">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <Calculator className="w-4 h-4 text-[#FFFFFF]" /> Core Financial Drivers
             </h3>
@@ -273,7 +273,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
             </div>
 
             {/* Bridge Summary */}
-            <div className="bg-black rounded-xl p-4 space-y-2 text-xs font-mono">
+            <div className="p-4 space-y-2 text-xs font-mono">
               <div className="flex justify-between text-zinc-400">
                 <span>PV of 5-Yr Cash Flows:</span>
                 <span className="text-white font-bold">ZAR {cumulativePvFcf.toFixed(1)}M</span>
@@ -296,7 +296,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
           {/* Right 2 Cols: 5-Year Cash Flow Schedule & 2D Sensitivity Matrix */}
           <div className="lg:col-span-2 space-y-3">
             {/* 5-Year Unlevered Free Cash Flow Schedule */}
-            <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+            <div className="p-3.5 space-y-4">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-[#FFFFFF]" /> 5-Year Pro-Forma Unlevered FCF Forecast
               </h3>
@@ -342,7 +342,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
             </div>
 
             {/* 2D Sensitivity Matrix: WACC vs. Terminal Growth */}
-            <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+            <div className="p-3.5 space-y-4">
               <div className="flex justify-between items-center">
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <BarChart3 className="w-4 h-4 text-[#FFFFFF]" /> Valuation Sensitivity Matrix (Implied Share Price)
@@ -392,7 +392,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
 
       {/* Tab 2: LBO Returns & IRR Matrix */}
       {activeSubTab === 'lbo' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <div className="p-3.5 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -406,25 +406,25 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Sponsor Equity Check</span>
               <div className="text-lg font-mono font-bold text-white mt-1">
                 ZAR {lboSponsorEquity.toFixed(0)}M ({(100 - lboDebtPercent)}%)
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Exit Equity Value</span>
               <div className="text-lg font-mono font-bold text-white mt-1">
                 ZAR {lboExitEquity.toFixed(0)}M
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">5-Yr Sponsor MoIC</span>
               <div className="text-lg font-mono font-bold text-[#FFFFFF] mt-1">
                 {lboMoic.toFixed(2)}x Return
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Projected Net IRR</span>
               <div className="text-lg font-mono font-bold text-emerald-400 mt-1">
                 {lboIrr.toFixed(1)}% p.a.
@@ -436,7 +436,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
 
       {/* Tab 3: Trading Comps Benchmarking */}
       {activeSubTab === 'comps' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+        <div className="p-3.5 space-y-4">
           <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-[#FFFFFF]" />
             Pan-African Peer Trading Multiples (Comps)
@@ -445,9 +445,9 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
             Live valuation multiples across JSE, NGX, and emerging market comps.
           </p>
 
-          <div className="rounded-xl overflow-hidden bg-white/[0.03]">
+          <div className="overflow-hidden">
             <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-black text-zinc-400 uppercase text-[10px]">
+              <thead className="text-zinc-400 uppercase text-[10px]">
                 <tr>
                   <th className="px-2 py-1.5">Company & Ticker</th>
                   <th className="px-2 py-1.5">Exchange</th>
@@ -458,7 +458,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
                   <th className="px-2 py-1.5 text-right">Dividend Yield</th>
                 </tr>
               </thead>
-              <tbody className="bg-neutral-950">
+              <tbody>
                 {[
                   { name: 'Standard Bank Group (SBK)', ex: 'JSE', cap: '$17.8B', evEbitda: '6.4x', pe: '7.8x', pb: '1.2x', div: '8.4%' },
                   { name: 'Naspers Ltd (NPN)', ex: 'JSE', cap: '$42.1B', evEbitda: '14.2x', pe: '18.5x', pb: '2.1x', div: '1.8%' },
@@ -484,7 +484,7 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
 
       {/* Tab 4: Syndicate Underwriting Waterfall */}
       {activeSubTab === 'syndicate' && (
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <div className="p-3.5 space-y-3">
           <div>
             <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <Landmark className="w-5 h-5 text-[#FFFFFF]" />
@@ -494,19 +494,19 @@ export function ValuationWorkbench({ setActiveTab }: { setActiveTab?: (tab: stri
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Gross Deal Size</span>
               <div className="text-lg font-mono font-bold text-white mt-1">
                 ZAR {dealSizeMillions} Million
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Gross Underwriting Spread</span>
               <div className="text-lg font-mono font-bold text-[#FFFFFF] mt-1">
                 {grossSpreadPct}% (ZAR {totalFees.toFixed(2)}M)
               </div>
             </div>
-            <div className="bg-black p-4 rounded-xl">
+            <div className="p-4">
               <span className="text-[10px] font-mono text-zinc-500 uppercase">Lead Left Praecipium</span>
               <div className="text-lg font-mono font-bold text-emerald-400 mt-1">
                 20% Fee Skim (ZAR {(totalFees * 0.20).toFixed(2)}M)

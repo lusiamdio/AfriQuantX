@@ -107,17 +107,16 @@ export function OvexRfqTrading() {
   const currentPairStat = altStats[selectedMarket.toUpperCase()];
 
   return (
-    <div id="ovex-rfq-terminal" className="bg-black rounded-lg p-3.5 text-white space-y-3">
+    <div id="ovex-rfq-terminal" className="text-white space-y-4">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FFFFFF]/10 flex items-center justify-center text-[#FFFFFF]">
+          <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#FFFFFF]">
             <Landmark className="w-5 h-5"/>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              
-              <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF]/10 text-[#FFFFFF] text-[10px] font-mono uppercase tracking-wider">
+              <span className="text-xs font-mono uppercase tracking-wider text-zinc-300">
                 Deep OTC & RFQ
               </span>
             </div>
@@ -136,7 +135,7 @@ export function OvexRfqTrading() {
               <button
                 key={m.id}
                 onClick={() => { setSelectedMarket(m.id); setQuote(null); }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all flex items-center gap-2 shrink-0 bg-white/[0.03] ${ isSelected ?'bg-[#FFFFFF] text-black font-bold' : 'bg-black/60 text-zinc-300'}`}
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all flex items-center gap-2 shrink-0 cursor-pointer ${ isSelected ?'bg-[#FFFFFF] text-black font-bold' : 'text-zinc-300 hover:bg-white/10'}`}
               >
                 <span>{m.base}/ZAR</span>
                 {stat && (
@@ -151,24 +150,24 @@ export function OvexRfqTrading() {
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="flex gap-2 pb-3">
+      <div className="flex gap-2 pb-3 flex-wrap">
         <button
           onClick={() => setActiveTab('rfq')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 ${ activeTab ==='rfq'?'bg-[#FFFFFF] text-black font-extrabold' : 'bg-black text-zinc-400 hover:text-white '}`}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer ${ activeTab ==='rfq'?'bg-[#FFFFFF] text-black font-extrabold' : 'text-zinc-400 hover:text-white'}`}
         >
           <Zap className="w-4 h-4"/>
           Institutional RFQ (Guaranteed Quote)
         </button>
         <button
           onClick={() => setActiveTab('orderbook')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 ${ activeTab ==='orderbook'?'bg-[#FFFFFF] text-black font-extrabold' : 'bg-black text-zinc-400 hover:text-white '}`}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer ${ activeTab ==='orderbook'?'bg-[#FFFFFF] text-black font-extrabold' : 'text-zinc-400 hover:text-white'}`}
         >
           <Layers className="w-4 h-4"/>
           AltcoinTrader Orderbook Depth
         </button>
         <button
           onClick={() => setActiveTab('history')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 ${ activeTab ==='history'?'bg-[#FFFFFF] text-black font-extrabold' : 'bg-black text-zinc-400 hover:text-white '}`}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer ${ activeTab ==='history'?'bg-[#FFFFFF] text-black font-extrabold' : 'text-zinc-400 hover:text-white'}`}
         >
           <Clock className="w-4 h-4"/>
           OTC Settlements History
@@ -177,9 +176,9 @@ export function OvexRfqTrading() {
 
       {/* Content Area */}
       {activeTab === 'rfq' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* RFQ Parameters Configurator */}
-          <div className="lg:col-span-7 space-y-4 bg-white/[0.02] rounded-xl p-3">
+          <div className="lg:col-span-7 space-y-4">
             <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
               <ShieldCheck className="w-4 h-4"/>
               Configure Institutional OTC Request
@@ -189,13 +188,13 @@ export function OvexRfqTrading() {
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => { setSide('buy'); setQuote(null); }}
-                className={`py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all bg-white/[0.03] ${ side ==='buy'?'bg-[#FFFFFF] text-black shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'bg-black text-zinc-400'}`}
+                className={`py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${ side ==='buy'?'bg-[#FFFFFF] text-black' : 'bg-white/10 text-zinc-300'}`}
               >
                 Buy {SUPPORTED_MARKETS.find(m => m.id === selectedMarket)?.base} (ZAR In)
               </button>
               <button
                 onClick={() => { setSide('sell'); setQuote(null); }}
-                className={`py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all bg-white/[0.03] ${ side ==='sell'?'bg-[#FFFFFF] text-black shadow-[0_0_15px_rgba(212,175,55,0.3)]' : 'bg-black text-zinc-400'}`}
+                className={`py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${ side ==='sell'?'bg-[#FFFFFF] text-black' : 'bg-white/10 text-zinc-300'}`}
               >
                 Sell {SUPPORTED_MARKETS.find(m => m.id === selectedMarket)?.base} (ZAR Out)
               </button>
@@ -213,7 +212,7 @@ export function OvexRfqTrading() {
                   value={amount}
                   onChange={(e) => { setAmount(e.target.value); setQuote(null); }}
                   placeholder="250000"
-                  className="w-full bg-black rounded-xl px-4 py-3 text-white font-mono text-lg focus:outline-none transition-colors"
+                  className="w-full bg-white/10 rounded-xl px-4 py-3 text-white font-mono text-lg focus:outline-none transition-colors"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#FFFFFF]">
                   {side === 'buy' ? 'ZAR' : SUPPORTED_MARKETS.find(m => m.id === selectedMarket)?.base}
@@ -225,7 +224,7 @@ export function OvexRfqTrading() {
                   <button
                     key={val}
                     onClick={() => { setAmount(val); setQuote(null); }}
-                    className="px-2.5 py-1 rounded-lg bg-black text-zinc-300 text-[11px] font-mono transition-colors"
+                    className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-300 text-[11px] font-mono transition-colors cursor-pointer"
                   >
                     R {(parseInt(val) / 1000).toFixed(0)}k
                   </button>
@@ -234,7 +233,7 @@ export function OvexRfqTrading() {
             </div>
 
             {/* Prefunded & Execution Option */}
-            <div className="p-3 bg-black/60 rounded-xl flex items-center justify-between text-xs">
+            <div className="py-2 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-[#FFFFFF]"/>
                 <span className="text-zinc-300">Prefunded Settlement Account</span>
@@ -254,7 +253,7 @@ export function OvexRfqTrading() {
             <button
               onClick={handleRequestQuote}
               disabled={loadingQuote}
-              className="w-full py-3.5 bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-black font-extrabold rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(212,175,55,0.25)]"
+              className="w-full py-3.5 bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-black font-extrabold rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {loadingQuote ? (
                 <>
@@ -271,7 +270,7 @@ export function OvexRfqTrading() {
           </div>
 
           {/* Guaranteed Quote & Lock-in Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white/[0.02] rounded-xl p-3 relative overflow-hidden">
+          <div className="lg:col-span-5 flex flex-col justify-between relative overflow-hidden">
             <div>
               <div className="flex items-center justify-between pb-3 mb-4">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -279,7 +278,7 @@ export function OvexRfqTrading() {
                   Live Quote Terminal
                 </h3>
                 {quote && quoteCountdown > 0 && (
-                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF]/20 text-[#FFFFFF] text-xs font-mono font-bold animate-pulse">
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 text-[#FFFFFF] text-xs font-mono font-bold animate-pulse">
                     Locks in: {quoteCountdown}s
                   </span>
                 )}
@@ -287,7 +286,7 @@ export function OvexRfqTrading() {
 
               {quote ? (
                 <div className="space-y-4">
-                  <div className="p-4 bg-black rounded-xl space-y-2">
+                  <div className="space-y-2">
                     <div className="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">
                       Guaranteed Rate Lock
                     </div>
@@ -306,7 +305,7 @@ export function OvexRfqTrading() {
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-zinc-400 space-y-1 bg-black/40 p-3 rounded-lg font-mono">
+                  <div className="text-[11px] text-zinc-400 space-y-1 font-mono">
                     <div className="flex justify-between">
                       <span>Quote Token:</span>
                       <span className="text-[#FFFFFF] truncate max-w-[160px]">{quote.quote_token}</span>
@@ -321,7 +320,7 @@ export function OvexRfqTrading() {
                     <button
                       onClick={handleAcceptQuote}
                       disabled={executing}
-                      className="w-full py-3.5 bg-gradient-to-r from-[#FFFFFF] to-amber-400 text-black font-extrabold rounded-xl text-sm transition-all shadow-[0_0_25px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2"
+                      className="w-full py-3.5 bg-gradient-to-r from-[#FFFFFF] to-amber-400 text-black font-extrabold rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {executing ? (
                         <>
@@ -336,26 +335,26 @@ export function OvexRfqTrading() {
                       )}
                     </button>
                   ) : (
-                    <div className="p-3 bg-red-950/30 rounded-xl text-center text-xs text-red-300">
+                    <div className="py-2 text-center text-xs text-red-400">
                       Quote expired. Request a new quote to lock in latest price.
                     </div>
                   )}
                 </div>
               ) : executionReceipt ? (
-                <div className="p-4 bg-black rounded-xl space-y-3">
+                <div className="space-y-3">
                   <div className="flex items-center gap-2 text-[#FFFFFF] font-bold text-sm">
                     <CheckCircle2 className="w-5 h-5 text-[#FFFFFF]"/>
                     Trade Settled Instantly
                   </div>
                   <p className="text-xs text-zinc-300">{executionReceipt.message}</p>
-                  <div className="text-[11px] font-mono bg-white/[0.03] p-2 rounded text-zinc-400 space-y-1">
+                  <div className="text-[11px] font-mono text-zinc-400 space-y-1">
                     <div>Trade ID: <span className="text-white">{executionReceipt.trade_id}</span></div>
                     <div>Receipt: <span className="text-[#FFFFFF]">{executionReceipt.execution_receipt?.clearing_status}</span></div>
                   </div>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center py-4 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-white/[0.02] flex items-center justify-center text-zinc-500">
+                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-zinc-500">
                     <Zap className="w-6 h-6 text-[#FFFFFF]"/>
                   </div>
                   <p className="text-xs text-zinc-400 max-w-xs">
@@ -384,9 +383,9 @@ export function OvexRfqTrading() {
             {orderbook?.spread && <span>Spread: <strong className="text-[#FFFFFF] font-mono">{orderbook.spread}</strong></span>}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Bids (Buy Orders) */}
-            <div className="bg-white/[0.02] rounded-xl p-4 space-y-2">
+            <div className="space-y-2">
               <div className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex justify-between pb-2">
                 <span>Bid Price (ZAR)</span>
                 <span>Volume</span>
@@ -404,7 +403,7 @@ export function OvexRfqTrading() {
             </div>
 
             {/* Asks (Sell Orders) */}
-            <div className="bg-white/[0.02] rounded-xl p-4 space-y-2">
+            <div className="space-y-2">
               <div className="text-xs font-bold text-zinc-300 uppercase tracking-wider flex justify-between pb-2">
                 <span>Ask Price (ZAR)</span>
                 <span>Volume</span>
@@ -426,7 +425,7 @@ export function OvexRfqTrading() {
 
       {/* OTC Settlements History */}
       {activeTab === 'history' && (
-        <div className="bg-white/[0.02] rounded-xl p-4 space-y-3">
+        <div className="space-y-3">
           <div className="flex justify-between items-center text-xs text-zinc-400">
             <span>OVEX Institutional Broker OTC Settlement Logs</span>
             <span className="font-mono text-[#FFFFFF]">Total Settled: {otcHistory.length}</span>
@@ -447,11 +446,11 @@ export function OvexRfqTrading() {
               </thead>
               <tbody className="font-mono">
                 {otcHistory.map((trade: any) => (
-                  <tr key={trade.id} className="hover:bg-white/[0.02]">
+                  <tr key={trade.id} className="hover:bg-white/[0.03]">
                     <td className="py-2.5 text-[#FFFFFF] font-bold">{trade.id}</td>
                     <td className="py-2.5 text-white font-bold">{trade.market}</td>
                     <td className="py-2.5">
-                      <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold ${ trade.side ==='buy'?'bg-[#FFFFFF]/20 text-[#FFFFFF]' : 'bg-white/10 text-white'}`}>
+                      <span className={`text-[10px] uppercase font-bold ${ trade.side ==='buy'?'text-[#FFFFFF]' : 'text-zinc-300'}`}>
                         {trade.side}
                       </span>
                     </td>
@@ -459,7 +458,7 @@ export function OvexRfqTrading() {
                     <td className="py-2.5 text-zinc-300">{trade.volume}</td>
                     <td className="py-2.5 text-white font-bold">{trade.total}</td>
                     <td className="py-2.5">
-                      <span className="px-2 py-0.5 rounded bg-emerald-950/50 text-emerald-400 text-[10px]">
+                      <span className="text-emerald-400 text-[10px]">
                         {trade.state}
                       </span>
                     </td>

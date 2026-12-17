@@ -19,7 +19,7 @@ export function HeroVideoBackground({
   creditLabel = 'LIVE FEED • FINANCIAL REFLECTIONS'
 }: HeroVideoBackgroundProps) {
   return (
-    <div className={`absolute inset-0 overflow-hidden pointer-events-none -z-10 ${darkMode ? 'bg-[#070708]' : 'bg-white'}`}>
+    <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 bg-[#071426]">
       {/* HTML5 Direct Video Background or YouTube Container */}
       <div className={`absolute inset-0 w-full h-full pointer-events-none ${darkMode ? 'opacity-65' : 'opacity-55'}`}>
         {videoSrc ? (
@@ -46,15 +46,12 @@ export function HeroVideoBackground({
 
       {/* Crisp Backdrop Overlay ensuring high-contrast text legibility */}
       <div 
-        className={`absolute inset-0 ${darkMode ? 'bg-[#070708]' : 'bg-white'} backdrop-blur-[0.5px]`}
+        className="absolute inset-0 bg-[#071426] backdrop-blur-[0.5px]"
         style={{ opacity: overlayOpacity }}
       />
 
-      {/* Subtle Bottom Border Divider */}
-      <div className={`absolute bottom-0 left-0 right-0 h-px ${darkMode ? 'bg-white/[0.08]' : 'bg-gray-200/80'} pointer-events-none`} />
-
       {/* Small Video Credit Badge */}
-      <div className="absolute bottom-3 right-6 pointer-events-auto hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/85 text-white text-[10px] font-mono shadow-lg">
+      <div className="absolute bottom-3 right-6 pointer-events-auto hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[#8B98AA] text-[10px] font-mono">
         <Film className="w-3 h-3 text-[#D9A94E]" />
         <span>{creditLabel}</span>
       </div>

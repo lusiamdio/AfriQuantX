@@ -140,12 +140,7 @@ export function CinematicAIBackground({
         />
       )}
 
-      {/* 2. Cinematic Flowing Light Waves & Spotlights */}
-      <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-tr from-[#00C805]/15 via-[#D5FF2F]/10 to-transparent rounded-full blur-[140px] animate-pulse" style={{ animationDuration: '8s' }} />
-
-      <div className="absolute bottom-[-10%] right-[-5%] w-[600px] h-[400px] bg-gradient-to-bl from-emerald-500/10 via-[#00C805]/5 to-transparent rounded-full blur-[120px]" />
-
-      {/* 3. Floating Neural Stream Canvas */}
+      {/* 2. Floating Neural Stream Canvas */}
       {showParticles && (
         <canvas 
           ref={canvasRef} 

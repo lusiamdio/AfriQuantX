@@ -76,45 +76,10 @@ export function PanAfricanHeroSection({
       onMouseMove={handleMouseMove}
       className="relative min-h-[88vh] flex flex-col justify-center bg-[#071426] text-white overflow-hidden selection:bg-[#1769FF] selection:text-white"
     >
-      {/* Ambient Midnight Navy & Deep Blue Atmospheric Mesh */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `
-            radial-gradient(circle at 76% 36%, rgba(23,105,255,0.18), transparent 52%),
-            radial-gradient(circle at 62% 74%, rgba(0,184,138,0.12), transparent 48%),
-            radial-gradient(circle at 18% 24%, rgba(215,169,75,0.08), transparent 45%),
-            linear-gradient(160deg, #071426 0%, #0B1A30 55%, #101F35 100%)
-          `,
-        }}
-      />
-
-      {/* Precision Coordinate Grid Overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-35"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
-          backgroundSize: '42px 42px',
-          maskImage: 'radial-gradient(ellipse 90% 80% at 65% 45%, #000 35%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 90% 80% at 65% 45%, #000 35%, transparent 90%)',
-        }}
-      />
-
       {/* Hero Split Canvas */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-8 pt-28 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left 6 Cols: Authoritative Capital Markets Framing */}
         <div className="lg:col-span-6 space-y-6 text-left">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
-            className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-widest text-[#8B98AA]"
-          >
-            <span className="text-[#00B88A] font-semibold">Continuous Trading Active</span>
-            <span aria-hidden="true">·</span>
-            <span>JSE / NGX / NSE / LSE Bridges</span>
-          </motion.div>
 
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
@@ -167,7 +132,7 @@ export function PanAfricanHeroSection({
                   onNavigateToAuth();
                 }
               }}
-              className="px-6 py-3.5 rounded-xl bg-[#101F35]/90 hover:bg-[#152946] text-white font-semibold text-sm sm:text-base tracking-tight hairline-dark transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm sm:text-base tracking-tight transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <span>{onNavigateToDashboard ? 'Open Workspace' : 'Become an Investor'}</span>
             </MagneticButton>
@@ -179,7 +144,6 @@ export function PanAfricanHeroSection({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, delay: 0.18 }}
             className="pt-6 grid grid-cols-3 gap-6 max-w-lg"
-            style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}
           >
             <div className="pt-5">
               <div className="font-mono text-2xl sm:text-3xl font-bold tabular-nums text-white">
@@ -324,12 +288,12 @@ export function PanAfricanHeroSection({
               </g>
             </svg>
 
-            {/* Glassmorphism Market Performance Hero Card */}
+            {/* Live Market Performance Summary */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: 0.16 }}
-              className="glass-card-dark rounded-2xl p-5 sm:p-6 mt-2"
+              className="rounded-2xl p-5 sm:p-6 mt-2"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -378,7 +342,7 @@ export function PanAfricanHeroSection({
                 </ResponsiveContainer>
               </div>
 
-              <div className="mt-3 pt-3 flex items-center justify-between text-[11px] text-[#8B98AA]" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)' }}>
+              <div className="mt-3 pt-3 flex items-center justify-between text-[11px] text-[#8B98AA]">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#00B88A]" aria-hidden="true" />
                   Indicative Benchmark Feed

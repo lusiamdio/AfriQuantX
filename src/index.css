@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
-@custom-variant dark (&:where(:not(.light-mode), :not(.light-mode) *));
 
 @theme {
   --font-sans: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -83,10 +82,6 @@
     font-size: 0.75rem;
     line-height: 1.15rem;
   }
-
-  tbody tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.015);
-  }
 }
 
 /* Make all scrollbars transparent and sleek */
@@ -131,31 +126,17 @@
   .perspective-1000 {
     perspective: 1000px;
   }
-  .glass-card-dark {
-    background-color: rgba(16, 31, 53, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px rgba(3, 10, 22, 0.35);
-    transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-  }
-  .glass-card-dark:hover {
-    box-shadow: inset 0 0 0 1px rgba(23, 105, 255, 0.45), 0 18px 40px rgba(3, 10, 22, 0.52);
-  }
-  .glass-card-light {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: inset 0 0 0 1px rgba(7, 20, 38, 0.08), 0 6px 24px rgba(7, 20, 38, 0.04);
-    transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .glass-card-light:hover {
-    box-shadow: inset 0 0 0 1px rgba(23, 105, 255, 0.35), 0 16px 36px rgba(7, 20, 38, 0.09);
-  }
-  .hairline-dark {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
-  }
+  .glass-card-dark,
+  .glass-card-dark:hover,
+  .glass-card-light,
+  .glass-card-light:hover,
+  .hairline-dark,
   .hairline-light {
-    box-shadow: inset 0 0 0 1px rgba(7, 20, 38, 0.09);
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .animate-ticker-pauseable {
     animation: ticker 44s linear infinite;
@@ -566,228 +547,6 @@
 .wallet:hover .eye-open {
   opacity: 1;
   transform: scale(1.1);
-}
-
-/* From Uiverse.io by Madflows - Dark/Light Theme Switch */ 
-.toggle-switch {
-  position: relative;
-  background: transparent !important;
-  border: none !important;
-  --light: #d8dbe0;
-  --dark: #28292c;
-  --link: rgb(27, 129, 112);
-  --link-hover: rgb(24, 94, 82);
-}
-
-.switch-label {
-  position: relative;
-  background-color: transparent !important;
-  border-radius: 25px;
-  cursor: pointer;
-  border: none !important;
-}
-
-.checkbox {
-  position: absolute;
-  display: none;
-}
-
-.slider {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 25px;
-  -webkit-transition: 0.3s;
-  transition: 0.3s;
-}
-
-.checkbox:checked ~ .slider {
-  background-color: var(--light);
-}
-
-.slider::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  -webkit-box-shadow: inset 12px -4px 0px 0px var(--light);
-  box-shadow: inset 12px -4px 0px 0px var(--light);
-  background-color: var(--dark);
-  -webkit-transition: 0.3s;
-  transition: 0.3s;
-}
-
-.checkbox:checked ~ .slider::before {
-  -webkit-transform: translateX(50px);
-  -ms-transform: translateX(50px);
-  transform: translateX(50px);
-  background-color: var(--dark);
-  -webkit-box-shadow: none;
-  box-shadow: none;
-}
-
-/* =========================================================================
-   LIGHT MODE PALETTE OVERRIDES (80% WHITE / 20% BLACK, NO GOLD)
-   ========================================================================= */
-
-html.light-mode body {
-  background-color: #FFFFFF !important;
-  color: #000000 !important;
-}
-
-html.light-mode ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-}
-
-html.light-mode * {
-  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
-}
-
-html.light-mode .bg-black {
-  background-color: #FFFFFF !important;
-  color: #000000 !important;
-}
-
-html.light-mode .bg-black\/50,
-html.light-mode .bg-black\/60,
-html.light-mode .bg-black\/80,
-html.light-mode .bg-black\/85,
-html.light-mode .bg-black\/90 {
-  background-color: rgba(255, 255, 255, 0.96) !important;
-}
-
-html.light-mode .bg-neutral-950,
-html.light-mode .bg-neutral-900,
-html.light-mode .bg-\[\#0A0A0A\],
-html.light-mode .bg-\[\#07090E\],
-html.light-mode .bg-\[\#04060C\],
-html.light-mode .bg-\[\#0A0F1C\],
-html.light-mode .bg-\[\#0B0E17\] {
-  background-color: #FAFAFA !important;
-  color: #000000 !important;
-}
-
-html.light-mode .bg-neutral-800,
-html.light-mode .bg-white\/5,
-html.light-mode .bg-white\/10 {
-  background-color: #F4F4F5 !important;
-}
-
-html.light-mode .bg-white\/\[0\.02\],
-html.light-mode .bg-white\/\[0\.03\],
-html.light-mode .bg-white\/\[0\.04\] {
-  background-color: #F8F8F9 !important;
-}
-
-html.light-mode .text-white {
-  color: #000000 !important;
-}
-
-html.light-mode .text-zinc-200,
-html.light-mode .text-zinc-300 {
-  color: #18181B !important;
-}
-
-html.light-mode .text-zinc-400,
-html.light-mode .text-zinc-500 {
-  color: #52525B !important;
-}
-
-/* Eliminate all gold text and backgrounds */
-.text-\[\#D4AF37\],
-.text-\[\#8A7322\],
-.text-\[\#F5A623\] {
-  color: #000000 !important;
-}
-
-html:not(.light-mode) .text-\[\#D4AF37\],
-html:not(.light-mode) .text-\[\#8A7322\],
-html:not(.light-mode) .text-\[\#F5A623\] {
-  color: #FFFFFF !important;
-}
-
-.bg-\[\#D4AF37\],
-.bg-\[\#8A7322\],
-.bg-\[\#F5A623\] {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-}
-
-html:not(.light-mode) .bg-\[\#D4AF37\],
-html:not(.light-mode) .bg-\[\#8A7322\],
-html:not(.light-mode) .bg-\[\#F5A623\] {
-  background-color: #FFFFFF !important;
-  color: #000000 !important;
-}
-
-.border-\[\#D4AF37\],
-.border-\[\#D4AF37\]\/30,
-.border-\[\#D4AF37\]\/20,
-.border-\[\#D4AF37\]\/10,
-.border-\[\#8A7322\] {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-html.light-mode .border-\[\#D4AF37\],
-html.light-mode .border-\[\#D4AF37\]\/30,
-html.light-mode .border-\[\#D4AF37\]\/20,
-html.light-mode .border-\[\#D4AF37\]\/10,
-html.light-mode .border-\[\#8A7322\] {
-  border-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-.bg-\[\#D4AF37\]\/10,
-.bg-\[\#D4AF37\]\/20,
-.bg-\[\#D4AF37\]\/5 {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-html.light-mode .bg-\[\#D4AF37\]\/10,
-html.light-mode .bg-\[\#D4AF37\]\/20,
-html.light-mode .bg-\[\#D4AF37\]\/5 {
-  background-color: rgba(0, 0, 0, 0.05) !important;
-}
-
-html.light-mode .border-white\/5,
-html.light-mode .border-white\/10,
-html.light-mode .border-white\/15,
-html.light-mode .border-white\/20,
-html.light-mode .border-white\/\[0\.04\],
-html.light-mode .border-white\/\[0\.08\],
-html.light-mode .border-neutral-800,
-html.light-mode .border-neutral-900 {
-  border-color: rgba(0, 0, 0, 0.06) !important;
-}
-
-html.light-mode .divide-white\/5,
-html.light-mode .divide-white\/10,
-html.light-mode .divide-white\/\[0\.04\] {
-  border-color: rgba(0, 0, 0, 0.05) !important;
-}
-
-html.light-mode header,
-html.light-mode aside {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-html.light-mode tbody tr:nth-child(even) {
-  background-color: rgba(0, 0, 0, 0.025);
-}
-
-html.light-mode input,
-html.light-mode select,
-html.light-mode textarea {
-  color: #000000 !important;
-  background-color: #F4F4F5 !important;
-}
-
-html.light-mode .hover\:bg-white\/5:hover,
-html.light-mode .hover\:bg-white\/10:hover,
-html.light-mode .hover\:bg-white\/\[0\.03\]:hover {
-  background-color: #F4F4F5 !important;
 }
 
 

@@ -355,20 +355,20 @@ export function AQEI() {
         </div>
 
         {/* Live Telemetry Matrix */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-900/60 text-xs">
+        <div className="flex items-center gap-4 flex-wrap">
+          <div className="flex items-center gap-2 text-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"/>
             <span className="text-zinc-400 font-medium">Bourses Connected:</span>
             <span className="font-bold text-white font-mono">38 Exchanges</span>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-900/60 text-xs">
+          <div className="flex items-center gap-2 text-xs">
             <Activity className="w-3.5 h-3.5 text-blue-400"/>
             <span className="text-zinc-400 font-medium">Latency:</span>
             <span className="font-bold text-white font-mono">4.2ms FIX</span>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-900/60 text-xs">
+          <div className="flex items-center gap-2 text-xs">
             <ShieldCheck className="w-3.5 h-3.5 text-white"/>
             <span className="text-zinc-400 font-medium">Confidence:</span>
             <span className="font-bold text-emerald-400 font-mono">94.8%</span>
@@ -377,7 +377,7 @@ export function AQEI() {
       </div>
 
       {/* 2. MAIN WORKSPACE WITH COLLAPSIBLE LEFT SUB-MENU */}
-      <div className="w-full flex-1 flex flex-col lg:flex-row gap-3 items-start">
+      <div className="w-full flex-1 flex flex-col lg:flex-row gap-6 items-start">
         
         {/* LEFT SUB-MENU - COLLAPSIBLE */}
         <AnimatePresence initial={false} mode="wait">
@@ -390,8 +390,8 @@ export function AQEI() {
               transition={{ duration: 0.2 }}
               className="w-full lg:w-64 shrink-0 overflow-hidden"
             >
-              <div className="bg-neutral-900/80 rounded-lg p-3 space-y-3 shadow-xl backdrop-blur-md">
-                <div className="flex items-center justify-between px-2 py-1.5 pb-2.5 bg-white/[0.03]">
+              <div className="py-2 space-y-3">
+                <div className="flex items-center justify-between px-2 py-1.5 pb-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"/>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">
@@ -400,7 +400,7 @@ export function AQEI() {
                   </div>
                   <button
                     onClick={() => setIsSubMenuOpen(false)}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                     title="Hide Sub-Menu"
                     aria-label="Hide Sub-Menu"
                   >
@@ -422,7 +422,7 @@ export function AQEI() {
                       <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id as any)}
-                        className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer ${ isActive ?'bg-white text-black shadow-lg shadow-white/10' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                        className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-200 cursor-pointer ${ isActive ?'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}
                       >
                         <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${isActive ?'text-black' : 'text-zinc-400'}`} />
                         <div className="min-w-0 flex-1">
@@ -438,7 +438,7 @@ export function AQEI() {
                   })}
                 </nav>
 
-                <div className="pt-2.5 px-2 bg-white/[0.03]">
+                <div className="pt-2.5 px-2">
                   <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
                     <span className="flex items-center gap-1.5">
                       <RefreshCw className="w-3 h-3 text-emerald-400 animate-spin" style={{ animationDuration: '6s' }} />
@@ -459,7 +459,7 @@ export function AQEI() {
             >
               <button
                 onClick={() => setIsSubMenuOpen(true)}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-neutral-900/80 text-zinc-300 hover:text-white hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-all shadow-xl cursor-pointer group"
+                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 text-zinc-300 hover:text-white hover:bg-white/15 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer group"
                 title="Show Sub-Menu"
               >
                 <PanelLeftOpen className="w-4 h-4 text-emerald-400 group-hover:text-white transition-colors"/>
@@ -476,19 +476,18 @@ export function AQEI() {
             TAB 1: QUANT MATRIX DASHBOARD (STRETCHED, FLUID, BORDERLESS)
             ========================================================================= */}
         {activeTab === 'dashboard' && (
-          <div className="space-y-3 w-full">
+          <div className="space-y-6 w-full">
             
             {/* Live Pan-African Market Indices - Fluid Grid */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Globe className="w-4 h-4 text-white"/>
-                  
                 </div>
                 <span className="text-xs text-zinc-400 font-mono">Direct API Feeds: JSE • NGX • NSE • EGX • CSE • BRVM</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
                 {[
                   { name: 'JSE Top 40', country: 'South Africa', val: '76,210.40', change: '+1.54%', pos: true, code: 'ZAR' },
                   { name: 'NGX All-Share', country: 'Nigeria', val: '104,820.10', change: '+2.38%', pos: true, code: 'NGN' },
@@ -499,14 +498,14 @@ export function AQEI() {
                 ].map((idx, i) => (
                   <div 
                     key={i}
-                    className="p-4 rounded-lg bg-neutral-900/50 hover:bg-neutral-900/80 transition-all duration-200 flex flex-col justify-between"
+                    className="py-2 transition-all duration-200 flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-xs font-bold text-white tracking-tight">{idx.name}</p>
                         <p className="text-[10px] text-zinc-400">{idx.country}</p>
                       </div>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white font-bold">
+                      <span className="text-[10px] font-mono text-zinc-300 font-bold">
                         {idx.code}
                       </span>
                     </div>
@@ -521,7 +520,7 @@ export function AQEI() {
                       </span>
                     </div>
 
-                    <div className="w-full bg-white/5 h-1 rounded-full mt-2.5 overflow-hidden">
+                    <div className="w-full bg-white/10 h-1 rounded-full mt-2.5 overflow-hidden">
                       <div 
                         className={`h-full rounded-full ${idx.pos ?'bg-emerald-400' : 'bg-rose-400'}`}
                         style={{ width:`${65 + (i * 5)}%`}}
@@ -533,15 +532,13 @@ export function AQEI() {
             </div>
 
             {/* 4 Core Quantitative AI Modules */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               
-              <div className="p-3 rounded-lg bg-neutral-900/50 flex flex-col justify-between hover:bg-neutral-900/70 transition-colors">
+              <div className="py-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">
-                      <Activity className="w-4 h-4"/>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">
+                    <Activity className="w-4 h-4 text-blue-400"/>
+                    <span className="text-[10px] font-mono text-emerald-400 font-bold">
                       Active
                     </span>
                   </div>
@@ -562,13 +559,11 @@ export function AQEI() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-neutral-900/50 flex flex-col justify-between hover:bg-neutral-900/70 transition-colors">
+              <div className="py-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold">
-                      <Cpu className="w-4 h-4"/>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 font-bold">
+                    <Cpu className="w-4 h-4 text-purple-400"/>
+                    <span className="text-[10px] font-mono text-purple-400 font-bold">
                       NLP v5
                     </span>
                   </div>
@@ -587,13 +582,11 @@ export function AQEI() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-neutral-900/50 flex flex-col justify-between hover:bg-neutral-900/70 transition-colors">
+              <div className="py-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
-                      <Globe className="w-4 h-4"/>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 font-bold">
+                    <Globe className="w-4 h-4 text-emerald-400"/>
+                    <span className="text-[10px] font-mono text-blue-400 font-bold">
                       Macro
                     </span>
                   </div>
@@ -612,13 +605,11 @@ export function AQEI() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-neutral-900/50 flex flex-col justify-between hover:bg-neutral-900/70 transition-colors">
+              <div className="py-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-white flex items-center justify-center font-bold">
-                      <Scale className="w-4 h-4"/>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">
+                    <Scale className="w-4 h-4 text-white"/>
+                    <span className="text-[10px] font-mono text-emerald-400 font-bold">
                       ESG 94/100
                     </span>
                   </div>
@@ -640,10 +631,10 @@ export function AQEI() {
             </div>
 
             {/* Sector Capital Flows & Real-time Alpha Feed - 2 Column Stretched */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
               {/* Sector Capital Allocation */}
-              <div className="lg:col-span-2 p-3.5 rounded-lg bg-neutral-900/50 space-y-4">
+              <div className="lg:col-span-2 py-2 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-white">Sector Capital Inflows & Outflows</h3>
@@ -672,7 +663,7 @@ export function AQEI() {
                           <span className={`font-bold ${s.pos ?'text-emerald-400' : 'text-rose-400'}`}>{s.pct}</span>
                         </div>
                       </div>
-                      <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
                         <div 
                           className={`h-full rounded-full ${s.pos ?'bg-white' : 'bg-rose-400'}`}
                           style={{ width: s.weight }}
@@ -684,7 +675,7 @@ export function AQEI() {
               </div>
 
               {/* High Conviction Alpha Alerts */}
-              <div className="p-3.5 rounded-lg bg-neutral-900/50 space-y-4 flex flex-col justify-between">
+              <div className="py-2 space-y-4 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-bold uppercase tracking-wider text-white">Live Alpha Stream</h3>
@@ -696,10 +687,10 @@ export function AQEI() {
                       <div 
                         key={sig.id}
                         onClick={() => setActiveTab('signals')}
-                        className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] transition-colors cursor-pointer space-y-1.5"
+                        className="py-2 px-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer space-y-1.5"
                       >
                         <div className="flex items-center justify-between">
-                          <span className={`text-[10px] font-mono font-extrabold px-2 py-0.5 rounded ${ sig.type ==='STRONG_BUY'|| sig.type ==='BUY'?'bg-emerald-500/10 text-emerald-400' : 'bg-white/10 text-white'}`}>
+                          <span className={`text-[10px] font-mono font-extrabold ${ sig.type ==='STRONG_BUY'|| sig.type ==='BUY'?'text-emerald-400' : 'text-white'}`}>
                             {sig.type}
                           </span>
                           <span className="text-[10px] font-mono text-zinc-500">{sig.time}</span>
@@ -732,10 +723,10 @@ export function AQEI() {
             TAB 2: TOP 100 PAN-AFRICAN AI INDEX (STRETCHED, HIGH DATA DENSITY)
             ========================================================================= */}
         {activeTab === 'top100' && (
-          <div className="space-y-2.5 w-full">
+          <div className="space-y-4 w-full">
             
             {/* Filter & Search Bar */}
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-4 rounded-lg bg-neutral-900/50">
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 py-2">
               
               {/* Bourse Filter Pills */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
@@ -744,7 +735,7 @@ export function AQEI() {
                   <button
                     key={b}
                     onClick={() => setSelectedBourse(b)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors shrink-0 cursor-pointer ${ selectedBourse === b ?'bg-white text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'}`}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors shrink-0 cursor-pointer ${ selectedBourse === b ?'bg-white text-black' : 'bg-white/10 text-zinc-300 hover:text-white hover:bg-white/15'}`}
                   >
                     {b}
                   </button>
@@ -756,21 +747,21 @@ export function AQEI() {
                 <select
                   value={selectedSector}
                   onChange={(e) => setSelectedSector(e.target.value)}
-                  className="px-3 py-2 bg-neutral-800 text-white rounded-xl text-xs font-medium focus:outline-none cursor-pointer"
+                  className="px-3 py-2 bg-white/10 text-white rounded-xl text-xs font-medium focus:outline-none cursor-pointer"
                 >
                   {sectorsList.map((s) => (
-                    <option key={s} value={s}>{s === 'ALL' ? 'All Sectors' : s}</option>
+                    <option key={s} value={s} className="bg-[#0B1A30]">{s === 'ALL' ? 'All Sectors' : s}</option>
                   ))}
                 </select>
 
                 <div className="relative flex-1 sm:w-64">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"/>
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400"/>
                   <input
                     type="text"
                     value={filterText}
                     onChange={(e) => setFilterText(e.target.value)}
                     placeholder="Search 100 companies..."
-                    className="w-full pl-9 pr-4 py-2 bg-neutral-800 text-white rounded-xl text-xs placeholder:text-zinc-500 focus:outline-none focus:bg-neutral-700 transition-colors"
+                    className="w-full pl-9 pr-4 py-2 bg-white/10 text-white rounded-xl text-xs placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -778,10 +769,10 @@ export function AQEI() {
             </div>
 
             {/* Stretched Borderless Data Table */}
-            <div className="w-full overflow-x-auto rounded-lg bg-neutral-900/50">
+            <div className="w-full overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="text-[11px] uppercase tracking-widest text-zinc-400 bg-white/[0.02]">
+                  <tr className="text-[11px] uppercase tracking-widest text-zinc-400">
                     <th className="px-2.5 py-1.5 font-bold cursor-pointer hover:text-white" onClick={() => handleSort('rank')}>
                       Rank {sortColumn === 'rank' && (sortDirection === 'asc' ? '↑' : '↓')}
                     </th>
@@ -871,9 +862,9 @@ export function AQEI() {
 
                         {/* Expandable Company Deep-Dive Row */}
                         {isExpanded && (
-                          <tr className="bg-white/[0.02]">
-                            <td colSpan={10} className="p-3.5 space-y-4">
-                              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 rounded-xl bg-neutral-900/60">
+                          <tr>
+                            <td colSpan={10} className="py-4">
+                              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 py-2">
                                 <div>
                                   <p className="text-[10px] font-mono uppercase text-zinc-400">Dividend Yield</p>
                                   <p className="text-base font-mono font-bold text-white mt-0.5">{c.dividendYield}</p>
@@ -908,10 +899,10 @@ export function AQEI() {
             TAB 3: PREDICTIVE ALPHA SIGNALS (STRETCHED, HIGH IMPACT, BORDERLESS)
             ========================================================================= */}
         {activeTab === 'signals' && (
-          <div className="space-y-3 w-full">
+          <div className="space-y-6 w-full">
             
             {/* Filter Bar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-lg bg-neutral-900/50">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 py-2">
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-white"/>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-white">Algorithmic Trade Recommendations</h3>
@@ -922,7 +913,7 @@ export function AQEI() {
                   <button
                     key={t}
                     onClick={() => setSignalFilter(t)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold font-mono transition-colors shrink-0 cursor-pointer ${ signalFilter === t ?'bg-white text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'}`}
+                    className={`px-3 py-1 rounded-xl text-xs font-bold font-mono transition-colors shrink-0 cursor-pointer ${ signalFilter === t ?'bg-white text-black' : 'bg-white/10 text-zinc-300 hover:text-white hover:bg-white/15'}`}
                   >
                     {t}
                   </button>
@@ -930,14 +921,14 @@ export function AQEI() {
               </div>
             </div>
 
-            {/* Predictive Signals Cards - Stretched full-width */}
-            <div className="grid grid-cols-1 gap-4">
+            {/* Predictive Signals - Stretched full-width */}
+            <div className="grid grid-cols-1 gap-6">
               {filteredSignals.map((signal) => (
                 <div 
                   key={signal.id}
-                  className="p-3.5 rounded-lg bg-neutral-900/50 hover:bg-neutral-900/70 transition-all duration-200 flex flex-col lg:flex-row items-start gap-3"
+                  className="py-2 transition-all duration-200 flex flex-col lg:flex-row items-start gap-4"
                 >
-                  <div className={`px-5 py-3 rounded-xl font-bold font-mono text-sm uppercase tracking-widest shrink-0 ${ signal.type ==='STRONG_BUY'|| signal.type ==='BUY'?'bg-emerald-500/10 text-emerald-400': signal.type ==='ACCUMULATE'?'bg-blue-500/10 text-blue-400': signal.type ==='REDUCE'?'bg-rose-500/10 text-rose-400' : 'bg-white/10 text-white'}`}>
+                  <div className={`font-bold font-mono text-sm uppercase tracking-widest shrink-0 ${ signal.type ==='STRONG_BUY'|| signal.type ==='BUY'?'text-emerald-400': signal.type ==='ACCUMULATE'?'text-blue-400': signal.type ==='REDUCE'?'text-rose-400' : 'text-white'}`}>
                     {signal.type}
                   </div>
 
@@ -949,7 +940,7 @@ export function AQEI() {
                           Horizon: {signal.horizon} • Catalyst: {signal.catalyst}
                         </p>
                       </div>
-                      <span className="text-xs text-zinc-400 font-mono px-3 py-1 rounded-lg bg-white/5 self-start sm:self-auto">
+                      <span className="text-xs text-zinc-400 font-mono self-start sm:self-auto">
                         {signal.time}
                       </span>
                     </div>
@@ -958,28 +949,28 @@ export function AQEI() {
                       {signal.reason}
                     </p>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
-                      <div className="p-3 rounded-xl bg-white/[0.02]">
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-2">
+                      <div className="py-1">
                         <p className="text-[10px] font-mono uppercase text-zinc-400">AI Confidence</p>
                         <p className="text-sm font-mono font-bold text-emerald-400 mt-0.5">{signal.confidence}</p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-white/[0.02]">
+                      <div className="py-1">
                         <p className="text-[10px] font-mono uppercase text-zinc-400">Current Price</p>
                         <p className="text-sm font-mono font-bold text-white mt-0.5">{signal.currentPrice}</p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-white/[0.02]">
-                        <p className="text-[10px] font-mono uppercase text-zinc-400">Target Target</p>
+                      <div className="py-1">
+                        <p className="text-[10px] font-mono uppercase text-zinc-400">Target Price</p>
                         <p className="text-sm font-mono font-bold text-emerald-400 mt-0.5">{signal.targetPrice}</p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-white/[0.02]">
+                      <div className="py-1">
                         <p className="text-[10px] font-mono uppercase text-zinc-400">Stop Loss</p>
                         <p className="text-sm font-mono font-bold text-rose-400 mt-0.5">{signal.stopLoss}</p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-white/[0.02] col-span-2 sm:col-span-1">
+                      <div className="py-1 col-span-2 sm:col-span-1">
                         <p className="text-[10px] font-mono uppercase text-zinc-400">Projected Upside</p>
                         <p className="text-sm font-mono font-bold text-white mt-0.5">{signal.upside}</p>
                       </div>

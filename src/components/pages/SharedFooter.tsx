@@ -21,11 +21,11 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
   };
 
   return (
-    <footer className="bg-[#0A0A0A] text-white pt-20 pb-12 px-6 sm:px-8 text-xs font-sans relative overflow-hidden">
+    <footer className="text-white pt-20 pb-12 px-6 sm:px-8 text-xs font-sans relative overflow-hidden">
       <div className="max-w-[1240px] mx-auto space-y-8 relative z-10">
 
         {/* Top Newsletter & Institutional Briefing Bar */}
-        <div className="bg-zinc-900/80 rounded-2xl p-6 lg:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="rounded-2xl p-6 lg:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-2 w-full text-center lg:text-left">
             <h3 className="text-lg font-extrabold text-white tracking-tight">
               Get weekly institutional market insights.
@@ -37,7 +37,7 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
 
           <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
             {subscribed ? (
-              <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold px-4 py-3 rounded-xl bg-emerald-500/10">
+              <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold px-4 py-3 rounded-xl">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>Subscribed to weekly institutional briefing (DEMO).</span>
               </div>
@@ -50,7 +50,7 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
                     value={subscriberEmail}
                     onChange={(e) => setSubscriberEmail(e.target.value)}
                     placeholder="Enter your work email"
-                    className="w-full bg-[#0A0A0A] rounded-full px-5 py-3.5 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-full px-5 py-3.5 text-xs text-white placeholder-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <button
@@ -115,7 +115,7 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
           <p>AQX delivers RWA structuring and liquidity across Africa under KYC/KYB rules.</p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-400 pt-2">
             <div className="flex items-center gap-3">
-              <div className="w-7 h-7 rounded-lg bg-zinc-900 flex items-center justify-center text-[#10B981]">
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#10B981]">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <span>© 2026 AfriQuantX Technologies Inc. All rights reserved.</span>
@@ -138,8 +138,8 @@ export function SharedFooter({ onNavigatePage, onNavigateToAuth }: SharedFooterP
       </div>
 
       {legalDoc && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="bg-[#0D111A] rounded-lg max-w-md w-full p-3.5 space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#071426]/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-[#0B1A30] shadow-2xl rounded-lg max-w-md w-full p-3.5 space-y-4">
             <div className="flex items-center justify-between pb-3">
               <h4 className="text-sm font-bold text-white">{legalDoc}</h4>
               <button type="button" onClick={() => setLegalDoc(null)} className="text-zinc-400 hover:text-white cursor-pointer">

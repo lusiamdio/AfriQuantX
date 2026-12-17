@@ -29,7 +29,7 @@ const PRODUCT_CATEGORIES = [
     desc: 'Trade dual-listed blue chips on NGX, JSE, NSE, and US exchanges from $1. Zero commission.',
     icon: TrendingUp,
     badge: '0% Commission',
-    color: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
+    color: 'text-emerald-400',
     metrics: ['14 Exchanges', 'Fractional Shares', '410ns Clearance']
   },
   {
@@ -39,7 +39,7 @@ const PRODUCT_CATEGORIES = [
     desc: 'Access thematic funds covering Tech Unicorns, Banking Giants, Clean Energy, and Gold Mining.',
     icon: PieChart,
     badge: 'Instant Yield',
-    color: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+    color: 'text-blue-400',
     metrics: ['Auto-Rebalancing', '0.15% Expense Ratio', 'Dividend Reinvest']
   },
   {
@@ -49,7 +49,7 @@ const PRODUCT_CATEGORIES = [
     desc: 'Invest in Paystack, Flutterwave, and Moniepoint secondary shares before public exchange listing.',
     icon: Zap,
     badge: 'Exclusive',
-    color: 'bg-amber-500/10 text-amber-600 border-amber-500/20',
+    color: 'text-amber-400',
     metrics: ['Verified Cap Table', '$500 Minimum', 'Secondary Liquidity']
   },
   {
@@ -59,7 +59,7 @@ const PRODUCT_CATEGORIES = [
     desc: 'Dollar-denominated Eurobonds and local Treasury bills delivering up to 14.8% annual returns.',
     icon: ShieldCheck,
     badge: '14.8% APY',
-    color: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
+    color: 'text-purple-400',
     metrics: ['Quarterly Payouts', 'Government Backed', 'Zero Risk Rating']
   },
   {
@@ -69,7 +69,7 @@ const PRODUCT_CATEGORIES = [
     desc: 'Let DeepMind-trained neural models execute high-frequency arbitrage and dynamic asset rotation.',
     icon: Cpu,
     badge: 'AI Powered',
-    color: 'bg-black text-[#D5FF2F] border-gray-800',
+    color: 'text-[#D5FF2F]',
     metrics: ['24/7 Monitoring', '0.04% Max Slippage', 'Auto Stop-Loss']
   },
   {
@@ -79,7 +79,7 @@ const PRODUCT_CATEGORIES = [
     desc: 'Multi-currency yield vaults designed for high-growth tech ventures and enterprise balance sheets.',
     icon: Layers,
     badge: 'Institutional',
-    color: 'bg-zinc-100 text-zinc-900 border-zinc-300',
+    color: 'text-slate-200',
     metrics: ['FDIC Insured Nodes', 'Multi-Sig Approval', 'Dedicated RM']
   }
 ];
@@ -95,11 +95,11 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
   const estimatedReturn = Math.round(initialDeposit * Math.pow(1 + returnRate, durationYears));
 
   return (
-    <div className="min-h-screen bg-white text-[#1A1A1A] font-sans selection:bg-[#D5FF2F]">
+    <div className="min-h-screen bg-[#071426] text-white font-sans selection:bg-[#D5FF2F] selection:text-[#071426]">
       
       {/* 1. HERO SECTION WITH YOUTUBE VIDEO BACKGROUND */}
       <section className="relative pt-32 pb-24 px-3.5 lg:px-5 max-w-[1280px] mx-auto text-center space-y-4 overflow-hidden">
-        <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} />
+        <HeroVideoBackground videoId="LXb3EKWsInQ" overlayOpacity={0.88} darkMode={true} />
 
         
 
@@ -107,51 +107,51 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-xs text-gray-500 w-full leading-relaxed"
+          className="text-xs text-[#8B98AA] w-full leading-relaxed"
         >African blue chips, private equity, and yield engines in one terminal.</motion.p>
 
         {/* 3D Floating Investment Cards Hero Mockup */}
         <div className="pt-4 grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
           <motion.div 
             whileHover={{ y: -6 }}
-            className="p-3.5 rounded-lg bg-white shadow-[0_12px_40px_rgba(0,0,0,0.06)] space-y-3 text-left"
+            className="p-3.5 rounded-lg space-y-3 text-left"
           >
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#00C805] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl text-[#00C805] flex items-center justify-center">
               <TrendingUp className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-lg">Public Equities</h4>
-            <p className="text-xs text-gray-500">Dual-listed stocks across Lagos, Joburg, London, and New York.</p>
+            <h4 className="font-bold text-lg text-white">Public Equities</h4>
+            <p className="text-xs text-[#8B98AA]">Dual-listed stocks across Lagos, Joburg, London, and New York.</p>
           </motion.div>
 
           <motion.div 
             whileHover={{ y: -6 }}
-            className="p-3.5 rounded-lg bg-black text-white shadow-xl space-y-3 text-left"
+            className="p-3.5 rounded-lg text-white space-y-3 text-left"
           >
             <div className="w-10 h-10 rounded-xl bg-[#D5FF2F] text-black flex items-center justify-center font-bold">
               IPO
             </div>
             <h4 className="font-bold text-lg text-white">Pre-IPO Equity</h4>
-            <p className="text-xs text-gray-400">Direct allocation in Paystack, Flutterwave, and Moniepoint.</p>
+            <p className="text-xs text-[#8B98AA]">Direct allocation in Paystack, Flutterwave, and Moniepoint.</p>
           </motion.div>
 
           <motion.div 
             whileHover={{ y: -6 }}
-            className="p-3.5 rounded-lg bg-white shadow-[0_12px_40px_rgba(0,0,0,0.06)] space-y-3 text-left"
+            className="p-3.5 rounded-lg space-y-3 text-left"
           >
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl text-blue-400 flex items-center justify-center">
               <Cpu className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-lg">AQEI Engine</h4>
-            <p className="text-xs text-gray-500">Autonomous neural network executing 24/7 cross-border yield.</p>
+            <h4 className="font-bold text-lg text-white">AQEI Engine</h4>
+            <p className="text-xs text-[#8B98AA]">Autonomous neural network executing 24/7 cross-border yield.</p>
           </motion.div>
         </div>
       </section>
 
       {/* 2. PRODUCT CATEGORIES GRID */}
-      <section className="py-7 bg-[#F5F5F7] px-3.5 lg:px-5">
+      <section className="py-7 px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
           <div className="text-center w-full space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">SIX ASSET CLASSES</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">SIX ASSET CLASSES</span>
             
           </div>
 
@@ -161,24 +161,24 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
               return (
                 <div 
                   key={prod.id} 
-                  className="bg-white rounded-lg p-4 shadow-[0_12px_36px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-2.5 flex flex-col justify-between"
+                  className="rounded-lg p-4 hover:-translate-y-1.5 transition-all duration-300 space-y-2.5 flex flex-col justify-between"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-lg bg-black text-white flex items-center justify-center p-3">
+                      <div className="w-12 h-12 rounded-lg text-white flex items-center justify-center p-3">
                         <Icon className="w-6 h-6 text-[#D5FF2F]" />
                       </div>
-                      <span className={`px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-white/[0.03] ${prod.color}`}>
+                      <span className={`px-3 py-1 rounded-full text-[11px] font-mono font-bold ${prod.color}`}>
                         {prod.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-semibold text-black">{prod.title}</h3>
+                    <h3 className="text-sm font-semibold text-white">{prod.title}</h3>
                     <p className="text-xs font-mono text-[#00C805] font-bold">{prod.tagline}</p>
-                    <p className="text-sm text-gray-500 leading-relaxed">{prod.desc}</p>
+                    <p className="text-sm text-[#8B98AA] leading-relaxed">{prod.desc}</p>
                   </div>
 
-                  <div className="pt-4 space-y-2 font-mono text-xs text-gray-600">
+                  <div className="pt-4 space-y-2 font-mono text-xs text-slate-300">
                     {prod.metrics.map((m, i) => (
                       <div key={i} className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#00C805]" />
@@ -196,11 +196,11 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
       {/* 3. INTERACTIVE PORTFOLIO BUILDER SLIDER */}
       <section className="py-6 sm:py-8 px-3.5 lg:px-5 max-w-[1280px] mx-auto space-y-5">
         <div className="text-center w-full space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">INTERACTIVE SIMULATOR</span>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">INTERACTIVE SIMULATOR</span>
           
         </div>
 
-        <div className="bg-black text-white rounded-xl p-4 lg:p-14 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div className="text-white rounded-xl p-4 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           
           {/* Controls Left */}
           <div className="lg:col-span-7 space-y-4">
@@ -208,7 +208,7 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
             {/* Initial Investment Slider */}
             <div className="space-y-3">
               <div className="flex justify-between text-sm font-mono">
-                <span className="text-gray-400">INITIAL INVESTMENT</span>
+                <span className="text-[#8B98AA]">INITIAL INVESTMENT</span>
                 <span className="text-[#D5FF2F] font-bold">${initialDeposit.toLocaleString()}</span>
               </div>
               <input 
@@ -218,14 +218,14 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
                 step="500"
                 value={initialDeposit} 
                 onChange={(e) => setInitialDeposit(Number(e.target.value))}
-                className="w-full accent-[#00C805] bg-gray-800 h-2 rounded-lg cursor-pointer"
+                className="w-full accent-[#00C805] bg-white/20 h-2 rounded-lg cursor-pointer"
               />
             </div>
 
             {/* Risk Level Slider */}
             <div className="space-y-3">
               <div className="flex justify-between text-sm font-mono">
-                <span className="text-gray-400">RISK ARCHETYPE</span>
+                <span className="text-[#8B98AA]">RISK ARCHETYPE</span>
                 <span className="text-white font-bold">
                   {riskLevel === 1 && 'Conservative Sovereign Bonds'}
                   {riskLevel === 2 && 'Balanced Blue-Chip & ETFs'}
@@ -241,14 +241,14 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
                 step="1"
                 value={riskLevel} 
                 onChange={(e) => setRiskLevel(Number(e.target.value))}
-                className="w-full accent-[#00C805] bg-gray-800 h-2 rounded-lg cursor-pointer"
+                className="w-full accent-[#00C805] bg-white/20 h-2 rounded-lg cursor-pointer"
               />
             </div>
 
             {/* Duration Slider */}
             <div className="space-y-3">
               <div className="flex justify-between text-sm font-mono">
-                <span className="text-gray-400">INVESTMENT HORIZON</span>
+                <span className="text-[#8B98AA]">INVESTMENT HORIZON</span>
                 <span className="text-white font-bold">{durationYears} Years</span>
               </div>
               <input 
@@ -258,25 +258,25 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
                 step="1"
                 value={durationYears} 
                 onChange={(e) => setDurationYears(Number(e.target.value))}
-                className="w-full accent-[#00C805] bg-gray-800 h-2 rounded-lg cursor-pointer"
+                className="w-full accent-[#00C805] bg-white/20 h-2 rounded-lg cursor-pointer"
               />
             </div>
 
           </div>
 
           {/* Results Display Right */}
-          <div className="lg:col-span-5 bg-zinc-900 rounded-lg p-4 text-center space-y-3">
-            <span className="text-xs font-mono text-gray-400 uppercase tracking-widest block">ESTIMATED PROJECTED VALUE</span>
+          <div className="lg:col-span-5 rounded-lg p-4 text-center space-y-3">
+            <span className="text-xs font-mono text-[#8B98AA] uppercase tracking-widest block">ESTIMATED PROJECTED VALUE</span>
             <div className="text-base font-extrabold text-[#D5FF2F] tracking-tight font-mono">
               ${estimatedReturn.toLocaleString()}
             </div>
-            <div className="text-xs font-mono text-[#00C805] bg-[#00C805]/10 py-2 px-4 rounded-full inline-block">
+            <div className="text-xs font-mono text-[#00C805] py-2 px-4 rounded-full inline-block">
               +{(returnRate * 100).toFixed(1)}% Projected Compound Return Rate
             </div>
             <div className="pt-4">
               <button 
                 onClick={onNavigateToAuth}
-                className="w-full py-4 rounded-full bg-[#00C805] hover:bg-[#D5FF2F] text-black font-bold text-sm uppercase tracking-wider transition-all shadow-lg"
+                className="w-full py-4 rounded-full bg-[#00C805] hover:bg-[#D5FF2F] text-black font-bold text-sm uppercase tracking-wider transition-all"
               >
                 Create Custom Portfolio
               </button>
@@ -295,53 +295,53 @@ export function ProductsPage({ onNavigatePage, onNavigateToAuth }: ProductsPageP
       </section>
 
       {/* 4. TRANSPARENT PRICING COMPARISON TABLE */}
-      <section className="py-7 bg-white px-3.5 lg:px-5">
+      <section className="py-7 px-3.5 lg:px-5">
         <div className="max-w-[1280px] mx-auto space-y-5">
           <div className="text-center w-full space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400">TRANSPARENT PRICING</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B98AA]">TRANSPARENT PRICING</span>
             
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm font-mono">
               <thead>
-                <tr className="text-xs text-gray-400 uppercase">
+                <tr className="text-xs text-[#8B98AA] uppercase">
                   <th className="py-1.5 px-3">FEATURE / PRICING TIER</th>
-                  <th className="py-1.5 px-3 text-black">STARTER</th>
+                  <th className="py-1.5 px-3 text-white">STARTER</th>
                   <th className="py-1.5 px-3 text-[#00C805]">PRO INVESTOR</th>
-                  <th className="py-1.5 px-3 text-purple-600">INSTITUTIONAL</th>
+                  <th className="py-1.5 px-3 text-purple-400">INSTITUTIONAL</th>
                 </tr>
               </thead>
-              <tbody className="">
+              <tbody>
                 <tr>
-                  <td className="py-1.5 px-3 font-sans font-semibold text-black">Account Minimum</td>
-                  <td className="py-1.5 px-3">$0</td>
-                  <td className="py-1.5 px-3">$1,000</td>
-                  <td className="py-1.5 px-3">$50,000</td>
+                  <td className="py-1.5 px-3 font-sans font-semibold text-white">Account Minimum</td>
+                  <td className="py-1.5 px-3 text-slate-300">$0</td>
+                  <td className="py-1.5 px-3 text-slate-300">$1,000</td>
+                  <td className="py-1.5 px-3 text-slate-300">$50,000</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 px-3 font-sans font-semibold text-black">Stock & ETF Trades</td>
+                  <td className="py-1.5 px-3 font-sans font-semibold text-white">Stock & ETF Trades</td>
                   <td className="py-1.5 px-3 text-[#00C805] font-bold">$0 Commission</td>
                   <td className="py-1.5 px-3 text-[#00C805] font-bold">$0 Commission</td>
                   <td className="py-1.5 px-3 text-[#00C805] font-bold">$0 Commission</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 px-3 font-sans font-semibold text-black">Pre-IPO Secondary Access</td>
-                  <td className="py-1.5 px-3 text-gray-400">Standard Tier</td>
-                  <td className="py-1.5 px-3 text-black font-bold">Priority Allocation</td>
-                  <td className="py-1.5 px-3 text-purple-600 font-bold">Guaranteed Direct Share</td>
+                  <td className="py-1.5 px-3 font-sans font-semibold text-white">Pre-IPO Secondary Access</td>
+                  <td className="py-1.5 px-3 text-[#8B98AA]">Standard Tier</td>
+                  <td className="py-1.5 px-3 text-white font-bold">Priority Allocation</td>
+                  <td className="py-1.5 px-3 text-purple-400 font-bold">Guaranteed Direct Share</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 px-3 font-sans font-semibold text-black">AQEI AI Bot Execution</td>
-                  <td className="py-1.5 px-3 text-gray-400">Basic Signals</td>
+                  <td className="py-1.5 px-3 font-sans font-semibold text-white">AQEI AI Bot Execution</td>
+                  <td className="py-1.5 px-3 text-[#8B98AA]">Basic Signals</td>
                   <td className="py-1.5 px-3 text-[#00C805] font-bold">Full Autonomous Bot</td>
-                  <td className="py-1.5 px-3 text-purple-600 font-bold">Custom Neural Weights</td>
+                  <td className="py-1.5 px-3 text-purple-400 font-bold">Custom Neural Weights</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 px-3 font-sans font-semibold text-black">FX Settlement Fee</td>
-                  <td className="py-1.5 px-3">0.15%</td>
+                  <td className="py-1.5 px-3 font-sans font-semibold text-white">FX Settlement Fee</td>
+                  <td className="py-1.5 px-3 text-slate-300">0.15%</td>
                   <td className="py-1.5 px-3 font-bold text-[#00C805]">0.05%</td>
-                  <td className="py-1.5 px-3 font-bold text-purple-600">0.00% Zero-Spread</td>
+                  <td className="py-1.5 px-3 font-bold text-purple-400">0.00% Zero-Spread</td>
                 </tr>
               </tbody>
             </table>

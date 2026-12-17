@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { BiometricAuthModal } from './BiometricAuthModal';
 import { priceAlertService, PriceAlert } from '../services/priceAlertService';
+import { useExecutionPlan, type ExecutionPlanId } from '../lib/executionPlans';
+import { PlanCheckoutModal } from './PlanCheckoutModal';
 
 export interface AlgoStrategy {
   id: 'twap' | 'vwap' | 'iceberg' | 'pov' | 'sniper';
@@ -89,6 +91,8 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
 
   // Execution State
   const [isBioModalOpen, setIsBioModalOpen] = useState(false);
+  const { plan, isUnlocked } = useExecutionPlan();
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
   const [activeAlgos, setActiveAlgos] = useState<any[]>([
     {
       id: 'ALGO-9082',
@@ -229,6 +233,10 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
   const totalNotional = totalQuantity * limitPrice;
 
   const handleLaunchAlgo = () => {
+    if (!isUnlocked('premium')) {
+      setCheckoutPlanId('premium');
+      return;
+    }
     setIsBioModalOpen(true);
   };
 
@@ -329,8 +337,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="p-4 rounded-lg bg-[#0F1420] bg-gradient-to-r from-amber-950/80 via-[#0F1420] to-amber-950/60 shadow-[0_15px_45px_rgba(0,0,0,0.85)] flex flex-col md:flex-row items-center justify-between gap-4 relative z-30"
-            style={{ backgroundColor:'#0F1420'}}
+            className="p-4 rounded-lg bg-[#0B1A30] shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4 relative z-30"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 animate-bounce">
@@ -381,7 +388,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
 
               <button
                 onClick={() => setActiveBannerAlert(null)}
-                className="py-2 px-3 bg-neutral-800 hover:bg-neutral-700 text-zinc-300 rounded-xl text-xs transition-colors cursor-pointer"
+                className="py-2 px-3 bg-white/10 hover:bg-white/15 text-zinc-300 rounded-xl text-xs transition-colors cursor-pointer"
               >
                 Dismiss
               </button>
@@ -391,9 +398,9 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
       </AnimatePresence>
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 p-3.5 rounded-xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2 relative overflow-hidden">
         <div className="space-y-2 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFFFFF]/10 rounded-full text-xs font-mono text-[#FFFFFF]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FFFFFF]">
             <Cpu className="w-3.5 h-3.5"/>
             <span>Smart Order Routing & Real-Time Telemetry Radar</span>
           </div>
@@ -405,7 +412,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
         <div className="flex items-center gap-3 relative z-10 flex-wrap">
           {/* Browser Notification Permission Badge / Button */}
           {notificationPermission === 'granted' ? (
-            <div className="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/10 text-emerald-400 text-xs font-mono font-bold">
+            <div className="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl text-emerald-400 text-xs font-mono font-bold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400"/>
               <span>Browser Alerts Active</span>
             </div>
@@ -423,7 +430,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
           {/* Sound Toggle */}
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className="p-2.5 rounded-xl bg-black/60 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
             title={soundEnabled ? 'Chime sound is active' : 'Sound is muted'}
           >
             {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-400"/> : <VolumeX className="w-4 h-4 text-zinc-500"/>}
@@ -432,7 +439,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
           {setActiveTab && (
             <button
               onClick={() => setActiveTab('activity')}
-              className="py-2.5 px-3.5 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+              className="py-2.5 px-3.5 bg-white/10 hover:bg-white/15 text-zinc-200 hover:text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Activity className="w-3.5 h-3.5 text-blue-400"/>
               <span>Activity Center</span>
@@ -442,25 +449,25 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
           {setActiveTab && (
             <button
               onClick={() => setActiveTab('integrations')}
-              className="py-2.5 px-3.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+              className="py-2.5 px-3.5 bg-[#1769FF] hover:bg-[#155ce0] text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <Layers className="w-3.5 h-3.5 text-blue-400"/>
+              <Layers className="w-3.5 h-3.5 text-white"/>
               <span>FIX & SOR Hub →</span>
             </button>
           )}
 
-          <div className="bg-black/60 rounded-lg p-3 text-center min-w-[110px]">
-            <span className="text-[10px] font-mono text-zinc-500 uppercase block">Engine Latency</span>
+          <div className="p-2 text-center min-w-[110px]">
+            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Engine Latency</span>
             <span className="text-base font-mono font-black text-emerald-400">114 μs</span>
           </div>
         </div>
       </div>
 
       {/* Main Grid: Left Setup Form, Right Interactive Desk Tabs */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Col: Strategy Configurator */}
         <div className="lg:col-span-1 space-y-3">
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-2.5">
+          <div className="space-y-3">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <Sliders className="w-4 h-4 text-[#FFFFFF]"/> Strategy Configurator
             </h3>
@@ -475,11 +482,11 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     <button
                       key={strat.id}
                       onClick={() => setSelectedStrategy(strat)}
-                      className={`text-left p-3 rounded-xl transition-all text-xs cursor-pointer bg-white/[0.03] ${ isSelected ?'bg-[#FFFFFF]/10 text-white shadow-[0_0_15px_rgba(255,255,255,0.1)]' : 'bg-black text-zinc-400'}`}
+                      className={`text-left p-2.5 rounded-xl transition-all text-xs cursor-pointer ${ isSelected ?'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'}`}
                     >
                       <div className="flex justify-between items-center mb-1">
                         <span className="font-bold text-white">{strat.name}</span>
-                        <span className="text-[9px] font-mono text-[#FFFFFF] bg-black px-1.5 py-0.5 rounded">{strat.badge}</span>
+                        <span className="text-[9px] font-mono text-zinc-300">{strat.badge}</span>
                       </div>
                       <p className="text-[11px] text-zinc-400 leading-relaxed">{strat.description}</p>
                     </button>
@@ -506,10 +513,10 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                       setLimitPrice(livePrices[nextSym]);
                     }
                   }}
-                  className="w-full bg-black rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
+                  className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
                 >
                   {AVAILABLE_TICKERS.map(t => (
-                    <option key={t.symbol} value={t.symbol}>{t.symbol} ({t.currency})</option>
+                    <option key={t.symbol} value={t.symbol} className="bg-[#0B1A30]">{t.symbol} ({t.currency})</option>
                   ))}
                 </select>
               </div>
@@ -518,13 +525,13 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => setSide('BUY')}
-                  className={`py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${ side ==='BUY'?'bg-emerald-500 text-black shadow-[0_0_15px_rgba(16,185,129,0.3)]' : 'bg-black text-zinc-400'}`}
+                  className={`py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${ side ==='BUY'?'bg-emerald-500 text-black' : 'bg-white/10 text-zinc-300'}`}
                 >
                   BUY
                 </button>
                 <button
                   onClick={() => setSide('SELL')}
-                  className={`py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${ side ==='SELL'?'bg-rose-500 text-white shadow-[0_0_15px_rgba(244,63,94,0.3)]' : 'bg-black text-zinc-400'}`}
+                  className={`py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${ side ==='SELL'?'bg-rose-500 text-white' : 'bg-white/10 text-zinc-300'}`}
                 >
                   SELL
                 </button>
@@ -539,7 +546,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     step="1000"
                     value={totalQuantity}
                     onChange={(e) => setTotalQuantity(parseInt(e.target.value) || 1000)}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none"
                   />
                 </div>
                 <div>
@@ -549,7 +556,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     step="0.50"
                     value={limitPrice}
                     onChange={(e) => setLimitPrice(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -563,7 +570,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     step="500"
                     value={sliceDisplayQty}
                     onChange={(e) => setSliceDisplayQty(parseInt(e.target.value) || 500)}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none"
                   />
                 </div>
               )}
@@ -577,13 +584,13 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     max="30"
                     value={maxParticipationRate}
                     onChange={(e) => setMaxParticipationRate(parseInt(e.target.value) || 10)}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none"
                   />
                 </div>
               )}
 
               {/* Pre-Trade Risk Gate Check */}
-              <div className="bg-black/60 rounded-xl p-3.5 space-y-2 text-xs font-mono">
+              <div className="py-2 space-y-2 text-xs font-mono">
                 <div className="flex justify-between text-zinc-400">
                   <span>Gross Notional:</span>
                   <span className="text-white font-bold">ZAR {totalNotional.toLocaleString()}</span>
@@ -598,13 +605,28 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                 </div>
               </div>
 
+              <div className="flex justify-between text-xs font-mono text-zinc-400">
+                <span>Zero-Comm Block Cap ({plan.name}):</span>
+                <span className="text-[#00B88A] font-bold">
+                  ${plan.entitlements.maxBlockTradeZeroCommUsd.toLocaleString()}
+                </span>
+              </div>
+
               {/* Launch Strategy Button */}
               <button
                 onClick={handleLaunchAlgo}
-                className="w-full py-3.5 bg-[#FFFFFF] text-black font-extrabold text-xs uppercase tracking-widest rounded-xl hover:bg-[#E4E4E7] transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.2)] cursor-pointer"
+                className="w-full py-3.5 bg-[#FFFFFF] text-black font-extrabold text-xs uppercase tracking-widest rounded-xl hover:bg-[#E4E4E7] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Play className="w-4 h-4 fill-black"/>
-                <span>Launch Algorithmic Execution</span>
+                {isUnlocked('premium') ? (
+                  <Play className="w-4 h-4 fill-black"/>
+                ) : (
+                  <Lock className="w-4 h-4"/>
+                )}
+                <span>
+                  {isUnlocked('premium')
+                    ? 'Launch Algorithmic Execution'
+                    : 'Unlock AI Quant & Algo Execution (Premium)'}
+                </span>
               </button>
             </div>
           </div>
@@ -613,8 +635,8 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
         {/* Right 2 Cols: Tabs for [Price Alert Radar] | [Active Orders] | [FIX Stream] */}
         <div className="lg:col-span-2 space-y-3">
           {/* Section Navigation Tabs */}
-          <div className="flex items-center justify-between pb-3">
-            <div className="flex items-center gap-2 bg-black/50 p-1 rounded-lg">
+          <div className="flex items-center justify-between pb-3 flex-wrap gap-2">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => setDeskTab('radar')}
                 className={`py-2 px-3.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${ deskTab ==='radar'?'bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'text-zinc-400 hover:text-white'}`}
@@ -661,7 +683,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
           {deskTab === 'radar' && (
             <div className="space-y-4">
               {/* Radar Live Banner */}
-              <div className="bg-gradient-to-r from-amber-950/30 via-neutral-950 to-neutral-950 rounded-lg p-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="py-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"/>
@@ -682,18 +704,18 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                       const armed = alerts.find(a => a.status ==='ARMED') || alerts[0];
                       if (armed) handleSimulateAlertTrigger(armed);
                     }}
-                    className="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)] cursor-pointer"
+                    className="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5 fill-black"/>
-                    <span>⚡ Test Quick Trigger</span>
+                    <span>Test Quick Trigger</span>
                   </button>
                 </div>
               </div>
 
               {/* Alert Cards List */}
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {alerts.length === 0 ? (
-                  <div className="bg-black rounded-lg p-4 text-center space-y-3">
+                  <div className="p-4 text-center space-y-3">
                     <Bell className="w-8 h-8 text-zinc-500 mx-auto"/>
                     <p className="text-sm text-zinc-400">No price alerts armed yet.</p>
                     <button
@@ -715,7 +737,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     return (
                       <div
                         key={alert.id}
-                        className={`bg-black rounded-lg p-4 transition-all space-y-3 ${ alert.status ==='TRIGGERED'?'bg-amber-950/10': alert.status ==='PAUSED'?'opacity-60' : ''}`}
+                        className={`py-3 transition-all space-y-3 ${ alert.status ==='PAUSED'?'opacity-60' : ''}`}
                       >
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                           <div>
@@ -758,7 +780,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
 
                             <button
                               onClick={() => priceAlertService.togglePauseAlert(alert.id)}
-                              className="py-1.5 px-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-zinc-300 text-xs transition-colors cursor-pointer"
+                              className="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 text-xs transition-colors cursor-pointer"
                             >
                               {alert.status ==='PAUSED'?'Resume' : 'Pause'}
                             </button>
@@ -774,7 +796,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
 
                             <button
                               onClick={() => priceAlertService.deleteAlert(alert.id)}
-                              className="p-1.5 rounded-lg bg-neutral-900 hover:bg-rose-950/40 text-zinc-500 hover:text-rose-400 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg bg-white/10 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition-colors cursor-pointer"
                               title="Delete Alert"
                             >
                               <Trash2 className="w-3.5 h-3.5"/>
@@ -783,7 +805,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                         </div>
 
                         {/* Price Gauges & Threshold Details */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-neutral-950/80 p-3 rounded-xl text-xs font-mono">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 py-2 text-xs font-mono">
                           <div>
                             <span className="text-zinc-500 text-[10px] uppercase block">Condition</span>
                             <span className="text-white font-bold flex items-center gap-1 mt-0.5">
@@ -839,7 +861,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
 
           {/* TAB 2: ACTIVE RUNNING ALGORITHMS */}
           {deskTab === 'orders' && (
-            <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <Activity className="w-4 h-4 text-[#FFFFFF]"/> Active Algorithmic Parent Orders
@@ -847,9 +869,9 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                 <span className="text-xs font-mono text-zinc-400">Real-time Slicing Telemetry</span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {activeAlgos.map((algo) => (
-                  <div key={algo.id} className="bg-black rounded-xl p-4 space-y-3">
+                  <div key={algo.id} className="py-2 space-y-3">
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center gap-2">
@@ -862,7 +884,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                         <div className="text-xs font-mono text-zinc-300 mt-1">{algo.symbol}</div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${ algo.status ==='RUNNING'?'bg-emerald-500/10 text-emerald-400 animate-pulse': algo.status ==='COMPLETED'?'bg-blue-500/10 text-blue-400' : 'bg-zinc-800 text-zinc-400'}`}>
+                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${ algo.status ==='RUNNING'?'bg-emerald-500/10 text-emerald-400 animate-pulse': algo.status ==='COMPLETED'?'bg-blue-500/10 text-blue-400' : 'bg-white/10 text-zinc-300'}`}>
                           {algo.status}
                         </span>
                         {algo.status ==='RUNNING'&& (
@@ -882,7 +904,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                         <span className="text-zinc-400">Filled: {algo.filledQty.toLocaleString()} / {algo.totalQty.toLocaleString()} shares</span>
                         <span className="text-[#FFFFFF] font-bold">{algo.progress}%</span>
                       </div>
-                      <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
                         <div 
                           className="bg-[#FFFFFF] h-full rounded-full transition-all duration-300"
                           style={{ width:`${algo.progress}%`}}
@@ -902,18 +924,18 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
 
           {/* TAB 3: FIX PROTOCOL STREAM */}
           {deskTab === 'fix' && (
-            <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-emerald-400"/> FIX Protocol 4.4 / 5.0 Audit Stream
                 </h3>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded flex items-center gap-1">
+                <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"/>
                   Live Session Active
                 </span>
               </div>
 
-              <div className="bg-black rounded-xl p-4 font-mono text-xs space-y-2 overflow-x-auto max-h-[480px]">
+              <div className="font-mono text-xs space-y-2 overflow-x-auto max-h-[480px]">
                 {fixMessages.map((msg, idx) => (
                   <div key={idx} className="flex items-start gap-3 pb-2 last:pb-0">
                     <span className="text-zinc-500 text-[10px] shrink-0">{msg.time}</span>
@@ -930,15 +952,14 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
       {/* Arm New Price Alert Modal */}
       <AnimatePresence>
         {isNewAlertModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#071426]/85 backdrop-blur-md">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#0B0F19] rounded-xl p-3.5 w-full space-y-2.5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]"
-              style={{ backgroundColor:'#0B0F19'}}
+              className="bg-[#0B1A30] rounded-xl p-5 w-full max-w-lg space-y-3 shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-4">
+              <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center">
                     <BellRing className="w-4 h-4 text-amber-400"/>
@@ -967,10 +988,10 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                       const base = livePrices[selected] || AVAILABLE_TICKERS.find(t => t.symbol === selected)?.basePrice || 100;
                       setNewAlertTargetPrice(parseFloat((base * 1.03).toFixed(2)));
                     }}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
                   >
                     {AVAILABLE_TICKERS.map(t => (
-                      <option key={t.symbol} value={t.symbol}>
+                      <option key={t.symbol} value={t.symbol} className="bg-[#0B1A30]">
                         {t.symbol} (Live: {t.currency} {(livePrices[t.symbol] || t.basePrice).toFixed(2)})
                       </option>
                     ))}
@@ -984,7 +1005,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     <button
                       type="button"
                       onClick={() => setNewAlertCondition('GREATER_EQUAL')}
-                      className={`py-2 px-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${ newAlertCondition ==='GREATER_EQUAL'?'bg-emerald-500 text-black shadow-[0_0_15px_rgba(16,185,129,0.3)]' : 'bg-black text-zinc-400'}`}
+                      className={`py-2 px-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${ newAlertCondition ==='GREATER_EQUAL'?'bg-emerald-500 text-black' : 'bg-white/10 text-zinc-300'}`}
                     >
                       <ArrowUpRight className="w-3.5 h-3.5"/>
                       <span>&gt;= Resistance Breakout</span>
@@ -993,7 +1014,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     <button
                       type="button"
                       onClick={() => setNewAlertCondition('LESS_EQUAL')}
-                      className={`py-2 px-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${ newAlertCondition ==='LESS_EQUAL'?'bg-rose-500 text-white shadow-[0_0_15px_rgba(244,63,94,0.3)]' : 'bg-black text-zinc-400'}`}
+                      className={`py-2 px-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${ newAlertCondition ==='LESS_EQUAL'?'bg-rose-500 text-white' : 'bg-white/10 text-zinc-300'}`}
                     >
                       <ArrowDownRight className="w-3.5 h-3.5"/>
                       <span>&lt;= Support Pullback</span>
@@ -1014,7 +1035,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     step="0.10"
                     value={newAlertTargetPrice}
                     onChange={(e) => setNewAlertTargetPrice(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-sm font-mono font-bold text-amber-400 focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm font-mono font-bold text-amber-400 focus:outline-none"
                     required
                   />
 
@@ -1028,7 +1049,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                           const curr = livePrices[newAlertSymbol] || 100;
                           setNewAlertTargetPrice(parseFloat((curr * (1 + pct / 100)).toFixed(2)));
                         }}
-                        className="py-1 px-2 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-mono text-zinc-300 transition-colors cursor-pointer"
+                        className="py-1 px-2 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-mono text-zinc-300 transition-colors cursor-pointer"
                       >
                         {pct > 0 ? `+${pct}%` : `${pct}%`}
                       </button>
@@ -1043,11 +1064,11 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     <select
                       value={newAlertPriority}
                       onChange={(e) => setNewAlertPriority(e.target.value as any)}
-                      className="w-full bg-black rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
+                      className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
                     >
-                      <option value="NORMAL">NORMAL</option>
-                      <option value="HIGH">HIGH (Priority Chime)</option>
-                      <option value="CRITICAL">CRITICAL (Persistent Alert)</option>
+                      <option value="NORMAL" className="bg-[#0B1A30]">NORMAL</option>
+                      <option value="HIGH" className="bg-[#0B1A30]">HIGH (Priority Chime)</option>
+                      <option value="CRITICAL" className="bg-[#0B1A30]">CRITICAL (Persistent Alert)</option>
                     </select>
                   </div>
 
@@ -1056,12 +1077,12 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     <select
                       value={newAlertAction}
                       onChange={(e) => setNewAlertAction(e.target.value as any)}
-                      className="w-full bg-black rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
+                      className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none font-mono"
                     >
-                      <option value="AUTO_ALGO_TWAP">Auto-Launch TWAP Algo</option>
-                      <option value="AUTO_ALGO_VWAP">Auto-Launch VWAP Algo</option>
-                      <option value="AUTO_ALGO_ICEBERG">Auto-Launch Iceberg</option>
-                      <option value="NOTIFICATION_ONLY">Notification Only</option>
+                      <option value="AUTO_ALGO_TWAP" className="bg-[#0B1A30]">Auto-Launch TWAP Algo</option>
+                      <option value="AUTO_ALGO_VWAP" className="bg-[#0B1A30]">Auto-Launch VWAP Algo</option>
+                      <option value="AUTO_ALGO_ICEBERG" className="bg-[#0B1A30]">Auto-Launch Iceberg</option>
+                      <option value="NOTIFICATION_ONLY" className="bg-[#0B1A30]">Notification Only</option>
                     </select>
                   </div>
                 </div>
@@ -1073,7 +1094,7 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
                     placeholder="e.g. Breakout collar trigger for Q2 equity position"
                     value={newAlertNotes}
                     onChange={(e) => setNewAlertNotes(e.target.value)}
-                    className="w-full bg-black rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none"
+                    className="w-full bg-white/10 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none"
                   />
                 </div>
 
@@ -1110,6 +1131,15 @@ export function AlgorithmicTradingDesk({ setActiveTab }: { setActiveTab?: (tab: 
           executeConfirmedAlgo();
         }}
         onCancel={() => setIsBioModalOpen(false)}
+      />
+
+      <PlanCheckoutModal
+        isOpen={Boolean(checkoutPlanId)}
+        initialPlanId={checkoutPlanId || 'premium'}
+        onClose={() => setCheckoutPlanId(null)}
+        onActivated={() => {
+          setIsBioModalOpen(true);
+        }}
       />
     </div>
   );

@@ -39,8 +39,8 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#07090E] text-slate-100 p-2 sm:p-3">
-      <div className="w-full bg-[#0D111A] rounded-lg p-3">
+    <div className="min-h-screen w-full text-slate-100 p-2 sm:p-3">
+      <div className="w-full rounded-lg p-3">
         <div className="flex items-center justify-between gap-2 pb-3">
           <div className="flex items-center gap-2">
             <img src="/logo.svg" alt="AfriQuantX Logo" className="w-7 h-7 object-contain" />
@@ -60,16 +60,16 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
                 type="button"
                 onClick={() => setSelectedRole('investor')}
                 className={cn(
-                  'text-left p-3 rounded-xl transition-colors cursor-pointer flex items-start gap-4 bg-white/[0.03]',
+                  'text-left p-3 rounded-xl transition-colors cursor-pointer flex items-start gap-4',
                   selectedRole === 'investor'
                     ? 'bg-white text-slate-950'
-                    : 'bg-[#121723] text-slate-200'
+                    : 'bg-white/10 hover:bg-white/15 text-slate-200'
                 )}
               >
                 <div
                   className={cn(
                     'w-10 h-10 rounded-lg flex items-center justify-center shrink-0',
-                    selectedRole === 'investor' ? 'bg-slate-900 text-white' : 'bg-white/5 text-emerald-400'
+                    selectedRole === 'investor' ? 'bg-slate-900 text-white' : 'bg-white/10 text-emerald-400'
                   )}
                 >
                   <Briefcase className="w-5 h-5" />
@@ -91,16 +91,16 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
                 type="button"
                 onClick={() => setSelectedRole('company')}
                 className={cn(
-                  'text-left p-3 rounded-xl transition-colors cursor-pointer flex items-start gap-4 bg-white/[0.03]',
+                  'text-left p-3 rounded-xl transition-colors cursor-pointer flex items-start gap-4',
                   selectedRole === 'company'
                     ? 'bg-white text-slate-950'
-                    : 'bg-[#121723] text-slate-200'
+                    : 'bg-white/10 hover:bg-white/15 text-slate-200'
                 )}
               >
                 <div
                   className={cn(
                     'w-10 h-10 rounded-lg flex items-center justify-center shrink-0',
-                    selectedRole === 'company' ? 'bg-slate-900 text-white' : 'bg-white/5 text-sky-400'
+                    selectedRole === 'company' ? 'bg-slate-900 text-white' : 'bg-white/10 text-sky-400'
                   )}
                 >
                   <Building2 className="w-5 h-5" />
@@ -144,10 +144,10 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
                       type="button"
                       onClick={() => setInvestorIdentity(item.id)}
                       className={cn(
-                        'p-3 rounded-xl text-left transition-all cursor-pointer flex flex-col justify-between gap-4 bg-white/[0.03]',
+                        'p-3 rounded-xl text-left transition-all cursor-pointer flex flex-col justify-between gap-4',
                         active
                           ? 'bg-emerald-500/15 text-white'
-                          : 'bg-[#121723] text-slate-300'
+                          : 'bg-white/10 hover:bg-white/15 text-slate-300'
                       )}
                     >
                       <div>
@@ -181,10 +181,10 @@ export function RoleOnboardingGate({ initialRole, onComplete }: RoleOnboardingGa
                       type="button"
                       onClick={() => setCompanyPosition(item.id)}
                       className={cn(
-                        'p-3 rounded-xl text-left transition-all cursor-pointer flex flex-col justify-between gap-3 bg-white/[0.03]',
+                        'p-3 rounded-xl text-left transition-all cursor-pointer flex flex-col justify-between gap-3',
                         active
                           ? 'bg-sky-500/15 text-white'
-                          : 'bg-[#121723] text-slate-300'
+                          : 'bg-white/10 hover:bg-white/15 text-slate-300'
                       )}
                     >
                       <div>

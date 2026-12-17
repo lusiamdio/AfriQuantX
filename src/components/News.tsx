@@ -4,7 +4,7 @@ import {
   RefreshCw, TrendingUp, TrendingDown, Calendar, Zap, ArrowUpRight
 } from 'lucide-react';
 import { 
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer 
 } from 'recharts';
 import { africanExchangeService, AltcoinLiveStats } from '../services/africanExchangeService';
 
@@ -229,10 +229,10 @@ export function News() {
   };
 
   return (
-    <div className="space-y-3 w-full">
+    <div className="space-y-6 w-full">
       {/* Live Pan-African Market Data Strip - Stretched */}
-      <div className="bg-neutral-900/50 rounded-lg p-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3">
+      <div className="py-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-white flex items-center gap-1.5">
@@ -244,18 +244,18 @@ export function News() {
             <button 
               onClick={fetchAltcoinStats}
               disabled={isAltcoinLoading}
-              className="text-[10px] font-mono text-zinc-400 hover:text-white flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+              className="text-[10px] font-mono text-slate-300 hover:text-white flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3 h-3 ${isAltcoinLoading ? 'animate-spin' : ''}`} />
               Auto-Synced (12s)
             </button>
-            <span className="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold">
+            <span className="text-[10px] font-mono text-emerald-400 font-bold">
               ZAR Pairs Active
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {altcoinStats.map((item) => {
             const changeNum = parseFloat(item.Change || '0');
             const priceNum = parseFloat(item.Price || item.Close || '0');
@@ -264,22 +264,22 @@ export function News() {
             return (
               <div 
                 key={sym}
-                className="bg-white/[0.02] hover:bg-white/[0.05] rounded-xl p-3 transition-all cursor-pointer group"
+                className="py-2 rounded-xl transition-all cursor-pointer group"
                 onClick={() => {
                   setAiQuery(`Provide an in-depth institutional analysis of ${sym} currently trading at R ${priceNum.toLocaleString()} with 24h volume of ${item.Volume || 'N/A'} on South African markets.`);
                   window.scrollTo({ top: 100, behavior: 'smooth' });
                 }}
               >
                 <div className="flex justify-between items-start mb-1">
-                  <span className="text-xs font-bold text-white">{sym}</span>
-                  <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${isPos ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
+                  <span className="text-xs font-bold text-white group-hover:text-[#00B88A] transition-colors">{sym}</span>
+                  <span className={`text-[10px] font-mono font-bold ${isPos ? 'text-emerald-400' : 'text-rose-400'}`}>
                     {isPos ? '+' : ''}{item.Change}%
                   </span>
                 </div>
                 <div className="text-sm font-mono font-extrabold text-white">
                   R {priceNum.toLocaleString()}
                 </div>
-                <div className="flex justify-between items-center text-[9px] font-mono text-zinc-500 mt-1">
+                <div className="flex justify-between items-center text-[9px] font-mono text-[#8B98AA] mt-1">
                   <span>H: R{parseFloat(item.High || '0').toLocaleString()}</span>
                   <span>L: R{parseFloat(item.Low || '0').toLocaleString()}</span>
                 </div>
@@ -290,7 +290,7 @@ export function News() {
       </div>
 
       {/* AI News Synthesis Terminal */}
-      <div className="bg-neutral-900/50 rounded-lg p-3.5">
+      <div className="py-2">
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="w-4 h-4 text-white" />
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">Generative AI Macro News Analysis</h3>
@@ -302,7 +302,7 @@ export function News() {
             value={aiQuery}
             onChange={(e) => setAiQuery(e.target.value)}
             placeholder="Ask about market trends, specific companies, or macro impacts across African economies..."
-            className="flex-1 bg-neutral-800 rounded-xl px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:bg-neutral-700 text-xs"
+            className="flex-1 bg-white/10 rounded-xl px-4 py-3 text-white placeholder:text-[#8B98AA] focus:outline-none text-xs"
           />
           <button
             disabled
@@ -312,28 +312,26 @@ export function News() {
           </button>
         </div>
 
-        <p role="status" className="mt-3 text-xs text-zinc-400">AI news analysis is currently unavailable.</p>
-
-
+        <p role="status" className="mt-3 text-xs text-[#8B98AA]">AI news analysis is currently unavailable.</p>
       </div>
 
       {/* Market Terminal & Finnhub Quotes - Stretched 2-Column Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         
         {/* Chart View */}
-        <div className="xl:col-span-2 bg-neutral-900/50 rounded-lg p-3.5 flex flex-col justify-between min-h-[420px]">
+        <div className="xl:col-span-2 py-2 flex flex-col justify-between min-h-[420px]">
           <div className="flex flex-row items-center justify-between gap-4 flex-wrap pb-4">
             <div className="flex items-center gap-2">
               <BarChart2 className="w-4 h-4 text-blue-400" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-white">Market Terminal</h3>
             </div>
             
-            <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl">
+            <div className="flex items-center gap-1.5">
               {watchSymbols.map((sym) => (
                 <button
                   key={sym}
                   onClick={() => setSelectedSymbol(sym)}
-                  className={`px-3 py-1 text-xs font-bold font-mono rounded-lg transition-all cursor-pointer ${ selectedSymbol === sym ? 'bg-white text-black' : 'text-zinc-400 hover:text-white' }`}
+                  className={`px-3 py-1 text-xs font-bold font-mono rounded-lg transition-all cursor-pointer ${ selectedSymbol === sym ? 'bg-white text-black' : 'text-[#8B98AA] hover:text-white' }`}
                 >
                   {sym}
                 </button>
@@ -343,7 +341,7 @@ export function News() {
 
           <div className="flex-1 py-4 min-h-[240px]">
             {isLoadingChart ? (
-              <div className="h-full flex flex-col items-center justify-center text-zinc-500 py-4">
+              <div className="h-full flex flex-col items-center justify-center text-[#8B98AA] py-4">
                 <RefreshCw className="w-6 h-6 animate-spin text-white mb-2" />
                 <span className="text-xs font-mono">Syncing TwelveData Nodes...</span>
               </div>
@@ -357,24 +355,23 @@ export function News() {
                         <stop offset="95%" stopColor="#FFFFFF" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.02)" vertical={false} />
                     <XAxis 
                       dataKey="date" 
-                      stroke="#52525b" 
+                      stroke="#8B98AA" 
                       fontSize={10} 
                       tickLine={false} 
                       axisLine={false} 
                     />
                     <YAxis 
-                      stroke="#52525b" 
+                      stroke="#8B98AA" 
                       fontSize={10} 
                       tickLine={false} 
                       axisLine={false} 
                       domain={['auto', 'auto']}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#09090b', borderColor: 'transparent', borderRadius: '12px' }}
-                      labelStyle={{ color: '#a1a1aa', fontWeight: 'bold', fontSize: '11px' }}
+                      contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '12px' }}
+                      labelStyle={{ color: '#8B98AA', fontWeight: 'bold', fontSize: '11px' }}
                       itemStyle={{ color: '#FFFFFF', fontSize: '12px', fontWeight: 'bold' }}
                     />
                     <Area 
@@ -391,16 +388,16 @@ export function News() {
             )}
           </div>
 
-          <div className="flex justify-between items-center pt-3 text-xs text-zinc-500">
+          <div className="flex justify-between items-center pt-3 text-xs text-[#8B98AA]">
             <span className="flex items-center gap-1 font-mono">
-              <Calendar className="w-3.5 h-3.5 text-zinc-400" /> Continuous TwelveData Feed
+              <Calendar className="w-3.5 h-3.5 text-[#8B98AA]" /> Continuous TwelveData Feed
             </span>
             <span className="font-mono">Values in USD</span>
           </div>
         </div>
 
         {/* Live Quotes Board */}
-        <div className="bg-neutral-900/50 rounded-lg p-3.5 flex flex-col min-h-[420px]">
+        <div className="py-2 flex flex-col min-h-[420px]">
           <div className="pb-3 flex flex-row items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-white" />
@@ -409,7 +406,7 @@ export function News() {
             <button 
               onClick={fetchLiveQuotes}
               disabled={isRefreshingQuotes}
-              className="p-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingQuotes ? 'animate-spin' : ''}`} />
             </button>
@@ -419,14 +416,14 @@ export function News() {
             {watchSymbols.map((sym) => {
               const q = quotes[sym];
               if (!q) return (
-                <div key={sym} className="h-12 bg-white/[0.02] rounded-xl animate-pulse" />
+                <div key={sym} className="h-12 rounded-xl animate-pulse" />
               );
               const isPositive = q.change >= 0;
               return (
                 <div 
                   key={sym}
                   onClick={() => setSelectedSymbol(sym)}
-                  className={`p-3 rounded-xl transition-all cursor-pointer flex items-center justify-between ${ selectedSymbol === sym ? 'bg-white/10' : 'bg-white/[0.02] hover:bg-white/[0.04]' }`}
+                  className={`py-2.5 px-2 rounded-xl transition-all cursor-pointer flex items-center justify-between ${ selectedSymbol === sym ? 'bg-white/10' : 'hover:bg-white/[0.04]' }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center font-bold text-xs text-white">
@@ -434,7 +431,7 @@ export function News() {
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-white uppercase">{sym}</h4>
-                      <p className="text-[10px] text-zinc-500 font-mono">
+                      <p className="text-[10px] text-[#8B98AA] font-mono">
                         {q.is_fallback ? 'Simulated' : 'Finnhub'}
                       </p>
                     </div>
@@ -455,42 +452,42 @@ export function News() {
       </div>
 
       {/* Strategic News & Key Governance Directory */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         
         {/* Curated Macroeconomic News */}
-        <div className="bg-neutral-900/50 rounded-lg p-3.5 space-y-4">
-          <div className="flex items-center gap-2 pb-3">
+        <div className="py-2 space-y-4">
+          <div className="flex items-center gap-2 pb-2">
             <Globe className="w-4 h-4 text-white" />
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">Strategic Economic Feed</h3>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {CURATED_NEWS.map((item) => (
               <div 
                 key={item.id}
-                className="p-4 bg-white/[0.02] hover:bg-white/[0.04] rounded-lg transition-all flex flex-col gap-2.5 group"
+                className="py-2 rounded-lg transition-all flex flex-col gap-2 group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-extrabold tracking-wider bg-white/10 text-white px-2 py-0.5 rounded">
+                  <div className="flex items-center gap-3">
+                    <span className="text-[10px] font-extrabold tracking-wider text-white">
                       {item.tag}
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 uppercase bg-emerald-500/10 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-emerald-400 uppercase">
                       {item.impact}
                     </span>
                   </div>
-                  <span className="text-[10px] text-zinc-500 font-mono">{item.date}</span>
+                  <span className="text-[10px] text-[#8B98AA] font-mono">{item.date}</span>
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-white group-hover:text-zinc-200 transition-colors leading-snug">
+                  <h4 className="text-xs font-bold text-white group-hover:text-slate-200 transition-colors leading-snug">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#8B98AA] mt-1 leading-relaxed">
                     {item.summary}
                   </p>
                 </div>
-                <div className="flex items-center justify-between pt-2 text-[11px]">
-                  <span className="text-zinc-500 font-mono">Via {item.source}</span>
+                <div className="flex items-center justify-between pt-1 text-[11px]">
+                  <span className="text-[#8B98AA] font-mono">Via {item.source}</span>
                   <button
                     onClick={() => loadNewsToAI(item.title, item.summary)}
                     className="flex items-center gap-1 text-white hover:underline font-bold cursor-pointer text-xs"
@@ -504,34 +501,34 @@ export function News() {
         </div>
 
         {/* Officers & Directors Directory */}
-        <div className="bg-neutral-900/50 rounded-lg p-3.5 space-y-4">
-          <div className="flex items-center justify-between pb-3">
+        <div className="py-2 space-y-4">
+          <div className="flex items-center justify-between pb-2">
             <div className="flex items-center gap-2">
               <User className="w-4 h-4 text-white" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-white">Executive Directory</h3>
             </div>
-            <span className="text-xs font-mono text-white bg-white/10 px-2.5 py-0.5 rounded-lg">
+            <span className="text-xs font-mono text-[#00B88A] font-bold">
               {selectedSymbol}
             </span>
           </div>
 
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <p className="text-xs text-[#8B98AA] leading-relaxed">
             Corporate governance and lead executives for <span className="text-white font-bold">{selectedSymbol}</span>.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             {(OFFICERS_BY_SYMBOL[selectedSymbol] || OFFICERS_BY_SYMBOL['AAPL']).map((officer, index) => (
               <div 
                 key={index}
-                className="p-3.5 bg-white/[0.02] rounded-xl flex gap-3 items-start"
+                className="py-2 flex gap-3 items-start"
               >
                 <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-white text-xs shrink-0">
                   {officer.name.split(' ').map(n => n[0]).join('')}
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-xs font-bold text-white truncate">{officer.name}</h4>
-                  <p className="text-[11px] text-zinc-300 font-medium truncate">{officer.role}</p>
-                  <p className="text-[10px] text-zinc-500 mt-1 truncate">{officer.prev}</p>
+                  <p className="text-[11px] text-slate-300 font-medium truncate">{officer.role}</p>
+                  <p className="text-[10px] text-[#8B98AA] mt-1 truncate">{officer.prev}</p>
                 </div>
               </div>
             ))}

@@ -7,10 +7,6 @@ interface OnboardingProps {
   selectedCompanyId?: string | null;
   onNavigatePage?: (page: string) => void;
   onNavigateToCompany?: (companyId: string) => void;
-  canGoBack?: boolean;
-  canGoForward?: boolean;
-  onGoBack?: () => void;
-  onGoForward?: () => void;
 }
 
 export function Onboarding({
@@ -19,10 +15,6 @@ export function Onboarding({
   selectedCompanyId,
   onNavigatePage,
   onNavigateToCompany,
-  canGoBack,
-  canGoForward,
-  onGoBack,
-  onGoForward,
 }: OnboardingProps) {
   return (
     <LandingPage
@@ -33,10 +25,6 @@ export function Onboarding({
       onNavigateToAuth={() => onComplete('auth')}
       onNavigateToDashboard={() => onComplete('auth')}
       onNavigateToAQEI={() => onComplete('aqei')}
-      canGoBack={canGoBack}
-      canGoForward={canGoForward}
-      onGoBack={onGoBack}
-      onGoForward={onGoForward}
     />
   );
 }

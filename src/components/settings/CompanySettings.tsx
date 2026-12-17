@@ -63,7 +63,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
           </CardContent>
         </Card>
         
-        <Card className="bg-zinc-900/50">
+        <Card className="bg-transparent">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Profile</CardTitle>
           </CardHeader>
@@ -76,7 +76,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
           </CardContent>
         </Card>
 
-        <Card className="bg-zinc-900/50">
+        <Card className="bg-transparent">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Compliance</CardTitle>
           </CardHeader>
@@ -91,7 +91,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
           </CardContent>
         </Card>
 
-        <Card className="bg-zinc-900/50">
+        <Card className="bg-transparent">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Security</CardTitle>
           </CardHeader>
@@ -104,7 +104,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
           </CardContent>
         </Card>
 
-        <Card className="bg-zinc-900/50">
+        <Card className="bg-transparent">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Financial Setup</CardTitle>
           </CardHeader>
@@ -121,7 +121,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
       </div>
 
       <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6 bg-zinc-900/50 p-1 rounded-xl h-auto">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6 bg-transparent p-1 rounded-xl h-auto">
           <TabsTrigger value="profile" className="data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-lg py-2.5"><Building2 className="w-4 h-4 mr-2 hidden sm:block"/> Profile</TabsTrigger>
           <TabsTrigger value="compliance" className="data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-lg py-2.5"><Shield className="w-4 h-4 mr-2 hidden sm:block"/> Compliance</TabsTrigger>
           <TabsTrigger value="financial" className="data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-lg py-2.5"><CreditCard className="w-4 h-4 mr-2 hidden sm:block"/> Financial</TabsTrigger>
@@ -132,7 +132,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
 
         {/* Profile Tab */}
         <TabsContent value="profile" className="mt-6 space-y-3">
-          <Card className="bg-zinc-900/50">
+          <Card className="bg-transparent">
             <CardHeader>
               <CardTitle className="text-white">Company Information</CardTitle>
               <CardDescription>Manage your business details and public profile.</CardDescription>
@@ -141,15 +141,15 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="companyName" className="text-zinc-400">Registered Name</Label>
-                  <Input id="companyName" value={profileData.companyName} onChange={e => setProfileData({...profileData, companyName: e.target.value})} className="bg-black/40 text-white"/>
+                  <Input id="companyName" value={profileData.companyName} onChange={e => setProfileData({...profileData, companyName: e.target.value})} className="bg-white/10 text-white"/>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="regNumber" className="text-zinc-400">Registration Number</Label>
-                  <Input id="regNumber" value={profileData.regNumber} onChange={e => setProfileData({...profileData, regNumber: e.target.value})} className="bg-black/40 text-white"/>
+                  <Input id="regNumber" value={profileData.regNumber} onChange={e => setProfileData({...profileData, regNumber: e.target.value})} className="bg-white/10 text-white"/>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="jurisdiction" className="text-zinc-400">Jurisdiction</Label>
-                  <Input id="jurisdiction" value={profileData.jurisdiction} onChange={e => setProfileData({...profileData, jurisdiction: e.target.value})} className="bg-black/40 text-white"/>
+                  <Input id="jurisdiction" value={profileData.jurisdiction} onChange={e => setProfileData({...profileData, jurisdiction: e.target.value})} className="bg-white/10 text-white"/>
                 </div>
                 <div className="space-y-2">
                   <Label className="text-zinc-400">Company Position</Label>
@@ -163,17 +163,17 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                         window.dispatchEvent(new Event('nxg_auth_state_changed'));
                       }
                     }}
-                    className="w-full h-9 rounded-md bg-black/40 px-3 py-1 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="w-full h-9 rounded-md bg-white/10 px-3 py-1 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   >
-                    <option value="STARTUP">Startup</option>
-                    <option value="HEDGE_FUND">Hedge Fund</option>
+                    <option className="bg-[#0B1A30]" value="STARTUP">Startup</option>
+                    <option className="bg-[#0B1A30]" value="HEDGE_FUND">Hedge Fund</option>
                   </select>
                 </div>
               </div>
               <div className="space-y-2 mt-4">
                 <Label className="text-zinc-400">Company Description</Label>
                 <textarea 
-                  className="w-full min-h-[100px] rounded-md bg-black/40 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="w-full min-h-[100px] rounded-md bg-white/10 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   value={profileData.description}
                   onChange={e => setProfileData({...profileData, description: e.target.value})}
                 />
@@ -186,17 +186,17 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
             </CardFooter>
           </Card>
 
-          <Card className="bg-zinc-900/50">
+          <Card className="bg-transparent">
             <CardHeader>
               <CardTitle className="text-white">Executive Team</CardTitle>
               <CardDescription>Manage key personnel and ownership structure.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {execTeam.map((member) => (
-                <div key={member.id} className="p-4 rounded-xl bg-black/40 flex items-center justify-between">
+                <div key={member.id} className="p-4 rounded-xl flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center">
-                      <User className="w-5 h-5 text-zinc-400"/>
+                    <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
+                      <User className="w-5 h-5 text-zinc-300"/>
                     </div>
                     <div>
                       <p className="text-white font-medium">{member.name}</p>
@@ -216,11 +216,11 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                     setShowAddExec(false);
                     setStatusNotice('Executive team member added.');
                   }}
-                  className="p-4 rounded-xl bg-black/50 space-y-3"
+                  className="p-4 rounded-xl space-y-3"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <Input placeholder="Full name" value={execForm.name} onChange={(e) => setExecForm({ ...execForm, name: e.target.value })} className="bg-black/40 text-white" required />
-                    <Input placeholder="Title (e.g. CFO)" value={execForm.role} onChange={(e) => setExecForm({ ...execForm, role: e.target.value })} className="bg-black/40 text-white" required />
+                    <Input placeholder="Full name" value={execForm.name} onChange={(e) => setExecForm({ ...execForm, name: e.target.value })} className="bg-white/10 text-white" required />
+                    <Input placeholder="Title (e.g. CFO)" value={execForm.role} onChange={(e) => setExecForm({ ...execForm, role: e.target.value })} className="bg-white/10 text-white" required />
                   </div>
                   <div className="flex justify-end gap-2">
                     <Button type="button" variant="outline" onClick={() => setShowAddExec(false)} className="text-zinc-300">Cancel</Button>
@@ -232,7 +232,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                   type="button"
                   onClick={() => setShowAddExec(true)}
                   variant="outline"
-                  className="w-full text-zinc-400 hover:text-white hover:bg-white/5"
+                  className="w-full text-zinc-300 hover:text-white bg-white/10 hover:bg-white/15"
                 >
                   + Add Team Member
                 </Button>
@@ -244,7 +244,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
 
         {/* Compliance Tab */}
         <TabsContent value="compliance" className="mt-6 space-y-3">
-          <Card className="bg-zinc-900/50">
+          <Card className="bg-transparent">
             <CardHeader>
               <CardTitle className="text-white">Due Diligence & Documents</CardTitle>
               <CardDescription>Upload and manage your corporate compliance documents.</CardDescription>
@@ -264,7 +264,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                         <strong>Why this is required:</strong> We must verify the legal existence and standing of your company before allowing you to raise capital on the platform.
                       </div>
                       <p className="text-sm">Certificate of Incorporation verified.</p>
-                      <div className="flex items-center gap-4 p-3 rounded-lg bg-black/40">
+                      <div className="flex items-center gap-4 p-3 rounded-lg">
                         <FileText className="w-8 h-8 text-zinc-500"/>
                         <div className="flex-1">
                           <p className="text-sm text-white font-medium">cert_incorp.pdf</p>
@@ -348,15 +348,15 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
 
         {/* Financial Tab */}
         <TabsContent value="financial" className="mt-6 space-y-3">
-          <Card className="bg-zinc-900/50">
+          <Card className="bg-transparent">
             <CardHeader>
               <CardTitle className="text-white">Corporate Banking & Escrow</CardTitle>
               <CardDescription>Manage your fundraising accounts and disbursement controls.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="p-4 rounded-xl bg-black/40 flex items-center justify-between">
+              <div className="p-4 rounded-xl flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-8 bg-zinc-800 rounded flex items-center justify-center">
+                  <div className="w-12 h-8 bg-white/10 rounded flex items-center justify-center">
                     <span className="text-xs font-bold text-white">BANK</span>
                   </div>
                   <div>
@@ -367,7 +367,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                 <Badge variant="outline" className="text-emerald-400 bg-emerald-400/10">Verified</Badge>
               </div>
               {escrowAccounts.map((acc) => (
-                <div key={acc.id} className="p-4 rounded-xl bg-black/40 flex items-center justify-between">
+                <div key={acc.id} className="p-4 rounded-xl flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-8 bg-purple-500/20 rounded flex items-center justify-center">
                       <span className="text-xs font-bold text-purple-400">ESCROW</span>
@@ -390,13 +390,13 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                     setShowNewEscrow(false);
                     setStatusNotice('New institutional escrow account provisioned.');
                   }}
-                  className="p-4 rounded-xl bg-black/50 flex flex-col sm:flex-row gap-3"
+                  className="p-4 rounded-xl flex flex-col sm:flex-row gap-3"
                 >
                   <Input
                     placeholder="Escrow account label (e.g. Series B Treasury Vault)"
                     value={escrowNameInput}
                     onChange={(e) => setEscrowNameInput(e.target.value)}
-                    className="bg-black/40 text-white flex-1"
+                    className="bg-white/10 text-white flex-1"
                     required
                   />
                   <div className="flex gap-2">
@@ -409,7 +409,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                   type="button"
                   onClick={() => setShowNewEscrow(true)}
                   variant="outline"
-                  className="w-full text-zinc-400 hover:text-white hover:bg-white/5"
+                  className="w-full text-zinc-300 hover:text-white bg-white/10 hover:bg-white/15"
                 >
                   + Setup New Escrow Account
                 </Button>
@@ -420,7 +420,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
 
         {/* Notifications Tab */}
         <TabsContent value="notifications" className="mt-6 space-y-3">
-          <Card className="bg-zinc-900/50">
+          <Card className="bg-transparent">
             <CardHeader>
               <CardTitle className="text-white">Notification Preferences</CardTitle>
               <CardDescription>Choose what updates your team receives.</CardDescription>
@@ -458,17 +458,17 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
 
         {/* Security Tab */}
         <TabsContent value="security" className="mt-6 space-y-3">
-          <Card className="bg-zinc-900/50">
+          <Card className="bg-transparent">
             <CardHeader>
               <CardTitle className="text-white">Team Access & Roles</CardTitle>
               <CardDescription>Manage who has access to your company account.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {teamAccessList.map((member) => (
-                <div key={member.id} className="p-4 rounded-xl bg-black/40 flex items-center justify-between">
+                <div key={member.id} className="p-4 rounded-xl flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center">
-                      <User className="w-5 h-5 text-zinc-400"/>
+                    <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
+                      <User className="w-5 h-5 text-zinc-300"/>
                     </div>
                     <div>
                       <p className="text-white font-medium">{member.name}</p>
@@ -488,12 +488,12 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                     setShowInviteForm(false);
                     setStatusNotice('Invitation dispatched to team member.');
                   }}
-                  className="p-4 rounded-xl bg-black/50 space-y-3"
+                  className="p-4 rounded-xl space-y-3"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <Input placeholder="Full name" value={inviteForm.name} onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })} className="bg-black/40 text-white" required />
-                    <Input type="email" placeholder="Work email" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} className="bg-black/40 text-white" required />
-                    <Input placeholder="Role (e.g. Analyst)" value={inviteForm.role} onChange={(e) => setInviteForm({ ...inviteForm, role: e.target.value })} className="bg-black/40 text-white" />
+                    <Input placeholder="Full name" value={inviteForm.name} onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })} className="bg-white/10 text-white" required />
+                    <Input type="email" placeholder="Work email" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} className="bg-white/10 text-white" required />
+                    <Input placeholder="Role (e.g. Analyst)" value={inviteForm.role} onChange={(e) => setInviteForm({ ...inviteForm, role: e.target.value })} className="bg-white/10 text-white" />
                   </div>
                   <div className="flex justify-end gap-2">
                     <Button type="button" variant="outline" onClick={() => setShowInviteForm(false)} className="text-zinc-300">Cancel</Button>
@@ -505,7 +505,7 @@ export function CompanySettings({ setActiveTab }: { setActiveTab: (tab: string) 
                   type="button"
                   onClick={() => setShowInviteForm(true)}
                   variant="outline"
-                  className="w-full text-zinc-400 hover:text-white hover:bg-white/5"
+                  className="w-full text-zinc-300 hover:text-white bg-white/10 hover:bg-white/15"
                 >
                   + Invite Team Member
                 </Button>

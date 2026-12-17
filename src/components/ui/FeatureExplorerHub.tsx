@@ -325,13 +325,13 @@ export function FeatureExplorerHub({
       
       {/* Header Section */}
       <div className="text-center w-full space-y-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F5F5] text-xs font-mono font-bold uppercase tracking-wider text-black">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-white">
           <Sparkles className="w-3.5 h-3.5 text-[#00C805]"/>
           <span>INSTITUTIONAL PLATFORM MODULES</span>
         </div>
         
         
-        <p className="text-gray-600 text-base lg:text-lg leading-relaxed">Inspect live metrics across settlement vaults and quantitative modules.</p>
+        <p className="text-[#8B98AA] text-base lg:text-lg leading-relaxed">Inspect live metrics across settlement vaults and quantitative modules.</p>
       </div>
 
       {/* Search & Category Filter Controls */}
@@ -340,18 +340,18 @@ export function FeatureExplorerHub({
           
           {/* Search Box */}
           <div className="relative w-full md:w-96">
-            <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"/>
+            <Search className="w-4 h-4 text-[#8B98AA] absolute left-4 top-1/2 -translate-y-1/2"/>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search features (e.g. Wallet, FX, AQEI, Reports)..."
-              className="w-full pl-11 pr-4 py-3 rounded-full bg-gray-50 text-sm focus:outline-none focus:bg-white transition-all"
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-white/10 text-white placeholder-[#8B98AA] text-sm focus:outline-none focus:bg-white/15 transition-all"
             />
             {searchQuery && (
               <button 
                 onClick={() => setSearchQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8B98AA] hover:text-white"
               >
                 <X className="w-4 h-4"/>
               </button>
@@ -359,8 +359,8 @@ export function FeatureExplorerHub({
           </div>
 
           {/* Quick Active Feature Counter */}
-          <div className="font-mono text-xs text-gray-500">
-            Showing <span className="font-bold text-black">{filteredFeatures.length}</span> of {PLATFORM_FEATURES.length} Modules
+          <div className="font-mono text-xs text-[#8B98AA]">
+            Showing <span className="font-bold text-white">{filteredFeatures.length}</span> of {PLATFORM_FEATURES.length} Modules
           </div>
         </div>
 
@@ -370,7 +370,7 @@ export function FeatureExplorerHub({
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all ${ activeCategory === cat ?'bg-black text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-black'}`}
+              className={`px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all ${ activeCategory === cat ? 'bg-white text-[#071426]' : 'text-[#8B98AA] hover:text-white'}`}
             >
               {cat}
             </button>
@@ -392,38 +392,38 @@ export function FeatureExplorerHub({
                 key={feature.id}
                 onClick={() => setSelectedFeature(feature)}
                 whileHover={{ scale: 1.01 }}
-                className={`p-3 rounded-lg cursor-pointer transition-all flex items-start gap-4 relative overflow-hidden bg-white/[0.03] ${ isSelected ?'bg-black text-white shadow-xl' : 'bg-[#F9F9FB] text-black'}`}
+                className={`p-3 rounded-lg cursor-pointer transition-all flex items-start gap-4 relative overflow-hidden ${ isSelected ? 'text-white' : 'text-slate-300 hover:text-white'}`}
               >
                 {/* Active Accent Bar */}
                 {isSelected && (
                   <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#00C805]"/>
                 )}
 
-                <div className={`p-3 rounded-xl shrink-0 ${ isSelected ?'bg-zinc-800 text-[#D5FF2F]' : 'bg-white text-black shadow-sm'}`}>
+                <div className={`p-3 rounded-xl shrink-0 ${ isSelected ? 'text-[#D5FF2F]' : 'text-[#8B98AA]'}`}>
                   <Icon className="w-5 h-5"/>
                 </div>
 
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-bold text-base tracking-tight truncate">{feature.name}</h3>
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0 ${ isSelected ?'bg-[#00C805]/20 text-[#00C805]' : 'bg-gray-200 text-gray-700'}`}>
+                    <h3 className="font-bold text-base tracking-tight truncate text-white">{feature.name}</h3>
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0 ${ isSelected ? 'text-[#00C805]' : 'text-[#8B98AA]'}`}>
                       {feature.badge}
                     </span>
                   </div>
-                  <p className={`text-xs line-clamp-2 ${isSelected ?'text-zinc-300' : 'text-gray-500'}`}>
+                  <p className={`text-xs line-clamp-2 ${isSelected ? 'text-slate-200' : 'text-[#8B98AA]'}`}>
                     {feature.tagline}
                   </p>
                 </div>
 
-                <ChevronRight className={`w-4 h-4 shrink-0 self-center ${ isSelected ?'text-[#00C805]' : 'text-gray-300'}`} />
+                <ChevronRight className={`w-4 h-4 shrink-0 self-center ${ isSelected ? 'text-[#00C805]' : 'text-[#8B98AA]'}`} />
               </motion.div>
             );
           })}
 
           {filteredFeatures.length === 0 && (
-            <div className="p-4 text-center bg-gray-50 rounded-lg text-gray-500 space-y-2">
-              <p className="font-bold text-sm text-black">No features found</p>
-              <p className="text-xs">Try searching for"Wallet","Markets", or"Forex".</p>
+            <div className="p-4 text-center rounded-lg text-[#8B98AA] space-y-2">
+              <p className="font-bold text-sm text-white">No features found</p>
+              <p className="text-xs">Try searching for &quot;Wallet&quot;, &quot;Markets&quot;, or &quot;Forex&quot;.</p>
             </div>
           )}
         </div>
@@ -438,25 +438,22 @@ export function FeatureExplorerHub({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3 }}
-                className="bg-zinc-950 text-white rounded-xl p-4 lg:p-4 shadow-2xl space-y-4 relative overflow-hidden"
+                className="text-white rounded-xl p-4 space-y-4 relative overflow-hidden"
               >
-                {/* Background Glow */}
-                <div className="absolute top-0 right-0 w-80 h-80 bg-[#00C805]/10 rounded-full blur-3xl pointer-events-none"/>
-
                 {/* Drawer Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-zinc-800 text-[#D5FF2F] flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-lg text-[#D5FF2F] flex items-center justify-center">
                       <selectedFeature.icon className="w-6 h-6"/>
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-sm font-bold tracking-tight text-white">{selectedFeature.name}</h3>
-                        <span className="px-3 py-1 rounded-full bg-[#00C805]/20 text-[#00C805] text-xs font-mono font-bold">
+                        <span className="px-3 py-1 rounded-full text-[#00C805] text-xs font-mono font-bold">
                           {selectedFeature.category}
                         </span>
                       </div>
-                      <p className="text-xs font-mono text-zinc-400 mt-0.5">{selectedFeature.tagline}</p>
+                      <p className="text-xs font-mono text-[#8B98AA] mt-0.5">{selectedFeature.tagline}</p>
                     </div>
                   </div>
 
@@ -472,8 +469,8 @@ export function FeatureExplorerHub({
                 {/* Highlight Stats Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {selectedFeature.highlightStats.map((stat, i) => (
-                    <div key={i} className="p-4 rounded-lg bg-zinc-900/80 space-y-1">
-                      <div className="text-xs font-mono text-zinc-400">{stat.label}</div>
+                    <div key={i} className="p-4 rounded-lg space-y-1">
+                      <div className="text-xs font-mono text-[#8B98AA]">{stat.label}</div>
                       <div className="text-base font-bold font-mono text-[#D5FF2F]">{stat.value}</div>
                     </div>
                   ))}
@@ -481,18 +478,18 @@ export function FeatureExplorerHub({
 
                 {/* Feature Overview */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">MODULE OVERVIEW</h4>
-                  <p className="text-sm text-zinc-300 leading-relaxed font-sans">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#8B98AA]">MODULE OVERVIEW</h4>
+                  <p className="text-sm text-slate-300 leading-relaxed font-sans">
                     {selectedFeature.overview}
                   </p>
                 </div>
 
                 {/* Key Capabilities Bullet Points */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">CORE CAPABILITIES</h4>
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#8B98AA]">CORE CAPABILITIES</h4>
                   <div className="space-y-2.5">
                     {selectedFeature.keyCapabilities.map((cap, idx) => (
-                      <div key={idx} className="flex items-start gap-3 text-sm text-zinc-200">
+                      <div key={idx} className="flex items-start gap-3 text-sm text-slate-200">
                         <CheckCircle2 className="w-4 h-4 text-[#00C805] shrink-0 mt-0.5"/>
                         <span>{cap}</span>
                       </div>
@@ -506,7 +503,7 @@ export function FeatureExplorerHub({
                     <div className="text-[11px] font-mono font-bold text-[#D5FF2F] uppercase tracking-wider">
                       TECHNICAL SPECIFICATION
                     </div>
-                    <p className="text-xs text-zinc-400 leading-relaxed">
+                    <p className="text-xs text-[#8B98AA] leading-relaxed">
                       {selectedFeature.techSpec}
                     </p>
                   </div>
@@ -515,7 +512,7 @@ export function FeatureExplorerHub({
                     <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider">
                       REGULATORY & SECURITY
                     </div>
-                    <p className="text-xs text-zinc-400 leading-relaxed">
+                    <p className="text-xs text-[#8B98AA] leading-relaxed">
                       {selectedFeature.securityAndCompliance}
                     </p>
                   </div>

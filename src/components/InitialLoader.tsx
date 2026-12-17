@@ -46,11 +46,8 @@ export function InitialLoader({ onLoaded, minDurationMs = 1800 }: InitialLoaderP
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
       style={{ pointerEvents: isPresent ?'auto':'none'}}
-      className="fixed inset-0 z-[9999] bg-black text-white flex flex-col items-center justify-center p-3.5 overflow-hidden select-none"
+      className="fixed inset-0 z-[9999] bg-[#071426] text-white flex flex-col items-center justify-center p-3.5 overflow-hidden select-none"
     >
-      {/* Background ambient lighting effects */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"/>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"/>
 
       {/* Center content block */}
       <div className="relative z-10 flex flex-col items-center max-w-sm text-center">
@@ -76,7 +73,7 @@ export function InitialLoader({ onLoaded, minDurationMs = 1800 }: InitialLoaderP
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="my-6 py-2 px-3.5 rounded-lg bg-white/[0.03] shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md flex items-center justify-center"
+          className="my-6 py-2 flex items-center justify-center"
         >
           <div className="loader"/>
         </motion.div>

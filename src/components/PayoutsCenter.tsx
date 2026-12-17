@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  ArrowLeft, 
   Download, 
   Bell, 
   RefreshCw, 
@@ -12,14 +11,14 @@ import {
   ChevronRight,
   PieChart as PieChartIcon,
   FileText,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Lock
 } from 'lucide-react';
 import { 
   AreaChart, 
   Area, 
   XAxis, 
   YAxis, 
-  CartesianGrid, 
   Tooltip, 
   ResponsiveContainer,
   BarChart,
@@ -27,6 +26,8 @@ import {
   Cell
 } from 'recharts';
 import { rwaFetch } from '../lib/rwaApi';
+import { useExecutionPlan, type ExecutionPlanId } from '../lib/executionPlans';
+import { PlanCheckoutModal } from './PlanCheckoutModal';
 
 interface PayoutsCenterProps {
   setActiveTab: (tab: string) => void;
@@ -51,7 +52,9 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
   const [view, setView] = useState(initialView);
   const [timeLeft, setTimeLeft] = useState({ days: 14, hours: 5, minutes: 23 });
   const [notifyEnabled, setNotifyEnabled] = useState(true);
-  const [autoReinvest, setAutoReinvest] = useState(false);
+  const { plan, isUnlocked } = useExecutionPlan();
+  const [checkoutPlanId, setCheckoutPlanId] = useState<ExecutionPlanId | null>(null);
+  const [autoReinvest, setAutoReinvest] = useState(() => isUnlocked('plus'));
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [showAllHistory, setShowAllHistory] = useState(false);
   const [payoutNotice, setPayoutNotice] = useState<string | null>(null);
@@ -210,22 +213,32 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
   if (view === 'q4-dividend') {
     return (
       <div className="p-3.5 md:p-4 w-full space-y-4">
-        <button 
-          onClick={() => setView('overview')}
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Payouts
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {([
+            { id: 'overview', label: 'Payouts Overview' },
+            { id: 'q4-dividend', label: 'Q4 Forecast' },
+            { id: 'q3-history', label: 'Q3 Distribution' },
+          ] as const).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setView(t.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                view === t.id ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
 
         <div>
-          
           <p className="text-zinc-400">Estimated breakdown and contributing assets for your upcoming payout.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <div className="lg:col-span-2 space-y-3">
-            <div className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="lg:col-span-2 space-y-4">
+            <div className="py-3">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">Total Estimated Payout</p>
@@ -245,7 +258,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                   { name: 'Dangote Cement', shares: 2000, yield: '5.1%', amount: 67.50, color: '#A1A1AA' },
                   { name: 'EduTech NG', shares: 500, yield: '2.9%', amount: 45.00, color: '#888888' },
                 ].map((asset) => (
-                  <div key={asset.name} className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                  <div key={asset.name} className="flex items-center justify-between py-2">
                     <div className="flex items-center gap-3">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: asset.color }} />
                       <div>
@@ -260,11 +273,8 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
             </div>
           </div>
 
-          <div className="space-y-3">
-            <div className="bg-neutral-900/60 rounded-xl p-3.5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-50">
-                <Sparkles className="w-24 h-24 text-white blur-xl" />
-              </div>
+          <div className="space-y-4">
+            <div className="py-3 relative overflow-hidden">
               <div className="flex items-center gap-2 mb-4 relative z-10">
                 <Sparkles className="w-5 h-5 text-white" />
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider">AI Forecast Adjustments</h3>
@@ -274,14 +284,14 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
               </p>
             </div>
 
-            <div className="bg-[#0A0A0A] rounded-xl p-3.5">
+            <div className="py-3">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Tax Implications</h3>
               <div className="space-y-4">
-                <div className="flex justify-between items-center pb-4">
+                <div className="flex justify-between items-center pb-2">
                   <span className="text-sm text-zinc-400">Gross Dividend</span>
                   <span className="text-sm text-white font-medium">$500.00</span>
                 </div>
-                <div className="flex justify-between items-center pb-4">
+                <div className="flex justify-between items-center pb-2">
                   <span className="text-sm text-zinc-400">Withholding Tax (10%)</span>
                   <span className="text-sm text-[#FF3B3B] font-medium">-$50.00</span>
                 </div>
@@ -300,19 +310,28 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
   if (view === 'q3-history') {
     return (
       <div className="p-3.5 md:p-4 w-full space-y-4">
-        <button 
-          onClick={() => setView('overview')}
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Payouts
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {([
+            { id: 'overview', label: 'Payouts Overview' },
+            { id: 'q4-dividend', label: 'Q4 Forecast' },
+            { id: 'q3-history', label: 'Q3 Distribution' },
+          ] as const).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setView(t.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                view === t.id ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
         <div>
-          
           <p className="text-zinc-400">Historical breakdown of your Q3 2026 dividend payout.</p>
         </div>
-        {/* Similar detailed view for Q3 can be added here */}
-        <div className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4 text-center">
+        <div className="py-4 text-center">
           <CheckCircle2 className="w-16 h-16 text-[#00FFB2] mx-auto mb-4" />
           
           <p className="text-zinc-400 mb-3">Your Q3 dividend of $320.00 was deposited on Jul 31, 2026.</p>
@@ -325,7 +344,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
               );
               setPayoutNotice('Downloaded Q3 2026 dividend receipt.');
             }}
-            className="px-3.5 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-medium transition-colors"
+            className="px-4 py-3 bg-white text-black hover:bg-zinc-200 rounded-xl font-medium transition-colors cursor-pointer"
           >
             Download Receipt
           </button>
@@ -346,7 +365,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
         <div className="flex items-center gap-3 relative">
           <button 
             onClick={() => setShowExportMenu(!showExportMenu)}
-            className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-medium text-white transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-medium text-white transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4" />
             Export
@@ -356,7 +375,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute top-full right-0 mt-2 w-48 bg-[#111] rounded-xl shadow-xl overflow-hidden z-50"
+              className="absolute top-full right-0 mt-2 w-48 bg-[#0B1A30] rounded-xl shadow-2xl overflow-hidden z-50"
             >
               <button
                 onClick={() => {
@@ -368,7 +387,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                   setShowExportMenu(false);
                   setPayoutNotice('Statement downloaded.');
                 }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-zinc-300 hover:text-white transition-colors text-left cursor-pointer"
               >
                 <FileText className="w-4 h-4" /> PDF Statement
               </button>
@@ -382,7 +401,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                   setShowExportMenu(false);
                   setPayoutNotice('CSV payout report downloaded.');
                 }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-zinc-300 hover:text-white transition-colors text-left cursor-pointer"
               >
                 <FileSpreadsheet className="w-4 h-4" /> CSV Report
               </button>
@@ -391,22 +410,20 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
         </div>
       </div>
       {payoutNotice && (
-        <p role="status" className="text-xs text-emerald-400 bg-emerald-500/10 rounded-xl px-4 py-2">
+        <p role="status" className="text-xs text-emerald-400 py-1">
           {payoutNotice}
         </p>
       )}
 
       {/* Section 1: Upcoming Payouts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             onClick={() => setView('q4-dividend')}
-            className="bg-gradient-to-br from-[#0A0A0A] to-[#111] rounded-xl p-3.5 md:p-4 shadow-[0_0_30px_rgba(0,0,0,0.5)] cursor-pointer transition-all group relative overflow-hidden"
+            className="py-3 cursor-pointer transition-all group relative overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#00FFB2]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            
             <div className="flex justify-between items-start mb-4 relative z-10">
               <div>
                 <div className="flex items-center gap-2 mb-2">
@@ -425,7 +442,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
             </div>
 
             {/* Smart Countdown */}
-            <div className="bg-black/40 rounded-lg p-3 mb-3 relative z-10">
+            <div className="py-2 mb-3 relative z-10">
               <div className="flex justify-between items-end mb-4">
                 <div>
                   <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-2">Countdown</p>
@@ -437,26 +454,26 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                 </div>
                 <p className="text-[#00FFB2] text-sm font-medium">82% complete</p>
               </div>
-              <div className="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+              <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
                   animate={{ width: '82%' }}
                   transition={{ duration: 1, ease: "easeOut" }}
-                  className="bg-gradient-to-r from-[#00FFB2]/50 to-[#00FFB2] h-full rounded-full shadow-[0_0_10px_rgba(0,255,178,0.5)]" 
+                  className="bg-gradient-to-r from-[#00FFB2]/50 to-[#00FFB2] h-full rounded-full" 
                 />
               </div>
             </div>
 
             {/* AI Insight */}
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-[#0066FF]/10 relative z-10">
+            <div className="flex items-start gap-3 py-2 relative z-10">
               <Sparkles className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
-              <p className="text-sm text-[#0066FF]/80">
+              <p className="text-sm text-sky-300">
                 <strong className="text-white">AI Insight:</strong> Your Q4 dividend is projected to increase by <span className="text-[#00C896]">6.2%</span> compared to Q3 based on current portfolio performance.
               </p>
             </div>
           </motion.div>
 
-          <div className="mt-3 bg-[#0A0A0A] rounded-xl p-3.5 space-y-2.5">
+          <div className="mt-3 py-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-1.5">
                 <span className="font-semibold text-white mr-1">Visa Direct</span>
@@ -473,7 +490,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
                     type="button"
                     onClick={() => setVisaRailMode(tab.id)}
                     className={`px-2 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${
-                      visaRailMode === tab.id ? 'bg-white text-black' : 'bg-white/5 text-zinc-400 hover:text-white'
+                      visaRailMode === tab.id ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -665,30 +682,40 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
         </div>
 
         {/* Settings & Elite Upgrade */}
-        <div className="space-y-3">
+        <div className="space-y-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-neutral-900/60 rounded-xl p-3.5 relative overflow-hidden"
+            className="py-3 relative overflow-hidden"
           >
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-white text-[10px] font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-1.5 text-white text-[10px] font-bold uppercase tracking-wider mb-3">
                 <Sparkles className="w-3 h-3 text-white" /> Elite Upgrade
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Wealth Automation Engine</h3>
+              <h3 className="text-lg font-bold text-white mb-2">Automated Dividend Reinvestment</h3>
               <p className="text-sm text-zinc-300 mb-4 leading-relaxed">
-                $450 payout arriving in 14 days. Reinvesting into high-yield assets could generate an additional <strong className="text-white">$78 annually</strong>.
+                $450 payout arriving in 14 days. Plus+ DRIP auto-reinvestment adds an estimated <strong className="text-white">$78 annually</strong>.
+                {plan.entitlements.cashbackPct > 0 && ` Active Cashback Boost: ${plan.entitlements.cashbackPct.toFixed(2)}%.`}
               </p>
               <button
                 type="button"
                 onClick={() => {
+                  if (!isUnlocked('plus')) {
+                    setCheckoutPlanId('plus');
+                    return;
+                  }
                   setAutoReinvest((prev) => !prev);
                   setPayoutNotice(!autoReinvest ? 'Auto-reinvest DRIP enabled for upcoming Q4 dividends.' : 'Auto-reinvest DRIP paused.');
                 }}
                 className={`w-full py-3 font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${ autoReinvest ? 'bg-emerald-500 hover:bg-emerald-400 text-black' : 'bg-white hover:bg-zinc-200 text-black' }`}
               >
-                <RefreshCw className="w-4 h-4" /> {autoReinvest ? 'Auto-Reinvest Enabled ✓' : 'Enable Auto-Reinvest'}
+                {isUnlocked('plus') ? <RefreshCw className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
+                {!isUnlocked('plus')
+                  ? 'Unlock Auto-Reinvest (Plus $9.99/mo)'
+                  : autoReinvest
+                    ? 'Auto-Reinvest Enabled'
+                    : 'Enable Auto-Reinvest'}
               </button>
             </div>
           </motion.div>
@@ -697,36 +724,38 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-[#0A0A0A] rounded-xl p-3.5"
+            className="py-3"
           >
             <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Preferences</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white/5 rounded-lg text-zinc-400">
-                    <Bell className="w-4 h-4" />
-                  </div>
+                  <Bell className="w-4 h-4 text-zinc-400" />
                   <span className="text-sm text-white">Notify 3 days before</span>
                 </div>
                 <button 
                   onClick={() => setNotifyEnabled(!notifyEnabled)}
-                  className={`w-11 h-6 rounded-full transition-colors relative ${notifyEnabled ? 'bg-[#00FFB2]' : 'bg-white/10'}`}
+                  className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${notifyEnabled ? 'bg-[#00FFB2]' : 'bg-white/15'}`}
                 >
                   <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${notifyEnabled ? 'translate-x-6' : 'translate-x-1'}`} />
                 </button>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white/5 rounded-lg text-zinc-400">
-                    <RefreshCw className="w-4 h-4" />
-                  </div>
+                  <RefreshCw className="w-4 h-4 text-zinc-400" />
                   <span className="text-sm text-white">Auto-reinvest dividends</span>
                 </div>
                 <button 
-                  onClick={() => setAutoReinvest(!autoReinvest)}
-                  className={`w-11 h-6 rounded-full transition-colors relative ${autoReinvest ? 'bg-[#0066FF]' : 'bg-white/10'}`}
+                  onClick={() => {
+                    if (!isUnlocked('plus')) {
+                      setCheckoutPlanId('plus');
+                      return;
+                    }
+                    setAutoReinvest(!autoReinvest);
+                  }}
+                  className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${autoReinvest && isUnlocked('plus') ? 'bg-[#0066FF]' : 'bg-white/15'}`}
                 >
-                  <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${autoReinvest ? 'translate-x-6' : 'translate-x-1'}`} />
+                  <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${autoReinvest && isUnlocked('plus') ? 'translate-x-6' : 'translate-x-1'}`} />
                 </button>
               </div>
             </div>
@@ -735,13 +764,13 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
       </div>
 
       {/* Section 2 & 3: History & Analytics */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Payout History */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4"
+          className="py-3"
         >
           <div className="flex justify-between items-center mb-3">
             
@@ -757,7 +786,7 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="">
+                <tr>
                   <th className="pb-3 text-xs font-bold text-zinc-500 uppercase tracking-wider">Period</th>
                   <th className="pb-3 text-xs font-bold text-zinc-500 uppercase tracking-wider">Amount</th>
                   <th className="pb-3 text-xs font-bold text-zinc-500 uppercase tracking-wider">Date</th>
@@ -767,55 +796,55 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
               <tbody>
                 <tr 
                   onClick={() => setView('q3-history')}
-                  className="hover:bg-white/[0.02] transition-colors cursor-pointer group"
+                  className="transition-opacity hover:opacity-80 cursor-pointer group"
                 >
                   <td className="py-1.5 text-xs text-white font-medium group-hover:text-[#0066FF] transition-colors">Q3</td>
                   <td className="py-1.5 text-xs font-bold text-[#00FFB2]">+$320.00</td>
                   <td className="py-1.5 text-xs text-zinc-400">Jul 31, 2026</td>
                   <td className="py-1.5 text-right">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#00FFB2]/10 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
                       <CheckCircle2 className="w-3 h-3" /> Completed
                     </span>
                   </td>
                 </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors cursor-pointer">
+                <tr className="transition-opacity hover:opacity-80 cursor-pointer">
                   <td className="py-1.5 text-xs text-white font-medium">Q2</td>
                   <td className="py-1.5 text-xs font-bold text-[#00FFB2]">+$290.00</td>
                   <td className="py-1.5 text-xs text-zinc-400">Apr 30, 2026</td>
                   <td className="py-1.5 text-right">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#00FFB2]/10 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
                       <CheckCircle2 className="w-3 h-3" /> Completed
                     </span>
                   </td>
                 </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors cursor-pointer">
+                <tr className="transition-opacity hover:opacity-80 cursor-pointer">
                   <td className="py-1.5 text-xs text-white font-medium">Q1</td>
                   <td className="py-1.5 text-xs font-bold text-[#00FFB2]">+$250.00</td>
                   <td className="py-1.5 text-xs text-zinc-400">Jan 31, 2026</td>
                   <td className="py-1.5 text-right">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#00FFB2]/10 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
                       <CheckCircle2 className="w-3 h-3" /> Completed
                     </span>
                   </td>
                 </tr>
                 {showAllHistory && (
                   <>
-                    <tr className="hover:bg-white/[0.02] transition-colors">
+                    <tr className="transition-opacity hover:opacity-80">
                       <td className="py-1.5 text-xs text-white font-medium">Q4 2025</td>
                       <td className="py-1.5 text-xs font-bold text-[#00FFB2]">+$235.00</td>
                       <td className="py-1.5 text-xs text-zinc-400">Oct 31, 2025</td>
                       <td className="py-1.5 text-right">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#00FFB2]/10 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
                           <CheckCircle2 className="w-3 h-3" /> Completed
                         </span>
                       </td>
                     </tr>
-                    <tr className="hover:bg-white/[0.02] transition-colors">
+                    <tr className="transition-opacity hover:opacity-80">
                       <td className="py-1.5 text-xs text-white font-medium">Q3 2025</td>
                       <td className="py-1.5 text-xs font-bold text-[#00FFB2]">+$210.00</td>
                       <td className="py-1.5 text-xs text-zinc-400">Jul 31, 2025</td>
                       <td className="py-1.5 text-right">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#00FFB2]/10 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 text-[#00FFB2] text-[10px] font-bold uppercase tracking-wider">
                           <CheckCircle2 className="w-3 h-3" /> Completed
                         </span>
                       </td>
@@ -832,16 +861,14 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4"
+          className="py-3"
         >
-          
-          
           <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="p-4 rounded-lg bg-white/5">
+            <div className="py-2">
               <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">Total YTD</p>
               <p className="text-sm font-bold text-white">$860.00</p>
             </div>
-            <div className="p-4 rounded-lg bg-white/5">
+            <div className="py-2">
               <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">Avg Yield</p>
               <p className="text-sm font-bold text-[#00FFB2]">4.6%</p>
             </div>
@@ -850,12 +877,11 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           <div className="h-[200px] w-full mb-3">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={growthData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
                 <XAxis dataKey="name" stroke="#ffffff40" fontSize={10} tickLine={false} axisLine={false} dy={10} />
                 <YAxis stroke="#ffffff40" fontSize={10} tickLine={false} axisLine={false} dx={-10} tickFormatter={(val) => `$${val}`} />
                 <Tooltip 
                   cursor={{ fill: 'rgba(255,255,255,0.05)' }}
-                  contentStyle={{ backgroundColor: 'rgba(10, 10, 10, 0.9)', backdropFilter: 'blur(12px)', borderColor: 'transparent', borderRadius: '12px' }}
+                  contentStyle={{ backgroundColor: '#071426', border: 'none', borderRadius: '12px' }}
                 />
                 <Bar dataKey="amount" radius={[4, 4, 0, 0]}>
                   {growthData.map((entry, index) => (
@@ -881,6 +907,15 @@ export function PayoutsCenter({ setActiveTab, initialView = 'overview' }: Payout
           </div>
         </motion.div>
       </div>
+      <PlanCheckoutModal
+        isOpen={Boolean(checkoutPlanId)}
+        initialPlanId={checkoutPlanId || 'plus'}
+        onClose={() => setCheckoutPlanId(null)}
+        onActivated={() => {
+          setAutoReinvest(true);
+          setPayoutNotice('Plus+ Automated Dividend Reinvestment (DRIP) activated.');
+        }}
+      />
     </div>
   );
 }

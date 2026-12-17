@@ -185,17 +185,17 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
-      <header className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+      <header className="rounded-xl p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+            <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
               Investor Education Academy & Research Centre
             </div>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Learn African Capital Markets & Practice Risk-Free
             </h1>
-            <p className="mt-2 max-w-3xl text-sm text-slate-600">
+            <p className="mt-2 max-w-3xl text-sm text-[#8B98AA]">
               Structured investing courses, live webinar briefings, institutional research papers, searchable stock market dictionary, and our interactive Virtual Stock Market Simulator.
             </p>
           </div>
@@ -214,8 +214,8 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
                 onClick={() => setSection(key)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                   section === key
-                    ? 'bg-slate-900 text-white'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'bg-white text-[#071426]'
+                    : 'text-[#8B98AA] hover:text-white'
                 }`}
               >
                 {label}
@@ -229,23 +229,23 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="text-xs text-slate-500">Total Virtual Account Value</div>
-                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-950">
+              <div className="rounded-xl p-4">
+                <div className="text-xs text-[#8B98AA]">Total Virtual Account Value</div>
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                   ${totalSimEquity.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="text-xs text-slate-500">Available Virtual Cash</div>
-                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-950">
+              <div className="rounded-xl p-4">
+                <div className="text-xs text-[#8B98AA]">Available Virtual Cash</div>
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                   ${virtualCash.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="text-xs text-slate-500">Session Return vs Baseline</div>
+              <div className="rounded-xl p-4">
+                <div className="text-xs text-[#8B98AA]">Session Return vs Baseline</div>
                 <div
                   className={`mt-1 flex items-center gap-1 font-mono text-2xl font-bold tabular-nums ${
-                    totalSimReturnPct >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                    totalSimReturnPct >= 0 ? 'text-emerald-400' : 'text-rose-400'
                   }`}
                 >
                   {totalSimReturnPct >= 0 ? <TrendingUp className="h-5 w-5" /> : <TrendingDown className="h-5 w-5" />}
@@ -255,20 +255,20 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-xl p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-950">Simulated Portfolio Holdings</h2>
+                <h2 className="text-base font-bold text-white">Simulated Portfolio Holdings</h2>
                 <button
                   type="button"
                   onClick={handleResetSimulator}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-950"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 hover:text-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Reset Virtual Account
                 </button>
               </div>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 text-slate-500">
+                  <thead className="text-[#8B98AA]">
                     <tr>
                       <th className="py-2 pr-3 font-semibold">Security</th>
                       <th className="py-2 px-3 text-right font-semibold">Shares</th>
@@ -277,7 +277,7 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
                       <th className="py-2 pl-3 text-right font-semibold">Unrealized P&L</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody>
                     {Object.entries(holdings).map(([ticker, pos]) => {
                       const sec = LISTED_SECURITIES.find((s) => s.ticker === ticker);
                       const mkt = sec ? sec.price : pos.avgCost;
@@ -285,15 +285,15 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
                       return (
                         <tr key={ticker}>
                           <td className="py-2.5 pr-3">
-                            <span className="font-mono font-bold text-slate-950">{ticker}</span>
-                            {sec && <span className="ml-2 text-slate-500">{sec.name}</span>}
+                            <span className="font-mono font-bold text-white">{ticker}</span>
+                            {sec && <span className="ml-2 text-[#8B98AA]">{sec.name}</span>}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums">{pos.qty}</td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums">${pos.avgCost.toFixed(2)}</td>
-                          <td className="py-2.5 px-3 text-right font-mono font-semibold tabular-nums">${mkt.toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-200">{pos.qty}</td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-200">${pos.avgCost.toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-right font-mono font-semibold tabular-nums text-white">${mkt.toFixed(2)}</td>
                           <td
                             className={`py-2.5 pl-3 text-right font-mono font-bold tabular-nums ${
-                              pnl >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                              pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'
                             }`}
                           >
                             {pnl >= 0 ? '+' : '-'}${Math.abs(pnl).toFixed(2)}
@@ -307,16 +307,16 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
             </div>
           </div>
 
-          <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-4">
+          <aside className="rounded-xl p-5 lg:col-span-4">
             <div className="flex items-center gap-2">
-              <Play className="h-4 w-4 text-amber-600" />
-              <h2 className="text-base font-bold text-slate-950">Paper Trade Order Ticket</h2>
+              <Play className="h-4 w-4 text-amber-400" />
+              <h2 className="text-base font-bold text-white">Paper Trade Order Ticket</h2>
             </div>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-[#8B98AA]">
               Execute virtual orders against real listed prices to test position sizing before deploying live capital.
             </p>
             <form onSubmit={handlePlaceSimOrder} className="mt-4 space-y-3">
-              <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-100 p-1">
+              <div className="grid grid-cols-2 gap-1.5 rounded-lg p-1">
                 {(['BUY', 'SELL'] as const).map((s) => (
                   <button
                     key={s}
@@ -327,7 +327,7 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
                         ? s === 'BUY'
                           ? 'bg-emerald-600 text-white'
                           : 'bg-rose-600 text-white'
-                        : 'text-slate-700'
+                        : 'text-[#8B98AA] hover:text-white'
                     }`}
                   >
                     {s}
@@ -335,51 +335,51 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
                 ))}
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700">Security</label>
+                <label className="text-xs font-semibold text-slate-300">Security</label>
                 <select
                   value={simTicker}
                   onChange={(e) => setSimTicker(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900"
+                  className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-white"
                 >
                   {LISTED_SECURITIES.map((sec) => (
-                    <option key={sec.id} value={sec.ticker}>
+                    <option key={sec.id} value={sec.ticker} className="bg-[#071426]">
                       {sec.ticker} · {sec.name} (${sec.price.toFixed(2)})
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700">Quantity</label>
+                <label className="text-xs font-semibold text-slate-300">Quantity</label>
                 <input
                   type="number"
                   min={1}
                   value={simQty}
                   onChange={(e) => setSimQty(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900"
+                  className="mt-1 w-full rounded-lg bg-white/10 px-3 py-2 font-mono text-sm text-white"
                 />
               </div>
-              <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs">
-                <span className="text-slate-600">Estimated Value</span>
-                <span className="font-mono font-bold tabular-nums text-slate-950">
+              <div className="flex justify-between rounded-lg px-3 py-2 text-xs">
+                <span className="text-[#8B98AA]">Estimated Value</span>
+                <span className="font-mono font-bold tabular-nums text-white">
                   ${((Number(simQty) || 0) * selectedSec.price).toLocaleString(undefined, { maximumFractionDigits: 2 })}
                 </span>
               </div>
               <button
                 type="submit"
-                className="w-full rounded-lg bg-slate-900 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+                className="w-full rounded-lg bg-white py-2.5 text-xs font-bold text-[#071426] hover:bg-slate-200"
               >
                 Submit Virtual {simSide} Order
               </button>
             </form>
             {simFeedback && (
-              <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-950">
+              <div className="mt-3 rounded-lg p-3 text-xs font-medium text-amber-300">
                 {simFeedback}
               </div>
             )}
             <button
               type="button"
               onClick={() => setActiveTab('trading')}
-              className="mt-4 w-full rounded-lg border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="mt-4 w-full rounded-lg bg-white/10 py-2 text-xs font-semibold text-white hover:bg-white/15"
             >
               Switch to Live Trading Terminal
             </button>
@@ -390,26 +390,26 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
       {section === 'academy' && (
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-950">
-              <GraduationCap className="h-5 w-5 text-amber-600" /> Structured Investment Academy Courses
+            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+              <GraduationCap className="h-5 w-5 text-amber-400" /> Structured Investment Academy Courses
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {COURSES.map((c) => (
-                <div key={c.id} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div key={c.id} className="flex flex-col justify-between rounded-xl p-5">
                   <div>
-                    <div className="flex items-center justify-between text-xs font-semibold text-amber-700">
+                    <div className="flex items-center justify-between text-xs font-semibold text-amber-400">
                       <span>{c.level}</span>
-                      <span className="font-mono text-slate-500">{c.duration}</span>
+                      <span className="font-mono text-[#8B98AA]">{c.duration}</span>
                     </div>
-                    <h3 className="mt-2 text-sm font-bold text-slate-950">{c.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">{c.summary}</p>
+                    <h3 className="mt-2 text-sm font-bold text-white">{c.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#8B98AA]">{c.summary}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                    <span className="text-slate-500">{c.modules} Lessons</span>
+                  <div className="mt-4 flex items-center justify-between pt-3 text-xs">
+                    <span className="text-[#8B98AA]">{c.modules} Lessons</span>
                     <button
                       type="button"
                       onClick={() => setSection('simulator')}
-                      className="font-semibold text-slate-900 underline-offset-2 hover:underline"
+                      className="font-semibold text-white underline-offset-2 hover:underline"
                     >
                       Practice Now
                     </button>
@@ -419,18 +419,18 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
             </div>
           </div>
 
-          <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-4">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-              <Video className="h-4 w-4 text-amber-600" /> Upcoming Webinars & Seminars
+          <aside className="rounded-xl p-5 lg:col-span-4">
+            <h2 className="flex items-center gap-2 text-base font-bold text-white">
+              <Video className="h-4 w-4 text-amber-400" /> Upcoming Webinars & Seminars
             </h2>
             <div className="mt-3 space-y-4">
               {WEBINARS.map((w) => (
-                <div key={w.title} className="rounded-lg bg-slate-50 p-3.5 text-xs">
-                  <div className="flex items-center gap-1.5 font-mono font-semibold text-amber-700">
+                <div key={w.title} className="rounded-lg p-3.5 text-xs">
+                  <div className="flex items-center gap-1.5 font-mono font-semibold text-amber-400">
                     <Calendar className="h-3.5 w-3.5" /> {w.date}
                   </div>
-                  <div className="mt-1 font-bold text-slate-950">{w.title}</div>
-                  <div className="mt-1 text-slate-600">{w.speaker}</div>
+                  <div className="mt-1 font-bold text-white">{w.title}</div>
+                  <div className="mt-1 text-[#8B98AA]">{w.speaker}</div>
                 </div>
               ))}
             </div>
@@ -439,27 +439,27 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
       )}
 
       {section === 'dictionary' && (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-950">
-              <BookOpen className="h-5 w-5 text-amber-600" /> Stock Market Terminology Dictionary
+            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+              <BookOpen className="h-5 w-5 text-amber-400" /> Stock Market Terminology Dictionary
             </h2>
             <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B98AA]" />
               <input
                 type="text"
                 value={termQuery}
                 onChange={(e) => setTermQuery(e.target.value)}
                 placeholder="Filter terms (e.g. P/E, ERC-3643)..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-slate-900"
+                className="w-full rounded-lg bg-white/10 py-2 pl-9 pr-3 text-xs text-white placeholder-[#8B98AA] outline-none focus:bg-white/15"
               />
             </div>
           </div>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {filteredGlossary.map((item) => (
-              <div key={item.term} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
-                <div className="text-sm font-bold text-slate-950">{item.term}</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.def}</p>
+              <div key={item.term} className="rounded-lg p-4">
+                <div className="text-sm font-bold text-white">{item.term}</div>
+                <p className="mt-1 text-xs leading-relaxed text-[#8B98AA]">{item.def}</p>
               </div>
             ))}
           </div>
@@ -469,25 +469,25 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
       {section === 'research' && (
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-                <Award className="h-4 w-4 text-amber-600" /> Research Publications & Economic Reports
+            <div className="rounded-xl p-5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-white">
+                <Award className="h-4 w-4 text-amber-400" /> Research Publications & Economic Reports
               </h2>
               <div className="mt-4 space-y-3">
                 {RESEARCH_REPORTS.map((r) => (
                   <div
                     key={r.code}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5"
+                    className="flex items-center justify-between gap-3 rounded-lg p-3.5"
                   >
                     <div>
-                      <div className="font-mono text-xs font-bold text-amber-700">{r.code}</div>
-                      <div className="text-sm font-bold text-slate-950">{r.title}</div>
-                      <div className="text-xs text-slate-500">{r.pages}</div>
+                      <div className="font-mono text-xs font-bold text-amber-400">{r.code}</div>
+                      <div className="text-sm font-bold text-white">{r.title}</div>
+                      <div className="text-xs text-[#8B98AA]">{r.pages}</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleDownloadResearch(r)}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#071426] hover:bg-slate-200"
                     >
                       <Download className="h-3.5 w-3.5" /> Download
                     </button>
@@ -497,15 +497,15 @@ export const InvestorEducationCenter: React.FC<InvestorEducationCenterProps> = (
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-950">
-              <HelpCircle className="h-4 w-4 text-amber-600" /> Frequently Asked Questions
+          <div className="rounded-xl p-5 lg:col-span-6">
+            <h2 className="flex items-center gap-2 text-base font-bold text-white">
+              <HelpCircle className="h-4 w-4 text-amber-400" /> Frequently Asked Questions
             </h2>
-            <div className="mt-4 divide-y divide-slate-100">
+            <div className="mt-4">
               {FAQS.map((f) => (
                 <div key={f.q} className="py-3 first:pt-0 last:pb-0">
-                  <div className="text-sm font-bold text-slate-950">{f.q}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{f.a}</p>
+                  <div className="text-sm font-bold text-white">{f.q}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#8B98AA]">{f.a}</p>
                 </div>
               ))}
             </div>

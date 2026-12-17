@@ -89,11 +89,11 @@ export function LiveMarketTicker({ onNavigatePage }: LiveMarketTickerProps) {
       aria-label="Live market price ticker"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative bg-[#071426] text-white shadow-[inset_0_-1px_0_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden select-none"
+      className="group relative text-white overflow-hidden select-none"
     >
       <div className="flex items-center">
         {/* Left Feed Label */}
-        <div className="shrink-0 z-20 bg-[#101F35] px-4 py-2.5 flex items-center gap-2 shadow-[4px_0_16px_rgba(7,20,38,0.65)]">
+        <div className="shrink-0 z-20 bg-[#071426] px-4 py-2.5 flex items-center gap-2">
           <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1769FF]">
             AQX Tape
           </span>

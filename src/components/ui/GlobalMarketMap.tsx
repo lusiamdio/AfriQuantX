@@ -159,7 +159,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
     MARKET_HUBS.find((h) => h.id === (hoveredHubId || selectedHubId)) ?? MARKET_HUBS[4];
 
   return (
-    <section className="py-16 sm:py-20 bg-[#071426] text-white px-4 sm:px-8 relative overflow-hidden">
+    <section className="py-16 sm:py-20 text-white px-4 sm:px-8 relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
@@ -188,7 +188,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Interactive SVG Connectivity World Grid */}
-          <div className="lg:col-span-8 rounded-2xl glass-card-dark p-4 sm:p-6 relative overflow-hidden">
+          <div className="lg:col-span-8 rounded-2xl p-4 sm:p-6 relative overflow-hidden">
             <div className="flex items-center justify-between text-[11px] font-mono text-[#8B98AA] mb-3">
               <span className="inline-flex items-center gap-1.5 text-slate-300">
                 <Globe2 className="w-3.5 h-3.5 text-[#1769FF]" />
@@ -334,7 +334,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.18 }}
-              className="rounded-2xl glass-card-dark p-6 flex-1 flex flex-col justify-between space-y-5"
+              className="rounded-2xl p-6 flex-1 flex flex-col justify-between space-y-5"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -354,7 +354,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="rounded-xl bg-[#071426]/80 p-3.5 hairline-dark">
+                  <div className="rounded-xl p-3.5">
                     <span className="text-[11px] text-[#8B98AA] block">Flagship Benchmark</span>
                     <span className="font-mono font-bold text-base tabular-nums text-white mt-0.5 block">
                       {activeHub.indexValue}
@@ -363,7 +363,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
                       +{activeHub.changePct.toFixed(2)}%
                     </span>
                   </div>
-                  <div className="rounded-xl bg-[#071426]/80 p-3.5 hairline-dark">
+                  <div className="rounded-xl p-3.5">
                     <span className="text-[11px] text-[#8B98AA] block">Daily Volume</span>
                     <span className="font-mono font-bold text-base tabular-nums text-white mt-0.5 block">
                       {activeHub.dailyVolume}
@@ -372,7 +372,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#071426]/80 p-3.5 hairline-dark text-xs">
+                <div className="rounded-xl p-3.5 text-xs">
                   <span className="text-[#8B98AA] block">Clearing & Settlement Rail</span>
                   <span className="font-mono font-semibold text-white mt-0.5 block">
                     {activeHub.settlementRail}
@@ -390,7 +390,7 @@ export function GlobalMarketMap({ onNavigatePage }: GlobalMarketMapProps) {
                       className={`py-1.5 rounded-lg text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
                         hub.id === activeHub.id
                           ? 'bg-[#1769FF] text-white'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10'
+                          : 'text-slate-300 hover:bg-white/10'
                       }`}
                     >
                       {hub.code.split(' ')[0]}

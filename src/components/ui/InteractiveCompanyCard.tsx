@@ -40,31 +40,17 @@ export function InteractiveCompanyCard({
       onMouseLeave={() => setIsHovered(false)}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className={`group rounded-2xl p-5 flex flex-col justify-between space-y-4 ${
-        isDark
-          ? 'glass-card-dark text-white'
-          : 'glass-card-light text-[#071426]'
-      }`}
+      className="group rounded-2xl p-5 flex flex-col justify-between space-y-4 text-white"
     >
       {/* Top Row: Ticker Identity + Optional Compare Button */}
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-colors ${
-                isDark
-                  ? 'bg-[#1769FF]/15 text-[#1769FF] group-hover:bg-[#1769FF] group-hover:text-white'
-                  : 'bg-[#071426] text-white group-hover:bg-[#1769FF]'
-              }`}
-            >
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-colors text-[#1769FF] group-hover:bg-[#1769FF] group-hover:text-white">
               {security.ticker.slice(0, 5)}
             </div>
             <div className="min-w-0">
-              <h3
-                className={`text-sm font-bold truncate ${
-                  isDark ? 'text-white' : 'text-[#071426]'
-                }`}
-              >
+              <h3 className="text-sm font-bold truncate text-white">
                 {security.name}
               </h3>
               <p className="text-xs text-[#8B98AA] truncate">
@@ -80,9 +66,7 @@ export function InteractiveCompanyCard({
               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
                 isCompared
                   ? 'bg-[#1769FF] text-white'
-                  : isDark
-                    ? 'bg-white/5 text-slate-300 hover:bg-white/10'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'text-slate-300 hover:bg-white/10'
               }`}
             >
               {isCompared ? 'Comparing' : 'Compare'}
@@ -95,11 +79,7 @@ export function InteractiveCompanyCard({
           <div>
             <div
               className={`text-2xl font-bold font-mono tabular-nums transition-colors ${
-                isHovered
-                  ? 'text-[#1769FF]'
-                  : isDark
-                    ? 'text-white'
-                    : 'text-[#071426]'
+                isHovered ? 'text-[#1769FF]' : 'text-white'
               }`}
             >
               ${security.price.toFixed(2)}
@@ -137,11 +117,7 @@ export function InteractiveCompanyCard({
         </div>
 
         {/* Summary Description */}
-        <p
-          className={`text-xs leading-relaxed line-clamp-2 ${
-            isDark ? 'text-slate-300/80' : 'text-slate-600'
-          }`}
-        >
+        <p className="text-xs leading-relaxed line-clamp-2 text-slate-300/80">
           {security.description}
         </p>
 
@@ -150,21 +126,16 @@ export function InteractiveCompanyCard({
           className={`grid grid-cols-3 gap-2 pt-3 text-xs font-mono tabular-nums transition-opacity duration-200 ${
             isHovered ? 'opacity-100' : 'opacity-80'
           }`}
-          style={{
-            boxShadow: isDark
-              ? 'inset 0 1px 0 rgba(255,255,255,0.06)'
-              : 'inset 0 1px 0 rgba(7,20,38,0.07)',
-          }}
         >
           <div>
             <span className="text-[11px] font-sans text-[#8B98AA] block">Market Cap</span>
-            <span className={`font-bold ${isDark ? 'text-white' : 'text-[#071426]'}`}>
+            <span className="font-bold text-white">
               ${security.marketCapUsdB.toFixed(2)}B
             </span>
           </div>
           <div>
             <span className="text-[11px] font-sans text-[#8B98AA] block">P/E Ratio</span>
-            <span className={`font-bold ${isDark ? 'text-white' : 'text-[#071426]'}`}>
+            <span className="font-bold text-white">
               {security.peRatio > 0 ? `${security.peRatio.toFixed(1)}x` : 'Fixed'}
             </span>
           </div>
@@ -178,14 +149,7 @@ export function InteractiveCompanyCard({
       </div>
 
       {/* Footer Link with Forward Arrow Slide */}
-      <div
-        className="flex items-center justify-between pt-3 text-xs"
-        style={{
-          boxShadow: isDark
-            ? 'inset 0 1px 0 rgba(255,255,255,0.06)'
-            : 'inset 0 1px 0 rgba(7,20,38,0.07)',
-        }}
-      >
+      <div className="flex items-center justify-between pt-3 text-xs">
         <span className="text-[#8B98AA] font-mono text-[11px]">
           {security.segment} · ESG {security.esgGrade}
         </span>

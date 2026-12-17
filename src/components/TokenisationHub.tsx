@@ -269,7 +269,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       : null;
 
   return (
-    <div className="space-y-3 bg-black text-white">
+    <div className="space-y-3 text-white">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5">
         <div>
@@ -289,7 +289,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
             <button
               key={tab.id}
               onClick={() => setSubTab(tab.id as typeof subTab)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${ subTab === tab.id ?'bg-white text-black' : 'bg-neutral-900 text-zinc-300 hover:text-white'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${ subTab === tab.id ?'bg-white text-black' : 'bg-white/10 text-zinc-200 hover:bg-white/15 hover:text-white'}`}
             >
               {tab.label}
             </button>
@@ -298,7 +298,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       </div>
 
       {/* Asset Selector Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-neutral-950 rounded-xl p-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4">
         <div className="flex items-center gap-3 min-w-0">
           <Building2 className="w-5 h-5 text-zinc-400 shrink-0"/>
           <div className="min-w-0">
@@ -309,10 +309,10 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               id="asset-passport-select"
               value={selectedAsset.id}
               onChange={(e) => setSelectedAssetId(e.target.value)}
-              className="mt-0.5 bg-neutral-900 rounded-lg px-3 py-1.5 text-sm font-semibold text-white focus:outline-none"
+              className="mt-0.5 bg-white/10 rounded-lg px-3 py-1.5 text-sm font-semibold text-white focus:outline-none"
             >
               {assets.map((a) => (
-                <option key={a.id} value={a.id}>
+                <option key={a.id} value={a.id} className="bg-[#0B1A30]">
                   {a.passport.passportId} — {a.name} ({a.passport.offeringStatus}) {a.isDemo ?'[DEMO]' : ''}
                 </option>
               ))}
@@ -327,7 +327,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
           {setActiveTab && (
             <button
               onClick={() => setActiveTab('issuer-dashboard')}
-              className="px-3 py-1.5 rounded-lg text-white hover:bg-white/10 text-xs font-sans font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-white/10 text-white hover:bg-white/15 text-xs font-sans font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               Issuer Console
             </button>
@@ -338,7 +338,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {statusMessage && (
         <div
           role="status"
-          className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2 bg-white/[0.03] ${ statusMessage.type ==='ok'?'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'}`}
+          className={`p-3.5 text-xs font-medium flex items-center gap-2 ${ statusMessage.type ==='ok'?'text-emerald-300' : 'text-rose-300'}`}
         >
           {statusMessage.type ==='ok'? <CheckCircle2 className="w-4 h-4 shrink-0"/> : <AlertTriangle className="w-4 h-4 shrink-0"/>}
           <span>{statusMessage.text}</span>
@@ -349,7 +349,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {subTab === 'passports' && (
         <div className="space-y-3">
           {/* 13-Stage Compliance Workflow Pipeline */}
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="p-3.5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 
@@ -376,7 +376,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 return (
                   <div
                     key={stage}
-                    className={`p-2.5 rounded-lg text-[11px] font-medium bg-white/[0.03] ${ current ?'bg-white text-black font-bold': done ?'bg-emerald-500/10 text-emerald-300' : 'bg-neutral-900/70 text-zinc-500'}`}
+                    className={`p-2.5 rounded-lg text-[11px] font-medium ${ current ?'bg-white text-black font-bold': done ?'text-emerald-300' : 'text-zinc-500'}`}
                   >
                     <div className="font-mono text-[10px] opacity-75">Stage {idx + 1}</div>
                     <div className="truncate mt-0.5">{stage.replace(/_/g,'')}</div>
@@ -388,7 +388,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
 
           {/* Passport Core + Legal Separation Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <div className="lg:col-span-2 bg-neutral-950 rounded-lg p-3.5 space-y-2.5">
+            <div className="lg:col-span-2 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-start justify-between gap-4 pb-4">
                 <div>
                   <p className="text-xs text-zinc-400">
@@ -462,19 +462,19 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   Legal Ownership & Regulatory Authorisation Record
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-xl bg-neutral-900/70">
+                  <div className="p-3.5">
                     <span className="text-zinc-400 block">Legal Structure</span>
                     <p className="text-white font-medium mt-1">{selectedAsset.passport.legalStructure}</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-900/70">
+                  <div className="p-3.5">
                     <span className="text-zinc-400 block">Regulatory Status</span>
                     <p className="text-amber-300 font-medium mt-1">{selectedAsset.passport.regulatoryStatus}</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-900/70">
+                  <div className="p-3.5">
                     <span className="text-zinc-400 block">Transfer Rules & Restrictions</span>
                     <p className="text-zinc-200 mt-1">{selectedAsset.passport.transferRules}</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-900/70">
+                  <div className="p-3.5">
                     <span className="text-zinc-400 block">Investor Eligibility</span>
                     <p className="text-zinc-200 mt-1">{selectedAsset.passport.investorEligibility}</p>
                   </div>
@@ -491,7 +491,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   <span>Technical Details (Digital Asset Account, Registry Standard & Custody)</span>
                 </button>
                 {showTechDetails && (
-                  <div className="mt-3 p-4 rounded-xl bg-neutral-900/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                  <div className="mt-3 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
                     <div>
                       <span className="text-zinc-400 block font-sans">Ledger Adapter</span>
                       <span className="text-white">
@@ -517,7 +517,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
             </div>
 
             {/* Right Column: AQX Asset Score & Methodology */}
-            <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+            <div className="p-3.5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-white">AQX Asset Score</h3>
                 <span className="font-mono tabular-nums text-sm font-bold text-white">
@@ -543,7 +543,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                       <span className="text-zinc-300">{dim.label}</span>
                       <span className="font-mono tabular-nums text-white font-semibold">{dim.val}/100</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-neutral-800 overflow-hidden">
+                    <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                       <div className="h-full bg-white" style={{ width:`${dim.val}%`}} />
                     </div>
                   </div>
@@ -561,7 +561,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   <strong className="text-zinc-200">Timestamp:</strong>{''}
                   <span className="font-mono">{selectedAsset.aqxScore.timestamp}</span>
                 </p>
-                <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-200">
+                <div className="p-2.5 text-amber-200">
                   <strong>Important Limitation:</strong> {selectedAsset.aqxScore.limitations[0]} Not a guaranteed return
                   forecast or regulated financial advice.
                 </div>
@@ -573,7 +573,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
 
       {/* TAB 2: ASSET ONBOARDING FORM */}
       {subTab === 'onboarding' && (
-        <form onSubmit={handleSubmitApplication} className="bg-neutral-950 rounded-lg p-3.5 space-y-3">
+        <form onSubmit={handleSubmitApplication} className="p-3.5 space-y-3">
           <div>
             
             <p className="text-xs text-zinc-400 mt-1">
@@ -588,7 +588,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="e.g., Johannesburg Logistics Park SPV"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 required
               />
             </div>
@@ -597,10 +597,10 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <select
                 value={appClass}
                 onChange={(e) => setAppClass(e.target.value as AssetClass)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               >
                 {ASSET_CLASSES.map((c) => (
-                  <option key={c} value={c}>
+                  <option key={c} value={c} className="bg-[#0B1A30]">
                     {c}
                   </option>
                 ))}
@@ -611,7 +611,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <input
                 value={appSector}
                 onChange={(e) => setAppSector(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
             </div>
             <div>
@@ -619,7 +619,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <input
                 value={appCountry}
                 onChange={(e) => setAppCountry(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 required
               />
             </div>
@@ -628,7 +628,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <input
                 value={appJurisdiction}
                 onChange={(e) => setAppJurisdiction(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
             </div>
             <div>
@@ -636,10 +636,10 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <select
                 value={appCurrency}
                 onChange={(e) => setAppCurrency(e.target.value as SupportedCurrency)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               >
                 {CURRENCIES.map((c) => (
-                  <option key={c} value={c}>
+                  <option key={c} value={c} className="bg-[#0B1A30]">
                     {c}
                   </option>
                 ))}
@@ -651,7 +651,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 value={appIssuer}
                 onChange={(e) => setAppIssuer(e.target.value)}
                 placeholder="e.g., Gauteng Property SPV (Pty) Ltd"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 required
               />
             </div>
@@ -661,7 +661,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 value={appOwner}
                 onChange={(e) => setAppOwner(e.target.value)}
                 placeholder="Optional if same as Issuer"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
             </div>
             <div>
@@ -670,7 +670,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 type="number"
                 value={appValuation}
                 onChange={(e) => setAppValuation(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
               />
             </div>
             <div>
@@ -679,7 +679,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 type="number"
                 value={appTargetRaise}
                 onChange={(e) => setAppTargetRaise(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
               />
             </div>
             <div>
@@ -688,7 +688,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 type="number"
                 value={appUnitValue}
                 onChange={(e) => setAppUnitValue(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
               />
             </div>
             <div>
@@ -696,12 +696,12 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <select
                 value={appTransferModel}
                 onChange={(e) => setAppTransferModel(e.target.value as SecondaryTransferModel)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               >
-                <option value="ORDER_BOOK">Controlled Order Book</option>
-                <option value="RFQ">Institutional RFQ</option>
-                <option value="PEER_TO_PEER">Allowlisted P2P Transfer</option>
-                <option value="ADMINISTRATOR_APPROVED">Administrator-Approved Only</option>
+                <option value="ORDER_BOOK" className="bg-[#0B1A30]">Controlled Order Book</option>
+                <option value="RFQ" className="bg-[#0B1A30]">Institutional RFQ</option>
+                <option value="PEER_TO_PEER" className="bg-[#0B1A30]">Allowlisted P2P Transfer</option>
+                <option value="ADMINISTRATOR_APPROVED" className="bg-[#0B1A30]">Administrator-Approved Only</option>
               </select>
             </div>
             <div className="md:col-span-2">
@@ -709,7 +709,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <input
                 value={appLegalStructure}
                 onChange={(e) => setAppLegalStructure(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 required
               />
             </div>
@@ -718,7 +718,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               <input
                 value={appRegulatoryStatus}
                 onChange={(e) => setAppRegulatoryStatus(e.target.value)}
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 required
               />
             </div>
@@ -728,7 +728,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 value={appTokenName}
                 onChange={(e) => setAppTokenName(e.target.value)}
                 placeholder="e.g., Gauteng Logistics Unit"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
             </div>
             <div>
@@ -737,7 +737,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 value={appTokenSymbol}
                 onChange={(e) => setAppTokenSymbol(e.target.value)}
                 placeholder="AQX-GLOG"
-                className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
               />
             </div>
             <div>
@@ -746,20 +746,20 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 <select
                   value={appStandard}
                   onChange={(e) => setAppStandard(e.target.value as typeof appStandard)}
-                  className="bg-neutral-900 rounded-lg px-2 py-2 text-white"
+                  className="bg-white/10 rounded-lg px-2 py-2 text-white focus:outline-none"
                 >
-                  <option value="ERC-3643">ERC-3643</option>
-                  <option value="ERC-20">ERC-20</option>
-                  <option value="ERC-721">ERC-721</option>
-                  <option value="ERC-1155">ERC-1155</option>
+                  <option value="ERC-3643" className="bg-[#0B1A30]">ERC-3643</option>
+                  <option value="ERC-20" className="bg-[#0B1A30]">ERC-20</option>
+                  <option value="ERC-721" className="bg-[#0B1A30]">ERC-721</option>
+                  <option value="ERC-1155" className="bg-[#0B1A30]">ERC-1155</option>
                 </select>
                 <select
                   value={appAdapterId}
                   onChange={(e) => setAppAdapterId(e.target.value)}
-                  className="flex-1 bg-neutral-900 rounded-lg px-2 py-2 text-white"
+                  className="flex-1 bg-white/10 rounded-lg px-2 py-2 text-white focus:outline-none"
                 >
                   {BLOCKCHAIN_ADAPTERS.map((b) => (
-                    <option key={b.id} value={b.id}>
+                    <option key={b.id} value={b.id} className="bg-[#0B1A30]">
                       {b.name}
                     </option>
                   ))}
@@ -784,7 +784,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {/* TAB 3: ASSET VERIFICATION & 14 DOCUMENT CATEGORIES */}
       {subTab === 'verification' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="p-3.5 space-y-4">
             
             <p className="text-xs text-zinc-400">All 14 document categories use SHA-256 hashes, versioning, and audit trails.</p>
             <form onSubmit={handleUploadDoc} className="space-y-3 text-xs">
@@ -793,10 +793,10 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 <select
                   value={docCategory}
                   onChange={(e) => setDocCategory(e.target.value as DocumentCategory)}
-                  className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                 >
                   {DOCUMENT_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
+                    <option key={cat} value={cat} className="bg-[#0B1A30]">
                       {cat}
                     </option>
                   ))}
@@ -808,7 +808,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   value={docTitle}
                   onChange={(e) => setDocTitle(e.target.value)}
                   placeholder="e.g., Audited_Financials_FY2026.pdf"
-                  className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
                   required
                 />
               </div>
@@ -818,7 +818,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   type="date"
                   value={docExpiresAt}
                   onChange={(e) => setDocExpiresAt(e.target.value)}
-                  className="w-full bg-neutral-900 rounded-lg px-3 py-2 text-white font-mono"
+                  className="w-full bg-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none"
                 />
               </div>
               <button
@@ -831,21 +831,21 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
             </form>
           </div>
 
-          <div className="lg:col-span-2 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="lg:col-span-2 p-3.5 space-y-4">
             <div className="flex items-center justify-between">
               
               <span className="text-xs text-zinc-400 font-mono">{selectedAsset.documents.length} document(s)</span>
             </div>
 
             {selectedAsset.documents.length === 0 ? (
-              <div className="p-4 text-center rounded-xl text-xs text-zinc-400 bg-white/[0.03]">
+              <div className="p-4 text-center text-xs text-zinc-400">
                 No documents registered for this asset yet. Use the form on the left to attach ownership, legal, valuation,
                 and offering records.
               </div>
             ) : (
               <div className="space-y-3">
                 {selectedAsset.documents.map((doc) => (
-                  <div key={doc.id} className="p-4 rounded-xl bg-neutral-900/60 space-y-2 text-xs">
+                  <div key={doc.id} className="p-4 space-y-2 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="font-semibold text-white">{doc.title}</span>
@@ -876,24 +876,24 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
       {/* TAB 4: TOKEN DESIGN ENGINE & TECHNICAL ADAPTERS */}
       {subTab === 'design' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="p-3.5 space-y-4">
             
             <p className="text-xs text-zinc-400">Admins govern unit minting, lock-ups, covenants, and transfer rules.</p>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-neutral-900/60">
+              <div className="p-3">
                 <span className="text-zinc-400 block">Unit Name</span>
                 <span className="text-white font-semibold mt-0.5 block">{selectedAsset.token.tokenName}</span>
               </div>
-              <div className="p-3 rounded-lg bg-neutral-900/60">
+              <div className="p-3">
                 <span className="text-zinc-400 block">Instrument Ticker</span>
                 <span className="text-white font-mono font-semibold mt-0.5 block">{selectedAsset.token.tokenSymbol}</span>
               </div>
-              <div className="p-3 rounded-lg bg-neutral-900/60">
+              <div className="p-3">
                 <span className="text-zinc-400 block">Lock-Up Period</span>
                 <span className="text-white font-mono font-semibold mt-0.5 block">{selectedAsset.token.lockupPeriodDays} days</span>
               </div>
-              <div className="p-3 rounded-lg bg-neutral-900/60">
+              <div className="p-3">
                 <span className="text-zinc-400 block">Transfer Model</span>
                 <span className="text-white font-semibold mt-0.5 block">
                   {selectedAsset.passport.transferModelPermitted.replace(/_/g, ' ')}
@@ -909,7 +909,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                     key={stage}
                     onClick={() => void handleTransitionToken(stage)}
                     disabled={loading}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer bg-white/[0.03] ${ selectedAsset.token.lifecycleStage === stage ?'bg-white text-black font-bold' : 'bg-neutral-900 text-zinc-300 hover:text-white'}`}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer ${ selectedAsset.token.lifecycleStage === stage ?'bg-white text-black font-bold' : 'bg-white/10 text-zinc-200 hover:bg-white/15 hover:text-white'}`}
                   >
                     {stage}
                   </button>
@@ -931,7 +931,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   <button
                     key={m.id}
                     onClick={() => void handleTransitionToken(selectedAsset.token.lifecycleStage, m.id)}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer bg-white/[0.03] ${ selectedAsset.passport.transferModelPermitted === m.id ?'bg-emerald-500/15 text-emerald-300' : 'bg-neutral-900 text-zinc-300 hover:text-white'}`}
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer ${ selectedAsset.passport.transferModelPermitted === m.id ?'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-zinc-200 hover:bg-white/15 hover:text-white'}`}
                   >
                     {m.label}
                   </button>
@@ -940,7 +940,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
             </div>
           </div>
 
-          <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+          <div className="p-3.5 space-y-4">
             
             <p className="text-xs text-zinc-400">PII stays off-chain; registry proofs settle across EVM and L2 rails.</p>
             <div className="space-y-2.5">
@@ -949,7 +949,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                 return (
                   <div
                     key={adapter.id}
-                    className={`p-3 rounded-lg text-xs bg-white/[0.03] ${ isSelected ? 'bg-white/5' : 'bg-neutral-900/50'}`}
+                    className={`p-3 rounded-lg text-xs ${ isSelected ? 'bg-white/10' : ''}`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-white">{adapter.name}</span>
@@ -967,7 +967,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
               })}
             </div>
 
-            <div className="p-3 rounded-lg bg-neutral-900/70 space-y-2.5">
+            <div className="p-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-white">Multichain RPC Node Inspection</span>
                 <span className={`font-mono text-[11px] ${rpcStatus?.health?.connected ? 'text-emerald-400' : 'text-zinc-400'}`}>
@@ -984,7 +984,7 @@ export function TokenisationHub({ setActiveTab }: TokenisationHubProps) {
                   value={lookupAddress}
                   onChange={(e) => setLookupAddress(e.target.value)}
                   placeholder="0x... EVM treasury or holder address"
-                  className="flex-1 bg-black/50 rounded-md px-2.5 py-1.5 text-xs text-white font-mono placeholder:text-zinc-500 focus:outline-none"
+                  className="flex-1 bg-white/10 rounded-md px-2.5 py-1.5 text-xs text-white font-mono placeholder:text-zinc-500 focus:outline-none"
                 />
                 <button
                   type="submit"

@@ -5,7 +5,6 @@ import {
   Area,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer,
   PieChart,
@@ -73,24 +72,24 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
   const constituents = indexData?.constituents || [];
 
   return (
-    <div className="space-y-3 bg-black text-white">
+    <div className="space-y-6 text-white">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2">
         <div>
-          <p className="text-xs font-medium text-zinc-400">
+          <p className="text-xs font-medium text-[#8B98AA]">
             Pan-African Flagship Benchmark · 9 RWA Sectors · 8 Priority Markets · DEMO
           </p>
           <div className="flex items-center gap-3 mt-1">
             <Globe className="w-6 h-6 text-emerald-400"/>
             
           </div>
-          <p className="text-sm text-zinc-400 mt-1">
+          <p className="text-sm text-[#8B98AA] mt-1">
             Tracking verified real-world asset and digital capital-market instruments across Africa.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-1 p-1 bg-neutral-900 rounded-lg text-xs">
+          <div className="flex items-center gap-1 text-xs">
             {[
               { id: 'MARKET_CAP_WEIGHTED', label: 'Valuation Weighted' },
               { id: 'EQUAL_WEIGHTED', label: 'Equal Weighted' },
@@ -120,7 +119,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
       </div>
 
       {/* Transparent DEMO Disclaimer */}
-      <div className="p-3.5 rounded-xl bg-amber-500/10 text-xs text-amber-200 flex items-start gap-2.5">
+      <div className="py-1 text-xs text-amber-200/90 flex items-start gap-2.5">
         <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-300"/>
         <span>
           {indexData?.disclaimer ||
@@ -129,11 +128,11 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
       </div>
 
       {/* Main Chart + Sector Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <div className="lg:col-span-2 bg-neutral-950 rounded-lg p-3.5 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 py-2 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             
-            <div className="flex gap-4 text-xs font-mono tabular-nums text-zinc-300">
+            <div className="flex gap-4 text-xs font-mono tabular-nums text-slate-300">
               <span>1D: {indexData?.dailyChangePct ?? '+0.42%'}</span>
               <span>1W: {indexData?.weeklyChangePct ?? '+1.85%'}</span>
               <span>1M: {indexData?.monthlyChangePct ?? '+3.90%'}</span>
@@ -148,12 +147,11 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
                     <stop offset="95%"stopColor="#10b981"stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="name" stroke="#9ca3af" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#9ca3af" fontSize={12} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
+                <XAxis dataKey="name" stroke="#8B98AA" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="#8B98AA" fontSize={12} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor:'#0a0a0a',
+                    backgroundColor:'#071426',
                     border:'none',
                     borderRadius: '10px',
                   }}
@@ -164,7 +162,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
           </div>
         </div>
 
-        <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+        <div className="py-2 space-y-4">
           
           <div className="h-44 relative">
             <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
@@ -199,7 +197,7 @@ export function Index({ setActiveTab }: { setActiveTab: (tab: string) => void })
       </div>
 
       {/* Constituents Table */}
-      <div className="bg-neutral-950 rounded-lg p-3.5 space-y-4">
+      <div className="py-2 space-y-4">
         <div className="flex items-center justify-between">
           
           <button

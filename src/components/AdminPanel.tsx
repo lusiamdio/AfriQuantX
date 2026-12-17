@@ -4,12 +4,12 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { 
   LayoutDashboard, Users, Wallet, TrendingUp, Image as ImageIcon, 
   ShieldAlert, Bell, Settings, Search, Sparkles, LogOut, 
-  ChevronRight, ArrowUpRight, ArrowDownRight, Activity,
+  ChevronRight, ChevronDown, ArrowUpRight, ArrowDownRight, Activity,
   AlertTriangle, CheckCircle2, MoreVertical, Filter, Download,
-  Plus, Eye, Ban, FileText, RefreshCw, AlertCircle, BrainCircuit
+  Plus, Eye, Ban, FileText, RefreshCw, AlertCircle, BrainCircuit, Briefcase
 } from 'lucide-react';
 import { 
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
   BarChart, Bar, Cell
 } from 'recharts';
 import { cn } from '../lib/utils';
@@ -24,24 +24,63 @@ import {
   OFFICIAL_EXCHANGE_ANNOUNCEMENTS,
 } from '../lib/exchangeData';
 
+const adminNavGroups = [
+  {
+    id: 'participants',
+    label: 'Participants & Issuers',
+    icon: Users,
+    items: [
+      { id: 'users', label: 'User Management', icon: Users },
+      { id: 'investments', label: 'Issuer Management', icon: TrendingUp },
+      { id: 'brokers', label: 'Broker Management', icon: Briefcase },
+    ],
+  },
+  {
+    id: 'exchange-content',
+    label: 'Exchange & Content',
+    icon: Activity,
+    items: [
+      { id: 'listings', label: 'Listing Management', icon: FileText },
+      { id: 'market-ops', label: 'Market Operations', icon: Activity },
+      { id: 'disclosures', label: 'Disclosure Mgmt', icon: Bell },
+      { id: 'nft', label: 'NFT & Crypto', icon: ImageIcon },
+      { id: 'content', label: 'Content Mgmt', icon: FileText },
+    ],
+  },
+  {
+    id: 'compliance-intel',
+    label: 'Compliance & Intelligence',
+    icon: ShieldAlert,
+    items: [
+      { id: 'compliance', label: 'Compliance & AML', icon: ShieldAlert },
+      { id: 'audit', label: 'Audit Management', icon: Eye },
+      { id: 'ai-insights', label: 'AI Insights', icon: Sparkles },
+    ],
+  },
+  {
+    id: 'treasury-reporting',
+    label: 'Treasury & Reporting',
+    icon: Wallet,
+    items: [
+      { id: 'wallets', label: 'Wallets & Tx', icon: Wallet },
+      { id: 'fees', label: 'Fees & Billing', icon: Wallet },
+      { id: 'reporting', label: 'Reporting', icon: Download },
+    ],
+  },
+  {
+    id: 'system-alerts',
+    label: 'System & Alerts',
+    icon: Settings,
+    items: [
+      { id: 'notifications', label: 'Notifications', icon: Bell },
+      { id: 'settings', label: 'Settings', icon: Settings },
+    ],
+  },
+];
+
 const adminNavItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'users', label: 'User Management', icon: Users },
-  { id: 'investments', label: 'Issuer Management', icon: TrendingUp },
-  { id: 'brokers', label: 'Broker Management', icon: ShieldAlert },
-  { id: 'listings', label: 'Listing Management', icon: FileText },
-  { id: 'market-ops', label: 'Market Operations', icon: Activity },
-  { id: 'disclosures', label: 'Disclosure Mgmt', icon: Bell },
-  { id: 'compliance', label: 'Compliance & AML', icon: ShieldAlert },
-  { id: 'fees', label: 'Fees & Billing', icon: Wallet },
-  { id: 'wallets', label: 'Wallets & Tx', icon: Wallet },
-  { id: 'nft', label: 'NFT & Crypto', icon: ImageIcon },
-  { id: 'content', label: 'Content Mgmt', icon: FileText },
-  { id: 'reporting', label: 'Reporting', icon: Download },
-  { id: 'audit', label: 'Audit Management', icon: Eye },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
-  { id: 'settings', label: 'Settings', icon: Settings },
-  { id: 'ai-insights', label: 'AI Insights', icon: Sparkles },
+  ...adminNavGroups.flatMap((group) => group.items),
 ];
 
 const performanceData = [
@@ -118,7 +157,7 @@ const mockAuditLogs = [
 ];
 
 const KpiCard = ({ title, value, delta, sparklineData }: any) => (
-  <div className="bg-[#121826] rounded-lg p-3 flex flex-col justify-between relative overflow-hidden group">
+  <div className="p-3 flex flex-col justify-between relative overflow-hidden group">
     <div className="flex justify-between items-start mb-4">
       <div className="text-sm text-zinc-400 font-medium">{title}</div>
       <div className={cn("text-sm font-semibold flex items-center gap-1", delta > 0 ?"text-emerald-400" : "text-rose-400")}>
@@ -146,6 +185,25 @@ const KpiCard = ({ title, value, delta, sparklineData }: any) => (
 
 export function AdminPanel({ onExit }: AdminPanelProps) {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [openAdminGroups, setOpenAdminGroups] = useState<Record<string, boolean>>({
+    participants: true,
+    'exchange-content': false,
+    'compliance-intel': false,
+    'treasury-reporting': false,
+    'system-alerts': false,
+  });
+
+  useEffect(() => {
+    const parentGroup = adminNavGroups.find((g) => g.items.some((item) => item.id === activeTab));
+    if (parentGroup) {
+      setOpenAdminGroups((prev) => (prev[parentGroup.id] ? prev : { ...prev, [parentGroup.id]: true }));
+    }
+  }, [activeTab]);
+
+  const toggleAdminGroup = (groupId: string) => {
+    setOpenAdminGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  };
+
   const [searchQuery, setSearchQuery] = useState('');
   const [liveUsers, setLiveUsers] = useState<any[]>([]);
   const [adminNotice, setAdminNotice] = useState<string | null>(null);
@@ -423,17 +481,17 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             {/* Charts & AI Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-              <div className="lg:col-span-8 bg-[#121826] rounded-lg p-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div className="lg:col-span-8 py-3">
                 <div className="flex justify-between items-center mb-3">
                   <h3 className="text-lg font-semibold text-white">Platform Performance</h3>
-                  <div className="flex bg-black/40 rounded-lg p-1">
+                  <div className="flex gap-1 p-1">
                     {(['1D', '1W', '1M', '1Y'] as const).map(t => (
                       <button
                         type="button"
                         key={t}
                         onClick={() => setPerfRange(t)}
-                        className={cn("px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer", t === perfRange ?"bg-white/10 text-white" : "text-zinc-500 hover:text-zinc-300")}
+                        className={cn("px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer", t === perfRange ?"bg-white/10 text-white" : "text-zinc-400 hover:text-white")}
                       >
                         {t}
                       </button>
@@ -449,11 +507,10 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                           <stop offset="95%" stopColor="#3B82F6" stopOpacity={0}/>
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
                       <XAxis dataKey="time" stroke="#9CA3AF" fontSize={12} tickLine={false} axisLine={false} />
                       <YAxis stroke="#9CA3AF" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${Math.round(value/1000)}k`} />
                       <Tooltip 
-                        contentStyle={{ backgroundColor: '#121826', borderColor: 'transparent', borderRadius: '12px' }}
+                        contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '12px' }}
                         itemStyle={{ color:'#E5E7EB'}}
                       />
                       <Area type="monotone" dataKey="gmv" stroke="#3B82F6" strokeWidth={3} fillOpacity={1} fill="url(#colorGmv)" />
@@ -462,13 +519,13 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 bg-[#121826] rounded-lg p-3.5 flex flex-col">
+              <div className="lg:col-span-4 py-3 flex flex-col">
                 <div className="flex items-center gap-2 mb-3">
                   <Sparkles className="w-5 h-5 text-purple-400"/>
                   <h3 className="text-lg font-semibold text-white">AI Insights</h3>
                 </div>
                 <div className="space-y-4 flex-1">
-                  <div className="p-4 rounded-xl bg-rose-500/10">
+                  <div className="py-2">
                     <div className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5"/>
                       <div>
@@ -484,7 +541,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                       </div>
                     </div>
                   </div>
-                  <div className="p-4 rounded-xl bg-emerald-500/10">
+                  <div className="py-2">
                     <div className="flex items-start gap-3">
                       <Activity className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"/>
                       <div>
@@ -498,10 +555,10 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             {/* Heatmap & Transactions Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Heatmap */}
-              <div className="lg:col-span-6 bg-[#121826] rounded-lg overflow-hidden flex flex-col">
-                <div className="p-3.5 flex justify-between items-center bg-white/[0.03]">
+              <div className="lg:col-span-6 overflow-hidden flex flex-col">
+                <div className="py-3 flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-white">Activity Heatmap</h3>
                   <div className="flex gap-2">
                     <button
@@ -540,7 +597,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                               className="aspect-square rounded-sm transition-all hover:scale-110 hover:z-10 cursor-pointer relative group"
                               style={{ backgroundColor: heatmapMode ==='Trades'?`rgba(59, 130, 246, ${bgOpacity})`:`rgba(16, 185, 129, ${bgOpacity})`}}
                             >
-                              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-20">
+                              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-1 bg-[#0B1A30] shadow-lg text-white text-[10px] rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-20">
                                 {Math.floor(intensity * (heatmapMode === 'Trades' ? 1000 : 2400))} {heatmapMode.toLowerCase()}
                               </div>
                             </div>
@@ -558,15 +615,15 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               </div>
 
               {/* Transactions Table */}
-              <div className="lg:col-span-6 bg-[#121826] rounded-lg overflow-hidden flex flex-col">
-                <div className="p-3.5 flex justify-between items-center bg-white/[0.03]">
+              <div className="lg:col-span-6 overflow-hidden flex flex-col">
+                <div className="py-3 flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-white">Recent Transactions</h3>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => setDashFlaggedOnly(prev => !prev)}
                       title={dashFlaggedOnly ? 'Show All Transactions' : 'Filter Pending & Flagged Only'}
-                      className={cn("p-2 rounded-lg transition-colors cursor-pointer bg-white/[0.03]", dashFlaggedOnly ?"bg-amber-500/20 text-amber-300" : "bg-white/5 text-zinc-400 hover:text-white")}
+                      className={cn("p-2 rounded-lg transition-colors cursor-pointer", dashFlaggedOnly ? "bg-amber-500/20 text-amber-300" : "text-zinc-400 hover:text-white")}
                     >
                       <Filter className="w-4 h-4"/>
                     </button>
@@ -574,7 +631,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                       type="button"
                       onClick={() => downloadCsv('aqx_recent_transactions.csv', ['ID','Time','User','Asset','Amount','Status','Risk'], txList.map(t => [t.id, t.time, t.user, t.asset, t.amount, t.status, t.risk]))}
                       title="Download Transactions CSV"
-                      className="p-2 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                      className="p-2 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
                     >
                       <Download className="w-4 h-4"/>
                     </button>
@@ -583,7 +640,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 <div className="overflow-x-auto flex-1">
                   <table className="w-full text-left">
                     <thead>
-                      <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                      <tr className="text-xs uppercase tracking-wider text-zinc-400">
                         <th className="px-2.5 py-1.5 font-medium">User</th>
                         <th className="px-2.5 py-1.5 font-medium">Asset</th>
                         <th className="px-2.5 py-1.5 font-medium">Amount</th>
@@ -637,8 +694,8 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -646,14 +703,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={userSearch}
                     onChange={(e) => { setUserSearch(e.target.value); setUserPage(1); }}
                     placeholder="Search users by name, email, or ID..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={userRoleFilter}
                     onChange={(e) => { setUserRoleFilter(e.target.value); setUserPage(1); }}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Roles</option>
                     <option>Investor</option>
@@ -663,7 +720,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   <select
                     value={userKycFilter}
                     onChange={(e) => { setUserKycFilter(e.target.value); setUserPage(1); }}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All KYC Status</option>
                     <option>Verified</option>
@@ -684,7 +741,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">User</th>
                       <th className="px-3 py-1.5 font-medium">Role</th>
                       <th className="px-3 py-1.5 font-medium">KYC Status</th>
@@ -711,7 +768,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         <td className="px-3 py-1.5 text-xs text-zinc-300">{user.role}</td>
                         <td className="px-3 py-1.5">
                           <span className={cn(
-                            "px-2.5 py-1 text-xs font-medium rounded-full bg-white/[0.03]",
+                            "px-2.5 py-1 text-xs font-medium rounded-full",
                             user.kyc === 'Verified' ? "bg-emerald-500/10 text-emerald-400" :
                             user.kyc === 'Pending' ? "bg-amber-500/10 text-amber-400" :
                             "bg-rose-500/10 text-rose-400"
@@ -761,7 +818,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 </table>
               </div>
               
-              <div className="p-4 flex items-center justify-between text-sm text-zinc-500 bg-white/[0.03]">
+              <div className="py-3 flex items-center justify-between text-sm text-zinc-400">
                 <div>Showing {combinedUsers.length} filtered users (Page {userPage})</div>
                 <div className="flex gap-1">
                   <button type="button" disabled={userPage <= 1} onClick={() => setUserPage(p => Math.max(1, p - 1))} className="px-3 py-1 rounded hover:bg-white/5 disabled:opacity-50 cursor-pointer">Prev</button>
@@ -792,22 +849,22 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
 
             {/* Liquidity Overview */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Platform Liquidity</div>
                 <div className="text-sm font-semibold text-white">$145,240,500.00</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">24h Deposit Volume</div>
                 <div className="text-sm font-semibold text-emerald-400">+$2,450,000.00</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">24h Withdrawal Volume</div>
                 <div className="text-sm font-semibold text-rose-400">-$845,200.00</div>
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -815,14 +872,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={txSearch}
                     onChange={(e) => { setTxSearch(e.target.value); setTxPage(1); }}
                     placeholder="Search transactions by ID, user, or asset..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={txTypeFilter}
                     onChange={(e) => { setTxTypeFilter(e.target.value); setTxPage(1); }}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Types</option>
                     <option>Deposit</option>
@@ -832,7 +889,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   <select
                     value={txStatusFilter}
                     onChange={(e) => { setTxStatusFilter(e.target.value); setTxPage(1); }}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Statuses</option>
                     <option>Completed</option>
@@ -853,7 +910,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">Transaction ID</th>
                       <th className="px-3 py-1.5 font-medium">User</th>
                       <th className="px-3 py-1.5 font-medium">Asset</th>
@@ -937,7 +994,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 </table>
               </div>
               
-              <div className="p-4 flex items-center justify-between text-sm text-zinc-500 bg-white/[0.03]">
+              <div className="py-3 flex items-center justify-between text-sm text-zinc-400">
                 <div>Showing {filteredTransactions.length} transactions (Page {txPage})</div>
                 <div className="flex gap-1">
                   <button type="button" disabled={txPage <= 1} onClick={() => setTxPage(p => Math.max(1, p - 1))} className="px-3 py-1 rounded hover:bg-white/5 disabled:opacity-50 cursor-pointer">Prev</button>
@@ -967,26 +1024,26 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Pending KYC</div>
                 <div className="text-sm font-semibold text-amber-400">{complianceList.filter(c => c.status ==='Pending').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Flagged for AML</div>
                 <div className="text-sm font-semibold text-rose-400">{complianceList.filter(c => c.status ==='Rejected'|| c.status ==='Flagged').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Approved (24h)</div>
                 <div className="text-sm font-semibold text-emerald-400">{complianceList.filter(c => c.status ==='Approved').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Auto-Approval Rate</div>
                 <div className="text-sm font-semibold text-white">84.2%</div>
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -994,14 +1051,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={compSearch}
                     onChange={(e) => { setCompSearch(e.target.value); setCompPage(1); }}
                     placeholder="Search applications..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={compStatusFilter}
                     onChange={(e) => { setCompStatusFilter(e.target.value); setCompPage(1); }}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Statuses</option>
                     <option>Approved</option>
@@ -1022,7 +1079,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">App ID</th>
                       <th className="px-3 py-1.5 font-medium">User</th>
                       <th className="px-3 py-1.5 font-medium">Document Type</th>
@@ -1102,7 +1159,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 </table>
               </div>
               
-              <div className="p-4 flex items-center justify-between text-sm text-zinc-500 bg-white/[0.03]">
+              <div className="py-3 flex items-center justify-between text-sm text-zinc-400">
                 <div>Showing {filteredCompliance.length} applications (Page {compPage})</div>
                 <div className="flex gap-1">
                   <button type="button" disabled={compPage <= 1} onClick={() => setCompPage(p => Math.max(1, p - 1))} className="px-3 py-1 rounded hover:bg-white/5 disabled:opacity-50 cursor-pointer">Prev</button>
@@ -1128,22 +1185,22 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Trading Volume (24h)</div>
                 <div className="text-sm font-semibold text-white">$12,450,000.00</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Active Offerings</div>
                 <div className="text-sm font-semibold text-white">{investmentsList.filter(i => i.status ==='Active').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Pending Approvals</div>
                 <div className="text-sm font-semibold text-amber-400">{investmentsList.filter(i => i.status ==='Pending').length}</div>
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -1151,14 +1208,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={invSearch}
                     onChange={(e) => setInvSearch(e.target.value)}
                     placeholder="Search assets..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={invTypeFilter}
                     onChange={(e) => setInvTypeFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Types</option>
                     <option>Equity</option>
@@ -1168,7 +1225,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   <select
                     value={invStatusFilter}
                     onChange={(e) => setInvStatusFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Statuses</option>
                     <option>Active</option>
@@ -1189,7 +1246,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">Asset Name</th>
                       <th className="px-3 py-1.5 font-medium">Type</th>
                       <th className="px-3 py-1.5 font-medium">Total Raised</th>
@@ -1284,22 +1341,22 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Tokenized Assets</div>
                 <div className="text-sm font-semibold text-white">{nftList.length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Crypto Liquidity</div>
                 <div className="text-sm font-semibold text-white">$45,200,000.00</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">24h NFT Volume</div>
                 <div className="text-sm font-semibold text-emerald-400">+$124,500.00</div>
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -1307,14 +1364,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={nftSearch}
                     onChange={(e) => setNftSearch(e.target.value)}
                     placeholder="Search assets..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={nftTypeFilter}
                     onChange={(e) => setNftTypeFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Types</option>
                     <option>Real Estate</option>
@@ -1325,7 +1382,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   <select
                     value={nftStatusFilter}
                     onChange={(e) => setNftStatusFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Statuses</option>
                     <option>Listed</option>
@@ -1345,7 +1402,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">Asset Name</th>
                       <th className="px-3 py-1.5 font-medium">Collection</th>
                       <th className="px-3 py-1.5 font-medium">Owner</th>
@@ -1425,22 +1482,22 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Total Published Content</div>
                 <div className="text-sm font-semibold text-white">{contentList.filter(c => c.status ==='Published').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Active Announcements</div>
                 <div className="text-sm font-semibold text-white">{contentList.filter(c => c.type ==='Announcement').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="text-sm text-zinc-400 font-medium mb-1">Push Notifications Sent (30d)</div>
                 <div className="text-sm font-semibold text-white">14</div>
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -1448,14 +1505,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={contentSearch}
                     onChange={(e) => setContentSearch(e.target.value)}
                     placeholder="Search content..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={contentTypeFilter}
                     onChange={(e) => setContentTypeFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Types</option>
                     <option>Announcement</option>
@@ -1466,7 +1523,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   <select
                     value={contentStatusFilter}
                     onChange={(e) => setContentStatusFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Statuses</option>
                     <option>Published</option>
@@ -1486,7 +1543,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">Title</th>
                       <th className="px-3 py-1.5 font-medium">Type</th>
                       <th className="px-3 py-1.5 font-medium">Author</th>
@@ -1507,7 +1564,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         <td className="px-3 py-1.5 text-xs text-zinc-400">{item.date}</td>
                         <td className="px-3 py-1.5">
                           <span className={cn(
-                            "px-2.5 py-1 text-xs font-medium rounded-full bg-white/[0.03]",
+                            "px-2.5 py-1 text-xs font-medium rounded-full",
                             item.status ==='Published'?"bg-emerald-500/10 text-emerald-400":
                             "bg-zinc-500/10 text-zinc-400"
                           )}>
@@ -1554,16 +1611,16 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
           <div className="flex flex-col h-full space-y-3">
             
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Platform Configuration */}
-              <div className="bg-[#121826] rounded-lg p-3.5 flex flex-col space-y-3">
+              <div className="py-3 flex flex-col space-y-3">
                 <h3 className="text-lg font-semibold text-white">Platform Configuration</h3>
                 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-sm font-medium text-white">Trading Engine</div>
-                      <div className="text-xs text-zinc-500">Enable or disable all trading activities</div>
+                      <div className="text-xs text-zinc-400">Enable or disable all trading activities</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1572,14 +1629,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         checked={settingsState.tradingEngine}
                         onChange={(e) => setSettingsState(s => ({ ...s, tradingEngine: e.target.checked }))}
                       />
-                      
+                      <span className="w-10 h-5 rounded-full bg-white/15 peer-checked:bg-blue-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" />
                     </label>
                   </div>
                   
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-sm font-medium text-white">New User Registration</div>
-                      <div className="text-xs text-zinc-500">Allow new users to sign up</div>
+                      <div className="text-xs text-zinc-400">Allow new users to sign up</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1588,14 +1645,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         checked={settingsState.newUserRegistration}
                         onChange={(e) => setSettingsState(s => ({ ...s, newUserRegistration: e.target.checked }))}
                       />
-                      
+                      <span className="w-10 h-5 rounded-full bg-white/15 peer-checked:bg-blue-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" />
                     </label>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-sm font-medium text-white">Maintenance Mode</div>
-                      <div className="text-xs text-zinc-500">Display maintenance page to all users</div>
+                      <div className="text-xs text-zinc-400">Display maintenance page to all users</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1604,7 +1661,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         checked={settingsState.maintenanceMode}
                         onChange={(e) => setSettingsState(s => ({ ...s, maintenanceMode: e.target.checked }))}
                       />
-                      
+                      <span className="w-10 h-5 rounded-full bg-white/15 peer-checked:bg-blue-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" />
                     </label>
                   </div>
                 </div>
@@ -1619,20 +1676,20 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                           type="text"
                           value={settingsState.tradingFee}
                           onChange={(e) => setSettingsState(s => ({ ...s, tradingFee: e.target.value }))}
-                          className="w-20 bg-black/20 rounded-lg px-3 py-1.5 text-sm text-white text-right focus:outline-none"
+                          className="w-20 bg-white/10 rounded-lg px-3 py-1.5 text-sm text-white text-right focus:outline-none"
                         />
-                        <span className="text-sm text-zinc-500">%</span>
+                        <span className="text-sm text-zinc-400">%</span>
                       </div>
                     </div>
                     <div className="flex items-center justify-between gap-4">
                       <span className="text-sm text-zinc-400">Fiat Withdrawal Fee</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-zinc-500">$</span>
+                        <span className="text-sm text-zinc-400">$</span>
                         <input
                           type="text"
                           value={settingsState.withdrawalFee}
                           onChange={(e) => setSettingsState(s => ({ ...s, withdrawalFee: e.target.value }))}
-                          className="w-20 bg-black/20 rounded-lg px-3 py-1.5 text-sm text-white text-right focus:outline-none"
+                          className="w-20 bg-white/10 rounded-lg px-3 py-1.5 text-sm text-white text-right focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1642,7 +1699,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                         setAuditLogsList(prev => [{ id:`LOG-${Date.now().toString().slice(-3)}`, action:'Platform Config Updated', admin:'superadmin@nxg.com', target:`Fee ${settingsState.tradingFee}% / $${settingsState.withdrawalFee}`, time:'Just now', ip:'192.168.1.1'}, ...prev]);
                         notifyAdmin('Saved platform configuration and fee structure.');
                       }}
-                      className="w-full py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm font-medium transition-colors mt-2 cursor-pointer"
+                      className="w-full py-2 bg-white/10 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors mt-2 cursor-pointer"
                     >
                       Save Configuration
                     </button>
@@ -1651,14 +1708,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               </div>
 
               {/* Audit Logs */}
-              <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col">
-                <div className="p-3.5 flex justify-between items-center bg-white/[0.03]">
+              <div className="overflow-hidden flex flex-col">
+                <div className="py-3 flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-white">Admin Audit Logs</h3>
                   <button
                     type="button"
                     onClick={() => downloadCsv('aqx_admin_audit_logs.csv', ['ID', 'Action', 'Admin', 'Target', 'Time', 'IP'], auditLogsList.map(l => [l.id, l.action, l.admin, l.target, l.time, l.ip]))}
                     title="Download Admin Audit Logs"
-                    className="p-2 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-2 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4"/>
                   </button>
@@ -1666,7 +1723,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 <div className="overflow-x-auto flex-1">
                   <table className="w-full text-left">
                     <thead>
-                      <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                      <tr className="text-xs uppercase tracking-wider text-zinc-400">
                         <th className="px-3 py-1.5 font-medium">Admin</th>
                         <th className="px-3 py-1.5 font-medium">Action</th>
                         <th className="px-3 py-1.5 font-medium">Target</th>
@@ -1710,21 +1767,21 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="flex items-center gap-2 mb-1">
                   <AlertTriangle className="w-4 h-4 text-rose-400"/>
                   <div className="text-sm text-zinc-400 font-medium">Critical Alerts</div>
                 </div>
                 <div className="text-sm font-semibold text-white">{aiInsightsList.filter(i => i.impact ==='Critical').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="flex items-center gap-2 mb-1">
                   <AlertCircle className="w-4 h-4 text-amber-400"/>
                   <div className="text-sm text-zinc-400 font-medium">Active Warnings</div>
                 </div>
                 <div className="text-sm font-semibold text-white">{aiInsightsList.filter(i => i.type ==='Warning').length}</div>
               </div>
-              <div className="bg-[#121826] rounded-lg p-3">
+              <div className="p-3">
                 <div className="flex items-center gap-2 mb-1">
                   <BrainCircuit className="w-4 h-4 text-blue-400"/>
                   <div className="text-sm text-zinc-400 font-medium">New Insights</div>
@@ -1733,8 +1790,8 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               </div>
             </div>
 
-            <div className="bg-[#121826] rounded-lg overflow-hidden flex flex-col flex-1">
-              <div className="p-4 flex items-center justify-between gap-4 bg-white/[0.03]">
+            <div className="overflow-hidden flex flex-col flex-1">
+              <div className="py-3 flex items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"/>
                   <input 
@@ -1742,14 +1799,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     value={aiSearch}
                     onChange={(e) => setAiSearch(e.target.value)}
                     placeholder="Search insights..." 
-                    className="w-full bg-black/20 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors"
+                    className="w-full bg-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={aiTypeFilter}
                     onChange={(e) => setAiTypeFilter(e.target.value)}
-                    className="bg-black/20 rounded-lg px-3 py-2 text-sm text-zinc-300 focus:outline-none appearance-none"
+                    className="bg-white/10 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none appearance-none"
                   >
                     <option>All Types</option>
                     <option>Alert</option>
@@ -1760,7 +1817,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     type="button"
                     onClick={() => { setAiSearch(''); setAiTypeFilter('All Types'); notifyAdmin('Reset AI insight filters.'); }}
                     title="Reset Filters"
-                    className="p-2 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-2 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   >
                     <Filter className="w-4 h-4"/>
                   </button>
@@ -1770,7 +1827,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-black/20 text-xs uppercase tracking-wider text-zinc-500">
+                    <tr className="text-xs uppercase tracking-wider text-zinc-400">
                       <th className="px-3 py-1.5 font-medium">Type</th>
                       <th className="px-3 py-1.5 font-medium">Insight / Alert</th>
                       <th className="px-3 py-1.5 font-medium">Impact</th>
@@ -1778,15 +1835,15 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                       <th className="px-3 py-1.5 font-medium text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="">
+                  <tbody>
                     {filteredAiInsights.map((insight) => (
                       <tr key={insight.id} className="hover:bg-white/[0.02] transition-colors group">
                         <td className="px-3 py-1.5">
                           <span className={cn(
-                            "px-2.5 py-1 text-xs font-medium rounded-full flex items-center gap-1.5 w-fit bg-white/[0.03]",
-                            insight.type === 'Alert' ? "bg-rose-500/10 text-rose-400" :
-                            insight.type === 'Warning' ? "bg-amber-500/10 text-amber-400" :
-                            "bg-blue-500/10 text-blue-400"
+                            "px-2.5 py-1 text-xs font-medium rounded-full flex items-center gap-1.5 w-fit",
+                            insight.type === 'Alert' ? "text-rose-400" :
+                            insight.type === 'Warning' ? "text-amber-400" :
+                            "text-blue-400"
                           )}>
                             {insight.type ==='Alert'&& <AlertTriangle className="w-3 h-3"/>}
                             {insight.type ==='Warning'&& <AlertCircle className="w-3 h-3"/>}
@@ -1813,7 +1870,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                           <button
                             type="button"
                             onClick={() => setInspectItem({ title: insight.title, fields: insight })}
-                            className="px-3 py-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-xs font-medium transition-colors opacity-0 group-hover:opacity-100 cursor-pointer"
+                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg text-xs font-medium transition-colors opacity-0 group-hover:opacity-100 cursor-pointer"
                           >
                             View Details
                           </button>
@@ -1828,20 +1885,20 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         );
       case 'brokers':
         return (
-          <div className="bg-[#121826] rounded-lg p-4 space-y-4">
+          <div className="py-3 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-white">Broker & Trading Member Administration</h3>
               <button
                 type="button"
                 onClick={() => downloadCsv('aqx_brokers.csv', ['Code', 'Firm', 'License', 'Status'], INITIAL_BROKERS.map((b) => [b.firmCode, b.name, b.licenseNumber, brokerStatuses[b.id]]))}
-                className="px-3 py-1.5 rounded-lg bg-white/5 text-xs text-zinc-200 hover:bg-white/10"
+                className="px-3 py-1.5 rounded-lg text-xs text-zinc-200 hover:bg-white/10"
               >
                 Export Broker Registry
               </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-zinc-400 uppercase border-b border-white/10">
+                <thead className="text-zinc-400 uppercase">
                   <tr>
                     <th className="py-2 pr-3">Firm</th>
                     <th className="py-2 px-3">License</th>
@@ -1850,7 +1907,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     <th className="py-2 pl-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody>
                   {INITIAL_BROKERS.map((b) => {
                     const status = brokerStatuses[b.id] || b.status;
                     return (
@@ -1882,11 +1939,11 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         );
       case 'listings':
         return (
-          <div className="bg-[#121826] rounded-lg p-4 space-y-4">
+          <div className="py-3 space-y-4">
             <h3 className="text-base font-bold text-white">Listing Management (6 Segments)</h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-zinc-400 uppercase border-b border-white/10">
+                <thead className="text-zinc-400 uppercase">
                   <tr>
                     <th className="py-2 pr-3">Ticker</th>
                     <th className="py-2 px-3">Issuer</th>
@@ -1895,7 +1952,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     <th className="py-2 pl-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody>
                   {LISTED_SECURITIES.map((sec) => {
                     const st = securityStatuses[sec.id] || sec.status;
                     return (
@@ -1927,7 +1984,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         );
       case 'market-ops':
         return (
-          <div className="bg-[#121826] rounded-lg p-5 space-y-4">
+          <div className="py-3 space-y-4">
             <h3 className="text-base font-bold text-white">Exchange Market Operations & Session Control</h3>
             <div className="flex flex-wrap gap-2">
               {(['PRE-MARKET', 'OPEN', 'HALTED'] as const).map((mode) => (
@@ -1940,7 +1997,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                   }}
                   className={cn(
                     'px-4 py-2 rounded-lg text-xs font-bold cursor-pointer',
-                    exchangeMarketState === mode ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-zinc-300 hover:bg-white/10'
+                    exchangeMarketState === mode ? 'bg-emerald-500 text-slate-950' : 'text-zinc-300 hover:bg-white/10'
                   )}
                 >
                   Session: {mode}
@@ -1948,19 +2005,19 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               ))}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2">
-              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Continuous Trading</div><div className="font-mono font-bold text-white mt-1">08:00 – 17:00 CAT</div></div>
-              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Settlement Cycle</div><div className="font-mono font-bold text-emerald-400 mt-1">T+0 Instant / T+2 CSD</div></div>
-              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Circuit Breaker</div><div className="font-mono font-bold text-white mt-1">+/- 10% Intraday Collar</div></div>
+              <div className="py-2"><div className="text-zinc-400">Continuous Trading</div><div className="font-mono font-bold text-white mt-1">08:00 – 17:00 CAT</div></div>
+              <div className="py-2"><div className="text-zinc-400">Settlement Cycle</div><div className="font-mono font-bold text-emerald-400 mt-1">T+0 Instant / T+2 CSD</div></div>
+              <div className="py-2"><div className="text-zinc-400">Circuit Breaker</div><div className="font-mono font-bold text-white mt-1">+/- 10% Intraday Collar</div></div>
             </div>
           </div>
         );
       case 'disclosures':
         return (
-          <div className="bg-[#121826] rounded-lg p-4 space-y-3">
+          <div className="py-3 space-y-3">
             <h3 className="text-base font-bold text-white">Issuer Disclosure & SENS Filing Review</h3>
             <div className="space-y-2 text-xs">
               {disclosuresQueue.map((d) => (
-                <div key={d.id} className="rounded-lg bg-black/30 p-3 flex items-center justify-between gap-3">
+                <div key={d.id} className="py-2.5 flex items-center justify-between gap-3">
                   <div>
                     <div className="font-mono text-amber-400">{d.category} · {d.date}</div>
                     <div className="font-semibold text-white mt-0.5">{d.title}</div>
@@ -1982,18 +2039,18 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         );
       case 'fees':
         return (
-          <div className="bg-[#121826] rounded-lg p-5 space-y-4 text-xs">
+          <div className="py-3 space-y-4 text-xs">
             <h3 className="text-base font-bold text-white">Exchange Fees, Listing Charges & Broker Billing</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Monthly Listing & Trading Fees</div><div className="font-mono text-lg font-bold text-white mt-1">$1,428,900</div></div>
-              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Equities Trade Fee</div><div className="font-mono text-lg font-bold text-emerald-400 mt-1">{settingsState.tradingFee}%</div></div>
-              <div className="rounded-lg bg-black/30 p-3.5"><div className="text-zinc-400">Main Board Initial Fee</div><div className="font-mono text-lg font-bold text-white mt-1">$45,000</div></div>
+              <div className="py-2"><div className="text-zinc-400">Monthly Listing & Trading Fees</div><div className="font-mono text-lg font-bold text-white mt-1">$1,428,900</div></div>
+              <div className="py-2"><div className="text-zinc-400">Equities Trade Fee</div><div className="font-mono text-lg font-bold text-emerald-400 mt-1">{settingsState.tradingFee}%</div></div>
+              <div className="py-2"><div className="text-zinc-400">Main Board Initial Fee</div><div className="font-mono text-lg font-bold text-white mt-1">$45,000</div></div>
             </div>
           </div>
         );
       case 'reporting':
         return (
-          <div className="bg-[#121826] rounded-lg p-5 space-y-4 text-xs">
+          <div className="py-3 space-y-4 text-xs">
             <h3 className="text-base font-bold text-white">Regulatory, Clearing & Market Statistics Reporting</h3>
             <div className="flex flex-wrap gap-3">
               <button
@@ -2015,7 +2072,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         );
       case 'audit':
         return (
-          <div className="bg-[#121826] rounded-lg p-4 space-y-3">
+          <div className="py-3 space-y-3">
             <div className="flex justify-between items-center">
               <h3 className="text-base font-bold text-white">Immutable Exchange Audit Management</h3>
               <button
@@ -2028,10 +2085,10 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-zinc-400 uppercase border-b border-white/10">
+                <thead className="text-zinc-400 uppercase">
                   <tr><th className="py-2">Admin</th><th className="py-2">Action</th><th className="py-2">Target</th><th className="py-2">Time</th></tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody>
                   {auditLogsList.map((log) => (
                     <tr key={log.id}><td className="py-2 text-zinc-300">{log.admin}</td><td className="py-2 font-semibold text-white">{log.action}</td><td className="py-2 text-zinc-400">{log.target}</td><td className="py-2 text-zinc-500">{log.time}</td></tr>
                   ))}
@@ -2042,14 +2099,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         );
       case 'notifications':
         return (
-          <div className="bg-[#121826] rounded-lg p-5 space-y-4 text-xs">
+          <div className="py-3 space-y-4 text-xs">
             <h3 className="text-base font-bold text-white">Exchange-Wide Notification & Bulletin Dispatch</h3>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={broadcastSubject}
                 onChange={(e) => setBroadcastSubject(e.target.value)}
-                className="flex-1 bg-black/30 rounded-lg px-3 py-2 text-white"
+                className="flex-1 bg-white/10 rounded-lg px-3 py-2 text-white focus:outline-none"
               />
               <button
                 type="button"
@@ -2064,7 +2121,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             </div>
             <div className="space-y-2">
               {broadcastLog.map((b) => (
-                <div key={b.id} className="rounded bg-black/30 p-3 flex justify-between">
+                <div key={b.id} className="py-2 flex justify-between">
                   <span><strong className="text-white">{b.subject}</strong> · {b.audience}</span>
                   <span className="font-mono text-zinc-400">{b.sentAt}</span>
                 </div>
@@ -2082,46 +2139,101 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
   };
 
   return (
-    <div className="flex h-screen bg-[#0B0F14] text-white overflow-hidden font-sans selection:bg-blue-500/30">
+    <div className="flex h-screen bg-[#071426] text-white overflow-hidden font-sans selection:bg-blue-500/30">
       {/* Sidebar */}
-      <aside className="w-[240px] bg-[#121826] flex flex-col shrink-0 z-20">
-        <div className="h-16 flex items-center px-3.5 bg-white/[0.03]">
+      <aside className="w-[240px] flex flex-col shrink-0 z-20">
+        <div className="h-16 flex items-center px-3.5">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center font-bold text-white shadow-lg mr-3">
             N
           </div>
           <span className="font-semibold text-lg tracking-tight">NXG Admin</span>
         </div>
         
-        <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-1">
-          {adminNavItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
+        <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-1">
+          <button
+            type="button"
+            onClick={() => setActiveTab('dashboard')}
+            className={cn(
+              "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors relative group text-sm cursor-pointer",
+              activeTab === 'dashboard'
+                ? "text-white bg-[#1769FF] font-semibold"
+                : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+            )}
+          >
+            <LayoutDashboard className={cn("w-4 h-4 shrink-0", activeTab === 'dashboard' ? "text-white" : "text-zinc-400 group-hover:text-white")} />
+            <span className="font-medium truncate">Dashboard</span>
+          </button>
+
+          {adminNavGroups.map((group) => {
+            const GroupIcon = group.icon;
+            const hasActiveChild = group.items.some((item) => item.id === activeTab);
+            const isOpen = !!openAdminGroups[group.id];
+
             return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={cn(
-                  "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 relative group text-sm",
-                  isActive 
-                    ? "text-white bg-white/5" 
-                    : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.02]"
-                )}
-              >
-                {isActive && (
-                  <motion.div 
-                    layoutId="admin-active-nav"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-500 rounded-r-full"
-                    transition={{ type:"spring", bounce: 0.2, duration: 0.6 }}
+              <div key={group.id} className="space-y-0.5">
+                <button
+                  type="button"
+                  onClick={() => toggleAdminGroup(group.id)}
+                  aria-expanded={isOpen}
+                  className={cn(
+                    "w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors text-xs font-semibold cursor-pointer group",
+                    hasActiveChild
+                      ? "text-white bg-white/[0.07]"
+                      : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                  )}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <GroupIcon className={cn("w-4 h-4 shrink-0", hasActiveChild ? "text-[#1769FF]" : "text-zinc-400 group-hover:text-white")} />
+                    <span className="truncate text-left">{group.label}</span>
+                  </div>
+                  <ChevronDown
+                    className={cn(
+                      "w-3.5 h-3.5 shrink-0 text-zinc-400 transition-transform duration-150",
+                      isOpen ? "rotate-180 text-white" : ""
+                    )}
                   />
-                )}
-                <Icon className={cn("w-4 h-4 transition-colors", isActive ?"text-blue-400" : "group-hover:text-zinc-300")} />
-                <span className="font-medium">{item.label}</span>
-              </button>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="ml-3.5 pl-2.5 py-1 space-y-0.5">
+                        {group.items.map((item) => {
+                          const Icon = item.icon;
+                          const isActive = activeTab === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => setActiveTab(item.id)}
+                              className={cn(
+                                "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg transition-colors text-xs font-medium cursor-pointer",
+                                isActive
+                                  ? "bg-[#1769FF] text-white font-semibold"
+                                  : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
+                              )}
+                            >
+                              <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? "text-white" : "text-zinc-500")} />
+                              <span className="truncate">{item.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
         </nav>
 
-        <div className="p-4 bg-white/[0.03]">
+        <div className="p-4">
           <div className="flex items-center justify-between px-2 py-2">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
@@ -2132,7 +2244,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 <p className="text-[10px] text-emerald-400">Prod Env v2.4</p>
               </div>
             </div>
-            <button onClick={onExit} className="p-1.5 text-zinc-500 hover:text-white hover:bg-white/10 rounded-md transition-colors" title="Exit Admin">
+            <button onClick={onExit} className="p-1.5 text-zinc-400 hover:text-white hover:bg-white/10 rounded-md transition-colors" title="Exit Admin">
               <LogOut className="w-4 h-4"/>
             </button>
           </div>
@@ -2142,30 +2254,30 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 bg-[#121826]/80 backdrop-blur-xl flex items-center justify-between px-4 shrink-0 z-10 relative">
+        <header className="h-16 flex items-center justify-between px-4 shrink-0 z-10 relative">
           <div className="flex items-center gap-4">
-            <div className="flex items-center bg-black/40 rounded-xl px-3 py-2 w-64 transition-colors">
-              <Search className="w-4 h-4 text-zinc-500"/>
+            <div className="flex items-center bg-white/10 rounded-xl px-3 py-2 w-64 transition-colors">
+              <Search className="w-4 h-4 text-zinc-400"/>
               <input 
                 type="text" 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search users, TXs (⌘K)" 
-                className="bg-transparent outline-none text-sm ml-2 w-full text-zinc-200 placeholder:text-zinc-600"
+                className="bg-transparent outline-none text-sm ml-2 w-full text-zinc-200 placeholder:text-zinc-400"
               />
             </div>
             <div className="hidden md:flex gap-2">
               <button
                 type="button"
                 onClick={() => { setActiveTab('compliance'); setCompStatusFilter('Pending'); }}
-                className="px-2.5 py-1 rounded-md bg-white/5 text-xs text-zinc-400 font-medium cursor-pointer hover:bg-white/10 transition-colors"
+                className="px-2.5 py-1 rounded-md text-xs text-zinc-400 font-medium cursor-pointer hover:text-white hover:bg-white/10 transition-colors"
               >
                 Pending KYC ({complianceList.filter(c => c.status ==='Pending').length})
               </button>
               <button
                 type="button"
                 onClick={() => { setActiveTab('wallets'); setTxStatusFilter('Flagged'); }}
-                className="px-2.5 py-1 rounded-md bg-rose-500/10 text-xs text-rose-400 font-medium cursor-pointer hover:bg-rose-500/20 transition-colors"
+                className="px-2.5 py-1 rounded-md text-xs text-rose-400 font-medium cursor-pointer hover:bg-rose-500/15 transition-colors"
               >
                 High Risk ({txList.filter(t => t.risk === 'High').length})
               </button>
@@ -2176,7 +2288,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
             <button
               type="button"
               onClick={() => setActiveTab('ai-insights')}
-              className="p-2 rounded-xl bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 transition-colors flex items-center gap-2 text-sm font-medium cursor-pointer"
+              className="p-2 rounded-xl text-purple-400 hover:bg-purple-500/15 transition-colors flex items-center gap-2 text-sm font-medium cursor-pointer"
             >
               <Sparkles className="w-4 h-4"/>
               <span className="hidden sm:inline">Ask AI</span>
@@ -2185,14 +2297,14 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
               type="button"
               onClick={() => setShowAlertsPopover(prev => !prev)}
               aria-label="Admin Alerts"
-              className="relative p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="relative p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
               <Bell className="w-4 h-4"/>
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
             </button>
 
             {showAlertsPopover && (
-              <div className="absolute right-0 top-12 w-80 bg-[#121826] rounded-lg shadow-2xl p-4 space-y-2 z-30">
+              <div className="absolute right-0 top-12 w-80 bg-[#0B1A30] rounded-lg shadow-2xl p-4 space-y-2 z-30">
                 <div className="flex items-center justify-between pb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-white">System Alerts</span>
                   <button type="button" onClick={() => setShowAlertsPopover(false)} className="text-xs text-zinc-400 hover:text-white">Close</button>
@@ -2202,7 +2314,7 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                     type="button"
                     key={a.id}
                     onClick={() => { setShowAlertsPopover(false); setActiveTab('ai-insights'); }}
-                    className="w-full text-left p-2.5 rounded-xl bg-black/30 hover:bg-white/5 transition-colors cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     <div className="text-xs font-semibold text-white">{a.title}</div>
                     <div className="text-[11px] text-zinc-400 truncate">{a.description}</div>
@@ -2214,10 +2326,10 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
         </header>
 
         {/* Scrollable Content */}
-        <main className="flex-1 overflow-y-auto p-4 bg-[#0B0F14]">
+        <main className="flex-1 overflow-y-auto p-4">
           <div className="max-w-[1600px] mx-auto">
             {adminNotice && (
-              <div role="status" className="mb-4 p-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-mono flex items-center justify-between">
+              <div role="status" className="mb-4 py-2 text-emerald-300 text-xs font-mono flex items-center justify-between">
                 <span>{adminNotice}</span>
                 <button type="button" onClick={() => setAdminNotice(null)} className="text-zinc-400 hover:text-white">Dismiss</button>
               </div>
@@ -2245,8 +2357,8 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
 
       {/* Add User Modal */}
       {showAddUserModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#121826] rounded-lg p-3.5 max-w-md w-full space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/80 backdrop-blur-md p-4">
+          <div className="bg-[#0B1A30] rounded-lg shadow-2xl p-5 max-w-md w-full space-y-4">
             <h3 className="text-lg font-bold text-white">Provision New Platform User</h3>
             <div className="space-y-3">
               <input
@@ -2254,27 +2366,27 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 placeholder="Full Name"
                 value={newUserForm.name}
                 onChange={(e) => setNewUserForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
               <input
                 type="email"
                 placeholder="Email Address"
                 value={newUserForm.email}
                 onChange={(e) => setNewUserForm(f => ({ ...f, email: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
               <select
                 value={newUserForm.role}
                 onChange={(e) => setNewUserForm(f => ({ ...f, role: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               >
-                <option>Investor</option>
-                <option>Trader</option>
-                <option>Institution</option>
+                <option className="bg-[#0B1A30]">Investor</option>
+                <option className="bg-[#0B1A30]">Trader</option>
+                <option className="bg-[#0B1A30]">Institution</option>
               </select>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowAddUserModal(false)} className="px-4 py-2 rounded-lg bg-white/5 text-xs text-zinc-300">Cancel</button>
+              <button type="button" onClick={() => setShowAddUserModal(false)} className="px-4 py-2 rounded-lg text-xs text-zinc-300 hover:bg-white/10">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -2296,8 +2408,8 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
 
       {/* New Offering Modal */}
       {showNewOfferingModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#121826] rounded-lg p-3.5 max-w-md w-full space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/80 backdrop-blur-md p-4">
+          <div className="bg-[#0B1A30] rounded-lg shadow-2xl p-5 max-w-md w-full space-y-4">
             <h3 className="text-lg font-bold text-white">Launch Primary Offering</h3>
             <div className="space-y-3">
               <input
@@ -2305,27 +2417,27 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 placeholder="Offering Name (e.g. East Africa Grid Bond)"
                 value={newOfferingForm.name}
                 onChange={(e) => setNewOfferingForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
               <select
                 value={newOfferingForm.type}
                 onChange={(e) => setNewOfferingForm(f => ({ ...f, type: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               >
-                <option>Equity</option>
-                <option>Debt</option>
-                <option>Real Estate</option>
+                <option className="bg-[#0B1A30]">Equity</option>
+                <option className="bg-[#0B1A30]">Debt</option>
+                <option className="bg-[#0B1A30]">Real Estate</option>
               </select>
               <input
                 type="text"
                 placeholder="Target Raise (e.g. $5M)"
                 value={newOfferingForm.target}
                 onChange={(e) => setNewOfferingForm(f => ({ ...f, target: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowNewOfferingModal(false)} className="px-4 py-2 rounded-lg bg-white/5 text-xs text-zinc-300">Cancel</button>
+              <button type="button" onClick={() => setShowNewOfferingModal(false)} className="px-4 py-2 rounded-lg text-xs text-zinc-300 hover:bg-white/10">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -2346,8 +2458,8 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
 
       {/* Mint NFT Modal */}
       {showMintModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#121826] rounded-lg p-3.5 max-w-md w-full space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/80 backdrop-blur-md p-4">
+          <div className="bg-[#0B1A30] rounded-lg shadow-2xl p-5 max-w-md w-full space-y-4">
             <h3 className="text-lg font-bold text-white">Mint Tokenized RWA NFT</h3>
             <div className="space-y-3">
               <input
@@ -2355,28 +2467,28 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 placeholder="Tokenized Asset Name"
                 value={newNftForm.name}
                 onChange={(e) => setNewNftForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
               <select
                 value={newNftForm.collection}
                 onChange={(e) => setNewNftForm(f => ({ ...f, collection: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               >
-                <option>Real Estate</option>
-                <option>Energy</option>
-                <option>Equity</option>
-                <option>Commodity</option>
+                <option className="bg-[#0B1A30]">Real Estate</option>
+                <option className="bg-[#0B1A30]">Energy</option>
+                <option className="bg-[#0B1A30]">Equity</option>
+                <option className="bg-[#0B1A30]">Commodity</option>
               </select>
               <input
                 type="text"
                 placeholder="Valuation (e.g. $25,000)"
                 value={newNftForm.value}
                 onChange={(e) => setNewNftForm(f => ({ ...f, value: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowMintModal(false)} className="px-4 py-2 rounded-lg bg-white/5 text-xs text-zinc-300">Cancel</button>
+              <button type="button" onClick={() => setShowMintModal(false)} className="px-4 py-2 rounded-lg text-xs text-zinc-300 hover:bg-white/10">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -2397,8 +2509,8 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
 
       {/* Create Post Modal */}
       {showCreatePostModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#121826] rounded-lg p-3.5 max-w-md w-full space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/80 backdrop-blur-md p-4">
+          <div className="bg-[#0B1A30] rounded-lg shadow-2xl p-5 max-w-md w-full space-y-4">
             <h3 className="text-lg font-bold text-white">Create Platform Post</h3>
             <div className="space-y-3">
               <input
@@ -2406,21 +2518,21 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
                 placeholder="Headline / Notification Title"
                 value={newPostForm.title}
                 onChange={(e) => setNewPostForm(f => ({ ...f, title: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               />
               <select
                 value={newPostForm.type}
                 onChange={(e) => setNewPostForm(f => ({ ...f, type: e.target.value }))}
-                className="w-full bg-black/40 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
               >
-                <option>Announcement</option>
-                <option>Notification</option>
-                <option>Alert</option>
-                <option>Article</option>
+                <option className="bg-[#0B1A30]">Announcement</option>
+                <option className="bg-[#0B1A30]">Notification</option>
+                <option className="bg-[#0B1A30]">Alert</option>
+                <option className="bg-[#0B1A30]">Article</option>
               </select>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowCreatePostModal(false)} className="px-4 py-2 rounded-lg bg-white/5 text-xs text-zinc-300">Cancel</button>
+              <button type="button" onClick={() => setShowCreatePostModal(false)} className="px-4 py-2 rounded-lg text-xs text-zinc-300 hover:bg-white/10">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
@@ -2441,16 +2553,16 @@ export function AdminPanel({ onExit }: AdminPanelProps) {
 
       {/* Universal Details Inspector Modal */}
       {inspectItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#121826] rounded-lg p-3.5 max-w-md w-full space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/80 backdrop-blur-md p-4">
+          <div className="bg-[#0B1A30] rounded-lg shadow-2xl p-5 max-w-md w-full space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white">{inspectItem.title}</h3>
               <button type="button" onClick={() => setInspectItem(null)} className="text-xs text-zinc-400 hover:text-white">Close</button>
             </div>
-            <div className="space-y-2 bg-black/30 rounded-xl p-4 font-mono text-xs">
+            <div className="space-y-2 py-2 font-mono text-xs">
               {Object.entries(inspectItem.fields).map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 pb-1.5 last:pb-0">
-                  <span className="text-zinc-500 uppercase">{k}</span>
+                  <span className="text-zinc-400 uppercase">{k}</span>
                   <span className="text-zinc-200 text-right break-all">{String(v)}</span>
                 </div>
               ))}

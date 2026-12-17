@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
-  ArrowLeft, BrainCircuit, TrendingUp, ShieldCheck, 
+  BrainCircuit, TrendingUp, ShieldCheck, 
   PieChart, Activity, AlertTriangle, ArrowRight, Zap,
   BarChart3, Target, RefreshCw, CheckCircle2
 } from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart as RechartsPieChart, Pie, Cell } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart as RechartsPieChart, Pie, Cell } from 'recharts';
 import { AITradingBot } from './AITradingBot';
 
 const projectionData = [
@@ -41,13 +41,6 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <button 
-            onClick={() => setActiveTab('dashboard')}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-4"
-          >
-            <ArrowLeft className="w-4 h-4"/>
-            <span>Back to Dashboard</span>
-          </button>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#0066FF]/20 flex items-center justify-center">
               <BrainCircuit className="w-5 h-5 text-[#0066FF]"/>
@@ -81,15 +74,14 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-[#0A0A0A] rounded-xl p-3.5 relative overflow-hidden group transition-colors"
+            className="py-2 relative overflow-hidden group transition-colors"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0066FF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"/>
             <div className="relative z-10 flex justify-between items-start mb-3">
               <div>
                 
                 <p className="text-sm font-bold text-[#00C896] mt-2">Projected Growth: +18% this quarter</p>
               </div>
-              <div className="bg-[#0066FF]/10 px-3 py-1.5 rounded-full flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Target className="w-4 h-4 text-[#0066FF]"/>
                 <span className="text-xs font-bold text-[#0066FF]">87% AI Certainty</span>
               </div>
@@ -107,11 +99,10 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
                       <stop offset="95%" stopColor="#00FFB2" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                  <XAxis dataKey="month" stroke="#ffffff50" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#ffffff50" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
+                  <XAxis dataKey="month" stroke="#8B98AA" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#8B98AA" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#0A0A0A', borderColor: 'transparent', borderRadius: '12px' }}
+                    contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '12px' }}
                     itemStyle={{ color:'#fff'}}
                   />
                   <Area type="monotone" dataKey="value" stroke="#0066FF" strokeWidth={3} fillOpacity={1} fill="url(#colorValue)" />
@@ -126,32 +117,32 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-4"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
-            <div className="bg-white/5 rounded-lg p-3 hover:bg-white/10 transition-colors cursor-default group">
+            <div className="py-2 transition-colors cursor-default group">
               <div className="flex items-center gap-2 mb-3">
                 <PieChart className="w-4 h-4 text-[#FFFFFF]"/>
                 <h3 className="text-sm font-bold text-white">Diversification</h3>
               </div>
-              <p className="text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors">
+              <p className="text-sm text-[#8B98AA] group-hover:text-slate-200 transition-colors">
                 Your exposure to Technology (Naspers) has reduced volatility by <span className="text-[#00C896] font-bold">12%</span>.
               </p>
             </div>
-            <div className="bg-white/5 rounded-lg p-3 hover:bg-white/10 transition-colors cursor-default group">
+            <div className="py-2 transition-colors cursor-default group">
               <div className="flex items-center gap-2 mb-3">
                 <Zap className="w-4 h-4 text-[#FFFFFF]"/>
                 <h3 className="text-sm font-bold text-white">Opportunity Signals</h3>
               </div>
-              <p className="text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors">
+              <p className="text-sm text-[#8B98AA] group-hover:text-slate-200 transition-colors">
                 <span className="text-[#FFFFFF] font-bold">Financials</span> sector shows strong pre-dividend momentum.
               </p>
             </div>
-            <div className="bg-white/5 rounded-lg p-3 hover:bg-white/10 transition-colors cursor-default group">
+            <div className="py-2 transition-colors cursor-default group">
               <div className="flex items-center gap-2 mb-3">
                 <Activity className="w-4 h-4 text-[#0066FF]"/>
                 <h3 className="text-sm font-bold text-white">Market Signals</h3>
               </div>
-              <p className="text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors">
+              <p className="text-sm text-[#8B98AA] group-hover:text-slate-200 transition-colors">
                 AQX Tech 100 index is trending <span className="text-[#0066FF] font-bold">bullish</span> (short-term breakout detected).
               </p>
             </div>
@@ -159,31 +150,31 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
         </div>
 
         {/* Right Column: Actions & Deep Dive */}
-        <div className="space-y-3">
+        <div className="space-y-6">
           {/* Risk Profile */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-[#0A0A0A] rounded-xl p-3.5"
+            className="py-2"
           >
             <div className="flex items-center justify-between mb-4">
               
-              <span className="px-3 py-1 bg-[#00C896]/10 text-[#00C896] rounded-full text-xs font-bold uppercase tracking-wider">
+              <span className="text-[#00C896] text-xs font-bold uppercase tracking-wider">
                 Low Risk
               </span>
             </div>
             <div className="space-y-3">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-zinc-400">Asset Allocation Balance</span>
+                <span className="text-[#8B98AA]">Asset Allocation Balance</span>
                 <span className="text-[#00C896] font-medium">Optimal</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-zinc-400">Sector Exposure</span>
+                <span className="text-[#8B98AA]">Sector Exposure</span>
                 <span className="text-[#0066FF] font-medium">Well Distributed</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-zinc-400">Volatility Score</span>
+                <span className="text-[#8B98AA]">Volatility Score</span>
                 <span className="text-white font-medium">24 / 100</span>
               </div>
             </div>
@@ -194,48 +185,43 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-gradient-to-br from-[#0066FF]/20 to-[#FFFFFF]/20 rounded-xl p-3.5 relative overflow-hidden"
+            className="py-2 relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 p-4 opacity-10">
-              <BrainCircuit className="w-24 h-24 text-[#0066FF]"/>
-            </div>
-            
-            
             <div className="space-y-4 relative z-10">
-              <div className="p-4 bg-black/40 rounded-lg transition-colors cursor-pointer group">
+              <div className="py-2 transition-colors cursor-pointer group">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#FFFFFF]/20 flex items-center justify-center shrink-0 mt-1">
+                  <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-1">
                     <ArrowRight className="w-4 h-4 text-[#FFFFFF]"/>
                   </div>
                   <div>
-                    <h4 className="text-white font-medium group-hover:text-[#FFFFFF] transition-colors">Reallocate to Financials</h4>
-                    <p className="text-sm text-zinc-400 mt-1 leading-relaxed">
+                    <h4 className="text-white font-medium group-hover:text-[#00C896] transition-colors">Reallocate to Financials</h4>
+                    <p className="text-sm text-[#8B98AA] mt-1 leading-relaxed">
                       Reallocate 12% ($7,200) from low-performing assets into Financials to maximize Q4 dividend yield (<span className="text-[#00C896] font-medium">+2.8% projected gain</span>).
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-black/40 rounded-lg transition-colors cursor-pointer group">
+              <div className="py-2 transition-colors cursor-pointer group">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-full bg-[#00C896]/20 flex items-center justify-center shrink-0 mt-1">
                     <CheckCircle2 className="w-4 h-4 text-[#00C896]"/>
                   </div>
                   <div>
                     <h4 className="text-white font-medium group-hover:text-[#00C896] transition-colors">Hold Technology Positions</h4>
-                    <p className="text-sm text-zinc-400 mt-1">Current positions in Naspers are stabilizing your portfolio volatility.</p>
+                    <p className="text-sm text-[#8B98AA] mt-1">Current positions in Naspers are stabilizing your portfolio volatility.</p>
                   </div>
                 </div>
               </div>
               
-              <div className="p-4 bg-black/40 rounded-lg transition-colors cursor-pointer group">
+              <div className="py-2 transition-colors cursor-pointer group">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-full bg-[#0066FF]/20 flex items-center justify-center shrink-0 mt-1">
                     <AlertTriangle className="w-4 h-4 text-[#0066FF]"/>
                   </div>
                   <div>
                     <h4 className="text-white font-medium group-hover:text-[#0066FF] transition-colors">Monitor Tech Index</h4>
-                    <p className="text-sm text-zinc-400 mt-1">Watch for confirmed breakout above 14,200 resistance level.</p>
+                    <p className="text-sm text-[#8B98AA] mt-1">Watch for confirmed breakout above 14,200 resistance level.</p>
                   </div>
                 </div>
               </div>
@@ -249,7 +235,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="bg-[#0A0A0A] rounded-xl p-3.5 md:p-4"
+        className="py-4"
       >
         <div className="flex items-center gap-2 mb-3">
           <BarChart3 className="w-5 h-5 text-[#FFFFFF]"/>
@@ -276,7 +262,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
                     ))}
                   </Pie>
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#0A0A0A', borderColor: 'transparent', borderRadius: '8px' }}
+                    contentStyle={{ backgroundColor: '#071426', borderColor: 'transparent', borderRadius: '8px' }}
                     itemStyle={{ color:'#fff'}}
                   />
                 </RechartsPieChart>
@@ -289,7 +275,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
               {sectorData.map(sector => (
                 <div key={sector.name} className="flex items-center gap-1.5">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: sector.color }} />
-                  <span className="text-xs text-zinc-400">{sector.name}</span>
+                  <span className="text-xs text-[#8B98AA]">{sector.name}</span>
                 </div>
               ))}
             </div>
@@ -297,7 +283,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
           
           <div className="md:col-span-2 space-y-3">
             <div>
-              <h3 className="text-sm font-medium text-zinc-400 mb-3">Historical Performance vs AQX Benchmarks</h3>
+              <h3 className="text-sm font-medium text-[#8B98AA] mb-3">Historical Performance vs AQX Benchmarks</h3>
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-sm mb-1">
@@ -310,7 +296,7 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
                 </div>
                 <div>
                   <div className="flex justify-between text-sm mb-1">
-                    <span className="text-zinc-400">NGX All-Share Index</span>
+                    <span className="text-[#8B98AA]">NGX All-Share Index</span>
                     <span className="text-[#0066FF]">+8.5%</span>
                   </div>
                   <div className="h-2 bg-white/10 rounded-full overflow-hidden">
@@ -321,15 +307,15 @@ export function AQXIntelligence({ setActiveTab }: AQXIntelligenceProps) {
             </div>
             
             <div>
-              <h3 className="text-sm font-medium text-zinc-400 mb-3">Predictive Modeling (Next 30-90 Days)</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white/5 rounded-xl p-4">
-                  <span className="text-xs text-zinc-500 uppercase tracking-wider">30-Day Outlook</span>
-                  <p className="text-lg font-bold text-white mt-1">+4.5% <span className="text-sm font-normal text-zinc-400">Expected</span></p>
+              <h3 className="text-sm font-medium text-[#8B98AA] mb-3">Predictive Modeling (Next 30-90 Days)</h3>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="py-2">
+                  <span className="text-xs text-[#8B98AA] uppercase tracking-wider">30-Day Outlook</span>
+                  <p className="text-lg font-bold text-white mt-1">+4.5% <span className="text-sm font-normal text-[#8B98AA]">Expected</span></p>
                 </div>
-                <div className="bg-white/5 rounded-xl p-4">
-                  <span className="text-xs text-zinc-500 uppercase tracking-wider">90-Day Outlook</span>
-                  <p className="text-lg font-bold text-white mt-1">+12.8% <span className="text-sm font-normal text-zinc-400">Expected</span></p>
+                <div className="py-2">
+                  <span className="text-xs text-[#8B98AA] uppercase tracking-wider">90-Day Outlook</span>
+                  <p className="text-lg font-bold text-white mt-1">+12.8% <span className="text-sm font-normal text-[#8B98AA]">Expected</span></p>
                 </div>
               </div>
             </div>

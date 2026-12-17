@@ -80,18 +80,17 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
       <div className="flex items-center gap-4 mb-3 shrink-0">
         <button 
           onClick={() => setActiveTab('intelligence-ngx')}
-          className="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+          className="p-2 rounded-xl bg-white/10 text-zinc-300 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5"/>
         </button>
         <div>
-          
           <p className="text-sm text-zinc-400">Conversational intelligence trained on your portfolio and AQX data.</p>
         </div>
       </div>
 
       {/* Chat Area */}
-      <div className="flex-1 overflow-y-auto bg-[#0A0A0A] rounded-xl p-4 md:p-3.5 mb-3 space-y-3 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto py-4 mb-3 space-y-6 custom-scrollbar">
         {messages.map((msg) => (
           <motion.div 
             key={msg.id}
@@ -99,25 +98,25 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
             animate={{ opacity: 1, y: 0 }}
             className={`flex gap-4 ${msg.role ==='user'?'flex-row-reverse' : ''}`}
           >
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${ msg.role ==='user'?'bg-[#0066FF]/20 ' : 'bg-[#FFFFFF]/20 '}`}>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${ msg.role ==='user'?'bg-[#0066FF]/20' : 'bg-white/10'}`}>
               {msg.role ==='user'? <User className="w-5 h-5 text-[#0066FF]"/> : <Bot className="w-5 h-5 text-[#FFFFFF]"/>}
             </div>
             
             <div className={`max-w-[80%] ${msg.role ==='user'?'items-end' : 'items-start'} flex flex-col gap-2`}>
-              <div className={`p-4 rounded-lg ${ msg.role ==='user'?'bg-[#0066FF] text-white rounded-tr-sm' : 'bg-white/5 text-zinc-200 rounded-tl-sm'}`}>
+              <div className={`py-2 rounded-lg ${ msg.role ==='user'?'px-4 bg-[#1769FF] text-white rounded-tr-sm' : 'text-zinc-200'}`}>
                 <p className="leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                 
-                {/* Visual Outputs (Simulated) */}
+                {/* Visual Outputs */}
                 {msg.visualType === 'chart' && (
-                  <div className="mt-4 p-4 bg-black/40 rounded-xl flex flex-col items-center justify-center h-32">
+                  <div className="mt-4 py-4 flex flex-col items-center justify-center h-32">
                     <BarChart3 className="w-8 h-8 text-[#0066FF] mb-2"/>
-                    <span className="text-xs text-zinc-500 uppercase tracking-wider">Interactive Chart Generated</span>
+                    <span className="text-xs text-zinc-400 uppercase tracking-wider">Interactive Chart Generated</span>
                   </div>
                 )}
                 {msg.visualType === 'scenario' && (
-                  <div className="mt-4 p-4 bg-black/40 rounded-xl flex flex-col items-center justify-center h-32">
+                  <div className="mt-4 py-4 flex flex-col items-center justify-center h-32">
                     <Zap className="w-8 h-8 text-[#FFFFFF] mb-2"/>
-                    <span className="text-xs text-zinc-500 uppercase tracking-wider">Scenario Simulation Ready</span>
+                    <span className="text-xs text-zinc-400 uppercase tracking-wider">Scenario Simulation Ready</span>
                   </div>
                 )}
               </div>
@@ -125,9 +124,9 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
               {/* Assistant Metadata (Confidence & Reasoning) */}
               {msg.role === 'assistant' && msg.id !== 'welcome' && (
                 <div className="flex flex-col gap-2 w-full">
-                  <div className="flex items-center gap-3 px-2">
+                  <div className="flex items-center gap-3 px-1">
                     {msg.confidence && (
-                      <span className="text-xs font-bold text-[#00C896] flex items-center gap-1 bg-[#00C896]/10 px-2 py-1 rounded-md">
+                      <span className="text-xs font-bold text-[#00C896] flex items-center gap-1">
                         <ShieldCheck className="w-3 h-3"/>
                         {msg.confidence}% Certainty
                       </span>
@@ -135,7 +134,7 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
                     {msg.reasoning && (
                       <button 
                         onClick={() => toggleReasoning(msg.id)}
-                        className="text-xs text-zinc-500 hover:text-[#0066FF] transition-colors flex items-center gap-1"
+                        className="text-xs text-zinc-400 hover:text-[#0066FF] transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         Why this recommendation?
                         {expandedReasoning === msg.id ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}
@@ -151,7 +150,7 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="p-3 bg-[#0066FF]/5 rounded-xl text-sm text-zinc-400 ml-2">
+                        <div className="py-2 text-sm text-zinc-400 ml-2">
                           {msg.reasoning}
                         </div>
                       </motion.div>
@@ -169,10 +168,10 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
             animate={{ opacity: 1 }}
             className="flex gap-4"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF]/20 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
               <Bot className="w-5 h-5 text-[#FFFFFF]"/>
             </div>
-            <div className="bg-white/5 rounded-lg rounded-tl-sm p-4 flex items-center gap-2">
+            <div className="py-3 flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-[#FFFFFF] animate-bounce" style={{ animationDelay:'0ms'}} />
               <div className="w-2 h-2 rounded-full bg-[#FFFFFF] animate-bounce" style={{ animationDelay:'150ms'}} />
               <div className="w-2 h-2 rounded-full bg-[#FFFFFF] animate-bounce" style={{ animationDelay:'300ms'}} />
@@ -190,7 +189,7 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
             <button
               key={i}
               onClick={() => handleSend(prompt)}
-              className="px-3 py-1.5 rounded-lg bg-white/5 text-xs text-zinc-400 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+              className="px-3 py-1.5 rounded-lg bg-white/10 text-xs text-zinc-300 hover:text-white hover:bg-white/15 transition-colors whitespace-nowrap cursor-pointer"
             >
               {prompt}
             </button>
@@ -204,12 +203,12 @@ export function AQXAssistant({ setActiveTab }: AQXAssistantProps) {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
             placeholder="Ask AI about your portfolio..."
-            className="w-full bg-[#0A0A0A] rounded-lg pl-4 pr-14 py-4 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-colors font-medium shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+            className="w-full bg-white/10 rounded-lg pl-4 pr-14 py-4 text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors font-medium"
           />
           <button 
             onClick={() => handleSend()}
             disabled={!input.trim() || isTyping}
-            className="absolute right-2 p-2.5 bg-[#0066FF] text-white hover:bg-[#0066FF]/80 disabled:opacity-50 disabled:hover:bg-[#0066FF] rounded-xl transition-colors shadow-[0_0_15px_rgba(0,102,255,0.3)]"
+            className="absolute right-2 p-2.5 bg-[#1769FF] text-white hover:bg-blue-500 disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
           >
             <Send className="w-4 h-4"/>
           </button>

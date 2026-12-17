@@ -16,11 +16,8 @@ export function PlatformVideoPlayerSection({
   const [isMuted, setIsMuted] = useState(true);
 
   return (
-    <div className="relative w-full bg-[#071426] text-white overflow-hidden">
+    <div className="relative w-full text-white overflow-hidden">
       <div className="relative py-14 sm:py-20">
-        {/* Glow Backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] bg-gradient-to-r from-[#1769FF]/15 via-[#00B88A]/12 to-[#D7A94B]/10 rounded-full blur-[140px] pointer-events-none" />
-
         {/* Main Centered Container */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-2 pb-2">
@@ -33,7 +30,7 @@ export function PlatformVideoPlayerSection({
           </div>
           
           {/* Video Frame */}
-          <div className="relative aspect-[21/9] sm:aspect-video w-full bg-black rounded-2xl shadow-2xl overflow-hidden group">
+          <div className="relative aspect-[21/9] sm:aspect-video w-full bg-[#0B1A30] rounded-2xl shadow-2xl overflow-hidden group">
             {isPlaying ? (
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1&playsinline=1`}
@@ -43,7 +40,7 @@ export function PlatformVideoPlayerSection({
                 allowFullScreen
               />
             ) : (
-              <div className="relative w-full h-full bg-zinc-900 flex items-center justify-center">
+              <div className="relative w-full h-full flex items-center justify-center">
                 {/* Fallback Poster Card */}
                 <div className="text-center space-y-4 p-6 z-10">
                   <div className="w-16 h-16 rounded-full bg-blue-600/30 text-blue-400 flex items-center justify-center mx-auto shadow-lg shadow-blue-500/20">
@@ -66,7 +63,7 @@ export function PlatformVideoPlayerSection({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsPlaying(!isPlaying)}
-                  className="p-2.5 rounded-xl bg-black/80 hover:bg-black text-white backdrop-blur-md transition-all"
+                  className="p-2.5 rounded-xl bg-[#0B1A30]/85 hover:bg-[#0B1A30] text-white backdrop-blur-md transition-all"
                   title={isPlaying ? 'Pause Video' : 'Play Video'}
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -74,7 +71,7 @@ export function PlatformVideoPlayerSection({
 
                 <button
                   onClick={() => setIsMuted(!isMuted)}
-                  className="p-2.5 rounded-xl bg-black/80 hover:bg-black text-white backdrop-blur-md transition-all"
+                  className="p-2.5 rounded-xl bg-[#0B1A30]/85 hover:bg-[#0B1A30] text-white backdrop-blur-md transition-all"
                   title={isMuted ? 'Unmute' : 'Mute'}
                 >
                   {isMuted ? <VolumeX className="w-4 h-4 text-amber-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
@@ -84,14 +81,14 @@ export function PlatformVideoPlayerSection({
           </div>
 
           {/* Video Caption & Callout Bar */}
-          <div className="p-5 bg-zinc-950/80 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="p-5 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1">
               <h4 className="text-base font-bold text-white tracking-tight">{title}</h4>
               <p className="text-sm text-zinc-400 leading-relaxed">{subtitle}</p>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <div className="px-4 py-2.5 rounded-xl bg-zinc-900 text-xs font-mono text-emerald-400 flex items-center gap-2">
+              <div className="px-4 py-2.5 rounded-xl text-xs font-mono text-emerald-400 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 <span>SEC &amp; Central Bank Compliant</span>
               </div>
